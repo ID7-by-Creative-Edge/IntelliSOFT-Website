@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_sections_logo_strips",
+  "info": {
+    "displayName": "Logo strip",
+    "icon": "handHeart"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "partners": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.partner",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_sections_hero_sliders",
+  "info": {
+    "displayName": "Hero slider",
+    "icon": "slideshow"
+  },
+  "options": {},
+  "attributes": {
+    "slides": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.hero-slide",
+      "required": true
+    }
+  }
+}

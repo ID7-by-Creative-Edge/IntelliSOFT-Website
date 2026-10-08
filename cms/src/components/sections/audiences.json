@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_sections_audiencess",
+  "info": {
+    "displayName": "Audiences",
+    "icon": "user"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.audience-item",
+      "required": true
+    },
+    "collage": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

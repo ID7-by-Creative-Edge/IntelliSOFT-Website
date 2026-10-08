@@ -1,0 +1,363 @@
+/** Shapes mirror the Strapi v5 REST response (flattened, no `attributes`). */
+
+export interface Media {
+  url: string;
+  alternativeText?: string | null;
+  width?: number | null;
+  height?: number | null;
+}
+
+export interface Cta {
+  label: string;
+  url: string;
+  variant?: "primary" | "outline" | "dark" | "light" | "white";
+  trackingId?: string;
+}
+
+export interface Seo {
+  metaTitle: string;
+  metaDescription: string;
+  canonicalUrl?: string | null;
+  noIndex?: boolean | null;
+  shareImage?: Media | null;
+}
+
+export interface NavLink {
+  label: string;
+  url: string;
+}
+
+export interface SiteSettings {
+  siteName: string;
+  tagline: string;
+  address: string;
+  summary: string;
+  copyright: string;
+  ownership: string;
+  logo?: Media | null;
+  headerCtas: Cta[];
+  navigation: NavLink[];
+  footerColumns: { title: string; links: NavLink[] }[];
+}
+
+export type IconName = "hospital" | "globe" | "records" | "handshake" | "ai";
+
+export interface HeroSlide {
+  heading: string;
+  body: string;
+  image: Media;
+}
+export interface HeroSliderSection {
+  __component: "sections.hero-slider";
+  slides: HeroSlide[];
+}
+
+export interface Stat {
+  value: number;
+  suffix?: string | null;
+  label: string;
+  caption: string;
+}
+export interface StatsSection {
+  __component: "sections.stats";
+  heading: string;
+  stats: Stat[];
+}
+
+/** One country with an active project: a dot on the map. `code` is the ISO 3166-1 alpha-2 code (KE, BW, ...). */
+export interface LocationItem {
+  name: string;
+  code: string;
+  headquarters?: boolean | null;
+  eyebrow?: string | null;
+  text?: string | null;
+  address?: string | null;
+  linkLabel?: string | null;
+  linkUrl?: string | null;
+}
+export interface LocationsSection {
+  __component: "sections.locations";
+  heading: string;
+  legend?: string | null;
+  statValue?: string | null;
+  statLabel?: string | null;
+  statCaption?: string | null;
+  locations: LocationItem[];
+}
+
+export interface ProblemCard {
+  caption: string;
+  image: Media;
+}
+export interface ProblemCardsSection {
+  __component: "sections.problem-cards";
+  heading: string;
+  intro: string;
+  cards: ProblemCard[];
+}
+
+export interface SolutionItem {
+  title: string;
+  summary: string;
+  description: string;
+  link?: Cta | null;
+  image: Media;
+}
+export interface SolutionsSection {
+  __component: "sections.solutions";
+  heading: string;
+  intro: string;
+  items: SolutionItem[];
+}
+
+export interface AudienceItem {
+  title: string;
+  description: string;
+  icon: IconName;
+  /** The page this card opens, e.g. "/who-we-work-with/hospitals-healthcare-providers". */
+  url?: string | null;
+}
+export interface AudiencesSection {
+  __component: "sections.audiences";
+  heading: string;
+  items: AudienceItem[];
+  collage: Media;
+}
+
+export interface Partner {
+  name: string;
+  logo?: Media | null;
+  url?: string | null;
+}
+export interface LogoStripSection {
+  __component: "sections.logo-strip";
+  heading: string;
+  partners: Partner[];
+}
+
+export interface FeatureBannerSection {
+  __component: "sections.feature-banner";
+  heading: string;
+  body: string;
+  icon: IconName;
+  cta: Cta;
+  poster: Media;
+  videoUrl?: string | null;
+}
+
+/** Which small drawn graphic a case-study card shows (see components/work/CaseIllustration.tsx). */
+export type IllustrationKind = "connected-information" | "medical-records" | "registry" | "continuity";
+
+/** The little line drawings used on the "Who we work with" pages (see components/audience/AudienceIcon.tsx). */
+export type AudienceIconName = "documents" | "workflow" | "network" | "sliders" | "exchange" | "clipboard" | "chart" | "bank";
+
+export interface InfoCard {
+  eyebrow?: string | null;
+  title: string;
+  text: string;
+  icon?: AudienceIconName | null;
+}
+export interface ConnectionNode {
+  title: string;
+  subtitle?: string | null;
+  highlighted?: boolean | null;
+}
+
+/** The sections a case-study story is built from (a Strapi dynamic zone). */
+export type StoryBlock =
+  | {
+      __component: "story.text-block";
+      anchor: string;
+      navLabel?: string | null;
+      eyebrow?: string | null;
+      heading: string;
+      body: string;
+      lead?: boolean | null;
+      ruleBelow?: boolean | null;
+    }
+  | { __component: "story.cards-pair"; cards: InfoCard[] }
+  | { __component: "story.connection"; eyebrow?: string | null; nodes: ConnectionNode[]; note?: string | null }
+  | {
+      __component: "story.bullet-list";
+      anchor: string;
+      navLabel?: string | null;
+      eyebrow?: string | null;
+      heading: string;
+      intro?: string | null;
+      items: { text: string }[];
+      footnote?: string | null;
+    }
+  | { __component: "story.pull-quote"; heading: string; text?: string | null };
+
+export interface CaseStudy {
+  slug: string;
+  title: string;
+  summary: string;
+  ctaLabel: string;
+  /** Tag line on cards, e.g. "Kenya · Immunisation & Interoperability". */
+  eyebrow?: string | null;
+  /** Filter chip this project belongs to, e.g. "Immunisation". */
+  category?: string | null;
+  country?: string | null;
+  featured?: boolean | null;
+  order?: number | null;
+  illustration?: IllustrationKind | null;
+  cover?: Media | null;
+  coverCaption?: string | null;
+  gallery?: Media[] | null;
+  galleryCaption?: string | null;
+  spotlightTitle?: string | null;
+  spotlightText?: string | null;
+  /** "Project at a glance" rows. */
+  facts?: ContactDetail[] | null;
+  story?: StoryBlock[] | null;
+  sidebarHeading?: string | null;
+  sidebarText?: string | null;
+  seo?: Seo | null;
+}
+
+/** The teal panel at the top of a "Who we work with" page. `variant` picks the layout: a photo, a network diagram, or a photo + flow. */
+export interface AudienceHero {
+  variant: "photo" | "network" | "flow";
+  eyebrow?: string | null;
+  heading: string;
+  intro: string;
+  ctaLabel?: string | null;
+  ctaStyle?: "button" | "link" | null;
+  secondaryLabel?: string | null;
+  secondaryUrl?: string | null;
+  image?: Media | null;
+  imageCaption?: string | null;
+  chips?: { text: string }[] | null;
+  panelEyebrow?: string | null;
+  panelHeading?: string | null;
+  panelNodes?: ConnectionNode[] | null;
+  panelNote?: string | null;
+  calloutText?: string | null;
+}
+export interface AudienceBlock {
+  eyebrow?: string | null;
+  heading: string;
+  text?: string | null;
+  note?: string | null;
+  ctaLabel?: string | null;
+  image?: Media | null;
+  imageCaption?: string | null;
+  items?: InfoCard[] | null;
+}
+export interface AudienceLens extends Omit<AudienceBlock, "note" | "ctaLabel" | "image" | "imageCaption"> {
+  journeyEyebrow?: string | null;
+  journeySteps: { text: string }[];
+  journeyNote?: string | null;
+}
+export interface RelatedCase {
+  caseStudy?: CaseStudy | null;
+  /** The "why this is relevant" line shown on the card. */
+  relevance: string;
+  linkLabel?: string | null;
+}
+export interface AudiencePage {
+  slug: string;
+  title: string;
+  order?: number | null;
+  seo?: Seo | null;
+  hero: AudienceHero;
+  challenge: AudienceBlock;
+  lens: AudienceLens;
+  help: AudienceBlock;
+  outcomes: AudienceBlock;
+  cases: AudienceBlock;
+  relatedCases?: RelatedCase[] | null;
+  working: AudienceBlock;
+  faq: AudienceBlock;
+  conversation: AudienceBlock;
+  /** Label of the big message box in the form. */
+  messageLabel?: string | null;
+  formNote?: string | null;
+}
+
+/** Copy for the /work page (the list of case studies). */
+export interface CaseStudiesPage {
+  seo: Seo;
+  eyebrow?: string | null;
+  heading: string;
+  intro: string;
+  listEyebrow?: string | null;
+  listHeading: string;
+  bandEyebrow?: string | null;
+  bandHeading: string;
+  bandText?: string | null;
+  bandCta?: Cta | null;
+  /** label = title, value = text */
+  bandItems?: ContactDetail[] | null;
+  ctaEyebrow?: string | null;
+  ctaHeading: string;
+  ctaText?: string | null;
+  cta: Cta;
+}
+export interface CaseStudiesSection {
+  __component: "sections.case-studies";
+  heading: string;
+  intro: string;
+  caseStudies: CaseStudy[];
+  cta: Cta;
+}
+
+export interface Testimonial {
+  name: string;
+  role: string;
+  quote: string;
+  organisation: string;
+  avatar?: Media | null;
+}
+export interface TestimonialsSection {
+  __component: "sections.testimonials";
+  heading: string;
+  items: Testimonial[];
+}
+
+export interface LeadFormSection {
+  __component: "sections.lead-form";
+  heading: string;
+  intro: string;
+  submitLabel: string;
+  footnote: string;
+}
+
+export type Section =
+  | HeroSliderSection
+  | StatsSection
+  | LocationsSection
+  | ProblemCardsSection
+  | SolutionsSection
+  | AudiencesSection
+  | LogoStripSection
+  | FeatureBannerSection
+  | CaseStudiesSection
+  | TestimonialsSection
+  | LeadFormSection;
+
+export interface Homepage {
+  seo: Seo;
+  sections: Section[];
+}
+
+export interface ContactDetail {
+  label: string;
+  value: string;
+}
+export interface ContactPage {
+  seo: Seo;
+  heading: string;
+  intro: string;
+  /** What the map searches for, e.g. "IntelliSOFT Consulting, One Padmore Place, Nairobi". */
+  mapQuery: string;
+  details: ContactDetail[];
+  submitLabel: string;
+  footnote?: string | null;
+}
+
+export interface SiteContent {
+  settings: SiteSettings;
+  homepage: Homepage;
+}

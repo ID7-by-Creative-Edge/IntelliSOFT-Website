@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_sections_locations",
+  "info": {
+    "displayName": "Locations map",
+    "icon": "earth",
+    "description": "The world map: where we work"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "legend": {
+      "type": "string"
+    },
+    "statValue": {
+      "type": "string"
+    },
+    "statLabel": {
+      "type": "string"
+    },
+    "statCaption": {
+      "type": "string"
+    },
+    "locations": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.location",
+      "required": true
+    }
+  }
+}

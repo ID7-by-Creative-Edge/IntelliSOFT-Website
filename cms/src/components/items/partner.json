@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_items_partners",
+  "info": {
+    "displayName": "Partner",
+    "icon": "handHeart"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

@@ -1,0 +1,622 @@
+import type { Schema, Struct } from '@strapi/strapi';
+
+export interface AudienceBlock extends Struct.ComponentSchema {
+  collectionName: 'components_audience_blocks';
+  info: {
+    description: 'An eyebrow, heading and intro text, plus a list of cards. Used for most sections of the page.';
+    displayName: 'Page section';
+    icon: 'align-left';
+  };
+  attributes: {
+    ctaLabel: Schema.Attribute.String;
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    imageCaption: Schema.Attribute.String;
+    items: Schema.Attribute.Component<'items.info-card', true>;
+    note: Schema.Attribute.Text;
+    text: Schema.Attribute.Text;
+  };
+}
+
+export interface AudienceHero extends Struct.ComponentSchema {
+  collectionName: 'components_audience_heroes';
+  info: {
+    description: 'The teal panel at the top of the page. The layout decides which of the extra fields are used.';
+    displayName: 'Intro (hero)';
+    icon: 'layout';
+  };
+  attributes: {
+    calloutText: Schema.Attribute.Text;
+    chips: Schema.Attribute.Component<'items.bullet', true>;
+    ctaLabel: Schema.Attribute.String;
+    ctaStyle: Schema.Attribute.Enumeration<['button', 'link']> &
+      Schema.Attribute.DefaultTo<'button'>;
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    imageCaption: Schema.Attribute.String;
+    intro: Schema.Attribute.Text & Schema.Attribute.Required;
+    panelEyebrow: Schema.Attribute.String;
+    panelHeading: Schema.Attribute.String;
+    panelNodes: Schema.Attribute.Component<'items.connection-node', true>;
+    panelNote: Schema.Attribute.String;
+    secondaryLabel: Schema.Attribute.String;
+    secondaryUrl: Schema.Attribute.String;
+    variant: Schema.Attribute.Enumeration<['photo', 'network', 'flow']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'photo'>;
+  };
+}
+
+export interface AudienceLens extends Struct.ComponentSchema {
+  collectionName: 'components_audience_lenses';
+  info: {
+    description: 'A section with the dark "journey" panel (a row of steps with arrows) above three short columns.';
+    displayName: 'Solution lens (with journey)';
+    icon: 'road';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    items: Schema.Attribute.Component<'items.info-card', true>;
+    journeyEyebrow: Schema.Attribute.String;
+    journeyNote: Schema.Attribute.String;
+    journeySteps: Schema.Attribute.Component<'items.bullet', true> &
+      Schema.Attribute.Required;
+    text: Schema.Attribute.Text;
+  };
+}
+
+export interface ItemsAudienceItem extends Struct.ComponentSchema {
+  collectionName: 'components_items_audience_items';
+  info: {
+    displayName: 'Audience item';
+    icon: 'user';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    icon: Schema.Attribute.Enumeration<
+      ['hospital', 'globe', 'records', 'handshake', 'ai']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'hospital'>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface ItemsBullet extends Struct.ComponentSchema {
+  collectionName: 'components_items_bullets';
+  info: {
+    displayName: 'Bullet';
+    icon: 'bulletList';
+  };
+  attributes: {
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ItemsConnectionNode extends Struct.ComponentSchema {
+  collectionName: 'components_items_connection_nodes';
+  info: {
+    displayName: 'Connection node';
+    icon: 'link';
+  };
+  attributes: {
+    highlighted: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    subtitle: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ItemsHeroSlide extends Struct.ComponentSchema {
+  collectionName: 'components_items_hero_slides';
+  info: {
+    displayName: 'Hero slide';
+    icon: 'picture';
+  };
+  attributes: {
+    body: Schema.Attribute.Text & Schema.Attribute.Required;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+  };
+}
+
+export interface ItemsInfoCard extends Struct.ComponentSchema {
+  collectionName: 'components_items_info_cards';
+  info: {
+    displayName: 'Info card';
+    icon: 'information';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    icon: Schema.Attribute.Enumeration<
+      [
+        'documents',
+        'workflow',
+        'network',
+        'sliders',
+        'exchange',
+        'clipboard',
+        'chart',
+        'bank',
+      ]
+    >;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ItemsLocation extends Struct.ComponentSchema {
+  collectionName: 'components_items_locations';
+  info: {
+    description: 'A country with an active project, shown as a dot on the map';
+    displayName: 'Location';
+    icon: 'pinMap';
+  };
+  attributes: {
+    address: Schema.Attribute.Text;
+    code: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 2;
+        minLength: 2;
+      }>;
+    eyebrow: Schema.Attribute.String;
+    headquarters: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    linkLabel: Schema.Attribute.String;
+    linkUrl: Schema.Attribute.String;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    text: Schema.Attribute.Text;
+  };
+}
+
+export interface ItemsPartner extends Struct.ComponentSchema {
+  collectionName: 'components_items_partners';
+  info: {
+    displayName: 'Partner';
+    icon: 'handHeart';
+  };
+  attributes: {
+    logo: Schema.Attribute.Media<'images'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface ItemsProblemCard extends Struct.ComponentSchema {
+  collectionName: 'components_items_problem_cards';
+  info: {
+    displayName: 'Problem card';
+    icon: 'picture';
+  };
+  attributes: {
+    caption: Schema.Attribute.String & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+  };
+}
+
+export interface ItemsRelatedCase extends Struct.ComponentSchema {
+  collectionName: 'components_items_related_cases';
+  info: {
+    displayName: 'Related case study';
+    icon: 'briefcase';
+  };
+  attributes: {
+    caseStudy: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::case-study.case-study'
+    >;
+    linkLabel: Schema.Attribute.String;
+    relevance: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface ItemsSolutionItem extends Struct.ComponentSchema {
+  collectionName: 'components_items_solution_items';
+  info: {
+    displayName: 'Solution item';
+    icon: 'apps';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    link: Schema.Attribute.Component<'shared.cta', false>;
+    summary: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ItemsTestimonial extends Struct.ComponentSchema {
+  collectionName: 'components_items_testimonials';
+  info: {
+    displayName: 'Testimonial';
+    icon: 'quote';
+  };
+  attributes: {
+    avatar: Schema.Attribute.Media<'images'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    organisation: Schema.Attribute.String & Schema.Attribute.Required;
+    quote: Schema.Attribute.Text & Schema.Attribute.Required;
+    role: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsAudiences extends Struct.ComponentSchema {
+  collectionName: 'components_sections_audiencess';
+  info: {
+    displayName: 'Audiences';
+    icon: 'user';
+  };
+  attributes: {
+    collage: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    items: Schema.Attribute.Component<'items.audience-item', true> &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsCaseStudies extends Struct.ComponentSchema {
+  collectionName: 'components_sections_case_studiess';
+  info: {
+    displayName: 'Case studies';
+    icon: 'briefcase';
+  };
+  attributes: {
+    caseStudies: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::case-study.case-study'
+    >;
+    cta: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsFeatureBanner extends Struct.ComponentSchema {
+  collectionName: 'components_sections_feature_banners';
+  info: {
+    displayName: 'Feature banner';
+    icon: 'monitor';
+  };
+  attributes: {
+    body: Schema.Attribute.Text & Schema.Attribute.Required;
+    cta: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    icon: Schema.Attribute.Enumeration<
+      ['hospital', 'globe', 'records', 'handshake', 'ai']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'ai'>;
+    poster: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    videoUrl: Schema.Attribute.String;
+  };
+}
+
+export interface SectionsHeroSlider extends Struct.ComponentSchema {
+  collectionName: 'components_sections_hero_sliders';
+  info: {
+    displayName: 'Hero slider';
+    icon: 'slideshow';
+  };
+  attributes: {
+    slides: Schema.Attribute.Component<'items.hero-slide', true> &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsLeadForm extends Struct.ComponentSchema {
+  collectionName: 'components_sections_lead_forms';
+  info: {
+    displayName: 'Lead form';
+    icon: 'envelop';
+  };
+  attributes: {
+    footnote: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.String & Schema.Attribute.Required;
+    submitLabel: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Send a message'>;
+  };
+}
+
+export interface SectionsLocations extends Struct.ComponentSchema {
+  collectionName: 'components_sections_locations';
+  info: {
+    description: 'The world map: where we work';
+    displayName: 'Locations map';
+    icon: 'earth';
+  };
+  attributes: {
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    legend: Schema.Attribute.String;
+    locations: Schema.Attribute.Component<'items.location', true> &
+      Schema.Attribute.Required;
+    statCaption: Schema.Attribute.String;
+    statLabel: Schema.Attribute.String;
+    statValue: Schema.Attribute.String;
+  };
+}
+
+export interface SectionsLogoStrip extends Struct.ComponentSchema {
+  collectionName: 'components_sections_logo_strips';
+  info: {
+    displayName: 'Logo strip';
+    icon: 'handHeart';
+  };
+  attributes: {
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    partners: Schema.Attribute.Component<'items.partner', true> &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsProblemCards extends Struct.ComponentSchema {
+  collectionName: 'components_sections_problem_cardss';
+  info: {
+    displayName: 'Problem cards';
+    icon: 'grid';
+  };
+  attributes: {
+    cards: Schema.Attribute.Component<'items.problem-card', true> &
+      Schema.Attribute.Required;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsSolutions extends Struct.ComponentSchema {
+  collectionName: 'components_sections_solutionss';
+  info: {
+    displayName: 'Solutions carousel';
+    icon: 'apps';
+  };
+  attributes: {
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.String & Schema.Attribute.Required;
+    items: Schema.Attribute.Component<'items.solution-item', true> &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsStats extends Struct.ComponentSchema {
+  collectionName: 'components_sections_statss';
+  info: {
+    displayName: 'Stats';
+    icon: 'chartPie';
+  };
+  attributes: {
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    stats: Schema.Attribute.Component<'shared.stat', true> &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsTestimonials extends Struct.ComponentSchema {
+  collectionName: 'components_sections_testimonialss';
+  info: {
+    displayName: 'Testimonials';
+    icon: 'quote';
+  };
+  attributes: {
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    items: Schema.Attribute.Component<'items.testimonial', true> &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface SharedCta extends Struct.ComponentSchema {
+  collectionName: 'components_shared_ctas';
+  info: {
+    displayName: 'CTA';
+    icon: 'cursor';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    trackingId: Schema.Attribute.String;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+    variant: Schema.Attribute.Enumeration<
+      ['primary', 'outline', 'dark', 'light']
+    > &
+      Schema.Attribute.DefaultTo<'dark'>;
+  };
+}
+
+export interface SharedDetail extends Struct.ComponentSchema {
+  collectionName: 'components_shared_details';
+  info: {
+    displayName: 'Detail';
+    icon: 'information';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedFooterColumn extends Struct.ComponentSchema {
+  collectionName: 'components_shared_footer_columns';
+  info: {
+    displayName: 'Footer column';
+    icon: 'bulletList';
+  };
+  attributes: {
+    links: Schema.Attribute.Component<'shared.nav-link', true> &
+      Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedNavLink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_nav_links';
+  info: {
+    displayName: 'Link';
+    icon: 'link';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedSeo extends Struct.ComponentSchema {
+  collectionName: 'components_shared_seos';
+  info: {
+    displayName: 'SEO';
+    icon: 'search';
+  };
+  attributes: {
+    canonicalUrl: Schema.Attribute.String;
+    metaDescription: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 170;
+      }>;
+    metaTitle: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 70;
+      }>;
+    noIndex: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    shareImage: Schema.Attribute.Media<'images'>;
+  };
+}
+
+export interface SharedStat extends Struct.ComponentSchema {
+  collectionName: 'components_shared_stats';
+  info: {
+    displayName: 'Stat';
+    icon: 'chartBubble';
+  };
+  attributes: {
+    caption: Schema.Attribute.String & Schema.Attribute.Required;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    suffix: Schema.Attribute.String;
+    value: Schema.Attribute.Integer & Schema.Attribute.Required;
+  };
+}
+
+export interface StoryBulletList extends Struct.ComponentSchema {
+  collectionName: 'components_story_bullet_lists';
+  info: {
+    description: 'A heading, an intro line and a short list (for example outcomes).';
+    displayName: 'Bullet list section';
+    icon: 'bulletList';
+  };
+  attributes: {
+    anchor: Schema.Attribute.String & Schema.Attribute.Required;
+    eyebrow: Schema.Attribute.String;
+    footnote: Schema.Attribute.Text;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.Text;
+    items: Schema.Attribute.Component<'items.bullet', true> &
+      Schema.Attribute.Required;
+    navLabel: Schema.Attribute.String;
+  };
+}
+
+export interface StoryCardsPair extends Struct.ComponentSchema {
+  collectionName: 'components_story_cards_pairs';
+  info: {
+    description: 'Two or three short explainer cards side by side (for example the standards used).';
+    displayName: 'Info cards';
+    icon: 'grid';
+  };
+  attributes: {
+    cards: Schema.Attribute.Component<'items.info-card', true> &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface StoryConnection extends Struct.ComponentSchema {
+  collectionName: 'components_story_connections';
+  info: {
+    description: 'The dark panel with three linked boxes. The highlighted one is drawn in teal.';
+    displayName: 'Connection diagram';
+    icon: 'link';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    nodes: Schema.Attribute.Component<'items.connection-node', true> &
+      Schema.Attribute.Required;
+    note: Schema.Attribute.String;
+  };
+}
+
+export interface StoryPullQuote extends Struct.ComponentSchema {
+  collectionName: 'components_story_pull_quotes';
+  info: {
+    description: 'A short highlighted statement with a line of support, shown with a teal rule.';
+    displayName: 'Closing statement';
+    icon: 'quote';
+  };
+  attributes: {
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    text: Schema.Attribute.Text;
+  };
+}
+
+export interface StoryTextBlock extends Struct.ComponentSchema {
+  collectionName: 'components_story_text_blocks';
+  info: {
+    description: 'A heading and paragraphs. Give it a menu label to list it under "In this story".';
+    displayName: 'Text section';
+    icon: 'align-left';
+  };
+  attributes: {
+    anchor: Schema.Attribute.String & Schema.Attribute.Required;
+    body: Schema.Attribute.Text & Schema.Attribute.Required;
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    lead: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    navLabel: Schema.Attribute.String;
+    ruleBelow: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+  };
+}
+
+declare module '@strapi/strapi' {
+  export namespace Public {
+    export interface ComponentSchemas {
+      'audience.block': AudienceBlock;
+      'audience.hero': AudienceHero;
+      'audience.lens': AudienceLens;
+      'items.audience-item': ItemsAudienceItem;
+      'items.bullet': ItemsBullet;
+      'items.connection-node': ItemsConnectionNode;
+      'items.hero-slide': ItemsHeroSlide;
+      'items.info-card': ItemsInfoCard;
+      'items.location': ItemsLocation;
+      'items.partner': ItemsPartner;
+      'items.problem-card': ItemsProblemCard;
+      'items.related-case': ItemsRelatedCase;
+      'items.solution-item': ItemsSolutionItem;
+      'items.testimonial': ItemsTestimonial;
+      'sections.audiences': SectionsAudiences;
+      'sections.case-studies': SectionsCaseStudies;
+      'sections.feature-banner': SectionsFeatureBanner;
+      'sections.hero-slider': SectionsHeroSlider;
+      'sections.lead-form': SectionsLeadForm;
+      'sections.locations': SectionsLocations;
+      'sections.logo-strip': SectionsLogoStrip;
+      'sections.problem-cards': SectionsProblemCards;
+      'sections.solutions': SectionsSolutions;
+      'sections.stats': SectionsStats;
+      'sections.testimonials': SectionsTestimonials;
+      'shared.cta': SharedCta;
+      'shared.detail': SharedDetail;
+      'shared.footer-column': SharedFooterColumn;
+      'shared.nav-link': SharedNavLink;
+      'shared.seo': SharedSeo;
+      'shared.stat': SharedStat;
+      'story.bullet-list': StoryBulletList;
+      'story.cards-pair': StoryCardsPair;
+      'story.connection': StoryConnection;
+      'story.pull-quote': StoryPullQuote;
+      'story.text-block': StoryTextBlock;
+    }
+  }
+}

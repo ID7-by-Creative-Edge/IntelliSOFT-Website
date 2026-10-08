@@ -1,0 +1,43 @@
+{
+  "collectionName": "components_audience_lenses",
+  "info": {
+    "displayName": "Solution lens (with journey)",
+    "icon": "road",
+    "description": "A section with the dark \"journey\" panel (a row of steps with arrows) above three short columns."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": false
+    },
+    "journeyEyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "journeySteps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.bullet",
+      "required": true
+    },
+    "journeyNote": {
+      "type": "string",
+      "required": false
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.info-card",
+      "required": false
+    }
+  }
+}

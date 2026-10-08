@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_story_cards_pairs",
+  "info": {
+    "displayName": "Info cards",
+    "icon": "grid",
+    "description": "Two or three short explainer cards side by side (for example the standards used)."
+  },
+  "options": {},
+  "attributes": {
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.info-card",
+      "required": true
+    }
+  }
+}

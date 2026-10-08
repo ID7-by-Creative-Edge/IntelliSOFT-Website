@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_story_connections",
+  "info": {
+    "displayName": "Connection diagram",
+    "icon": "link",
+    "description": "The dark panel with three linked boxes. The highlighted one is drawn in teal."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "nodes": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.connection-node",
+      "required": true
+    },
+    "note": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

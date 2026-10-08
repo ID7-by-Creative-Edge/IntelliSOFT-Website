@@ -1,0 +1,66 @@
+# IntelliSOFT: website + CMS.   Start:  docker compose up -d --build     Stop:  docker compose down
+# Full walkthrough: docs/DOCKER.md
+
+name: intellisoft
+
+services:
+  cms:
+    build: ./cms
+    image: intellisoft-cms
+    restart: unless-stopped
+    # Strapi secrets (APP_KEYS, salts...). Create cms/.env from cms/.env.example, see docs/DOCKER.md step 2.
+    env_file: ./cms/.env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "1337"
+      DATABASE_CLIENT: sqlite
+      DATABASE_FILENAME: data/data.db # relative to /app, so the database file is /app/data/data.db (a volume)
+    ports:
+      - "1337:1337" # CMS admin: http://localhost:1337/admin
+    volumes:
+      - cms-data:/app/data # the database
+      - cms-uploads:/app/public/uploads # images and files uploaded in the CMS
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:1337/_health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  web:
+    build:
+      context: ./web
+      args:
+        # baked into the site when the image is built (change them = rebuild with `docker compose build web`)
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3200}
+        NEXT_PUBLIC_GTM_ID: ${NEXT_PUBLIC_GTM_ID:-}
+        STRAPI_URL: http://cms:1337
+    image: intellisoft-web
+    restart: unless-stopped
+    depends_on:
+      cms:
+        condition: service_healthy
+    environment:
+      STRAPI_URL: http://cms:1337 # the CMS, reached over Docker's private network
+      STRAPI_API_TOKEN: ${STRAPI_API_TOKEN:-}
+      STRAPI_PREVIEW_SECRET: ${STRAPI_PREVIEW_SECRET:-}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+      LEAD_TO_EMAIL: ${LEAD_TO_EMAIL:-}
+      LEAD_FROM_EMAIL: ${LEAD_FROM_EMAIL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+    ports:
+      - "3200:3200" # the website: http://localhost:3200
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3200/"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  cms-data:
+  cms-uploads:

@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_sections_solutionss",
+  "info": {
+    "displayName": "Solutions carousel",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.solution-item",
+      "required": true
+    }
+  }
+}

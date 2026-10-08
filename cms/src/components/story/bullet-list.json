@@ -1,0 +1,41 @@
+{
+  "collectionName": "components_story_bullet_lists",
+  "info": {
+    "displayName": "Bullet list section",
+    "icon": "bulletList",
+    "description": "A heading, an intro line and a short list (for example outcomes)."
+  },
+  "options": {},
+  "attributes": {
+    "anchor": {
+      "type": "string",
+      "required": true
+    },
+    "navLabel": {
+      "type": "string",
+      "required": false
+    },
+    "eyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "text",
+      "required": false
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.bullet",
+      "required": true
+    },
+    "footnote": {
+      "type": "text",
+      "required": false
+    }
+  }
+}

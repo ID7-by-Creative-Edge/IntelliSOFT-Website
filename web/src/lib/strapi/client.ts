@@ -1,0 +1,193 @@
+import "server-only";
+import { draftMode } from "next/headers";
+import { fallbackAudiencePages } from "@/content/audience-pages";
+import { fallbackCaseStudies, fallbackCaseStudiesPage } from "@/content/case-studies";
+import { fallbackContactPage, fallbackContent } from "@/content/fallback";
+import type { AudiencePage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent } from "@/types/content";
+
+const BASE = process.env.STRAPI_URL;
+const TOKEN = process.env.STRAPI_API_TOKEN;
+
+export const CACHE_TAG = "strapi";
+
+/** Deep populate for the homepage dynamic zone (Strapi v5 `on` syntax). */
+const HOMEPAGE_POPULATE = [
+  "populate[seo][populate]=shareImage",
+  "populate[sections][on][sections.hero-slider][populate][slides][populate]=image",
+  "populate[sections][on][sections.stats][populate]=stats",
+  "populate[sections][on][sections.locations][populate]=locations",
+  "populate[sections][on][sections.problem-cards][populate][cards][populate]=image",
+  "populate[sections][on][sections.solutions][populate][items][populate][0]=image",
+  "populate[sections][on][sections.solutions][populate][items][populate][1]=link",
+  "populate[sections][on][sections.audiences][populate][items]=true",
+  "populate[sections][on][sections.audiences][populate][collage]=true",
+  "populate[sections][on][sections.logo-strip][populate][partners][populate]=logo",
+  "populate[sections][on][sections.feature-banner][populate][0]=cta",
+  "populate[sections][on][sections.feature-banner][populate][1]=poster",
+  "populate[sections][on][sections.case-studies][populate][0]=caseStudies",
+  "populate[sections][on][sections.case-studies][populate][1]=cta",
+  "populate[sections][on][sections.testimonials][populate][items][populate]=avatar",
+  "populate[sections][on][sections.lead-form][populate]=*",
+].join("&");
+
+const SETTINGS_POPULATE =
+  "populate[logo]=true&populate[headerCtas]=true&populate[navigation]=true&populate[footerColumns][populate]=links";
+
+async function strapiGet<T>(path: string, draft: boolean): Promise<T> {
+  if (!BASE) throw new Error("STRAPI_URL is not set");
+  const url = `${BASE}/api/${path}&status=${draft ? "draft" : "published"}`;
+  const request = (withToken: boolean) =>
+    fetch(url, {
+      headers: withToken && TOKEN ? { Authorization: `Bearer ${TOKEN}` } : undefined,
+      ...(draft ? { cache: "no-store" } : { next: { tags: [CACHE_TAG], revalidate: 3600 } }),
+    });
+  let res = await request(true);
+  // A wrong or expired token is refused even for content that is public. Published content needs no token, so try
+  // again without it (drafts really do need one, so those still fail loudly).
+  if (res.status === 401 && TOKEN && !draft) res = await request(false);
+  if (!res.ok) throw new Error(`Strapi ${res.status} for ${path.split("?")[0]}`);
+  const json = (await res.json()) as { data: T };
+  return json.data;
+}
+
+/** Make Strapi-relative media URLs absolute. */
+function absolutize<T>(node: T): T {
+  if (Array.isArray(node)) return node.map(absolutize) as T;
+  if (node && typeof node === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(node)) {
+      out[k] = k === "url" && typeof v === "string" && v.startsWith("/uploads") ? `${BASE}${v}` : absolutize(v);
+    }
+    return out as T;
+  }
+  return node;
+}
+
+/** Contact page copy. Fetched on its own so a missing/unpublished entry never affects the homepage. */
+export async function getContactPage(): Promise<ContactPage> {
+  const { isEnabled: draft } = await draftMode();
+  try {
+    const page = await strapiGet<ContactPage>(
+      "contact-page?populate[seo][populate]=shareImage&populate[details]=true",
+      draft,
+    );
+    if (!page?.heading) throw new Error("Contact page is empty");
+    return absolutize(page);
+  } catch (err) {
+    if (BASE) console.error("[strapi] contact page: using bundled content:", (err as Error).message);
+    return fallbackContactPage;
+  }
+}
+
+/** Everything a case-study page needs (the list page uses the same fetch: there are only a handful of studies). */
+const CASE_STUDY_POPULATE = [
+  "populate[cover]=true",
+  "populate[gallery]=true",
+  "populate[facts]=true",
+  "populate[seo][populate]=shareImage",
+  "populate[story][on][story.text-block]=true",
+  "populate[story][on][story.cards-pair][populate][cards]=true",
+  "populate[story][on][story.connection][populate][nodes]=true",
+  "populate[story][on][story.bullet-list][populate][items]=true",
+  "populate[story][on][story.pull-quote]=true",
+].join("&");
+
+/** Draft mode can only be read inside a request (not while, say, the sitemap is built), so fall back to "not a draft". */
+async function isDraft() {
+  try {
+    return (await draftMode()).isEnabled;
+  } catch {
+    return false;
+  }
+}
+
+/** All case studies, in the order set in the CMS. Falls back to the bundled studies if the CMS is empty or unreachable. */
+export async function getCaseStudies(): Promise<CaseStudy[]> {
+  const draft = await isDraft();
+  try {
+    const list = await strapiGet<CaseStudy[]>(
+      `case-studies?${CASE_STUDY_POPULATE}&sort=order:asc&pagination[pageSize]=100`,
+      draft,
+    );
+    if (!list?.length) throw new Error("No case studies published");
+    return absolutize(list);
+  } catch (err) {
+    if (BASE) console.error("[strapi] case studies: using bundled content:", (err as Error).message);
+    return fallbackCaseStudies;
+  }
+}
+
+export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
+  return (await getCaseStudies()).find((c) => c.slug === slug) ?? null;
+}
+
+/** Everything a "Who we work with" page needs. */
+const AUDIENCE_POPULATE = [
+  "populate[seo][populate]=shareImage",
+  "populate[hero][populate][0]=image",
+  "populate[hero][populate][1]=chips",
+  "populate[hero][populate][2]=panelNodes",
+  "populate[challenge][populate]=items",
+  "populate[lens][populate][0]=items",
+  "populate[lens][populate][1]=journeySteps",
+  "populate[help][populate]=items",
+  "populate[outcomes][populate]=items",
+  "populate[cases]=true",
+  "populate[relatedCases][populate][caseStudy][populate][0]=cover",
+  "populate[working][populate][0]=items",
+  "populate[working][populate][1]=image",
+  "populate[faq][populate]=items",
+  "populate[conversation]=true",
+].join("&");
+
+/** All "Who we work with" pages, in CMS order. Falls back to the bundled pages if the CMS is empty or unreachable. */
+export async function getAudiencePages(): Promise<AudiencePage[]> {
+  const draft = await isDraft();
+  try {
+    const list = await strapiGet<AudiencePage[]>(
+      `audience-pages?${AUDIENCE_POPULATE}&sort=order:asc&pagination[pageSize]=50`,
+      draft,
+    );
+    if (!list?.length) throw new Error("No audience pages published");
+    return absolutize(list);
+  } catch (err) {
+    if (BASE) console.error("[strapi] audience pages: using bundled content:", (err as Error).message);
+    return fallbackAudiencePages;
+  }
+}
+
+export async function getAudiencePage(slug: string): Promise<AudiencePage | null> {
+  return (await getAudiencePages()).find((p) => p.slug === slug) ?? null;
+}
+
+/** Copy for the /work page. */
+export async function getCaseStudiesPage(): Promise<CaseStudiesPage> {
+  const draft = await isDraft();
+  try {
+    const page = await strapiGet<CaseStudiesPage>(
+      "case-studies-page?populate[seo][populate]=shareImage&populate[bandCta]=true&populate[bandItems]=true&populate[cta]=true",
+      draft,
+    );
+    if (!page?.heading) throw new Error("Case studies page is empty");
+    return absolutize(page);
+  } catch (err) {
+    if (BASE) console.error("[strapi] case studies page: using bundled content:", (err as Error).message);
+    return fallbackCaseStudiesPage;
+  }
+}
+
+/** Fetches site content from Strapi; falls back to bundled content on any failure. */
+export async function getSiteContent(): Promise<SiteContent> {
+  const { isEnabled: draft } = await draftMode();
+  try {
+    const [settings, homepage] = await Promise.all([
+      strapiGet<SiteContent["settings"]>(`site-setting?${SETTINGS_POPULATE}`, draft),
+      strapiGet<SiteContent["homepage"]>(`homepage?${HOMEPAGE_POPULATE}`, draft),
+    ]);
+    if (!homepage?.sections?.length) throw new Error("Homepage has no sections");
+    return absolutize({ settings, homepage });
+  } catch (err) {
+    if (BASE) console.error("[strapi] falling back to bundled content:", (err as Error).message);
+    return fallbackContent;
+  }
+}

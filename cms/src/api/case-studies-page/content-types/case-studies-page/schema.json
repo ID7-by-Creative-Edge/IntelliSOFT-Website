@@ -1,0 +1,83 @@
+{
+  "kind": "singleType",
+  "collectionName": "case_studies_pages",
+  "info": {
+    "singularName": "case-studies-page",
+    "pluralName": "case-studies-pages",
+    "displayName": "Case Studies Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "heading": {
+      "type": "text",
+      "required": true
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "listEyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "listHeading": {
+      "type": "string",
+      "required": true
+    },
+    "bandEyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "bandHeading": {
+      "type": "string",
+      "required": true
+    },
+    "bandText": {
+      "type": "text",
+      "required": false
+    },
+    "bandCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta",
+      "required": false
+    },
+    "bandItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.detail",
+      "required": false
+    },
+    "ctaEyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "ctaHeading": {
+      "type": "string",
+      "required": true
+    },
+    "ctaText": {
+      "type": "text",
+      "required": false
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta",
+      "required": true
+    }
+  }
+}

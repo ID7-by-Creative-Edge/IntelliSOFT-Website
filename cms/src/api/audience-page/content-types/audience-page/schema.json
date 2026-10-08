@@ -1,0 +1,102 @@
+{
+  "kind": "collectionType",
+  "collectionName": "audience_pages",
+  "info": {
+    "singularName": "audience-page",
+    "pluralName": "audience-pages",
+    "displayName": "Audience Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "required": false
+    },
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "audience.hero",
+      "required": true
+    },
+    "challenge": {
+      "type": "component",
+      "repeatable": false,
+      "component": "audience.block",
+      "required": true
+    },
+    "lens": {
+      "type": "component",
+      "repeatable": false,
+      "component": "audience.lens",
+      "required": true
+    },
+    "help": {
+      "type": "component",
+      "repeatable": false,
+      "component": "audience.block",
+      "required": true
+    },
+    "outcomes": {
+      "type": "component",
+      "repeatable": false,
+      "component": "audience.block",
+      "required": true
+    },
+    "cases": {
+      "type": "component",
+      "repeatable": false,
+      "component": "audience.block",
+      "required": true
+    },
+    "relatedCases": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.related-case",
+      "required": false
+    },
+    "working": {
+      "type": "component",
+      "repeatable": false,
+      "component": "audience.block",
+      "required": true
+    },
+    "faq": {
+      "type": "component",
+      "repeatable": false,
+      "component": "audience.block",
+      "required": true
+    },
+    "conversation": {
+      "type": "component",
+      "repeatable": false,
+      "component": "audience.block",
+      "required": true
+    },
+    "messageLabel": {
+      "type": "string",
+      "required": false
+    },
+    "formNote": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

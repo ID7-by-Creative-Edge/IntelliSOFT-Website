@@ -1,0 +1,48 @@
+{
+  "collectionName": "components_sections_feature_banners",
+  "info": {
+    "displayName": "Feature banner",
+    "icon": "monitor"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "hospital",
+        "globe",
+        "records",
+        "handshake",
+        "ai"
+      ],
+      "required": true,
+      "default": "ai"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta",
+      "required": true
+    },
+    "poster": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "videoUrl": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

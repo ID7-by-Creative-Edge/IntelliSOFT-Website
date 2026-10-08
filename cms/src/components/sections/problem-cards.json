@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_sections_problem_cardss",
+  "info": {
+    "displayName": "Problem cards",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.problem-card",
+      "required": true
+    }
+  }
+}

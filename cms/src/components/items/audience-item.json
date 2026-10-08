@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_items_audience_items",
+  "info": {
+    "displayName": "Audience item",
+    "icon": "user"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "hospital",
+        "globe",
+        "records",
+        "handshake",
+        "ai"
+      ],
+      "required": true,
+      "default": "hospital"
+    },
+    "url": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

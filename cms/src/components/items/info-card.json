@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_items_info_cards",
+  "info": {
+    "displayName": "Info card",
+    "icon": "information"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "documents",
+        "workflow",
+        "network",
+        "sliders",
+        "exchange",
+        "clipboard",
+        "chart",
+        "bank"
+      ],
+      "required": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Keep the build context small and keep secrets out of the image
+node_modules
+.next
+.git
+*.tsbuildinfo
+npm-debug.log*
+
+# Environment files (real secrets live in .env.local or the root .env; compose passes what the site needs)
+.env*
+!.env.example

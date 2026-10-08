@@ -1,0 +1,93 @@
+{
+  "collectionName": "components_audience_heroes",
+  "info": {
+    "displayName": "Intro (hero)",
+    "icon": "layout",
+    "description": "The teal panel at the top of the page. The layout decides which of the extra fields are used."
+  },
+  "options": {},
+  "attributes": {
+    "variant": {
+      "type": "enumeration",
+      "enum": [
+        "photo",
+        "network",
+        "flow"
+      ],
+      "default": "photo",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "heading": {
+      "type": "text",
+      "required": true
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "ctaLabel": {
+      "type": "string",
+      "required": false
+    },
+    "ctaStyle": {
+      "type": "enumeration",
+      "enum": [
+        "button",
+        "link"
+      ],
+      "default": "button"
+    },
+    "secondaryLabel": {
+      "type": "string",
+      "required": false
+    },
+    "secondaryUrl": {
+      "type": "string",
+      "required": false
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageCaption": {
+      "type": "string",
+      "required": false
+    },
+    "chips": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.bullet",
+      "required": false
+    },
+    "panelEyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "panelHeading": {
+      "type": "string",
+      "required": false
+    },
+    "panelNodes": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.connection-node",
+      "required": false
+    },
+    "panelNote": {
+      "type": "string",
+      "required": false
+    },
+    "calloutText": {
+      "type": "text",
+      "required": false
+    }
+  }
+}

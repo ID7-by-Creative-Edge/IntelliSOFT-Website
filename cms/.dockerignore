@@ -1,0 +1,18 @@
+# Keep the build context small and keep secrets and local data out of the image
+node_modules
+.git
+.tmp
+.cache
+.strapi
+dist
+build
+*.log
+
+# Local database and uploads: in Docker these live in named volumes instead
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Secrets: compose supplies them at run time (env_file), they are never baked into the image
+.env
+.env.*
+!.env.example

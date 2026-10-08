@@ -1,0 +1,125 @@
+{
+  "kind": "collectionType",
+  "collectionName": "case_studies",
+  "info": {
+    "singularName": "case-study",
+    "pluralName": "case-studies",
+    "displayName": "Case Study"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "required": true
+    },
+    "ctaLabel": {
+      "type": "string",
+      "required": true,
+      "default": "View the Project"
+    },
+    "eyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "category": {
+      "type": "string",
+      "required": false
+    },
+    "country": {
+      "type": "string",
+      "required": false
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    },
+    "illustration": {
+      "type": "enumeration",
+      "enum": [
+        "connected-information",
+        "medical-records",
+        "registry",
+        "continuity"
+      ],
+      "default": "connected-information"
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "coverCaption": {
+      "type": "string",
+      "required": false
+    },
+    "gallery": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "galleryCaption": {
+      "type": "string",
+      "required": false
+    },
+    "spotlightTitle": {
+      "type": "string",
+      "required": false
+    },
+    "spotlightText": {
+      "type": "string",
+      "required": false
+    },
+    "facts": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.detail",
+      "required": false
+    },
+    "story": {
+      "type": "dynamiczone",
+      "components": [
+        "story.text-block",
+        "story.cards-pair",
+        "story.connection",
+        "story.bullet-list",
+        "story.pull-quote"
+      ]
+    },
+    "sidebarHeading": {
+      "type": "string",
+      "required": false
+    },
+    "sidebarText": {
+      "type": "text",
+      "required": false
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "required": false
+    }
+  }
+}

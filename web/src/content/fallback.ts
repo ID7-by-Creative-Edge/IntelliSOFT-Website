@@ -1,0 +1,268 @@
+import type { ContactPage, SiteContent } from "@/types/content";
+
+/** Temporary placeholder art (SVG) for images the client has not supplied yet. */
+const img = (name: string, alt = "") => ({ url: `/placeholders/${name}.svg`, alternativeText: alt });
+/** Real photography. Rule: every image is a small, high-quality WebP (see `web/scripts/optimize-images.mjs`). */
+const photo = (name: string, alternativeText: string) => ({ url: `/images/${name}.webp`, alternativeText });
+/** Partner logo (lossless WebP). Width/height are the file's real size so the layout does not jump. */
+const partnerLogo = (file: string, alternativeText: string, width: number, height: number) => ({
+  url: `/images/partners/${file}.webp`,
+  alternativeText,
+  width,
+  height,
+});
+
+/** Used when Strapi is unreachable or empty. Same shape as the CMS response. Copy is placeholder until the client supplies final content. */
+export const fallbackContent: SiteContent = {
+  settings: {
+    siteName: "IntelliSOFT Consulting",
+    tagline: "Health IT Systems for Africa",
+    address: "Nairobi, Kenya\nServing 10+ African Countries",
+    summary:
+      "For over 15 years, IntelliSOFT, a Kenyan digital health company, has designed, developed, implemented and maintained digital health solutions that solve problems across Africa's health systems. In that time, IntelliSOFT has grown into a deeply trusted technical partner to governments, regional health bodies and global health partners.",
+    copyright: "© 2026 IntelliSOFT Consulting Ltd - All rights reserved",
+    ownership: "Wholly Kenyan-owned",
+    logo: { url: "/images/intellisoft-logo.webp", alternativeText: "IntelliSOFT Consulting", width: 640, height: 394 },
+    headerCtas: [
+      { label: "Talk to Us", url: "/contact", variant: "outline", trackingId: "header_talk" },
+      { label: "Schedule a Demo", url: "/contact", variant: "dark", trackingId: "header_demo" },
+    ],
+    // "/#..." (not "#...") so these links also work from other pages such as /contact
+    navigation: [
+      { label: "Solutions", url: "/#solutions" },
+      { label: "Our Work", url: "/work" },
+      { label: "AI in Health", url: "/#ai" },
+      { label: "About", url: "/#about" },
+      { label: "Resources", url: "/#resources" },
+    ],
+    footerColumns: [
+      { title: "IntelliSOFT", links: [{ label: "Company", url: "#" }, { label: "About us", url: "#" }, { label: "Contact us", url: "/contact" }] },
+      { title: "Solutions", links: [{ label: "eHospital", url: "#" }, { label: "National Systems", url: "#" }] },
+      { title: "Our Work", links: [{ label: "AI in Health", url: "/#ai" }, { label: "Consulting", url: "#" }] },
+      { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "Blog", url: "#" }] },
+      { title: "Legals", links: [{ label: "Privacy Policy", url: "#" }, { label: "Terms of Use", url: "#" }] },
+      { title: "Social", links: [{ label: "LinkedIn", url: "#" }, { label: "Twitter", url: "#" }] },
+    ],
+  },
+  homepage: {
+    seo: {
+      metaTitle: "IntelliSOFT Consulting | Digital Health Solutions Partner for Africa",
+      metaDescription:
+        "We design and implement digital health systems for ministries of health, development partners, healthcare providers and research institutions across Africa.",
+    },
+    sections: [
+      {
+        __component: "sections.hero-slider",
+        slides: [
+          {
+            heading: "Your Digital Healthcare Solutions Partner",
+            body:
+              "We design and implement digital health systems for ministries of health, development partners, healthcare providers, and research institutions.\n\nFrom community health programmes to national information systems, we help organisations collect, connect, and use the data their work depends on.",
+            image: photo("dashboard-laptop", "A laptop showing a health dashboard on a desk"),
+          },
+          {
+            heading: "Interoperable by design",
+            body: "We build integrations and shared records on open standards such as HL7 FHIR, so information moves safely between systems.",
+            image: photo("clinic-computer", "A clinician at a computer showing a patient list, talking with a patient"),
+          },
+          {
+            heading: "Built for facility-level reality",
+            body: "Our applications account for limited connectivity and frontline workflows, from community health workers to national reporting.",
+            image: photo("clinic-waiting-room", "Mothers and children waiting in a health clinic while health workers prepare to see them"),
+          },
+        ],
+      },
+      {
+        __component: "sections.stats",
+        heading: "Our Numbers",
+        stats: [
+          { value: 15, suffix: "+", label: "Years", caption: "Building health systems in Africa" },
+          { value: 10, suffix: "+", label: "Countries", caption: "From Kenya to Botswana to Haiti" },
+          { value: 30, suffix: "+", label: "Projects", caption: "Across governments, donors, and facilities" },
+          { value: 1, suffix: "", label: "Goal", caption: "Leaving no patient data behind" },
+        ],
+      },
+      {
+        __component: "sections.locations",
+        heading: "Where We Work",
+        legend: "Active project countries",
+        statValue: "10+",
+        statLabel: "African Countries",
+        statCaption: "15+ Years",
+        // Placeholder list: the dots follow the design; confirm the real countries with the client (country codes are ISO alpha-2).
+        locations: [
+          {
+            name: "Nairobi, Kenya",
+            code: "KE",
+            headquarters: true,
+            eyebrow: "East Africa · HQ",
+            text: "Our headquarters. From here, we design and deliver digital health systems across Africa — supporting governments, development partners, hospitals, and research institutions.",
+            address: "One Padmore Place, George Padmore Road\n+254 770 221 007",
+            linkLabel: "See our work",
+            linkUrl: "/work",
+          },
+          { name: "Ghana", code: "GH" },
+          { name: "Nigeria", code: "NG" },
+          { name: "Ethiopia", code: "ET" },
+          { name: "South Sudan", code: "SS", eyebrow: "Active project country", linkLabel: "Read the case study", linkUrl: "/work/south-sudan-emr" },
+          { name: "Uganda", code: "UG" },
+          { name: "Tanzania", code: "TZ" },
+          { name: "Zambia", code: "ZM" },
+          { name: "Malawi", code: "MW" },
+          { name: "Botswana", code: "BW", eyebrow: "Active project country", linkLabel: "Read the case study", linkUrl: "/work/botswana-emr" },
+          { name: "Haiti", code: "HT" },
+          { name: "India", code: "IN" },
+          { name: "Indonesia", code: "ID" },
+        ],
+      },
+      {
+        __component: "sections.problem-cards",
+        heading: "The Challenge",
+        intro:
+          "Better decisions start with connected information.\nInformation gaps affect how care is delivered, programmes are managed and resources are allocated.",
+        cards: [
+          { caption: "A referral arrives without a patient's history.", image: photo("hospital-tablet", "A clinician in a busy hospital ward reviewing a patient's information on a tablet") },
+          { caption: "A programme team reconciles reports from separate systems.", image: photo("office-reports", "A programme manager at a desk surrounded by printed reports and charts") },
+          { caption: "A researcher needs reliable data held across multiple institutions.", image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records") },
+        ],
+      },
+      {
+        __component: "sections.solutions",
+        heading: "Where We Come In",
+        intro: "We provide digital health expertise, from community to national level",
+        items: [
+          {
+            title: "Digital Health Strategy",
+            summary: "Guiding decisions about digital health investments, policy, data governance and architecture.",
+            description: "Guiding decisions about investments and implementation. We support policy, data governance, enterprise architecture and implementation planning.",
+            image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records"),
+          },
+          {
+            title: "Hospital Information Systems",
+            summary: "Connect clinical and administrative workflows through eHospital, our hospital information system powered by Bahmni. Bring patient records, laboratory processes, and facility operations into a coordinated system.",
+            description: "Connect clinical and administrative workflows through eHospital, our hospital information system powered by Bahmni.",
+            image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records"),
+          },
+          {
+            title: "Community Health Systems",
+            summary: "Equipping community health programmes with digital tools for data collection, referrals, and follow-up.",
+            description: "Equipping community health programmes with digital tools for data collection, referrals, and follow-up. We develop applications that reflect frontline workflows and account for limited connectivity.",
+            link: { label: "Explore eHospital", url: "#", trackingId: "solutions_ehospital" },
+            image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records"),
+          },
+          {
+            title: "National Health Information Systems",
+            summary: "Building the information infrastructure behind public health programmes. Our work includes electronic medical records, immunisation registries, disease surveillance, and national reporting systems.",
+            description: "Building the information infrastructure behind public health programmes.",
+            image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records"),
+          },
+          {
+            title: "Integrating Different Health Systems Together",
+            summary: "Enabling information to move between health systems. We develop integrations, shared health records, and health information exchange infrastructure using standards such as HL7 FHIR.",
+            description: "Enabling information to move between health systems using standards such as HL7 FHIR.",
+            image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records"),
+          },
+        ],
+      },
+      {
+        __component: "sections.audiences",
+        heading: "Who We Work With",
+        collage: photo("collage-clinic", "A doctor at her desk with a patient list on the computer screen beside her"),
+        items: [
+          { icon: "hospital", title: "Ministries of Health and Public Agencies", url: "/who-we-work-with/ministries-of-health", description: "Developing coordinated digital health infrastructure that supports national priorities, connects institutions, and improves access to information for planning and oversight." },
+          { icon: "globe", title: "Development Partners and Programme Teams", url: "/who-we-work-with/development-partners", description: "Translating programme objectives into practical digital systems. We bring technical expertise to implementation, integration, and reporting across diverse delivery settings." },
+          { icon: "records", title: "Hospitals and Healthcare Providers", url: "/who-we-work-with/hospitals-and-healthcare-providers", description: "Improving how information moves through your facility. We help connect patient records and operational workflows around the needs of your teams." },
+          { icon: "handshake", title: "Researchers and Global Health Institutions", url: "/who-we-work-with/researchers-and-global-health-institutions", description: "Building systems that support structured data collection, research coordination, and analysis, with information governance considered from the outset." },
+        ],
+      },
+      {
+        __component: "sections.logo-strip",
+        heading: "We are Trusted By",
+        partners: [
+          { name: "Ministry of Health", logo: partnerLogo("ministry-of-health", "Ministry of Health, Republic of Kenya", 340, 64) },
+          { name: "World Health Organization", logo: partnerLogo("who", "World Health Organization", 332, 104) },
+          { name: "CDC", logo: partnerLogo("cdc", "Centers for Disease Control and Prevention", 139, 104) },
+          { name: "GIZ", logo: partnerLogo("giz", "Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)", 340, 90) },
+          { name: "PATH", logo: partnerLogo("path", "PATH", 272, 104) },
+          { name: "IGAD", logo: partnerLogo("igad", "Intergovernmental Authority on Development (IGAD)", 104, 104) },
+          { name: "National Cancer Institute of Kenya", logo: partnerLogo("nci-kenya", "National Cancer Institute of Kenya", 339, 104) },
+          { name: "Google Health", logo: partnerLogo("google-health", "Google Health", 340, 58) },
+          { name: "Safaricom", logo: partnerLogo("safaricom", "Safaricom", 340, 75) },
+          { name: "Stanford Medicine", logo: partnerLogo("stanford-medicine", "Stanford Medicine School of Medicine", 215, 104) },
+          { name: "University of Nairobi", logo: partnerLogo("university-of-nairobi", "University of Nairobi", 228, 104) },
+          { name: "Kabarak University", logo: partnerLogo("kabarak-university", "Kabarak University", 329, 104) },
+          { name: "Management Sciences for Health", logo: partnerLogo("msh", "Management Sciences for Health (MSH)", 246, 104) },
+          { name: "IntraHealth International", logo: partnerLogo("intrahealth", "IntraHealth International", 135, 104) },
+          { name: "I-TECH", logo: partnerLogo("i-tech", "I-TECH, International Training and Education Center for Health", 245, 104) },
+          { name: "PharmAccess Foundation", logo: partnerLogo("pharmaccess", "PharmAccess Foundation", 340, 92) },
+          { name: "Medic", logo: partnerLogo("medic", "Medic", 234, 104) },
+          { name: "Carepay", logo: partnerLogo("carepay", "Carepay", 340, 75) },
+          { name: "Children's National", logo: partnerLogo("childrens-national", "Children's National", 269, 104) },
+          { name: "Kenya Health Informatics Association", logo: partnerLogo("khia", "Kenya Health Informatics Association", 323, 104) },
+          { name: "Pharmacy and Poisons Board", logo: partnerLogo("pharmacy-and-poisons-board", "Pharmacy and Poisons Board, Kenya", 340, 91) },
+          { name: "Savannah Informatics", logo: partnerLogo("savannah-informatics", "Savannah Informatics", 272, 104) },
+        ],
+      },
+      {
+        __component: "sections.feature-banner",
+        heading: "AI in healthcare",
+        body: "We develop and evaluate AI applications for clinical decision support, public health analysis, and access to health information. Each application starts with a specific use case and the evidence needed to assess its value.",
+        icon: "ai",
+        cta: { label: "Explore Our AI Work", url: "#", variant: "light", trackingId: "ai_explore" },
+        poster: photo("clinic-desk", "A clinic consultation room with a laptop on the desk"),
+        videoUrl: "https://www.youtube.com/watch?v=rHWFDxl27d0", // placeholder: the only video on intellisoftkenya.com (community health volunteers); swap for the AI video when it exists
+      },
+      {
+        __component: "sections.case-studies",
+        heading: "Our Work",
+        intro: "Since 2009, we have worked with institutions to develop and implement digital health solutions. These projects illustrate the range of challenges we help address.",
+        caseStudies: [
+          { slug: "chanjoke", title: "Strengthening Immunisation Information in Kenya", summary: "Working with PATH Digital Square and Kenya's Ministry of Health, we contributed to enhancing ChanjoKE for routine immunisation, using FHIR and WHO SMART Guidelines to support interoperability.", ctaLabel: "View the ChanjoKE Project" },
+          { slug: "botswana-emr", title: "Supporting National EMR Implementation in Botswana", summary: "Through a government-funded programme implemented by BITRI, our role spans development, deployment, support, and maintenance of a centralised electronic medical records system.", ctaLabel: "View the Project" },
+          { slug: "registry-assessment", title: "Registry Assessment Project", summary: "In a UNICEF-funded project, we are conducting an assessment of community health worker registries across six African countries to generate strategic insights for future planning and monitoring.", ctaLabel: "View the Project" },
+          { slug: "south-sudan-emr", title: "The South Sudan EMR", summary: "In collaboration with IntraHealth, we developed and implemented the first EMR in South Sudan, an adaptation of eHospital built on Bahmni, strengthening HIV patient management and care continuity at high-volume facilities.", ctaLabel: "View the Project" },
+        ],
+        cta: { label: "Learn More About Our Work", url: "/work", variant: "outline", trackingId: "work_all" },
+      },
+      {
+        __component: "sections.testimonials",
+        heading: "Reviews that speak volumes",
+        items: [
+          { name: "Dr. Sarah Kimani", role: "MoH Kenya", organisation: "Ministry of Health Kenya", quote: "IntelliSOFT delivered a national immunization registry that meets WHO SMART Guidelines. Their team understood our constraints and built something that actually works at facility level.", avatar: img("avatar-1") },
+          { name: "David Ochieng", role: "Programme Director, PATH East Africa", organisation: "PATH East Africa", quote: "We needed a technical partner who could navigate USAID compliance while delivering real results on the ground. IntelliSOFT exceeded expectations on every milestone.", avatar: img("avatar-2") },
+          { name: "James Mutua", role: "Nakuru County Hospital", organisation: "Nakuru County Hospital", quote: "eHospital transformed how we manage patient records. We went from paper-based chaos to a unified digital system in under six months.", avatar: img("avatar-3") },
+          // Placeholders so the carousel has the five pages shown in the design; replace with approved quotes.
+          { name: "Name Surname", role: "Role, Organisation", organisation: "Organisation", quote: "Placeholder testimonial. Replace with a client-approved quote about working with IntelliSOFT.", avatar: img("avatar-1") },
+          { name: "Name Surname", role: "Role, Organisation", organisation: "Organisation", quote: "Placeholder testimonial. Replace with a client-approved quote about working with IntelliSOFT.", avatar: img("avatar-2") },
+        ],
+      },
+      {
+        __component: "sections.lead-form",
+        heading: "Working on a digital health project?",
+        intro: "Tell us what you're trying to solve. We'll respond within 24 hours.",
+        submitLabel: "Send a message",
+        footnote: "Let's have a conversation.",
+      },
+    ],
+  },
+};
+
+/** Contact page copy, used until the "Contact Page" entry is published in Strapi. Opening hours are a placeholder to confirm. */
+export const fallbackContactPage: ContactPage = {
+  seo: {
+    metaTitle: "Contact IntelliSOFT Consulting | Digital Health Partner in Nairobi",
+    metaDescription:
+      "Talk to IntelliSOFT Consulting about digital health systems, interoperability and implementation across Africa. We respond within 24 hours.",
+  },
+  heading: "Contact Us",
+  intro: "Tell us what you're trying to solve. We'll respond within 24 hours.",
+  mapQuery: "IntelliSOFT Consulting, One Padmore Place, George Padmore Road, Nairobi, Kenya",
+  details: [
+    { label: "Located in", value: "One Padmore Place" },
+    { label: "Address", value: "Nairobi, George Padmore Road" },
+    { label: "Phone", value: "0770 221007" },
+    { label: "Hours", value: "Mon – Fri, 8am – 5pm" },
+  ],
+  submitLabel: "Send a message",
+  footnote: "Let's have a conversation.",
+};

@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_items_problem_cards",
+  "info": {
+    "displayName": "Problem card",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "caption": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

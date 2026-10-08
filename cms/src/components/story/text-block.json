@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_story_text_blocks",
+  "info": {
+    "displayName": "Text section",
+    "icon": "align-left",
+    "description": "A heading and paragraphs. Give it a menu label to list it under \"In this story\"."
+  },
+  "options": {},
+  "attributes": {
+    "anchor": {
+      "type": "string",
+      "required": true
+    },
+    "navLabel": {
+      "type": "string",
+      "required": false
+    },
+    "eyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "lead": {
+      "type": "boolean",
+      "default": false
+    },
+    "ruleBelow": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

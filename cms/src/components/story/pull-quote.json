@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_story_pull_quotes",
+  "info": {
+    "displayName": "Closing statement",
+    "icon": "quote",
+    "description": "A short highlighted statement with a line of support, shown with a teal rule."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": false
+    }
+  }
+}

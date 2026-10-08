@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_items_related_cases",
+  "info": {
+    "displayName": "Related case study",
+    "icon": "briefcase"
+  },
+  "options": {},
+  "attributes": {
+    "caseStudy": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::case-study.case-study"
+    },
+    "relevance": {
+      "type": "text",
+      "required": true
+    },
+    "linkLabel": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

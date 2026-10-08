@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_items_connection_nodes",
+  "info": {
+    "displayName": "Connection node",
+    "icon": "link"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    },
+    "highlighted": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "collectionName": "components_items_locations",
+  "info": {
+    "displayName": "Location",
+    "icon": "pinMap",
+    "description": "A country with an active project, shown as a dot on the map"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "code": {
+      "type": "string",
+      "required": true,
+      "minLength": 2,
+      "maxLength": 2,
+      "regex": "^[A-Za-z]{2}$"
+    },
+    "headquarters": {
+      "type": "boolean",
+      "default": false
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    },
+    "address": {
+      "type": "text"
+    },
+    "linkLabel": {
+      "type": "string"
+    },
+    "linkUrl": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_sections_testimonialss",
+  "info": {
+    "displayName": "Testimonials",
+    "icon": "quote"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.testimonial",
+      "required": true
+    }
+  }
+}
