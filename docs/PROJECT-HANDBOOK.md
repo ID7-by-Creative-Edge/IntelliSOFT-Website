@@ -204,25 +204,39 @@ Do the website first. It works on its own with the bundled starter content, so a
 
 | Step | Status |
 |---|---|
-| Decide the repository name and the owner | Decided: `Creative-Edge-Limited/IntelliSOFT-Website`, one repository holding the website (`web`), the CMS (`cms`), Docker setup, scripts and docs |
+| Decide the repository name and the owner | Decided: `ID7-by-Creative-Edge/IntelliSOFT-Website`, one repository holding the website (`web`), the CMS (`cms`), Docker setup, scripts and docs |
 | Confirm the repository is **private** | Decided: private |
-| Confirm no secrets are tracked (`.env`, `cms/.env`, `web/.env.local`, `cms/.tmp`, `cms/public/uploads`) | To do before the first commit |
+| Confirm no secrets are tracked (`.env`, `cms/.env`, `web/.env.local`, `cms/.tmp`, `cms/public/uploads`) | Done: scanned before the first commit; none tracked |
 | Secret scan before the first commit | Done (nothing secret-looking; only placeholder values in the `.env.example` files) |
-| First commit and push | First commit made locally; pushed to the repository above |
+| First commit and push | Done |
 
-Note: the GitHub account in use (`Patrick-Ngige`) belongs to the organisation `Creative-Edge-Limited`, which owns the
-repository. A single repository (not separate website and CMS repositories) keeps CMS structure changes and the website
-code that uses them in step; Vercel is pointed at the `web` folder and the droplet runs the `cms` service.
+Note on ownership. The repository was created in the organisation `Creative-Edge-Limited` and then **moved to the
+personal GitHub account `ID7-by-Creative-Edge`** (on 8 October 2026), because Vercel's free Hobby plan refuses to deploy a
+private repository owned by an organisation ("requires a Vercel Pro plan"). The Vercel account is signed in with that
+GitHub account, so it can import the repository directly. `Patrick-Ngige` keeps push access. To bring the repository back
+under the organisation later, upgrade Vercel to Pro, install Vercel's GitHub app on the organisation, and transfer the
+repository back (GitHub keeps the history and redirects the old address). Vercel's GitHub app is already installed on
+`Creative-Edge-Limited` for the old location and can be removed under the organisation's installed apps if not needed.
 
-### Phase B: Vercel (live link)
+A single repository (not separate website and CMS repositories) keeps CMS structure changes and the website code that
+uses them in step; Vercel is pointed at the `web` folder and the droplet runs the `cms` service.
 
-1. Import the GitHub repository in Vercel.
-2. Set **Root Directory** to `web`.
-3. Add `NEXT_PUBLIC_SITE_URL` (the Vercel address for now).
-4. Leave `STRAPI_URL` empty. The site shows the bundled content.
-5. Deploy and open the link.
-6. Leave `ALLOW_INDEXING` unset: the site stays out of search engines until you decide to launch.
-7. Add the contact-form variables (`SMTP_*`, `LEAD_*`) when the mail account is ready.
+Hobby plan terms: Vercel's free plan is meant for personal, non-commercial use. A company website should move to a paid
+Pro plan before launch.
+
+### Phase B: Vercel (live link): DONE
+
+Live address: **https://intellisoft-website.vercel.app** (Vercel project `intellisoft-website` in the team "iD7 - Creative
+Edge"; every push to `main` deploys automatically).
+
+1. Imported the repository in Vercel. Done.
+2. Root Directory `web`, preset Next.js. Done.
+3. `NEXT_PUBLIC_SITE_URL` = the Vercel address above. Done.
+4. `STRAPI_URL` left empty, so the site shows the bundled content. Done.
+5. Deployed; all pages respond. Done.
+6. `ALLOW_INDEXING` left unset: the site stays out of search engines until launch. Done.
+7. Still to do: add the contact-form variables (`SMTP_*`, `LEAD_*`) when the mail account is ready. Until then the contact
+   form returns an error on the live site.
 
 ### Phase C: Droplet and Strapi
 
@@ -421,7 +435,9 @@ the live CMS (set `STRAPI_URL` and a token in your local `.env`) or re-seed.
 
 | Item | State |
 |---|---|
-| Git commit and push | Done: private repository `Creative-Edge-Limited/IntelliSOFT-Website` |
+| Git commit and push | Done: private repository `ID7-by-Creative-Edge/IntelliSOFT-Website` |
+| Vercel live link | Done: https://intellisoft-website.vercel.app (Hobby plan; move to Pro before launch) |
+| Vercel two-factor sign-in | Off. Turn it on |
 | Lenis smooth scroll and page transitions | Built (section 17) |
 | `noindex` switch | Built; the site stays hidden from search engines until `ALLOW_INDEXING=true` |
 | Strapi production URL, proxy and CORS settings | Built; set the values on the droplet |
