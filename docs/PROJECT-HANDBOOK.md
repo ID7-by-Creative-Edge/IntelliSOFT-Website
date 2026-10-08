@@ -204,13 +204,15 @@ Do the website first. It works on its own with the bundled starter content, so a
 
 | Step | Status |
 |---|---|
-| Decide the repository name and the owner | Proposed: owner `Creative-Edge-Limited` (the organisation the logged-in GitHub account belongs to), name `ID7-by-Creative-Edge`. Awaiting confirmation |
-| Confirm the repository is **private** | Open |
+| Decide the repository name and the owner | Decided: `Creative-Edge-Limited/IntelliSOFT-Website`, one repository holding the website (`web`), the CMS (`cms`), Docker setup, scripts and docs |
+| Confirm the repository is **private** | Decided: private |
 | Confirm no secrets are tracked (`.env`, `cms/.env`, `web/.env.local`, `cms/.tmp`, `cms/public/uploads`) | To do before the first commit |
-| First commit and push | Not done (the repository has no commits yet) |
+| Secret scan before the first commit | Done (nothing secret-looking; only placeholder values in the `.env.example` files) |
+| First commit and push | First commit made locally; pushed to the repository above |
 
-Note: the GitHub account in use (`Patrick-Ngige`) belongs to the organisation `Creative-Edge-Limited`. No organisation
-named `ID7-by-Creative-Edge` is visible to it, so that name is treated as the **repository** name, not an owner.
+Note: the GitHub account in use (`Patrick-Ngige`) belongs to the organisation `Creative-Edge-Limited`, which owns the
+repository. A single repository (not separate website and CMS repositories) keeps CMS structure changes and the website
+code that uses them in step; Vercel is pointed at the `web` folder and the droplet runs the `cms` service.
 
 ### Phase B: Vercel (live link)
 
@@ -419,7 +421,7 @@ the live CMS (set `STRAPI_URL` and a token in your local `.env`) or re-seed.
 
 | Item | State |
 |---|---|
-| Git commit and push | Not done; waiting on repository name, owner and privacy |
+| Git commit and push | Done: private repository `Creative-Edge-Limited/IntelliSOFT-Website` |
 | Lenis smooth scroll and page transitions | Built (section 17) |
 | `noindex` switch | Built; the site stays hidden from search engines until `ALLOW_INDEXING=true` |
 | Strapi production URL, proxy and CORS settings | Built; set the values on the droplet |
