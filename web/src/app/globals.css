@@ -5566,10 +5566,13 @@ button {
   pointer-events: auto;
 }
 
-/* The page change: the old page stays put underneath while the new one fades and rises in over it. The header keeps
-   its own layer, so it does not move. Only browsers with the View Transitions API do this (PageTransition.tsx). */
+/* The page change: the old page stays put underneath while the new one fades and rises in over it. The header pill keeps
+   its own layer, so it does not move. Only browsers with the View Transitions API do this (PageTransition.tsx).
+   The name goes on the pill (.header__bar), NOT on .header: a view-transition-name turns an element into a "backdrop
+   root", which stops blurs inside it from seeing the page behind. The full-page blur that appears when you hover a nav
+   link (.header__veil) lives directly in .header, so .header must not carry the name. */
 @supports (view-transition-name: none) {
-  .header {
+  .header__bar {
     view-transition-name: site-header;
   }
   ::view-transition-old(root) {
