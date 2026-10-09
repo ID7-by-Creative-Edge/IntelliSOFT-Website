@@ -1296,6 +1296,8 @@ button {
   border-radius: 10px;
   padding: 20px 18px;
   min-height: 190px;
+  display: flex;
+  flex-direction: column;
   /* `translate` (not `transform`) so the scroll-in animation can't override the hover lift */
   transition: translate 0.5s var(--spring), box-shadow 0.4s ease;
 }
@@ -1335,10 +1337,36 @@ button {
   color: #d6efec;
   transition: color 0.35s ease 0.1s;
 }
+/* the arrow says "this opens a page": it sits at the bottom right of every card, and nudges forward on hover */
+.audience__go {
+  align-self: flex-end;
+  margin-top: auto;
+  padding-top: 0;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  color: #fff;
+  transition: color 0.35s ease 0.1s, border-color 0.35s ease 0.1s, background-color 0.35s ease 0.1s;
+}
+.audience__card p {
+  margin-bottom: 16px;
+}
 @media (hover: hover) {
   .audience__card:hover {
     translate: 0 -4px;
     box-shadow: 0 14px 30px rgba(5, 58, 71, 0.22);
+  }
+  .audience__card:hover .audience__go {
+    color: #fff;
+    background-color: var(--brand);
+    border-color: var(--brand);
+  }
+  .audience__card:hover .audience__go .arrow-r {
+    translate: 3px 0;
   }
   .audience__card:hover::before {
     clip-path: circle(150% at 50% 100%);
@@ -5790,6 +5818,15 @@ button {
   }
   .audience__card p {
     font-size: calc(11.5px * var(--ts) * var(--lg));
+    margin-bottom: calc(16px * var(--lg));
+  }
+  .audience__go {
+    width: calc(32px * var(--lg));
+    height: calc(32px * var(--lg));
+  }
+  .audience__go svg {
+    width: calc(16px * var(--lg));
+    height: calc(16px * var(--lg));
   }
 
   /* ----- partner logos ----- */
