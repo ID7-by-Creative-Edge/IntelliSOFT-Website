@@ -141,6 +141,12 @@ by `scripts/make-world-map.mjs` into `web/src/content/world-map.ts`.
 - Images: always WebP. Files in `web/public/images` are pre-converted: run `node scripts/optimize-images.mjs` from the
   `web` folder for new ones (usage in `docs/MAINTENANCE.md`, section 7). CMS uploads are converted to WebP by the
   website's image optimiser.
+- Site icons are the one exception: the browser tab icon (`web/src/app/favicon.ico`, `icon.png`) and the iPhone
+  home-screen icon (`apple-icon.png`) must be ICO / PNG because browsers do not accept WebP for them. They are built from
+  the logo mark (the cross and figure) on a white tile by `node scripts/make-icons.mjs "<logo.png>"` (run from `web`;
+  needs the high-resolution logo with a transparent background). Next.js finds the three files by name and adds the
+  `<link>` tags itself. Re-run the script if the logo changes. Browsers cache favicons for a long time, so a new icon can
+  take a while to show on a machine that has already visited the site.
 
 ---
 
