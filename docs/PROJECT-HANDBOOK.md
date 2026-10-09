@@ -235,6 +235,22 @@ uses them in step; Vercel is pointed at the `web` folder and the droplet runs th
 Hobby plan terms: Vercel's free plan is meant for personal, non-commercial use. A company website should move to a paid
 Pro plan before launch.
 
+**Who may push so that Vercel deploys (Hobby plan).** Vercel only deploys a commit whose **author** is the owner of the
+Vercel team, which here is the GitHub account `ID7-by-Creative-Edge`. A commit authored by anyone else (even a
+collaborator with write access) is marked "Blocked" ("the commit author did not have contributing access") and nothing
+goes live. The workaround in use: this repository's git identity is set to that account's private GitHub address, so
+commits made here are authored as it, while the push itself can still be made with the `Patrick-Ngige` login:
+
+```
+git config user.name  "Creative Edge"
+git config user.email "115155162+ID7-by-Creative-Edge@users.noreply.github.com"
+```
+
+This is a per-repository setting (not global) and it has to be repeated on every new clone. Commits authored under any
+other name or address (for example commits `3f68ea6` and `2de7514`) show as Blocked in Vercel and do not deploy; their
+changes went live with the next accepted commit. The permanent fix is Vercel Pro with each developer added as a team
+member, after which each person can commit under their own name.
+
 ### Phase B: Vercel (live link): DONE
 
 Live address: **https://intellisoft-website.vercel.app** (Vercel project `intellisoft-website` in the team "iD7 - Creative
