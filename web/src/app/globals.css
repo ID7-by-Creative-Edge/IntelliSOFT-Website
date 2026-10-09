@@ -1337,20 +1337,86 @@ button {
   color: #d6efec;
   transition: color 0.35s ease 0.1s;
 }
-/* the arrow says "this opens a page": it sits at the bottom right of every card, and nudges forward on hover */
+/* "this opens a page": a round arrow at the bottom right of every card. It gives off a soft ping now and then (each card
+   a beat apart); on hover its brand fill rises from the bottom, like the site's buttons, and the arrow slides out
+   along the diagonal while a second one slides in from the opposite corner. */
 .audience__go {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   align-self: flex-end;
   margin-top: auto;
-  padding-top: 0;
   display: grid;
   place-items: center;
   flex: none;
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 50%;
   color: #fff;
-  transition: color 0.35s ease 0.1s, border-color 0.35s ease 0.1s, background-color 0.35s ease 0.1s;
+  transition: color 0.35s ease 0.1s, border-color 0.35s ease 0.1s, scale 0.5s var(--spring);
+}
+.audience__go::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--brand);
+  clip-path: circle(0 at 50% 100%);
+  transition: clip-path 0.5s var(--roll-ease);
+}
+.audience__go svg {
+  grid-area: 1 / 1;
+  transition: transform 0.55s var(--spring);
+}
+.audience__go svg + svg {
+  transform: translate(-190%, 190%); /* waits in the bottom-left corner */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .audience__go {
+    animation: go-ping 3.4s ease-out infinite;
+  }
+  .audience__card:nth-child(2) .audience__go {
+    animation-delay: 0.6s;
+  }
+  .audience__card:nth-child(3) .audience__go {
+    animation-delay: 1.2s;
+  }
+  .audience__card:nth-child(4) .audience__go {
+    animation-delay: 1.8s;
+  }
+}
+@keyframes go-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+  }
+  50%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+  }
+}
+/* the swap, for hover and for keyboard focus */
+.audience__card:focus-within .audience__go {
+  border-color: var(--brand);
+  scale: 1.1;
+  animation: none;
+}
+.audience__card:focus-within .audience__go::before {
+  clip-path: circle(150% at 50% 100%);
+}
+.audience__card:focus-within .audience__go svg:first-child {
+  transform: translate(190%, -190%);
+}
+.audience__card:focus-within .audience__go svg + svg {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .audience__go,
+  .audience__go::before,
+  .audience__go svg {
+    transition: none;
+  }
 }
 .audience__card p {
   margin-bottom: 16px;
@@ -1361,12 +1427,18 @@ button {
     box-shadow: 0 14px 30px rgba(5, 58, 71, 0.22);
   }
   .audience__card:hover .audience__go {
-    color: #fff;
-    background-color: var(--brand);
     border-color: var(--brand);
+    scale: 1.1;
+    animation: none;
   }
-  .audience__card:hover .audience__go .arrow-r {
-    translate: 3px 0;
+  .audience__card:hover .audience__go::before {
+    clip-path: circle(150% at 50% 100%);
+  }
+  .audience__card:hover .audience__go svg:first-child {
+    transform: translate(190%, -190%);
+  }
+  .audience__card:hover .audience__go svg + svg {
+    transform: none;
   }
   .audience__card:hover::before {
     clip-path: circle(150% at 50% 100%);
@@ -5594,10 +5666,13 @@ button {
   pointer-events: auto;
 }
 
-/* The page change: the old page stays put underneath while the new one fades and rises in over it. The header keeps
-   its own layer, so it does not move. Only browsers with the View Transitions API do this (PageTransition.tsx). */
+/* The page change: the old page stays put underneath while the new one fades and rises in over it. The header pill keeps
+   its own layer, so it does not move. Only browsers with the View Transitions API do this (PageTransition.tsx).
+   The name goes on the pill (.header__bar), NOT on .header: a view-transition-name turns an element into a "backdrop
+   root", which stops blurs inside it from seeing the page behind. The full-page blur that appears when you hover a nav
+   link (.header__veil) lives directly in .header, so .header must not carry the name. */
 @supports (view-transition-name: none) {
-  .header {
+  .header__bar {
     view-transition-name: site-header;
   }
   ::view-transition-old(root) {
@@ -5821,8 +5896,8 @@ button {
     margin-bottom: calc(16px * var(--lg));
   }
   .audience__go {
-    width: calc(32px * var(--lg));
-    height: calc(32px * var(--lg));
+    width: calc(34px * var(--lg));
+    height: calc(34px * var(--lg));
   }
   .audience__go svg {
     width: calc(16px * var(--lg));
