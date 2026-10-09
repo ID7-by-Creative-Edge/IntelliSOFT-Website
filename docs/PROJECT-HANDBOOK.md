@@ -138,6 +138,11 @@ by `scripts/make-world-map.mjs` into `web/src/content/world-map.ts`.
   reduced-motion settings everywhere.
 - Text size: a global text scale is applied (`--ts`); keep new text sizes consistent with it.
 - Layout widths follow the 1920px designs and scale down; check phone, tablet and desktop.
+- Large desktops: from 1440px up, every page uses the same wide column (content up to 1744px, then centred). The home and
+  contact pages grow with a single scale factor, `--lg` (1 up to 1439px; 1.07 at 1600px, 1.15 at 1760px, 1.26 from
+  1920px, then held). Write new sizes for those pages as `calc(Npx * var(--ts) * var(--lg))`; the "large desktops"
+  block at the end of `globals.css` has the rules. Below 1440px `--lg` is 1, so nothing changes on laptops, tablets or
+  phones. The home hero fills the screen height from 1440px up. Header pill: up to 1824px wide.
 - Images: always WebP. Files in `web/public/images` are pre-converted: run `node scripts/optimize-images.mjs` from the
   `web` folder for new ones (usage in `docs/MAINTENANCE.md`, section 7). CMS uploads are converted to WebP by the
   website's image optimiser.

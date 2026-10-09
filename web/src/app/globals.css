@@ -116,6 +116,8 @@ button {
 :root {
   /* Text scale: every font-size below is multiplied by this (1.1 = what the site looks like at 110% browser zoom). */
   --ts: 1.1;
+  /* Large-screen scale: 1 up to 1439px wide, then it steps up (see "large desktops" at the end of this file). */
+  --lg: 1;
   --roll-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   /* An under-damped spring (about 4% overshoot, peaks at 0.2s, settled by 0.5s), fitted to Kora's footer
      links. Use with a 0.5s duration. Gives the "wobble": things overshoot their target, then settle. */
@@ -129,10 +131,10 @@ button {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 24px;
+  padding: calc(11px * var(--lg)) calc(24px * var(--lg));
   border-radius: 999px;
   border: 1px solid transparent;
-  font-size: calc(13px * var(--ts));
+  font-size: calc(13px * var(--ts) * var(--lg));
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -5593,6 +5595,434 @@ button {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+
+/* ================= large desktops =================
+   The home and contact pages were built around a 1180px column and stopped growing there, while /work and the
+   "Who we work with" pages use the wide column (up to 1744px of content). From 1440px up they now share it, and the
+   sizes of type, spacing and cards grow with --lg (1 at 1440px, 1.26 at 1920px, then held), so nothing looks small
+   or lost on a big screen. Below 1440px nothing changes. */
+@media (min-width: 1600px) {
+  :root {
+    --lg: 1.07;
+  }
+}
+@media (min-width: 1760px) {
+  :root {
+    --lg: 1.15;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --lg: 1.26;
+  }
+}
+
+@media (min-width: 1440px) {
+  /* ----- header: the pill spans the page like the designs, and grows a little ----- */
+  .header {
+    top: calc(16px * var(--lg));
+  }
+  .header__bar {
+    max-width: 1824px;
+    padding: calc(8px * var(--lg)) calc(12px * var(--lg)) calc(8px * var(--lg)) calc(24px * var(--lg));
+  }
+  .header--scrolled .header__bar {
+    padding-block: calc(6px * var(--lg));
+  }
+  .header__brand img {
+    height: calc(46px * var(--lg));
+  }
+  .header__nav {
+    font-size: calc(14px * var(--ts) * var(--lg));
+  }
+  .header__nav a {
+    padding: calc(9px * var(--lg)) calc(18px * var(--lg));
+  }
+  .header__ctas {
+    gap: calc(10px * var(--lg));
+  }
+
+  /* ----- the wide column (same as /work) for every home and contact section ----- */
+  .section:not(.section--wide):not(.ccta):not(.contact) {
+    max-width: calc(1744px + var(--wpad) * 2);
+    padding-inline: var(--wpad);
+    padding-top: calc(88px * var(--lg));
+  }
+  .section.section--flush:not(.section--wide) {
+    padding-top: calc(72px * var(--lg));
+  }
+  .h2 {
+    font-size: calc(42px * var(--ts) * var(--lg));
+  }
+  .lede {
+    font-size: calc(14px * var(--ts) * var(--lg));
+    margin-top: calc(14px * var(--lg));
+  }
+
+  /* ----- home hero: fills the screen, with the title and copy on the same column as the rest of the page ----- */
+  .hero {
+    --inset: max(var(--wpad), calc((100% - 1744px) / 2));
+    height: clamp(640px, calc(100svh - 24px), 62vw);
+  }
+  .hero__content {
+    inset: auto var(--inset) calc(clamp(64px, 8vw, 84px) * var(--lg));
+    gap: calc(32px * var(--lg));
+  }
+  .hero__title {
+    font-size: calc(62px * var(--ts) * var(--lg));
+  }
+  .hero__body {
+    max-width: calc(370px * var(--lg));
+    font-size: calc(13.5px * var(--ts) * var(--lg));
+    gap: calc(18px * var(--lg));
+  }
+  .hero__arrows {
+    --size: calc(36px * var(--lg));
+    --grow: calc(24px * var(--lg));
+    left: var(--inset);
+    bottom: calc(24px * var(--lg));
+    gap: calc(12px * var(--lg));
+  }
+  .dots--hero {
+    right: var(--inset);
+    bottom: calc(28px * var(--lg));
+  }
+
+  /* ----- numbers ----- */
+  .stats__grid {
+    margin-top: calc(28px * var(--lg));
+    gap: calc(24px * var(--lg));
+  }
+  .stat {
+    gap: calc(6px * var(--lg));
+  }
+  .stat__value {
+    font-size: calc(68px * var(--ts) * var(--lg));
+  }
+  .stat__label {
+    font-size: calc(14px * var(--ts) * var(--lg));
+  }
+  .stat__caption {
+    font-size: calc(12px * var(--ts) * var(--lg));
+  }
+
+  /* ----- the challenge ----- */
+  .problems {
+    gap: calc(16px * var(--lg));
+    margin-top: calc(36px * var(--lg));
+  }
+  .problem {
+    min-height: calc(250px * var(--lg));
+    border-radius: calc(10px * var(--lg));
+  }
+  .problem p {
+    padding: calc(18px * var(--lg)) calc(20px * var(--lg));
+    font-size: calc(22px * var(--ts) * var(--lg));
+  }
+
+  /* ----- solutions carousel ----- */
+  .solutions {
+    margin-top: calc(36px * var(--lg));
+    min-height: calc(460px * var(--lg));
+  }
+  .solutions__viewport {
+    padding: calc(48px * var(--lg)) 0;
+  }
+  .solutions__viewport::before {
+    inset: calc(30px * var(--lg)) 0;
+  }
+  .solutions__track {
+    --w: min(calc(310px * var(--lg)), 80cqw);
+    --gap: calc(18px * var(--lg));
+  }
+  .solution {
+    padding: calc(26px * var(--lg));
+    border-radius: calc(20px * var(--lg));
+  }
+  .solution h3 {
+    font-size: calc(24px * var(--ts) * var(--lg));
+    margin-bottom: calc(14px * var(--lg));
+  }
+  .solution__body > p {
+    font-size: calc(15px * var(--ts) * var(--lg));
+  }
+  .solution__link {
+    font-size: calc(14px * var(--ts) * var(--lg));
+    margin-top: calc(18px * var(--lg));
+  }
+  .solution__go {
+    width: calc(18px * var(--lg));
+    height: calc(18px * var(--lg));
+  }
+  .solutions__play {
+    right: calc(20px * var(--lg));
+    bottom: calc(14px * var(--lg));
+    width: calc(32px * var(--lg));
+    height: calc(32px * var(--lg));
+  }
+
+  /* ----- who we work with (the block stays centred and a sensible size; its photo would be huge at full width) ----- */
+  .audience {
+    max-width: calc(1180px * var(--lg));
+    margin-top: calc(36px * var(--lg));
+  }
+  .audience__cards {
+    gap: calc(12px * var(--lg));
+  }
+  .audience__card {
+    padding: calc(20px * var(--lg)) calc(18px * var(--lg));
+    min-height: calc(190px * var(--lg));
+    border-radius: calc(10px * var(--lg));
+  }
+  .audience__icon {
+    margin-bottom: calc(18px * var(--lg));
+  }
+  .audience__icon svg {
+    width: calc(32px * var(--lg));
+    height: calc(32px * var(--lg));
+  }
+  .audience__card h3 {
+    font-size: calc(14px * var(--ts) * var(--lg));
+    margin-bottom: calc(8px * var(--lg));
+  }
+  .audience__card p {
+    font-size: calc(11.5px * var(--ts) * var(--lg));
+  }
+
+  /* ----- partner logos ----- */
+  .marquee {
+    margin-top: calc(28px * var(--lg));
+  }
+  .marquee__track li {
+    flex-basis: calc(clamp(160px, 15vw, 240px) * var(--lg));
+    padding: calc(8px * var(--lg)) calc(16px * var(--lg));
+  }
+  .marquee__track img {
+    max-width: min(100%, calc(170px * var(--lg)));
+    max-height: calc(52px * var(--lg));
+  }
+  .marquee__text {
+    font-size: calc(18px * var(--ts) * var(--lg));
+  }
+
+  /* ----- AI banner ----- */
+  .feature {
+    padding: calc(32px * var(--lg));
+    gap: calc(48px * var(--lg));
+  }
+  .feature__copy {
+    gap: calc(20px * var(--lg));
+  }
+  .feature__icon {
+    margin-bottom: calc(36px * var(--lg));
+  }
+  .feature__icon svg {
+    width: calc(72px * var(--lg));
+    height: calc(72px * var(--lg));
+  }
+  .feature__title {
+    font-size: calc(40px * var(--ts) * var(--lg));
+  }
+  .feature__copy p {
+    font-size: calc(14.5px * var(--ts) * var(--lg));
+  }
+
+  /* ----- our work cards ----- */
+  .work {
+    margin-top: calc(36px * var(--lg));
+    gap: calc(14px * var(--lg));
+  }
+  .work__card {
+    min-height: calc(330px * var(--lg));
+    padding: calc(23px * var(--lg));
+    gap: calc(18px * var(--lg));
+    border-radius: calc(14px * var(--lg));
+  }
+  .work__card h3 {
+    font-size: calc(22px * var(--ts) * var(--lg));
+  }
+  .work__card p {
+    font-size: calc(11.5px * var(--ts) * var(--lg));
+  }
+
+  /* ----- testimonials ----- */
+  .reviews {
+    margin-top: calc(88px * var(--lg));
+    padding: calc(64px * var(--lg)) var(--wpad) calc(36px * var(--lg));
+  }
+  .reviews__title {
+    font-size: calc(38px * var(--ts) * var(--lg));
+    margin-bottom: calc(36px * var(--lg));
+  }
+  .reviews__track {
+    --w: clamp(236px, 22cqw, calc(282px * var(--lg)));
+    --gap: calc(14px * var(--lg));
+  }
+  .reviews__static > li {
+    width: clamp(236px, 22vw, calc(282px * var(--lg)));
+  }
+  .review__inner {
+    padding: calc(20px * var(--lg));
+    gap: calc(20px * var(--lg));
+  }
+  .review__who {
+    font-size: calc(12.5px * var(--ts) * var(--lg));
+    gap: calc(11px * var(--lg));
+  }
+  .review__who small,
+  .review__org {
+    font-size: calc(10.5px * var(--ts) * var(--lg));
+  }
+  .review blockquote {
+    font-size: calc(13px * var(--ts) * var(--lg));
+  }
+  .review__avatar {
+    width: calc(44px * var(--lg));
+    height: calc(44px * var(--lg));
+  }
+
+  /* ----- enquiry form (home) ----- */
+  .section.contact {
+    max-width: calc(740px * var(--lg));
+  }
+  .contact .form {
+    margin-top: calc(30px * var(--lg));
+    gap: calc(12px * var(--lg));
+  }
+  .contact .form__row {
+    gap: calc(12px * var(--lg));
+  }
+
+  /* form fields, home and contact page (the label sits where the placeholder was, so its position scales with the field) */
+  .contact .field input,
+  .contact .field textarea,
+  .cpage__form .field input,
+  .cpage__form .field textarea {
+    padding: calc(15px * var(--lg)) calc(16px * var(--lg));
+    font-size: calc(13px * var(--ts) * var(--lg));
+    border-radius: calc(6px * var(--lg));
+  }
+  .contact .field__label,
+  .cpage__form .field__label {
+    left: calc(12px * var(--lg));
+    top: calc(24px * var(--lg));
+    font-size: calc(13px * var(--ts) * var(--lg));
+  }
+  .contact .form__foot,
+  .cpage__form .form__foot {
+    font-size: calc(11px * var(--ts) * var(--lg));
+  }
+  .contact .form__submit {
+    padding: calc(15px * var(--lg));
+  }
+
+  /* ----- footer ----- */
+  .footer {
+    --f: calc(var(--lg) * 1.15);
+  }
+  .footer__grid,
+  .footer__legal {
+    gap: calc(32px * var(--lg));
+  }
+  .footer__place {
+    font-size: calc(22px * var(--ts) * var(--f));
+  }
+  .footer__summary {
+    font-size: calc(11.5px * var(--ts) * var(--f));
+  }
+  .footer__logo {
+    font-size: calc(12px * var(--ts) * var(--f));
+  }
+  .footer__logo-img {
+    width: calc(170px * var(--f));
+  }
+  .footer__col-title {
+    font-size: calc(10px * var(--ts) * var(--f));
+  }
+  .footer__cols a {
+    font-size: calc(11px * var(--ts) * var(--f));
+  }
+  .footer__time {
+    font-size: calc(11px * var(--ts) * var(--f));
+  }
+  .footer__legal {
+    font-size: calc(10.5px * var(--ts) * var(--f));
+  }
+
+  /* ----- contact page ----- */
+  .chero {
+    min-height: clamp(560px, 38vw, 820px);
+    padding: calc(150px * var(--lg)) var(--gutter) calc(90px * var(--lg));
+  }
+  .chero__lede {
+    margin-top: calc(20px * var(--lg));
+    max-width: 30em;
+    font-size: calc(15px * var(--ts) * var(--lg));
+  }
+  .cpage::after {
+    top: calc(clamp(560px, 38vw, 820px) + 40px);
+  }
+  .cpage__form .form,
+  .cpage__form .form__row {
+    gap: calc(20px * var(--lg));
+  }
+  .cpage__form .form__submit {
+    padding: calc(14px * var(--lg));
+  }
+  .cdetails {
+    gap: calc(36px * var(--lg)) calc(24px * var(--lg));
+  }
+  .cdetails dt {
+    font-size: calc(13.5px * var(--ts) * var(--lg));
+  }
+  .cdetails dd {
+    font-size: calc(14.5px * var(--ts) * var(--lg));
+  }
+  .cmap {
+    min-height: calc(230px * var(--lg));
+  }
+
+  /* ----- the "Where we work" map card and key ----- */
+  .wmap__frame {
+    width: min(100%, calc(1400px * var(--lg)));
+  }
+  .wmap__card {
+    width: calc(300px * var(--lg));
+    padding: calc(20px * var(--lg));
+    top: max(12px, min(calc(var(--y) * 1% - 8px), calc(100% - 300px * var(--lg) - 12px)));
+  }
+  .wmap__eyebrow {
+    font-size: calc(10.5px * var(--ts) / 1.1 * var(--lg));
+  }
+  .wmap__place {
+    font-size: calc(14.5px * var(--ts) / 1.1 * var(--lg));
+  }
+  .wmap__text {
+    font-size: calc(12.5px * var(--ts) / 1.1 * var(--lg));
+  }
+  .wmap__addr,
+  .wmap__go {
+    font-size: calc(11px * var(--ts) / 1.1 * var(--lg));
+  }
+  .wmap__legend {
+    font-size: calc(12.5px * var(--ts) / 1.1 * var(--lg));
+  }
+  .wmap__statv {
+    font-size: calc(clamp(40px, 3.6vw, 56px) * var(--ts) / 1.1 * var(--lg));
+  }
+  .wmap__statl {
+    font-size: calc(12px * var(--ts) / 1.1 * var(--lg));
+  }
+  .wmap__dot {
+    width: calc(34px * var(--lg));
+    height: calc(34px * var(--lg));
+  }
+  .wmap__core {
+    width: calc(16px * var(--lg));
+    height: calc(16px * var(--lg));
   }
 }
 
