@@ -46,6 +46,7 @@ services:
       STRAPI_API_TOKEN: ${STRAPI_API_TOKEN:-}
       STRAPI_PREVIEW_SECRET: ${STRAPI_PREVIEW_SECRET:-}
       REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+      SHOW_AUDIENCE_PAGES: ${SHOW_AUDIENCE_PAGES:-} # "true" shows the four "Who we work with" pages (hidden until approved)
       LEAD_TO_EMAIL: ${LEAD_TO_EMAIL:-}
       LEAD_FROM_EMAIL: ${LEAD_FROM_EMAIL:-}
       SMTP_HOST: ${SMTP_HOST:-}

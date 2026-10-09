@@ -94,7 +94,7 @@ intellisoft/
 | `/` | Homepage (hero, numbers, Where We Work map, challenge, solutions, audiences, partners, video banner, case studies, testimonials, enquiry form) | CMS "Homepage" |
 | `/work` | Case studies list | CMS "Case studies page" and "Case study" |
 | `/work/[slug]` | A single case study | CMS "Case study" |
-| `/who-we-work-with/[slug]` | The four audience pages (Hospitals, Ministries, Researchers, Development Partners) | CMS "Audience page" |
+| `/who-we-work-with/[slug]` | The four audience pages (Hospitals, Ministries, Researchers, Development Partners). **Hidden for now** (404) until the designs are approved; see `SHOW_AUDIENCE_PAGES` in section 8 | CMS "Audience page" |
 | `/contact` | Contact page with form and map | CMS "Contact page" |
 | `/api/lead` | Receives the enquiry form and emails it | SMTP settings |
 | `/api/revalidate` | Strapi webhook target; refreshes cached content | `REVALIDATE_SECRET` |
@@ -194,6 +194,7 @@ Useful facts:
 | `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL` | For the form | Where enquiries go and who they appear from. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | For the form | Mail server. Without them the form returns an error in production. |
 | `ALLOW_INDEXING` | At launch | Set to `true` only on the live site. Anything else (including unset) keeps the whole site out of search engines: `noindex` on every page, a blocking `robots.txt` and an `X-Robots-Tag` header. Read at build time, so redeploy after changing it. |
+| `SHOW_AUDIENCE_PAGES` | When approved | Set to `true` to show the four "Who we work with" pages. Unset (the default) hides them: the four home-page cards do not link anywhere, the pages return "not found" (so the address does not work either) and they are left out of the sitemap. To keep working on them locally, add `SHOW_AUDIENCE_PAGES=true` to `web/.env.local`. On Vercel add it as an environment variable and redeploy. The code is in `web/src/lib/features.ts`. |
 
 ### CMS (`cms/.env` on the droplet)
 

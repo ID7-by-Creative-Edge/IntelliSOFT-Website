@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
+import { AUDIENCE_PAGES_ENABLED } from "@/lib/features";
 import { WordReveal } from "@/components/ui/WordReveal";
 import { PillCollage } from "@/components/ui/PillCollage";
 import type { AudiencesSection } from "@/types/content";
@@ -24,7 +25,8 @@ export function AudienceGrid({ heading, items, collage }: Omit<AudiencesSection,
       <div className="audience">
         <ul className="audience__cards">
           {items.map((card) => {
-            const it = { ...card, url: card.url ?? DEFAULT_PAGES[card.title] };
+            // the pages are hidden until they are approved (see lib/features.ts): no link, so the card is plain text
+            const it = { ...card, url: AUDIENCE_PAGES_ENABLED ? (card.url ?? DEFAULT_PAGES[card.title]) : null };
             return (
             <li key={it.title} className="audience__card reveal">
               <span className="audience__icon">

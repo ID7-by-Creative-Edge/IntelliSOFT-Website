@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
+import { AUDIENCE_PAGES_ENABLED } from "@/lib/features";
 import { getAudiencePages, getCaseStudies } from "@/lib/strapi/client";
 import { SITE_URL } from "@/lib/seo/metadata";
 
-/** The pages of the site: the homepage, contact, the case-study list and each case study, and each "Who we work with" page. */
+/** The pages of the site: the homepage, contact, the case-study list and each case study, and (once approved) each "Who we work with" page. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [studies, audiences] = await Promise.all([getCaseStudies(), getAudiencePages()]);
+  const [studies, audiences] = await Promise.all([getCaseStudies(), AUDIENCE_PAGES_ENABLED ? getAudiencePages() : Promise.resolve([])]);
   return [
     { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
     ...audiences.map((p) => ({ url: `${SITE_URL}/who-we-work-with/${p.slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
