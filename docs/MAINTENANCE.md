@@ -118,6 +118,8 @@ Events sent (defined in `web/src/lib/analytics/events.ts`):
 
 The form lives in one component, `web/src/components/forms/EnquiryForm.tsx`, used on the homepage (`form_id: home_contact`) and on `/contact` (`form_id: contact_page`), so each can be measured separately in GA4. On the Contact page the map is a placeholder drawing until the visitor clicks **Load interactive map** (Google Maps sets cookies, so it is not loaded automatically).
 
+The Contact page text (headings, the four detail cards, the RFP block and the FAQ list) is all editable in the Strapi **Contact Page** entry; empty fields use the bundled copy. The form's dropdown options live in `web/src/content/contact-options.ts`. Full details: `PROJECT-HANDBOOK.md` section 16.
+
 Submissions post to `/api/lead`, which emails `LEAD_TO_EMAIL` via SMTP (reply-to is the visitor). It has a hidden spam trap and a basic rate limit (5 per 10 minutes per IP). If SMTP is not configured: in development the enquiry is printed to the terminal; in production the form shows an error, so **configure SMTP before launch**. When a CRM is chosen, change only `web/src/app/api/lead/route.ts`.
 
 ## 7. Images (rule: always WebP, small, no visible quality loss)

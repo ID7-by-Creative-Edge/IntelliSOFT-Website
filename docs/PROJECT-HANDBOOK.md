@@ -511,6 +511,21 @@ Visitor fills in the form
   Microsoft 365, or a service such as Brevo, Postmark or Resend), so the emails reach the inbox and not spam.
 - Strapi's own email plugin is a separate thing (for example admin password-reset emails) and is not configured here.
 
+**The Contact page layout** (`/contact`, built to the client designs): hero, then "Our Location" (map and four icon cards:
+Email, WhatsApp, Phone, Location) beside the "Contact form" card, then **Submit an RFP** and **Frequently asked
+questions**.
+
+- The long form is `EnquiryForm` with the `full` option: Name, Email, Organisation, Role, Country (all required),
+  "How did you hear about us?" (optional) and the message. The dropdown choices are in
+  `web/src/content/contact-options.ts`. `/api/lead` also emails country and source.
+- All the text (location heading, form heading and intro, RFP block, FAQ list) is in the Strapi **Contact Page** entry.
+  Until a field is filled there, the bundled copy in `web/src/content/fallback.ts` is used. The FAQ answers other than the
+  first are draft copy to confirm with the client. Detail labels decide the icon and link (Email, WhatsApp, Phone, else location).
+- The map stays behind a "Load interactive map" click (Google sets cookies; consent is denied by default).
+- Motion: `ContactMotion.tsx` gives the hero a parallax and makes cards, form fields, checklist and FAQ rows rise in one
+  after another (CSS at the end of `globals.css`). FAQ rows ease open and shut using `::details-content`; browsers
+  without it switch instantly. All of it is off for reduced motion.
+
 **Optional later:** also save each enquiry in Strapi (a "Lead" content type written by `/api/lead` with a write-only API
 token), so there is a record if an email is missed. This stores personal data, so decide the retention period and
 who can see it first. The form already tells visitors not to include patient or participant information.
