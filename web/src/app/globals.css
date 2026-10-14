@@ -6349,3 +6349,27 @@ button {
     translate: 0 0;
   }
 }
+
+/* FAQ rows ease open and shut (browsers without ::details-content simply switch instantly) */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  .cfaq__list details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: block-size 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, content-visibility 0.5s allow-discrete;
+  }
+  .cfaq__list details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  .cfaq__list details {
+    transition: border-color 0.3s ease, box-shadow 0.4s ease;
+  }
+  .cfaq__list details[open] {
+    border-color: #b9d3d6;
+    box-shadow: 0 10px 30px -22px rgba(0, 97, 125, 0.35);
+  }
+}
