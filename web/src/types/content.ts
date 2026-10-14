@@ -355,6 +355,22 @@ export interface ContactPage {
   details: ContactDetail[];
   submitLabel: string;
   footnote?: string | null;
+  /** The optional blocks below fall back to the bundled copy when left empty in the CMS. */
+  locationHeading?: string | null;
+  formHeading?: string | null;
+  formIntro?: string | null;
+  rfpBadge?: string | null;
+  rfpHeading?: string | null;
+  rfpIntro?: string | null;
+  rfpItems?: { text: string }[] | null;
+  rfpNote?: string | null;
+  rfpEmailHeading?: string | null;
+  rfpEmailText?: string | null;
+  rfpEmail?: string | null;
+  rfpEmailFoot?: string | null;
+  faqHeading?: string | null;
+  /** label = question, value = answer */
+  faqs?: ContactDetail[] | null;
 }
 
 export interface SiteContent {

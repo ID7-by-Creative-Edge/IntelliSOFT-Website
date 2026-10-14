@@ -31,7 +31,7 @@ export function ContactPageSchema({ settings, page }: { settings: SiteSettings; 
       telephone: detail(/phone/i),
       address: {
         "@type": "PostalAddress",
-        streetAddress: detail(/located/i),
+        streetAddress: detail(/location|located/i),
         addressLocality: "Nairobi",
         addressCountry: "KE",
       },

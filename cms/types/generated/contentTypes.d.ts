@@ -617,7 +617,11 @@ export interface ApiContactPageContactPage extends Struct.SingleTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     details: Schema.Attribute.Component<'shared.detail', true>;
+    faqHeading: Schema.Attribute.String;
+    faqs: Schema.Attribute.Component<'shared.detail', true>;
     footnote: Schema.Attribute.String;
+    formHeading: Schema.Attribute.String;
+    formIntro: Schema.Attribute.Text;
     heading: Schema.Attribute.String & Schema.Attribute.Required;
     intro: Schema.Attribute.Text & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -626,8 +630,18 @@ export interface ApiContactPageContactPage extends Struct.SingleTypeSchema {
       'api::contact-page.contact-page'
     > &
       Schema.Attribute.Private;
+    locationHeading: Schema.Attribute.String;
     mapQuery: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
+    rfpBadge: Schema.Attribute.String;
+    rfpEmail: Schema.Attribute.String;
+    rfpEmailFoot: Schema.Attribute.String;
+    rfpEmailHeading: Schema.Attribute.String;
+    rfpEmailText: Schema.Attribute.String;
+    rfpHeading: Schema.Attribute.String;
+    rfpIntro: Schema.Attribute.Text;
+    rfpItems: Schema.Attribute.Component<'items.bullet', true>;
+    rfpNote: Schema.Attribute.String;
     seo: Schema.Attribute.Component<'shared.seo', false> &
       Schema.Attribute.Required;
     submitLabel: Schema.Attribute.String & Schema.Attribute.Required;

@@ -3083,7 +3083,7 @@ button {
 }
 .cpage__form .form {
   margin-top: 0;
-  gap: 20px;
+  gap: 26px;
 }
 .cpage__form .form__row {
   gap: 20px;
@@ -3095,20 +3095,50 @@ button {
   margin-top: 0;
 }
 
-/* office details */
+/* office details: cards with an icon, a small label and the value */
+.cpage__h {
+  margin: 0 0 18px;
+  font-size: calc(26px * var(--ts));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--teal);
+}
 .cdetails {
-  margin: clamp(32px, 4vw, 48px) 0 0;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 36px 24px;
+  gap: 12px;
 }
-.cdetails dt {
-  font-size: calc(13.5px * var(--ts));
-  color: #55707a;
+.cdetails__card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid #d3e4e6;
+  border-radius: 12px;
+  background: #f5fafb;
 }
-.cdetails dd {
-  margin: 10px 0 0;
-  font-size: calc(14.5px * var(--ts));
+.cdetails__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e1f0f2;
+  color: var(--teal);
+}
+.cdetails__label {
+  display: block;
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  color: var(--teal);
+}
+.cdetails__value {
+  display: block;
+  margin-top: 2px;
+  font-size: calc(14px * var(--ts));
   color: var(--ink);
 }
 .cdetails a {
@@ -3123,6 +3153,245 @@ button {
 }
 .cdetails a:focus-visible {
   background-size: 100% 1px;
+}
+
+/* the form card */
+.cpage__form {
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid #dbe8ea;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 50px -28px rgba(0, 97, 125, 0.25);
+}
+.cpage__formintro {
+  margin: -8px 0 28px;
+  font-size: calc(13.5px * var(--ts));
+  color: var(--ink);
+}
+.field--static {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field--static .field__label {
+  position: static;
+  translate: none;
+  transform: none;
+  padding: 0;
+  background: none;
+  font-size: calc(12.5px * var(--ts));
+  font-weight: 600;
+  color: var(--ink);
+  pointer-events: auto;
+}
+.field--static:focus-within .field__label,
+.field--static:has(input:not(:placeholder-shown)) .field__label,
+.field--static:has(textarea:not(:placeholder-shown)) .field__label {
+  transform: none;
+  color: var(--ink);
+}
+.form--full .field input,
+.form--full .field textarea,
+.form--full .field select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--teal);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: calc(13px * var(--ts));
+  color: var(--ink);
+}
+.form--full .field select {
+  appearance: none;
+  padding-right: 38px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%230f7a96' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+.form--full .field select:invalid {
+  color: #7d929a;
+}
+.form--full .field textarea {
+  min-height: 150px;
+}
+.form--full .field input::placeholder,
+.form--full .field textarea::placeholder {
+  color: #7d929a;
+}
+.form--full .field input:focus-visible,
+.form--full .field textarea:focus-visible,
+.form--full .field select:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.form--full .field [aria-invalid="true"] {
+  border-color: #b3261e;
+}
+.form--full .form__submit {
+  width: auto;
+  justify-self: center;
+  margin-top: 8px;
+  padding: 12px 28px;
+  font-size: calc(13px * var(--ts));
+}
+.form--full .form__foot {
+  margin-top: 4px;
+}
+
+/* RFP + FAQ under the form */
+.cpage__more {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  padding-top: clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(56px, 8vw, 110px);
+}
+.crfp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  max-width: 1124px;
+  margin: 0 auto clamp(48px, 6vw, 80px);
+  padding: clamp(24px, 2.6vw, 30px);
+  border: 1px solid #d3e4e6;
+  border-radius: 22px;
+  background: #f5fafb;
+}
+.crfp__badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #e1f0f2;
+  font-size: calc(11px * var(--ts));
+  font-weight: 600;
+  color: var(--teal);
+}
+.crfp__title {
+  margin: 14px 0 12px;
+  font-size: calc(32px * var(--ts));
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--teal);
+}
+.crfp__intro {
+  margin: 0 0 18px;
+  font-size: calc(14.5px * var(--ts));
+  color: var(--ink);
+}
+.crfp__list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.crfp__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: calc(13px * var(--ts));
+  color: var(--ink);
+}
+.crfp__list svg {
+  flex: none;
+  color: var(--teal);
+}
+.crfp__note {
+  margin: 0;
+  font-size: calc(12.5px * var(--ts));
+  font-weight: 600;
+  color: var(--teal);
+}
+.crfp__card {
+  padding: 22px 24px;
+  border: 1px solid #d3e4e6;
+  border-radius: 16px;
+  background: #fff;
+}
+.crfp__card h3 {
+  margin: 0 0 14px;
+  font-size: calc(18px * var(--ts));
+  font-weight: 600;
+  color: var(--teal);
+}
+.crfp__card p {
+  margin: 0;
+  font-size: calc(12.5px * var(--ts));
+  color: var(--ink);
+}
+.crfp__mail {
+  display: block;
+  margin: 12px 0 14px;
+  font-size: calc(20px * var(--ts));
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+.cfaq__title {
+  margin: 0 0 22px;
+  font-size: calc(40px * var(--ts));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--teal);
+}
+.cfaq__list {
+  display: grid;
+  gap: 12px;
+}
+.cfaq__list details {
+  border: 1px solid #dbe8ea;
+  border-radius: 16px;
+  background: #fff;
+}
+.cfaq__list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  list-style: none;
+  cursor: pointer;
+  font-size: calc(14px * var(--ts));
+  font-weight: 500;
+  color: var(--ink);
+}
+.cfaq__list summary::-webkit-details-marker {
+  display: none;
+}
+.cfaq__list summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+  border-radius: 16px;
+}
+.cfaq__list details p {
+  margin: 0;
+  padding: 0 20px 18px;
+  font-size: calc(12.5px * var(--ts));
+  color: var(--ink);
+}
+.cfaq__icon {
+  position: relative;
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.cfaq__icon::before,
+.cfaq__icon::after {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  height: 1.6px;
+  background: var(--teal);
+  border-radius: 2px;
+  transition: rotate 0.35s var(--spring);
+}
+.cfaq__icon::after {
+  rotate: 90deg;
+}
+.cfaq__list details[open] .cfaq__icon::after {
+  rotate: 0deg;
 }
 
 /* map: quiet drawing until the visitor loads the real one */
@@ -3246,13 +3515,17 @@ button {
     display: none;
   }
 }
-@media (max-width: 600px) {
-  .cdetails {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 16px;
+@media (max-width: 900px) {
+  .crfp {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+@media (max-width: 600px) {
   .cpage__form .form__row {
     gap: 20px;
+  }
+  .cfaq__title {
+    font-size: calc(30px * var(--ts));
   }
 }
 
@@ -5976,13 +6249,33 @@ button {
     padding: calc(14px * var(--lg));
   }
   .cdetails {
-    gap: calc(36px * var(--lg)) calc(24px * var(--lg));
+    gap: calc(12px * var(--lg));
   }
-  .cdetails dt {
-    font-size: calc(13.5px * var(--ts) * var(--lg));
+  .cdetails__label {
+    font-size: calc(12px * var(--ts) * var(--lg));
   }
-  .cdetails dd {
-    font-size: calc(14.5px * var(--ts) * var(--lg));
+  .cdetails__value {
+    font-size: calc(14px * var(--ts) * var(--lg));
+  }
+  .cpage__h {
+    font-size: calc(26px * var(--ts) * var(--lg));
+  }
+  .crfp {
+    max-width: calc(1124px * var(--lg));
+  }
+  .crfp__title {
+    font-size: calc(32px * var(--ts) * var(--lg));
+  }
+  .cfaq__title {
+    font-size: calc(40px * var(--ts) * var(--lg));
+  }
+  .cfaq__list summary {
+    font-size: calc(14px * var(--ts) * var(--lg));
+  }
+  .cfaq__list details p,
+  .crfp__list li,
+  .crfp__intro {
+    font-size: calc(13px * var(--ts) * var(--lg));
   }
   .cmap {
     min-height: calc(230px * var(--lg));

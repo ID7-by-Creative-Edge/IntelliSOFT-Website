@@ -42,6 +42,52 @@
     "footnote": {
       "type": "string",
       "required": false
+    },
+    "locationHeading": {
+      "type": "string"
+    },
+    "formHeading": {
+      "type": "string"
+    },
+    "rfpBadge": {
+      "type": "string"
+    },
+    "rfpHeading": {
+      "type": "string"
+    },
+    "rfpNote": {
+      "type": "string"
+    },
+    "rfpEmailHeading": {
+      "type": "string"
+    },
+    "rfpEmailText": {
+      "type": "string"
+    },
+    "rfpEmail": {
+      "type": "string"
+    },
+    "rfpEmailFoot": {
+      "type": "string"
+    },
+    "faqHeading": {
+      "type": "string"
+    },
+    "formIntro": {
+      "type": "text"
+    },
+    "rfpIntro": {
+      "type": "text"
+    },
+    "rfpItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.bullet"
+    },
+    "faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.detail"
     }
   }
 }

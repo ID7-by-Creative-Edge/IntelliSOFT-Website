@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { getAttribution } from "@/lib/analytics/attribution";
+import { CONTACT_COUNTRIES, CONTACT_ROLES, CONTACT_SOURCES } from "@/content/contact-options";
 import { Roll } from "@/components/ui/Roll";
 import { track } from "@/lib/analytics/track";
 
@@ -19,6 +20,7 @@ export function EnquiryForm({
   buttonClass = "btn--navy",
   messageLabel = "What are you working on?",
   compact = false,
+  full = false,
 }: {
   formId: string;
   submitLabel: string;
@@ -28,6 +30,8 @@ export function EnquiryForm({
   messageLabel?: string;
   /** Content-width button and a left-aligned footnote, for forms that sit beside text. */
   compact?: boolean;
+  /** The contact page's longer form: labels above the fields, role / country / source dropdowns. */
+  full?: boolean;
 }) {
   const uid = useId();
   const form = useRef<HTMLFormElement>(null);
@@ -57,6 +61,11 @@ export function EnquiryForm({
     const next: Record<string, string> = {};
     if (!data.name?.trim()) next.name = "Please enter your name.";
     if (!/^\S+@\S+\.\S+$/.test(data.email ?? "")) next.email = "Please enter a valid email address.";
+    if (full) {
+      if (!data.organisation?.trim()) next.organisation = "Please enter your organisation.";
+      if (!data.role) next.role = "Please select your role.";
+      if (!data.country) next.country = "Please select your country.";
+    }
     if (!data.message?.trim()) next.message = "Tell us a little about what you're working on.";
     setErrors(next);
     if (Object.keys(next).length) {
@@ -114,10 +123,51 @@ export function EnquiryForm({
     );
   }
 
+  const labelled = (name: string, label: string, required: boolean, control: React.ReactNode) => (
+    <div className="field field--static">
+      <label htmlFor={`${uid}-${name}`} className="field__label">
+        {label}
+        {required && " *"}
+      </label>
+      {control}
+      {errors[name] && (
+        <p className="field__error" id={`${uid}-${name}-err`}>
+          {errors[name]}
+        </p>
+      )}
+    </div>
+  );
+  const input = (name: string, placeholder: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+    <input
+      id={`${uid}-${name}`}
+      name={name}
+      placeholder={placeholder}
+      aria-invalid={errors[name] ? true : undefined}
+      aria-describedby={errors[name] ? `${uid}-${name}-err` : undefined}
+      {...props}
+    />
+  );
+  const select = (name: string, placeholder: string, options: string[]) => (
+    <select
+      id={`${uid}-${name}`}
+      name={name}
+      defaultValue=""
+      aria-invalid={errors[name] ? true : undefined}
+      aria-describedby={errors[name] ? `${uid}-${name}-err` : undefined}
+    >
+      <option value="" disabled>
+        {placeholder}
+      </option>
+      {options.map((o) => (
+        <option key={o}>{o}</option>
+      ))}
+    </select>
+  );
+
   return (
     <form
       ref={form}
-      className={`form${compact ? " form--compact" : ""}`}
+      className={`form${compact ? " form--compact" : ""}${full ? " form--full" : ""}`}
       noValidate
       onSubmit={onSubmit}
       onFocus={() => {
@@ -127,24 +177,54 @@ export function EnquiryForm({
         }
       }}
     >
-      <div className="form__row">
-        {field("name", "Name", { autoComplete: "name", required: true })}
-        {field("phone", "Phone Number", { type: "tel", autoComplete: "tel" })}
-      </div>
-      <div className="form__row">
-        {field("email", "Email Address", { type: "email", autoComplete: "email", required: true })}
-        {field("organisation", "Organisation", { autoComplete: "organization" })}
-      </div>
-      {field("role", "What's Your Role?")}
-      <div className="field">
+      {full ? (
+        <>
+          <div className="form__row">
+            {labelled("name", "Name", true, input("name", "Enter your full name", { autoComplete: "name", required: true }))}
+            {labelled(
+              "email",
+              "Email",
+              true,
+              input("email", "name@organisation.com", { type: "email", autoComplete: "email", required: true }),
+            )}
+          </div>
+          <div className="form__row">
+            {labelled(
+              "organisation",
+              "Organisation",
+              true,
+              input("organisation", "Enter organisation name", { autoComplete: "organization", required: true }),
+            )}
+            {labelled("role", "Role", true, select("role", "Select your role", CONTACT_ROLES))}
+          </div>
+          <div className="form__row">
+            {labelled("country", "Country", true, select("country", "Select country", CONTACT_COUNTRIES))}
+            {labelled("source", "How did you hear about us?", false, select("source", "Optional", CONTACT_SOURCES))}
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="form__row">
+            {field("name", "Name", { autoComplete: "name", required: true })}
+            {field("phone", "Phone Number", { type: "tel", autoComplete: "tel" })}
+          </div>
+          <div className="form__row">
+            {field("email", "Email Address", { type: "email", autoComplete: "email", required: true })}
+            {field("organisation", "Organisation", { autoComplete: "organization" })}
+          </div>
+          {field("role", "What's Your Role?")}
+        </>
+      )}
+      <div className={full ? "field field--static" : "field"}>
         <label htmlFor={`${uid}-message`} className="field__label">
           {messageLabel}
+          {full && " *"}
         </label>
         <textarea
           id={`${uid}-message`}
           name="message"
-          rows={5}
-          placeholder=" "
+          rows={full ? 6 : 5}
+          placeholder={full ? "Describe the challenge, timeline, and any systems involved." : " "}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? `${uid}-message-err` : undefined}
         />

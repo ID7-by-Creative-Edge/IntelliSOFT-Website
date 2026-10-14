@@ -4,8 +4,8 @@ import nodemailer from "nodemailer";
 
 export const runtime = "nodejs";
 
-const FIELDS = ["name", "phone", "email", "organisation", "role", "message"] as const;
-const MAX = { name: 120, phone: 40, email: 160, organisation: 160, role: 120, message: 4000 } as const;
+const FIELDS = ["name", "phone", "email", "organisation", "role", "country", "source", "message"] as const;
+const MAX = { name: 120, phone: 40, email: 160, organisation: 160, role: 120, country: 80, source: 120, message: 4000 } as const;
 
 // Best-effort per-instance rate limit; swap for a shared store if deployed across instances.
 const hits = new Map<string, number[]>();
@@ -41,10 +41,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "invalid" }, { status: 422 });
   }
 
+  // the contact page's form sends country and source; the homepage form does not, so skip the empty ones
   const text = [
     `New website enquiry (${eventId})`,
     "",
-    ...FIELDS.map((f) => `${f}: ${lead[f]}`),
+    ...FIELDS.filter((f) => lead[f] || f === "message").map((f) => `${f}: ${lead[f]}`),
     "",
     `page: ${clean(body.page, 200)}`,
     `attribution: ${JSON.stringify(body.attribution ?? {}).slice(0, 2000)}`,

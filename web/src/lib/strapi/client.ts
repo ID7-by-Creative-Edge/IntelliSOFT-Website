@@ -68,11 +68,18 @@ export async function getContactPage(): Promise<ContactPage> {
   const { isEnabled: draft } = await draftMode();
   try {
     const page = await strapiGet<ContactPage>(
-      "contact-page?populate[seo][populate]=shareImage&populate[details]=true",
+      "contact-page?populate[seo][populate]=shareImage&populate[details]=true&populate[rfpItems]=true&populate[faqs]=true",
       draft,
     );
     if (!page?.heading) throw new Error("Contact page is empty");
-    return absolutize(page);
+    // the newer blocks (form heading, RFP, FAQ) fall back to the bundled copy until they are filled in the CMS
+    const filled = <T,>(v: T[] | null | undefined, d: T[] | null | undefined) => (v?.length ? v : d);
+    return absolutize({
+      ...fallbackContactPage,
+      ...Object.fromEntries(Object.entries(page).filter(([, v]) => v != null && v !== "")),
+      rfpItems: filled(page.rfpItems, fallbackContactPage.rfpItems),
+      faqs: filled(page.faqs, fallbackContactPage.faqs),
+    } as ContactPage);
   } catch (err) {
     if (BASE) console.error("[strapi] contact page: using bundled content:", (err as Error).message);
     return fallbackContactPage;
