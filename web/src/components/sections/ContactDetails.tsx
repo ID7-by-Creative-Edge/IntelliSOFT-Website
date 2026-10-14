@@ -38,7 +38,7 @@ function Value({ label, value }: ContactDetail) {
 /** The office details as cards: an icon, a small label and the value. */
 export function ContactDetails({ details }: { details: ContactDetail[] }) {
   return (
-    <ul className="cdetails">
+    <ul className="cdetails" data-stagger>
       {details.map((d) => (
         <li key={d.label} className="cdetails__card">
           <span className="cdetails__icon" aria-hidden="true">

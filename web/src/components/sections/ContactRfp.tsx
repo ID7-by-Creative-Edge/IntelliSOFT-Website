@@ -11,7 +11,7 @@ export function ContactRfp({ page }: { page: ContactPage }) {
           {page.rfpHeading}
         </h2>
         {page.rfpIntro && <p className="crfp__intro">{page.rfpIntro}</p>}
-        <ul className="crfp__list">
+        <ul className="crfp__list" data-stagger>
           {(page.rfpItems ?? []).map((it) => (
             <li key={it.text}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

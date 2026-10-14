@@ -168,6 +168,7 @@ export function EnquiryForm({
     <form
       ref={form}
       className={`form${compact ? " form--compact" : ""}${full ? " form--full" : ""}`}
+      data-stagger={full ? "" : undefined}
       noValidate
       onSubmit={onSubmit}
       onFocus={() => {

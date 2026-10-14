@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ContactHero } from "@/components/sections/ContactHero";
 import { ContactDetails } from "@/components/sections/ContactDetails";
 import { ContactFaq } from "@/components/sections/ContactFaq";
+import { ContactMotion } from "@/components/sections/ContactMotion";
 import { ContactMap } from "@/components/sections/ContactMap";
 import { ContactRfp } from "@/components/sections/ContactRfp";
 import { getContactPage, getSiteContent } from "@/lib/strapi/client";
@@ -28,6 +29,7 @@ export default async function ContactPage() {
       <ContactPageSchema settings={settings} page={page} />
       <SiteHeader settings={settings} />
       <main id="main" className="cpage">
+        <ContactMotion />
         <ContactHero heading={page.heading} intro={page.intro} />
 
         <div className="section section--tight cpage__grid">

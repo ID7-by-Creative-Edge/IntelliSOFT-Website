@@ -8,7 +8,7 @@ export function ContactFaq({ heading, faqs }: { heading?: string | null; faqs: C
       <h2 id="cfaq-h" className="cfaq__title">
         {heading ?? "Frequently asked questions"}
       </h2>
-      <div className="cfaq__list">
+      <div className="cfaq__list" data-stagger>
         {faqs.map((f, i) => (
           <details key={f.label} open={i === 0}>
             <summary>

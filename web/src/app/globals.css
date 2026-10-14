@@ -6322,3 +6322,30 @@ button {
   }
 }
 
+
+/* ---------- contact page: scroll motion (see ContactMotion.tsx; --sy is the page's scroll position in px) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cpage {
+    --sy: 0;
+  }
+  .chero__pattern {
+    translate: 0 calc(var(--sy) * 0.18px);
+  }
+  .chero__inner {
+    translate: 0 calc(var(--sy) * -0.12px);
+    opacity: calc(1 - var(--sy) / 900);
+  }
+  .cpage::after {
+    translate: calc(var(--sy) * -0.06px) calc(var(--sy) * -0.1px);
+  }
+  /* children rise in one after another; only hidden once the script has confirmed it can reveal them */
+  .stagger > * {
+    opacity: 0;
+    translate: 0 22px;
+    transition: opacity 0.7s ease calc(var(--i, 0) * 80ms), translate 0.9s var(--spring) calc(var(--i, 0) * 80ms);
+  }
+  .stagger--in > * {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
