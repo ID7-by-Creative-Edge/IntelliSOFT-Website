@@ -6373,3 +6373,19 @@ button {
     box-shadow: 0 10px 30px -22px rgba(0, 97, 125, 0.35);
   }
 }
+
+/* side by side, the map grows to fill the column so it ends level with the form card */
+@media (min-width: 901px) {
+  .cpage__grid {
+    align-items: stretch;
+  }
+  .cpage__info {
+    display: flex;
+    flex-direction: column;
+  }
+  .cpage__info .cmap {
+    flex: 1;
+    aspect-ratio: auto;
+    min-height: calc(230px * var(--lg));
+  }
+}
