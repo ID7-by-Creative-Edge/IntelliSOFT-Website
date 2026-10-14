@@ -3507,10 +3507,6 @@ button {
     aspect-ratio: 16 / 10;
     min-height: 0;
   }
-  /* on small screens the form is the main job of the page, so it comes before the map */
-  .cpage__form {
-    order: -1;
-  }
   .cpage::after {
     display: none;
   }
