@@ -7815,3 +7815,18 @@ button {
     position: static;
   }
 }
+
+/* ---------- brand trial: the coral accent (brand guidelines) on the home page only ----------
+   Coral is for calls to action, key stats and highlights, never for backgrounds or body text (aim: 60% teal, 30% mint/grey, 10% accent). */
+:root {
+  --coral: #e8663f;
+  --coral-tint: #fbd9cc;
+}
+body:has(.home) .header .btn--dark,
+.home .form__submit {
+  background: var(--coral);
+  --fill: var(--brand);
+}
+.home .stat__value {
+  color: var(--coral);
+}

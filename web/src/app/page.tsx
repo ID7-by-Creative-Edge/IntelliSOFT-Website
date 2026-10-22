@@ -22,7 +22,7 @@ export default async function HomePage() {
     <>
       <OrganizationSchema settings={settings} />
       <SiteHeader settings={settings} />
-      <main id="main">
+      <main id="main" className="home">
         {homepage.sections.map((s, i) => (
           <SectionRenderer key={`${s.__component}-${i}`} section={s} />
         ))}
