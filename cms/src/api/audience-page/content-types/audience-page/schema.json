@@ -97,6 +97,10 @@
     "formNote": {
       "type": "string",
       "required": false
+    },
+    "sectionOrder": {
+      "type": "json",
+      "required": false
     }
   }
 }

@@ -4,6 +4,7 @@ import { AudienceHero } from "@/components/audience/AudienceHero";
 import { Challenge, Conversation, Faq, Help, Lens, Outcomes, RelatedCases, Working } from "@/components/audience/AudienceSections";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import type { AudienceSectionKey } from "@/types/content";
 import { audiencePageLive } from "@/lib/features";
 import { getAudiencePage, getContactPage, getSiteContent } from "@/lib/strapi/client";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -11,6 +12,8 @@ import { OrganizationSchema } from "@/lib/seo/schema";
 
 // Built per request so it always reads the CMS (see the note in app/page.tsx).
 export const dynamic = "force-dynamic";
+
+const DEFAULT_ORDER: AudienceSectionKey[] = ["challenge", "lens", "help", "outcomes", "cases", "working", "faq", "conversation"];
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -33,28 +36,37 @@ export default async function AudiencePageRoute({ params }: Params) {
 
   const phone = contact.details.find((d) => /phone/i.test(d.label))?.value;
 
+  // The order is the usual one unless a page's design differs (page.sectionOrder).
+  const sections: Record<AudienceSectionKey, React.ReactNode> = {
+    challenge: <Challenge key="challenge" block={page.challenge} />,
+    lens: <Lens key="lens" block={page.lens} />,
+    help: <Help key="help" block={page.help} />,
+    outcomes: <Outcomes key="outcomes" block={page.outcomes} />,
+    cases: <RelatedCases key="cases" block={page.cases} cases={page.relatedCases ?? []} />,
+    working: <Working key="working" block={page.working} />,
+    faq: <Faq key="faq" block={page.faq} />,
+    conversation: (
+      <Conversation
+        key="conversation"
+        block={page.conversation}
+        messageLabel={page.messageLabel}
+        formNote={page.formNote}
+        formId={`audience_${slug}`}
+        location="Nairobi, Kenya"
+        address="One Padmore Place, George Padmore Road"
+        phone={phone}
+      />
+    ),
+  };
+  const order = page.sectionOrder?.length ? page.sectionOrder : DEFAULT_ORDER;
+
   return (
     <>
       <OrganizationSchema settings={settings} />
       <SiteHeader settings={settings} />
       <main id="main" className="audpage">
         <AudienceHero title={page.title} hero={page.hero} />
-        <Challenge block={page.challenge} />
-        <Lens block={page.lens} />
-        <Help block={page.help} />
-        <Outcomes block={page.outcomes} />
-        <RelatedCases block={page.cases} cases={page.relatedCases ?? []} />
-        <Working block={page.working} />
-        <Faq block={page.faq} />
-        <Conversation
-          block={page.conversation}
-          messageLabel={page.messageLabel}
-          formNote={page.formNote}
-          formId={`audience_${slug}`}
-          location="Nairobi, Kenya"
-          address="One Padmore Place, George Padmore Road"
-          phone={phone}
-        />
+        {order.map((key) => sections[key])}
       </main>
       <SiteFooter settings={settings} />
     </>

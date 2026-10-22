@@ -141,6 +141,7 @@ export interface ItemsInfoCard extends Struct.ComponentSchema {
         'clipboard',
         'chart',
         'bank',
+        'target',
       ]
     >;
     text: Schema.Attribute.Text & Schema.Attribute.Required;

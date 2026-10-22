@@ -485,6 +485,7 @@ export interface ApiAudiencePageAudiencePage
       Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
     relatedCases: Schema.Attribute.Component<'items.related-case', true>;
+    sectionOrder: Schema.Attribute.JSON;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;

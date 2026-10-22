@@ -58,6 +58,14 @@ const PATHS: Record<AudienceIconName, React.ReactNode> = {
       <path d="M8 16v-4M12 16V8M16 16v-6" />
     </>
   ),
+  // concentric rings
+  target: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.8" />
+      <circle cx="12" cy="12" r="1.2" />
+    </>
+  ),
   // a building with columns
   bank: (
     <>

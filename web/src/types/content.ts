@@ -149,7 +149,8 @@ export interface FeatureBannerSection {
 export type IllustrationKind = "connected-information" | "medical-records" | "registry" | "continuity";
 
 /** The little line drawings used on the "Who we work with" pages (see components/audience/AudienceIcon.tsx). */
-export type AudienceIconName = "documents" | "workflow" | "network" | "sliders" | "exchange" | "clipboard" | "chart" | "bank";
+export type AudienceSectionKey = "challenge" | "lens" | "help" | "outcomes" | "cases" | "working" | "faq" | "conversation";
+export type AudienceIconName = "documents" | "workflow" | "network" | "sliders" | "exchange" | "clipboard" | "chart" | "bank" | "target";
 
 export interface InfoCard {
   eyebrow?: string | null;
@@ -272,6 +273,8 @@ export interface AudiencePage {
   faq: AudienceBlock;
   conversation: AudienceBlock;
   /** Label of the big message box in the form. */
+  /** Order of the sections under the hero, for pages whose design differs from the usual order. */
+  sectionOrder?: AudienceSectionKey[] | null;
   messageLabel?: string | null;
   formNote?: string | null;
 }
