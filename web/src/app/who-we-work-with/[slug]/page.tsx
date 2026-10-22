@@ -4,7 +4,7 @@ import { AudienceHero } from "@/components/audience/AudienceHero";
 import { Challenge, Conversation, Faq, Help, Lens, Outcomes, RelatedCases, Working } from "@/components/audience/AudienceSections";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { AUDIENCE_PAGES_ENABLED } from "@/lib/features";
+import { audiencePageLive } from "@/lib/features";
 import { getAudiencePage, getContactPage, getSiteContent } from "@/lib/strapi/client";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { OrganizationSchema } from "@/lib/seo/schema";
@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  if (!AUDIENCE_PAGES_ENABLED) return { title: "Page not found" };
   const { slug } = await params;
+  if (!audiencePageLive(slug)) return { title: "Page not found" };
   const page = await getAudiencePage(slug);
   if (!page) return { title: "Page not found" };
   return buildMetadata(
@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function AudiencePageRoute({ params }: Params) {
-  if (!AUDIENCE_PAGES_ENABLED) notFound(); // hidden until the designs are approved (see lib/features.ts)
   const { slug } = await params;
+  if (!audiencePageLive(slug)) notFound(); // hidden until the designs are approved (see lib/features.ts)
   const [{ settings }, page, contact] = await Promise.all([getSiteContent(), getAudiencePage(slug), getContactPage()]);
   if (!page) notFound();
 

@@ -7,3 +7,11 @@
  * working on them locally) and redeploying. Off by default, so forgetting the setting is safe.
  */
 export const AUDIENCE_PAGES_ENABLED = process.env.SHOW_AUDIENCE_PAGES === "true";
+
+/**
+ * Pages that are approved and live even while the switch above is off. Add a page's slug here when its design is
+ * approved; once all four are, delete the switch.
+ */
+const APPROVED_AUDIENCE_PAGES = ["development-partners"];
+
+export const audiencePageLive = (slug: string) => AUDIENCE_PAGES_ENABLED || APPROVED_AUDIENCE_PAGES.includes(slug);

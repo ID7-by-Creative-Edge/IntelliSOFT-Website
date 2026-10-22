@@ -94,7 +94,7 @@ intellisoft/
 | `/` | Homepage (hero, numbers, Where We Work map, challenge, solutions, audiences, partners, video banner, case studies, testimonials, enquiry form) | CMS "Homepage" |
 | `/work` | Case studies list | CMS "Case studies page" and "Case study" |
 | `/work/[slug]` | A single case study | CMS "Case study" |
-| `/who-we-work-with/[slug]` | The four audience pages (Hospitals, Ministries, Researchers, Development Partners). **Hidden for now** (404) until the designs are approved; see `SHOW_AUDIENCE_PAGES` in section 8 | CMS "Audience page" |
+| `/who-we-work-with/[slug]` | The four audience pages (Hospitals, Ministries, Researchers, Development Partners). **Hidden for now** (404) until the designs are approved, except **Development Partners**, which is approved and live (the list `APPROVED_AUDIENCE_PAGES` in `web/src/lib/features.ts`; add a slug there as each page is approved); see `SHOW_AUDIENCE_PAGES` in section 8 | CMS "Audience page" |
 | `/contact` | Contact page with form and map | CMS "Contact page" |
 | `/api/lead` | Receives the enquiry form and emails it | SMTP settings |
 | `/api/revalidate` | Strapi webhook target; refreshes cached content | `REVALIDATE_SECRET` |
