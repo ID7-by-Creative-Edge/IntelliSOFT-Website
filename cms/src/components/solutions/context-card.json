@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_solutions_context_cards",
+  "info": {
+    "displayName": "Context card",
+    "icon": "user"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "home",
+        "facility",
+        "network",
+        "trend",
+        "shield",
+        "bank",
+        "globe",
+        "hospital"
+      ],
+      "default": "bank",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "tags": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.bullet"
+    },
+    "linkLabel": {
+      "type": "string"
+    },
+    "linkUrl": {
+      "type": "string"
+    }
+  }
+}

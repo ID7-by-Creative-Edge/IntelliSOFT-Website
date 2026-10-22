@@ -1,0 +1,64 @@
+{
+  "kind": "singleType",
+  "collectionName": "solutions_pages",
+  "info": {
+    "singularName": "solutions-page",
+    "pluralName": "solutions-pages",
+    "displayName": "Solutions Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "introNote": {
+      "type": "text"
+    },
+    "layersLabel": {
+      "type": "string"
+    },
+    "layers": {
+      "type": "component",
+      "repeatable": true,
+      "component": "solutions.layer",
+      "required": true
+    },
+    "findEyebrow": {
+      "type": "string"
+    },
+    "findHeading": {
+      "type": "string",
+      "required": true
+    },
+    "findText": {
+      "type": "text"
+    },
+    "findCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "findCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "solutions.context-card"
+    }
+  }
+}

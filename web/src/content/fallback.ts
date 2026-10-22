@@ -29,7 +29,7 @@ export const fallbackContent: SiteContent = {
     ],
     // "/#..." (not "#...") so these links also work from other pages such as /contact
     navigation: [
-      { label: "Solutions", url: "/#solutions" },
+      { label: "Solutions", url: "/solutions" },
       { label: "Our Work", url: "/work" },
       { label: "AI in Health", url: "/#ai" },
       { label: "About", url: "/#about" },
@@ -37,7 +37,7 @@ export const fallbackContent: SiteContent = {
     ],
     footerColumns: [
       { title: "IntelliSOFT", links: [{ label: "Company", url: "#" }, { label: "About us", url: "#" }, { label: "Contact us", url: "/contact" }] },
-      { title: "Solutions", links: [{ label: "eHospital", url: "#" }, { label: "National Systems", url: "#" }] },
+      { title: "Solutions", links: [{ label: "eHospital", url: "/solutions#facility-systems" }, { label: "National Systems", url: "/solutions#national-systems" }] },
       { title: "Our Work", links: [{ label: "AI in Health", url: "/#ai" }, { label: "Consulting", url: "#" }] },
       { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "Blog", url: "#" }] },
       { title: "Legals", links: [{ label: "Privacy Policy", url: "#" }, { label: "Terms of Use", url: "#" }] },

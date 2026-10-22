@@ -3,7 +3,8 @@ import { draftMode } from "next/headers";
 import { fallbackAudiencePages } from "@/content/audience-pages";
 import { fallbackCaseStudies, fallbackCaseStudiesPage } from "@/content/case-studies";
 import { fallbackContactPage, fallbackContent } from "@/content/fallback";
-import type { AudiencePage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent } from "@/types/content";
+import { fallbackSolutionsPage } from "@/content/solutions";
+import type { AudiencePage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionsPage } from "@/types/content";
 
 const BASE = process.env.STRAPI_URL;
 const TOKEN = process.env.STRAPI_API_TOKEN;
@@ -180,6 +181,22 @@ export async function getCaseStudiesPage(): Promise<CaseStudiesPage> {
   } catch (err) {
     if (BASE) console.error("[strapi] case studies page: using bundled content:", (err as Error).message);
     return fallbackCaseStudiesPage;
+  }
+}
+
+/** The Solutions page: five layers and the "find the right solution" cards. */
+export async function getSolutionsPage(): Promise<SolutionsPage> {
+  const draft = await isDraft();
+  try {
+    const page = await strapiGet<SolutionsPage>(
+      "solutions-page?populate[seo][populate]=shareImage&populate[layers][populate]=*&populate[findCards][populate]=*&populate[findCta]=true",
+      draft,
+    );
+    if (!page?.heading || !page.layers?.length) throw new Error("Solutions page is empty");
+    return absolutize(page);
+  } catch (err) {
+    if (BASE) console.error("[strapi] solutions page: using bundled content:", (err as Error).message);
+    return fallbackSolutionsPage;
   }
 }
 

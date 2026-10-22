@@ -5,7 +5,8 @@ import { Roll } from "@/components/ui/Roll";
 import type { SiteSettings } from "@/types/content";
 import { HeaderShell } from "./HeaderShell";
 
-export function SiteHeader({ settings }: { settings: SiteSettings }) {
+/** `current` is the path of the page being shown (for example "/solutions"): its link in the menu is marked. */
+export function SiteHeader({ settings, current }: { settings: SiteSettings; current?: string }) {
   return (
     <HeaderShell
       brand={
@@ -22,7 +23,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
         </Link>
       }
       nav={settings.navigation.map((l) => (
-        <Link key={l.label} href={l.url} data-track="nav" data-track-location="header">
+        <Link key={l.label} href={l.url} data-track="nav" data-track-location="header" aria-current={l.url === current ? "page" : undefined}>
           <Roll>{l.label}</Roll>
         </Link>
       ))}

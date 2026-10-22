@@ -17,6 +17,7 @@ const load = (file) => import(pathToFileURL(resolve(root, "web/src/content", fil
 const site = await load("fallback.ts");
 const cases = await load("case-studies.ts");
 const audiences = await load("audience-pages.ts");
+const solutions = await load("solutions.ts");
 
 const { settings, homepage } = site.fallbackContent;
 mkdirSync(resolve(root, "seed"), { recursive: true });
@@ -30,6 +31,7 @@ writeFileSync(
       caseStudies: cases.fallbackCaseStudies,
       casePage: cases.fallbackCaseStudiesPage,
       audiencePages: audiences.fallbackAudiencePages,
+      solutionsPage: solutions.fallbackSolutionsPage,
     },
     null,
     2,

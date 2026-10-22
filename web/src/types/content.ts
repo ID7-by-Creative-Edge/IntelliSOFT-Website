@@ -380,3 +380,55 @@ export interface SiteContent {
   settings: SiteSettings;
   homepage: Homepage;
 }
+
+/** The /solutions page: five layers, each with what we do and a piece of featured work, then "Find the right solution". */
+export type SolutionIconName = "home" | "facility" | "network" | "trend" | "shield" | "bank" | "globe" | "hospital";
+
+export interface SolutionLayer {
+  /** Anchor on the page (/solutions#national-systems). */
+  slug: string;
+  name: string;
+  /** Shorter name used on the button in the hero. */
+  shortName?: string | null;
+  icon: SolutionIconName;
+  heading: string;
+  intro: string;
+  whatWeDo: { text: string }[];
+  /** "Open source tools" (or "Our approach") and the chips under it. */
+  toolsLabel?: string | null;
+  tools?: { text: string }[] | null;
+  /** One line per project (separate lines with a line break). */
+  featuredTitle: string;
+  featuredCategory?: string | null;
+  featuredCaption?: string | null;
+  featuredUrl?: string | null;
+  featuredLabel?: string | null;
+  /** A photo, or (when empty) the dark "conceptual flow" card built from `flowSteps`. */
+  featuredImage?: Media | null;
+  flowSteps?: { text: string }[] | null;
+  flowCaption?: string | null;
+}
+
+export interface SolutionContextCard {
+  icon: SolutionIconName;
+  title: string;
+  text: string;
+  tags?: { text: string }[] | null;
+  linkLabel?: string | null;
+  linkUrl?: string | null;
+}
+
+export interface SolutionsPage {
+  seo: Seo;
+  eyebrow?: string | null;
+  heading: string;
+  intro: string;
+  introNote?: string | null;
+  layersLabel?: string | null;
+  layers: SolutionLayer[];
+  findEyebrow?: string | null;
+  findHeading: string;
+  findText?: string | null;
+  findCta?: Cta | null;
+  findCards?: SolutionContextCard[] | null;
+}

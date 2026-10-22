@@ -1,0 +1,91 @@
+{
+  "collectionName": "components_solutions_layers",
+  "info": {
+    "displayName": "Layer",
+    "icon": "layer",
+    "description": "One of the five solution layers"
+  },
+  "options": {},
+  "attributes": {
+    "slug": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "shortName": {
+      "type": "string",
+      "required": false
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "home",
+        "facility",
+        "network",
+        "trend",
+        "shield",
+        "bank",
+        "globe",
+        "hospital"
+      ],
+      "default": "home",
+      "required": true
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "whatWeDo": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.bullet"
+    },
+    "toolsLabel": {
+      "type": "string"
+    },
+    "tools": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.bullet"
+    },
+    "featuredTitle": {
+      "type": "text",
+      "required": true
+    },
+    "featuredCategory": {
+      "type": "string"
+    },
+    "featuredCaption": {
+      "type": "string"
+    },
+    "featuredUrl": {
+      "type": "string"
+    },
+    "featuredLabel": {
+      "type": "string"
+    },
+    "featuredImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "flowSteps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.bullet"
+    },
+    "flowCaption": {
+      "type": "string"
+    }
+  }
+}

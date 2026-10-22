@@ -501,6 +501,76 @@ export interface SharedStat extends Struct.ComponentSchema {
   };
 }
 
+export interface SolutionsContextCard extends Struct.ComponentSchema {
+  collectionName: 'components_solutions_context_cards';
+  info: {
+    displayName: 'Context card';
+    icon: 'user';
+  };
+  attributes: {
+    icon: Schema.Attribute.Enumeration<
+      [
+        'home',
+        'facility',
+        'network',
+        'trend',
+        'shield',
+        'bank',
+        'globe',
+        'hospital',
+      ]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'bank'>;
+    linkLabel: Schema.Attribute.String;
+    linkUrl: Schema.Attribute.String;
+    tags: Schema.Attribute.Component<'items.bullet', true>;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SolutionsLayer extends Struct.ComponentSchema {
+  collectionName: 'components_solutions_layers';
+  info: {
+    description: 'One of the five solution layers';
+    displayName: 'Layer';
+    icon: 'layer';
+  };
+  attributes: {
+    featuredCaption: Schema.Attribute.String;
+    featuredCategory: Schema.Attribute.String;
+    featuredImage: Schema.Attribute.Media<'images'>;
+    featuredLabel: Schema.Attribute.String;
+    featuredTitle: Schema.Attribute.Text & Schema.Attribute.Required;
+    featuredUrl: Schema.Attribute.String;
+    flowCaption: Schema.Attribute.String;
+    flowSteps: Schema.Attribute.Component<'items.bullet', true>;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    icon: Schema.Attribute.Enumeration<
+      [
+        'home',
+        'facility',
+        'network',
+        'trend',
+        'shield',
+        'bank',
+        'globe',
+        'hospital',
+      ]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'home'>;
+    intro: Schema.Attribute.Text & Schema.Attribute.Required;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    shortName: Schema.Attribute.String;
+    slug: Schema.Attribute.String & Schema.Attribute.Required;
+    tools: Schema.Attribute.Component<'items.bullet', true>;
+    toolsLabel: Schema.Attribute.String;
+    whatWeDo: Schema.Attribute.Component<'items.bullet', true>;
+  };
+}
+
 export interface StoryBulletList extends Struct.ComponentSchema {
   collectionName: 'components_story_bullet_lists';
   info: {
@@ -613,6 +683,8 @@ declare module '@strapi/strapi' {
       'shared.nav-link': SharedNavLink;
       'shared.seo': SharedSeo;
       'shared.stat': SharedStat;
+      'solutions.context-card': SolutionsContextCard;
+      'solutions.layer': SolutionsLayer;
       'story.bullet-list': StoryBulletList;
       'story.cards-pair': StoryCardsPair;
       'story.connection': StoryConnection;

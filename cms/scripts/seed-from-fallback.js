@@ -116,6 +116,7 @@ async function main() {
   await saveSingle('api::homepage.homepage', await withMediaIds(data.homepage));
   await saveSingle('api::contact-page.contact-page', await withMediaIds(data.contact));
   await saveSingle('api::case-studies-page.case-studies-page', await withMediaIds(data.casePage));
+  if (data.solutionsPage) await saveSingle('api::solutions-page.solutions-page', await withMediaIds(data.solutionsPage));
 
   console.log(`done: ${uploaded.size} images uploaded, ${skipped} svg placeholders skipped`);
   await app.destroy();
