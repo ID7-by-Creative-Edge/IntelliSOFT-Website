@@ -7827,13 +7827,55 @@ body:has(.home) .header .btn--dark,
   background: var(--coral);
   --fill: var(--brand);
 }
-/* key stats: the numbers stay dark teal; a short coral bar under each one is the highlight */
+/* key stats: the numbers stay dark teal. Under each is a thin meter that fills in coral as the number counts up. */
 .home .stat__value::after {
   content: "";
   display: block;
-  width: 36px;
+  width: 64px;
   height: 4px;
   margin: 16px auto 4px;
   border-radius: 4px;
+  background: linear-gradient(var(--coral), var(--coral)) no-repeat left center / 100% 100%, #e4eef0;
+  transition: background-size 2.6s cubic-bezier(0.165, 0.84, 0.44, 1) calc(var(--i, 0) * 350ms);
+}
+.home .stats__grid.is-armed:not(.is-in) .stat__value::after {
+  background-size: 0 100%, 100% 100%;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .stat__value::after {
+    transition: none;
+  }
+}
+
+/* one featured card on "Who we work with": the Coral Tint with a coral arrow */
+.home .audience__card--feature {
+  background: var(--coral-tint);
+}
+.home .audience__card--feature .audience__icon,
+.home .audience__card--feature h3 {
+  color: var(--ink);
+}
+.home .audience__card--feature p {
+  color: #4a3a34;
+}
+.home .audience__card--feature .audience__go {
   background: var(--coral);
+  border-color: var(--coral);
+  color: #fff;
+  animation-name: go-ping-coral;
+}
+@keyframes go-ping-coral {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 102, 63, 0.45);
+  }
+  50%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(232, 102, 63, 0);
+  }
+}
+@media (hover: hover) {
+  .home .audience__card--feature:hover .audience__go {
+    border-color: var(--brand);
+  }
 }
