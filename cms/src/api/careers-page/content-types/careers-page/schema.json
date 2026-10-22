@@ -116,6 +116,20 @@
     },
     "formNote": {
       "type": "string"
+    },
+    "ctaEyebrow": {
+      "type": "string"
+    },
+    "ctaHeading": {
+      "type": "string"
+    },
+    "ctaText": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
     }
   }
 }

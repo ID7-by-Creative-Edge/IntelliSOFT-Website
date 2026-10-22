@@ -558,4 +558,8 @@ export interface CareersPage {
   formText?: string | null;
   formSubmitLabel?: string | null;
   formNote?: string | null;
+  ctaEyebrow?: string | null;
+  ctaHeading?: string | null;
+  ctaText?: string | null;
+  cta?: Cta | null;
 }

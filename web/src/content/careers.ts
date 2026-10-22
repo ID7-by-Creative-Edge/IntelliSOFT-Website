@@ -59,4 +59,9 @@ export const fallbackCareersPage: CareersPage = {
   formText: "Share a little about your interests and experience. We read every message.",
   formSubmitLabel: "Send",
   formNote: "Please do not include sensitive personal information.",
+
+  ctaEyebrow: "Start with a conversation",
+  ctaHeading: "Questions before you share your interest?",
+  ctaText: "Reach us at info@intellisoftkenya.com or on WhatsApp: +254 711 466 263.",
+  cta: { label: "Talk to Us", url: "/contact", variant: "primary", trackingId: "careers_closing" },
 };

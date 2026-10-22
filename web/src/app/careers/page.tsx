@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CareersHero, Life, Roles, Why, Work } from "@/components/careers/CareersSections";
+import { CareersHero, Life, Questions, Roles, Why, Work } from "@/components/careers/CareersSections";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { getCareersPage, getSiteContent } from "@/lib/strapi/client";
@@ -27,6 +27,7 @@ export default async function CareersPage() {
         <Work page={page} />
         <Life page={page} />
         <Roles page={page} />
+        <Questions page={page} />
       </main>
       <SiteFooter settings={settings} />
     </>

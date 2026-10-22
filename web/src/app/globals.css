@@ -7636,3 +7636,21 @@ button {
     flex-direction: column;
   }
 }
+
+/* careers: the closing "questions" band on a warm background */
+.car--sand .car__panel {
+  background: var(--sand);
+}
+.car--sand {
+  padding-bottom: clamp(24px, 3vw, 48px);
+}
+.car__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+}
+.car--panel:has(+ .car--sand) {
+  padding-bottom: 12px;
+}

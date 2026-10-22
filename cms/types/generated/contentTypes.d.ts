@@ -590,7 +590,11 @@ export interface ApiCareersPageCareersPage extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    cta: Schema.Attribute.Component<'shared.cta', false>;
+    ctaEyebrow: Schema.Attribute.String;
+    ctaHeading: Schema.Attribute.String;
     ctaLabel: Schema.Attribute.String;
+    ctaText: Schema.Attribute.Text;
     ctaUrl: Schema.Attribute.String;
     eyebrow: Schema.Attribute.String;
     formHeading: Schema.Attribute.String;
