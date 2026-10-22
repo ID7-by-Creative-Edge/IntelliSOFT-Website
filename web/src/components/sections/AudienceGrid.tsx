@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "@/components/ui/ArrowUpRight";
 import { Icon } from "@/components/ui/Icon";
 import { audiencePageLive } from "@/lib/features";
 import { WordReveal } from "@/components/ui/WordReveal";
@@ -43,6 +44,12 @@ export function AudienceGrid({ heading, items, collage }: Omit<AudiencesSection,
                 )}
               </h3>
               <p>{it.description}</p>
+              {it.url && (
+                <span className="audience__go" aria-hidden="true">
+                  <ArrowUpRight size={16} />
+                  <ArrowUpRight size={16} />
+                </span>
+              )}
             </li>
             );
           })}
