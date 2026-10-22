@@ -21,6 +21,7 @@ export function EnquiryForm({
   messageLabel = "What are you working on?",
   compact = false,
   full = false,
+  short = false,
 }: {
   formId: string;
   submitLabel: string;
@@ -32,6 +33,8 @@ export function EnquiryForm({
   compact?: boolean;
   /** The contact page's longer form: labels above the fields, role / country / source dropdowns. */
   full?: boolean;
+  /** Just name, email and the message (for the careers page). */
+  short?: boolean;
 }) {
   const uid = useId();
   const form = useRef<HTMLFormElement>(null);
@@ -203,6 +206,11 @@ export function EnquiryForm({
             {labelled("source", "How did you hear about us?", false, select("source", "Optional", CONTACT_SOURCES))}
           </div>
         </>
+      ) : short ? (
+        <div className="form__row">
+          {field("name", "Name", { autoComplete: "name", required: true })}
+          {field("email", "Email Address", { type: "email", autoComplete: "email", required: true })}
+        </div>
       ) : (
         <>
           <div className="form__row">

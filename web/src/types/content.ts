@@ -513,3 +513,49 @@ export interface AboutPage {
   ctaText?: string | null;
   cta: Cta;
 }
+
+/** The /careers page. */
+export interface CareersCard {
+  icon: "pulse" | "globe" | "code";
+  title: string;
+  text: string;
+}
+export interface CareersSlot {
+  title: string;
+  note?: string | null;
+  photo?: Media | null;
+}
+export interface CareersPage {
+  seo: Seo;
+  eyebrow?: string | null;
+  heading: string;
+  intro: string;
+  ctaLabel?: string | null;
+  ctaUrl?: string | null;
+  panelHeading?: string | null;
+  panelText?: string | null;
+  panelNote?: string | null;
+  whyEyebrow?: string | null;
+  whyHeading?: string | null;
+  whyText?: string | null;
+  whyCards?: CareersCard[] | null;
+  workEyebrow?: string | null;
+  workHeading?: string | null;
+  workText?: string | null;
+  workImage?: Media | null;
+  /** YouTube link or video file for the play button; the button is hidden when empty. */
+  workVideoUrl?: string | null;
+  workVideoTitle?: string | null;
+  lifeEyebrow?: string | null;
+  lifeHeading?: string | null;
+  lifeText?: string | null;
+  lifeSlots?: CareersSlot[] | null;
+  lifeNote?: string | null;
+  rolesEyebrow?: string | null;
+  rolesHeading?: string | null;
+  rolesText?: string | null;
+  formHeading?: string | null;
+  formText?: string | null;
+  formSubmitLabel?: string | null;
+  formNote?: string | null;
+}

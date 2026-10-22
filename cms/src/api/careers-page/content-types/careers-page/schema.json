@@ -1,0 +1,121 @@
+{
+  "kind": "singleType",
+  "collectionName": "careers_pages",
+  "info": {
+    "singularName": "careers-page",
+    "pluralName": "careers-pages",
+    "displayName": "Careers Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "text",
+      "required": true
+    },
+    "intro": {
+      "type": "text",
+      "required": true
+    },
+    "ctaLabel": {
+      "type": "string"
+    },
+    "ctaUrl": {
+      "type": "string"
+    },
+    "panelHeading": {
+      "type": "text"
+    },
+    "panelText": {
+      "type": "text"
+    },
+    "panelNote": {
+      "type": "string"
+    },
+    "whyEyebrow": {
+      "type": "string"
+    },
+    "whyHeading": {
+      "type": "string"
+    },
+    "whyText": {
+      "type": "text"
+    },
+    "whyCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "careers.card"
+    },
+    "workEyebrow": {
+      "type": "string"
+    },
+    "workHeading": {
+      "type": "text"
+    },
+    "workText": {
+      "type": "text"
+    },
+    "workImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "workVideoUrl": {
+      "type": "string"
+    },
+    "workVideoTitle": {
+      "type": "string"
+    },
+    "lifeEyebrow": {
+      "type": "string"
+    },
+    "lifeHeading": {
+      "type": "text"
+    },
+    "lifeText": {
+      "type": "text"
+    },
+    "lifeSlots": {
+      "type": "component",
+      "repeatable": true,
+      "component": "careers.slot"
+    },
+    "lifeNote": {
+      "type": "string"
+    },
+    "rolesEyebrow": {
+      "type": "string"
+    },
+    "rolesHeading": {
+      "type": "string"
+    },
+    "rolesText": {
+      "type": "text"
+    },
+    "formHeading": {
+      "type": "string"
+    },
+    "formText": {
+      "type": "text"
+    },
+    "formSubmitLabel": {
+      "type": "string"
+    },
+    "formNote": {
+      "type": "string"
+    }
+  }
+}

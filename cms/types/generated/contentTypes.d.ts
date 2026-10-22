@@ -576,6 +576,65 @@ export interface ApiAudiencePageAudiencePage
   };
 }
 
+export interface ApiCareersPageCareersPage extends Struct.SingleTypeSchema {
+  collectionName: 'careers_pages';
+  info: {
+    displayName: 'Careers Page';
+    pluralName: 'careers-pages';
+    singularName: 'careers-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    ctaLabel: Schema.Attribute.String;
+    ctaUrl: Schema.Attribute.String;
+    eyebrow: Schema.Attribute.String;
+    formHeading: Schema.Attribute.String;
+    formNote: Schema.Attribute.String;
+    formSubmitLabel: Schema.Attribute.String;
+    formText: Schema.Attribute.Text;
+    heading: Schema.Attribute.Text & Schema.Attribute.Required;
+    intro: Schema.Attribute.Text & Schema.Attribute.Required;
+    lifeEyebrow: Schema.Attribute.String;
+    lifeHeading: Schema.Attribute.Text;
+    lifeNote: Schema.Attribute.String;
+    lifeSlots: Schema.Attribute.Component<'careers.slot', true>;
+    lifeText: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::careers-page.careers-page'
+    > &
+      Schema.Attribute.Private;
+    panelHeading: Schema.Attribute.Text;
+    panelNote: Schema.Attribute.String;
+    panelText: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    rolesEyebrow: Schema.Attribute.String;
+    rolesHeading: Schema.Attribute.String;
+    rolesText: Schema.Attribute.Text;
+    seo: Schema.Attribute.Component<'shared.seo', false> &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    whyCards: Schema.Attribute.Component<'careers.card', true>;
+    whyEyebrow: Schema.Attribute.String;
+    whyHeading: Schema.Attribute.String;
+    whyText: Schema.Attribute.Text;
+    workEyebrow: Schema.Attribute.String;
+    workHeading: Schema.Attribute.Text;
+    workImage: Schema.Attribute.Media<'images'>;
+    workText: Schema.Attribute.Text;
+    workVideoTitle: Schema.Attribute.String;
+    workVideoUrl: Schema.Attribute.String;
+  };
+}
+
 export interface ApiCaseStudiesPageCaseStudiesPage
   extends Struct.SingleTypeSchema {
   collectionName: 'case_studies_pages';
@@ -1366,6 +1425,7 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::about-page.about-page': ApiAboutPageAboutPage;
       'api::audience-page.audience-page': ApiAudiencePageAudiencePage;
+      'api::careers-page.careers-page': ApiCareersPageCareersPage;
       'api::case-studies-page.case-studies-page': ApiCaseStudiesPageCaseStudiesPage;
       'api::case-study.case-study': ApiCaseStudyCaseStudy;
       'api::contact-page.contact-page': ApiContactPageContactPage;

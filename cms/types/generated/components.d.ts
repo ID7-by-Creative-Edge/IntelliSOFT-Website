@@ -129,6 +129,34 @@ export interface AudienceLens extends Struct.ComponentSchema {
   };
 }
 
+export interface CareersCard extends Struct.ComponentSchema {
+  collectionName: 'components_careers_cards';
+  info: {
+    displayName: 'Reason card';
+    icon: 'heart';
+  };
+  attributes: {
+    icon: Schema.Attribute.Enumeration<['pulse', 'globe', 'code']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'pulse'>;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface CareersSlot extends Struct.ComponentSchema {
+  collectionName: 'components_careers_slots';
+  info: {
+    displayName: 'Photo slot';
+    icon: 'picture';
+  };
+  attributes: {
+    note: Schema.Attribute.String;
+    photo: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface ItemsAudienceItem extends Struct.ComponentSchema {
   collectionName: 'components_items_audience_items';
   info: {
@@ -720,6 +748,8 @@ declare module '@strapi/strapi' {
       'audience.block': AudienceBlock;
       'audience.hero': AudienceHero;
       'audience.lens': AudienceLens;
+      'careers.card': CareersCard;
+      'careers.slot': CareersSlot;
       'items.audience-item': ItemsAudienceItem;
       'items.bullet': ItemsBullet;
       'items.connection-node': ItemsConnectionNode;

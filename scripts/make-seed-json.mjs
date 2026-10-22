@@ -19,6 +19,7 @@ const cases = await load("case-studies.ts");
 const audiences = await load("audience-pages.ts");
 const solutions = await load("solutions.ts");
 const about = await load("about.ts");
+const careers = await load("careers.ts");
 
 const { settings, homepage } = site.fallbackContent;
 mkdirSync(resolve(root, "seed"), { recursive: true });
@@ -34,6 +35,7 @@ writeFileSync(
       audiencePages: audiences.fallbackAudiencePages,
       solutionsPage: solutions.fallbackSolutionsPage,
       aboutPage: about.fallbackAboutPage,
+      careersPage: careers.fallbackCareersPage,
     },
     null,
     2,

@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_careers_cards",
+  "info": {
+    "displayName": "Reason card",
+    "icon": "heart"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "pulse",
+        "globe",
+        "code"
+      ],
+      "default": "pulse",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

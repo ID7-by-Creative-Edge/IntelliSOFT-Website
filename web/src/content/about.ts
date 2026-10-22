@@ -84,7 +84,7 @@ export const fallbackAboutPage: AboutPage = {
   disciplinesText:
     "Engineering, interoperability, implementation, policy and lifecycle support all contribute to the work. It takes more than code to build a system that lasts.",
   disciplinesNote: "Draft team summary based on services; team details to be confirmed. No headcount stated.",
-  disciplinesCta: { label: "Explore careers", url: "/contact", variant: "primary", trackingId: "about_careers" },
+  disciplinesCta: { label: "Explore careers", url: "/careers", variant: "primary", trackingId: "about_careers" },
 
   awardsEyebrow: "Awards & recognitions",
   awardsHeading: "Recognised for work that matters.",

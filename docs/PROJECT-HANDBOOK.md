@@ -92,6 +92,7 @@ intellisoft/
 | Route | Page | Content source |
 |---|---|---|
 | `/` | Homepage (hero, numbers, Where We Work map, challenge, solutions, audiences, partners, video banner, case studies, testimonials, enquiry form) | CMS "Homepage" |
+| `/careers` | Careers: why work here, life at IntelliSOFT, open roles with a register-your-interest form | CMS "Careers page" |
 | `/about` | About: story since 2008, mission and vision, values, why IntelliSOFT, founder and leadership slots, awards | CMS "About page" |
 | `/solutions` | Our Solutions: five layers (community health, facility systems, health information exchange, national systems, policy and advisory), each with what we do, tools and featured work, then "Find the right solution" | CMS "Solutions page" |
 | `/work` | Case studies list | CMS "Case studies page" and "Case study" |

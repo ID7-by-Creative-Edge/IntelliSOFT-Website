@@ -4,8 +4,9 @@ import { fallbackAudiencePages } from "@/content/audience-pages";
 import { fallbackCaseStudies, fallbackCaseStudiesPage } from "@/content/case-studies";
 import { fallbackContactPage, fallbackContent } from "@/content/fallback";
 import { fallbackAboutPage } from "@/content/about";
+import { fallbackCareersPage } from "@/content/careers";
 import { fallbackSolutionsPage } from "@/content/solutions";
-import type { AboutPage, AudiencePage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionsPage } from "@/types/content";
+import type { AboutPage, AudiencePage, CareersPage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionsPage } from "@/types/content";
 
 const BASE = process.env.STRAPI_URL;
 const TOKEN = process.env.STRAPI_API_TOKEN;
@@ -182,6 +183,27 @@ export async function getCaseStudiesPage(): Promise<CaseStudiesPage> {
   } catch (err) {
     if (BASE) console.error("[strapi] case studies page: using bundled content:", (err as Error).message);
     return fallbackCaseStudiesPage;
+  }
+}
+
+/** The Careers page: why work here, life at IntelliSOFT and the register-your-interest form. */
+export async function getCareersPage(): Promise<CareersPage> {
+  const draft = await isDraft();
+  try {
+    const page = await strapiGet<CareersPage>(
+      [
+        "careers-page?populate[seo][populate]=shareImage",
+        "populate[whyCards]=true",
+        "populate[workImage]=true",
+        "populate[lifeSlots][populate]=photo",
+      ].join("&"),
+      draft,
+    );
+    if (!page?.heading) throw new Error("Careers page is empty");
+    return absolutize(page);
+  } catch (err) {
+    if (BASE) console.error("[strapi] careers page: using bundled content:", (err as Error).message);
+    return fallbackCareersPage;
   }
 }
 
