@@ -333,6 +333,18 @@ export interface ItemsTestimonial extends Struct.ComponentSchema {
   };
 }
 
+export interface LegalSection extends Struct.ComponentSchema {
+  collectionName: 'components_legal_sections';
+  info: {
+    displayName: 'Section';
+    icon: 'file';
+  };
+  attributes: {
+    body: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SectionsAudiences extends Struct.ComponentSchema {
   collectionName: 'components_sections_audiencess';
   info: {
@@ -761,6 +773,7 @@ declare module '@strapi/strapi' {
       'items.related-case': ItemsRelatedCase;
       'items.solution-item': ItemsSolutionItem;
       'items.testimonial': ItemsTestimonial;
+      'legal.section': LegalSection;
       'sections.audiences': SectionsAudiences;
       'sections.case-studies': SectionsCaseStudies;
       'sections.feature-banner': SectionsFeatureBanner;

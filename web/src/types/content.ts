@@ -563,3 +563,19 @@ export interface CareersPage {
   ctaText?: string | null;
   cta?: Cta | null;
 }
+
+/** A legal page such as the Terms of Use: numbered sections with a table of contents. */
+export interface LegalSection {
+  title: string;
+  body: string;
+}
+export interface LegalPage {
+  slug: string;
+  title: string;
+  eyebrow?: string | null;
+  intro?: string | null;
+  seo?: Seo | null;
+  sections: LegalSection[];
+  questionsLabel?: string | null;
+  questionsEmail?: string | null;
+}

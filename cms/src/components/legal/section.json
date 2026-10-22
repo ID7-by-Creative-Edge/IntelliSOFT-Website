@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_legal_sections",
+  "info": {
+    "displayName": "Section",
+    "icon": "file"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

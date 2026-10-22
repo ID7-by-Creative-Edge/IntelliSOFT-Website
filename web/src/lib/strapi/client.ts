@@ -5,8 +5,9 @@ import { fallbackCaseStudies, fallbackCaseStudiesPage } from "@/content/case-stu
 import { fallbackContactPage, fallbackContent } from "@/content/fallback";
 import { fallbackAboutPage } from "@/content/about";
 import { fallbackCareersPage } from "@/content/careers";
+import { fallbackLegalPages } from "@/content/legal";
 import { fallbackSolutionsPage } from "@/content/solutions";
-import type { AboutPage, AudiencePage, CareersPage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionsPage } from "@/types/content";
+import type { AboutPage, AudiencePage, CareersPage, LegalPage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionsPage } from "@/types/content";
 
 const BASE = process.env.STRAPI_URL;
 const TOKEN = process.env.STRAPI_API_TOKEN;
@@ -183,6 +184,24 @@ export async function getCaseStudiesPage(): Promise<CaseStudiesPage> {
   } catch (err) {
     if (BASE) console.error("[strapi] case studies page: using bundled content:", (err as Error).message);
     return fallbackCaseStudiesPage;
+  }
+}
+
+/** A legal page (Terms of Use, ...) by slug. */
+export async function getLegalPage(slug: string): Promise<LegalPage | null> {
+  const draft = await isDraft();
+  const bundled = fallbackLegalPages.find((p) => p.slug === slug) ?? null;
+  try {
+    const res = await strapiGet<LegalPage[]>(
+      `legal-pages?filters[slug][$eq]=${encodeURIComponent(slug)}&populate[seo][populate]=shareImage&populate[sections]=true`,
+      draft,
+    );
+    const page = res?.[0];
+    if (!page?.sections?.length) throw new Error("Legal page is empty");
+    return absolutize(page);
+  } catch (err) {
+    if (BASE) console.error(`[strapi] legal page ${slug}: using bundled content:`, (err as Error).message);
+    return bundled;
   }
 }
 
