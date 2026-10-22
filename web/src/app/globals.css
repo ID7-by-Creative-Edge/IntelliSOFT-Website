@@ -7827,6 +7827,13 @@ body:has(.home) .header .btn--dark,
   background: var(--coral);
   --fill: var(--brand);
 }
-.home .stat__value {
-  color: var(--coral);
+/* key stats: the numbers stay dark teal; a short coral bar under each one is the highlight */
+.home .stat__value::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 16px auto 4px;
+  border-radius: 4px;
+  background: var(--coral);
 }
