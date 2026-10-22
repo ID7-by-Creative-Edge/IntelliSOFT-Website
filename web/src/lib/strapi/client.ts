@@ -3,8 +3,9 @@ import { draftMode } from "next/headers";
 import { fallbackAudiencePages } from "@/content/audience-pages";
 import { fallbackCaseStudies, fallbackCaseStudiesPage } from "@/content/case-studies";
 import { fallbackContactPage, fallbackContent } from "@/content/fallback";
+import { fallbackAboutPage } from "@/content/about";
 import { fallbackSolutionsPage } from "@/content/solutions";
-import type { AudiencePage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionsPage } from "@/types/content";
+import type { AboutPage, AudiencePage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionsPage } from "@/types/content";
 
 const BASE = process.env.STRAPI_URL;
 const TOKEN = process.env.STRAPI_API_TOKEN;
@@ -181,6 +182,32 @@ export async function getCaseStudiesPage(): Promise<CaseStudiesPage> {
   } catch (err) {
     if (BASE) console.error("[strapi] case studies page: using bundled content:", (err as Error).message);
     return fallbackCaseStudiesPage;
+  }
+}
+
+/** The About page: story, mission, values, team and recognitions. */
+export async function getAboutPage(): Promise<AboutPage> {
+  const draft = await isDraft();
+  try {
+    const page = await strapiGet<AboutPage>(
+      [
+        "about-page?populate[seo][populate]=shareImage",
+        "populate[heroImage]=true",
+        "populate[founderPhoto]=true",
+        "populate[values]=true",
+        "populate[whyPoints]=true",
+        "populate[leaders][populate]=photo",
+        "populate[awards][populate]=image",
+        "populate[disciplinesCta]=true",
+        "populate[cta]=true",
+      ].join("&"),
+      draft,
+    );
+    if (!page?.heroHeading) throw new Error("About page is empty");
+    return absolutize(page);
+  } catch (err) {
+    if (BASE) console.error("[strapi] about page: using bundled content:", (err as Error).message);
+    return fallbackAboutPage;
   }
 }
 

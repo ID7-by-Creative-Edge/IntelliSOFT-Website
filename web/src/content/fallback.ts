@@ -32,11 +32,11 @@ export const fallbackContent: SiteContent = {
       { label: "Solutions", url: "/solutions" },
       { label: "Our Work", url: "/work" },
       { label: "AI in Health", url: "/#ai" },
-      { label: "About", url: "/#about" },
+      { label: "About", url: "/about" },
       { label: "Resources", url: "/#resources" },
     ],
     footerColumns: [
-      { title: "IntelliSOFT", links: [{ label: "Company", url: "#" }, { label: "About us", url: "#" }, { label: "Contact us", url: "/contact" }] },
+      { title: "IntelliSOFT", links: [{ label: "Company", url: "#" }, { label: "About us", url: "/about" }, { label: "Contact us", url: "/contact" }] },
       { title: "Solutions", links: [{ label: "eHospital", url: "/solutions#facility-systems" }, { label: "National Systems", url: "/solutions#national-systems" }] },
       { title: "Our Work", links: [{ label: "AI in Health", url: "/#ai" }, { label: "Consulting", url: "#" }] },
       { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "Blog", url: "#" }] },

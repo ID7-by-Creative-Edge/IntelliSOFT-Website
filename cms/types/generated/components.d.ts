@@ -1,5 +1,66 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface AboutAward extends Struct.ComponentSchema {
+  collectionName: 'components_about_awards';
+  info: {
+    displayName: 'Award';
+    icon: 'crown';
+  };
+  attributes: {
+    featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    image: Schema.Attribute.Media<'images'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    text: Schema.Attribute.String;
+  };
+}
+
+export interface AboutPerson extends Struct.ComponentSchema {
+  collectionName: 'components_about_people';
+  info: {
+    displayName: 'Person';
+    icon: 'user';
+  };
+  attributes: {
+    bio: Schema.Attribute.Text;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    photo: Schema.Attribute.Media<'images'>;
+    slotNote: Schema.Attribute.String;
+    slotText: Schema.Attribute.String;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface AboutPoint extends Struct.ComponentSchema {
+  collectionName: 'components_about_points';
+  info: {
+    displayName: 'Point';
+    icon: 'check';
+  };
+  attributes: {
+    text: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface AboutValue extends Struct.ComponentSchema {
+  collectionName: 'components_about_values';
+  info: {
+    displayName: 'Value';
+    icon: 'heart';
+  };
+  attributes: {
+    highlighted: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    icon: Schema.Attribute.Enumeration<
+      ['check', 'plus', 'sprout', 'stethoscope', 'people', 'refresh']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'check'>;
+    practice: Schema.Attribute.Text;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface AudienceBlock extends Struct.ComponentSchema {
   collectionName: 'components_audience_blocks';
   info: {
@@ -652,6 +713,10 @@ export interface StoryTextBlock extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'about.award': AboutAward;
+      'about.person': AboutPerson;
+      'about.point': AboutPoint;
+      'about.value': AboutValue;
       'audience.block': AudienceBlock;
       'audience.hero': AudienceHero;
       'audience.lens': AudienceLens;

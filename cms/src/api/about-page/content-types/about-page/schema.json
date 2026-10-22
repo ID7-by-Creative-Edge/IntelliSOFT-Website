@@ -1,0 +1,193 @@
+{
+  "kind": "singleType",
+  "collectionName": "about_pages",
+  "info": {
+    "singularName": "about-page",
+    "pluralName": "about-pages",
+    "displayName": "About Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "required": true
+    },
+    "heroEyebrow": {
+      "type": "string"
+    },
+    "heroHeading": {
+      "type": "text",
+      "required": true
+    },
+    "heroIntro": {
+      "type": "text",
+      "required": true
+    },
+    "heroCtaLabel": {
+      "type": "string"
+    },
+    "heroCtaUrl": {
+      "type": "string"
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "heroCaption": {
+      "type": "string"
+    },
+    "storyEyebrow": {
+      "type": "string"
+    },
+    "storyHeading": {
+      "type": "text",
+      "required": true
+    },
+    "storyStat": {
+      "type": "string"
+    },
+    "storyStatText": {
+      "type": "string"
+    },
+    "storyText": {
+      "type": "text"
+    },
+    "missionLabel": {
+      "type": "string"
+    },
+    "missionText": {
+      "type": "text"
+    },
+    "visionLabel": {
+      "type": "string"
+    },
+    "visionText": {
+      "type": "text"
+    },
+    "valuesEyebrow": {
+      "type": "string"
+    },
+    "valuesHeading": {
+      "type": "string"
+    },
+    "valuesNote": {
+      "type": "text"
+    },
+    "values": {
+      "type": "component",
+      "repeatable": true,
+      "component": "about.value"
+    },
+    "whyEyebrow": {
+      "type": "string"
+    },
+    "whyHeading": {
+      "type": "text"
+    },
+    "whyText": {
+      "type": "text"
+    },
+    "whyPoints": {
+      "type": "component",
+      "repeatable": true,
+      "component": "about.point"
+    },
+    "teamEyebrow": {
+      "type": "string"
+    },
+    "teamHeading": {
+      "type": "text"
+    },
+    "founderLabel": {
+      "type": "string"
+    },
+    "founderName": {
+      "type": "string"
+    },
+    "founderIntro": {
+      "type": "text"
+    },
+    "founderText": {
+      "type": "text"
+    },
+    "founderNote": {
+      "type": "string"
+    },
+    "founderPhoto": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "founderSlotText": {
+      "type": "string"
+    },
+    "founderSlotNote": {
+      "type": "string"
+    },
+    "leadershipHeading": {
+      "type": "string"
+    },
+    "leadershipNote": {
+      "type": "string"
+    },
+    "leaders": {
+      "type": "component",
+      "repeatable": true,
+      "component": "about.person"
+    },
+    "disciplinesHeading": {
+      "type": "string"
+    },
+    "disciplinesText": {
+      "type": "text"
+    },
+    "disciplinesNote": {
+      "type": "string"
+    },
+    "disciplinesCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "awardsEyebrow": {
+      "type": "string"
+    },
+    "awardsHeading": {
+      "type": "string"
+    },
+    "awards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "about.award"
+    },
+    "awardsNote": {
+      "type": "string"
+    },
+    "ctaEyebrow": {
+      "type": "string"
+    },
+    "ctaHeading": {
+      "type": "string",
+      "required": true
+    },
+    "ctaText": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta",
+      "required": true
+    }
+  }
+}

@@ -432,3 +432,84 @@ export interface SolutionsPage {
   findCta?: Cta | null;
   findCards?: SolutionContextCard[] | null;
 }
+
+/** The /about page. Text fields marked "paragraphs" use a blank line between paragraphs. */
+export type AboutIconName = "check" | "plus" | "sprout" | "stethoscope" | "people" | "refresh";
+
+export interface AboutValue {
+  icon: AboutIconName;
+  title: string;
+  text: string;
+  practice?: string | null;
+  highlighted?: boolean | null;
+}
+export interface AboutPerson {
+  name: string;
+  title?: string | null;
+  bio?: string | null;
+  photo?: Media | null;
+  /** Wording on the grey placeholder shown while there is no photo. */
+  slotText?: string | null;
+  slotNote?: string | null;
+}
+export interface AboutAward {
+  name: string;
+  text?: string | null;
+  image?: Media | null;
+  /** The wide card at the start of the row. */
+  featured?: boolean | null;
+}
+
+export interface AboutPage {
+  seo: Seo;
+  heroEyebrow?: string | null;
+  heroHeading: string;
+  heroIntro: string;
+  heroCtaLabel?: string | null;
+  heroCtaUrl?: string | null;
+  heroImage?: Media | null;
+  heroCaption?: string | null;
+  storyEyebrow?: string | null;
+  storyHeading: string;
+  storyStat?: string | null;
+  storyStatText?: string | null;
+  /** paragraphs */
+  storyText?: string | null;
+  missionLabel?: string | null;
+  missionText?: string | null;
+  visionLabel?: string | null;
+  visionText?: string | null;
+  valuesEyebrow?: string | null;
+  valuesHeading?: string | null;
+  valuesNote?: string | null;
+  values?: AboutValue[] | null;
+  whyEyebrow?: string | null;
+  whyHeading?: string | null;
+  whyText?: string | null;
+  whyPoints?: { title: string; text?: string | null }[] | null;
+  teamEyebrow?: string | null;
+  teamHeading?: string | null;
+  founderLabel?: string | null;
+  founderName?: string | null;
+  founderIntro?: string | null;
+  founderText?: string | null;
+  founderNote?: string | null;
+  founderPhoto?: Media | null;
+  founderSlotText?: string | null;
+  founderSlotNote?: string | null;
+  leadershipHeading?: string | null;
+  leadershipNote?: string | null;
+  leaders?: AboutPerson[] | null;
+  disciplinesHeading?: string | null;
+  disciplinesText?: string | null;
+  disciplinesNote?: string | null;
+  disciplinesCta?: Cta | null;
+  awardsEyebrow?: string | null;
+  awardsHeading?: string | null;
+  awards?: AboutAward[] | null;
+  awardsNote?: string | null;
+  ctaEyebrow?: string | null;
+  ctaHeading: string;
+  ctaText?: string | null;
+  cta: Cta;
+}

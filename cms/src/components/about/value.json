@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_about_values",
+  "info": {
+    "displayName": "Value",
+    "icon": "heart"
+  },
+  "options": {},
+  "attributes": {
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "check",
+        "plus",
+        "sprout",
+        "stethoscope",
+        "people",
+        "refresh"
+      ],
+      "default": "check",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "practice": {
+      "type": "text"
+    },
+    "highlighted": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

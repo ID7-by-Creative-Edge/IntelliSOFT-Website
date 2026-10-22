@@ -443,6 +443,85 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAboutPageAboutPage extends Struct.SingleTypeSchema {
+  collectionName: 'about_pages';
+  info: {
+    displayName: 'About Page';
+    pluralName: 'about-pages';
+    singularName: 'about-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    awards: Schema.Attribute.Component<'about.award', true>;
+    awardsEyebrow: Schema.Attribute.String;
+    awardsHeading: Schema.Attribute.String;
+    awardsNote: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    cta: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    ctaEyebrow: Schema.Attribute.String;
+    ctaHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    ctaText: Schema.Attribute.Text;
+    disciplinesCta: Schema.Attribute.Component<'shared.cta', false>;
+    disciplinesHeading: Schema.Attribute.String;
+    disciplinesNote: Schema.Attribute.String;
+    disciplinesText: Schema.Attribute.Text;
+    founderIntro: Schema.Attribute.Text;
+    founderLabel: Schema.Attribute.String;
+    founderName: Schema.Attribute.String;
+    founderNote: Schema.Attribute.String;
+    founderPhoto: Schema.Attribute.Media<'images'>;
+    founderSlotNote: Schema.Attribute.String;
+    founderSlotText: Schema.Attribute.String;
+    founderText: Schema.Attribute.Text;
+    heroCaption: Schema.Attribute.String;
+    heroCtaLabel: Schema.Attribute.String;
+    heroCtaUrl: Schema.Attribute.String;
+    heroEyebrow: Schema.Attribute.String;
+    heroHeading: Schema.Attribute.Text & Schema.Attribute.Required;
+    heroImage: Schema.Attribute.Media<'images'>;
+    heroIntro: Schema.Attribute.Text & Schema.Attribute.Required;
+    leaders: Schema.Attribute.Component<'about.person', true>;
+    leadershipHeading: Schema.Attribute.String;
+    leadershipNote: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::about-page.about-page'
+    > &
+      Schema.Attribute.Private;
+    missionLabel: Schema.Attribute.String;
+    missionText: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false> &
+      Schema.Attribute.Required;
+    storyEyebrow: Schema.Attribute.String;
+    storyHeading: Schema.Attribute.Text & Schema.Attribute.Required;
+    storyStat: Schema.Attribute.String;
+    storyStatText: Schema.Attribute.String;
+    storyText: Schema.Attribute.Text;
+    teamEyebrow: Schema.Attribute.String;
+    teamHeading: Schema.Attribute.Text;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    values: Schema.Attribute.Component<'about.value', true>;
+    valuesEyebrow: Schema.Attribute.String;
+    valuesHeading: Schema.Attribute.String;
+    valuesNote: Schema.Attribute.Text;
+    visionLabel: Schema.Attribute.String;
+    visionText: Schema.Attribute.Text;
+    whyEyebrow: Schema.Attribute.String;
+    whyHeading: Schema.Attribute.Text;
+    whyPoints: Schema.Attribute.Component<'about.point', true>;
+    whyText: Schema.Attribute.Text;
+  };
+}
+
 export interface ApiAudiencePageAudiencePage
   extends Struct.CollectionTypeSchema {
   collectionName: 'audience_pages';
@@ -1285,6 +1364,7 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::about-page.about-page': ApiAboutPageAboutPage;
       'api::audience-page.audience-page': ApiAudiencePageAudiencePage;
       'api::case-studies-page.case-studies-page': ApiCaseStudiesPageCaseStudiesPage;
       'api::case-study.case-study': ApiCaseStudyCaseStudy;
