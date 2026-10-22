@@ -40,7 +40,7 @@ export const fallbackContent: SiteContent = {
       { title: "Solutions", links: [{ label: "eHospital", url: "/solutions#facility-systems" }, { label: "National Systems", url: "/solutions#national-systems" }] },
       { title: "Our Work", links: [{ label: "AI in Health", url: "/#ai" }, { label: "Consulting", url: "#" }] },
       { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "Blog", url: "#" }] },
-      { title: "Legals", links: [{ label: "Privacy Policy", url: "#" }, { label: "Terms of Use", url: "/terms-of-use" }] },
+      { title: "Legals", links: [{ label: "Privacy Policy", url: "/privacy-policy" }, { label: "Terms of Use", url: "/terms-of-use" }] },
       { title: "Social", links: [{ label: "LinkedIn", url: "#" }, { label: "Twitter", url: "#" }] },
     ],
   },

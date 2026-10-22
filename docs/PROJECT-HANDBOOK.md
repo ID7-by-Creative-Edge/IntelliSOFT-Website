@@ -92,7 +92,7 @@ intellisoft/
 | Route | Page | Content source |
 |---|---|---|
 | `/` | Homepage (hero, numbers, Where We Work map, challenge, solutions, audiences, partners, video banner, case studies, testimonials, enquiry form) | CMS "Homepage" |
-| `/terms-of-use` | Terms of Use (draft text from the client, needs legal review). The same page layout will serve the Privacy Policy | CMS "Legal page" (one entry per page, by slug) |
+| `/terms-of-use`, `/privacy-policy` | Terms of Use and Privacy Policy (draft text from the client, both need legal review), one shared layout | CMS "Legal page" (one entry per page, by slug) |
 | `/careers` | Careers: why work here, life at IntelliSOFT, open roles with a register-your-interest form | CMS "Careers page" |
 | `/about` | About: story since 2008, mission and vision, values, why IntelliSOFT, founder and leadership slots, awards | CMS "About page" |
 | `/solutions` | Our Solutions: five layers (community health, facility systems, health information exchange, national systems, policy and advisory), each with what we do, tools and featured work, then "Find the right solution" | CMS "Solutions page" |
