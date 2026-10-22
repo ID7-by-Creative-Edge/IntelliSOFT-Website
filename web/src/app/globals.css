@@ -7822,10 +7822,16 @@ button {
   --coral: #e8663f;
   --coral-tint: #fbd9cc;
 }
+/* every filled button on the home page (and the header's) is coral; outline buttons stay teal as the quieter choice */
 body:has(.home) .header .btn--dark,
-.home .form__submit {
+.home .btn--dark,
+.home .btn--light,
+.home .btn--navy,
+.home .btn--primary {
   background: var(--coral);
+  color: #fff;
   --fill: var(--brand);
+  --hover-text: #fff;
 }
 /* key stats: the numbers stay dark teal. Under each is a thin meter that fills in coral as the number counts up. */
 .home .stat__value::after {
