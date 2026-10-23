@@ -7995,3 +7995,33 @@ button {
 .wmap__pin {
   background: var(--coral);
 }
+
+/* hover and active states never fall back to teal: the work cards' button, link cards, filter chips and dots stay in the accent */
+.work__card:hover .work__cta,
+.work__card:focus-within .work__cta {
+  background: var(--coral);
+}
+@media (hover: none) {
+  .work__cta {
+    background: var(--coral);
+    color: #fff;
+  }
+}
+@media (hover: hover) {
+  .pcard__link:hover,
+  .nf__links a:hover {
+    border-color: var(--coral);
+  }
+}
+.chip.is-active {
+  background: var(--coral);
+}
+.chip:hover {
+  background: var(--coral-tint);
+}
+.chip.is-active:hover {
+  background: var(--coral-deep);
+}
+.gal__dots button.is-active {
+  background: var(--coral);
+}
