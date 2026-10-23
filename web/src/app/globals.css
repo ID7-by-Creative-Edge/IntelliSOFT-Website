@@ -7830,6 +7830,7 @@ button {
    4. thin coral lines mark the current or hovered row in lists. */
 :root {
   --coral: #e8663f;
+  --coral-deep: #cf4d26; /* hover: a deeper coral */
   --coral-tint: #fbd9cc;
 }
 
@@ -7842,7 +7843,7 @@ button {
 .btn--white {
   background: var(--coral);
   color: #fff;
-  --fill: var(--deep);
+  --fill: var(--coral-deep);
   --hover-text: #fff;
 }
 .btn--dark .arrow-r,
@@ -7868,7 +7869,7 @@ button {
   .btn--primary:hover .arrow-r,
   .btn--brand:hover .arrow-r,
   .btn--white:hover .arrow-r {
-    color: var(--deep);
+    color: var(--coral-deep);
   }
 }
 
@@ -7958,4 +7959,51 @@ button {
   .home .audience__card--feature:hover .audience__go {
     border-color: var(--brand);
   }
+}
+
+/* every other button also carries the accent, in its resting or its hover state */
+.btn--outline {
+  --fill: var(--coral);
+  --hover-text: #fff;
+}
+@media (hover: hover) {
+  .btn--outline:hover {
+    border-color: var(--coral);
+  }
+}
+.totop__disc {
+  background: var(--coral);
+}
+.totop__disc::before {
+  background: var(--coral-deep);
+}
+.totop__progress {
+  stroke: var(--coral);
+}
+.totop__track {
+  stroke: rgba(232, 102, 63, 0.22);
+}
+@media (max-width: 900px) {
+  .header__toggle {
+    background: var(--coral);
+  }
+}
+.hero__arrows button::before {
+  background: var(--coral);
+}
+.hero__arrows button:focus-visible {
+  color: #fff;
+}
+@media (hover: hover) {
+  .hero__arrows button:hover {
+    border-color: var(--coral);
+    color: #fff;
+  }
+}
+.gal__btn:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+.play {
+  color: var(--coral);
 }
