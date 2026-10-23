@@ -8003,12 +8003,6 @@ button {
 .work__card:focus-within .work__cta {
   background: var(--coral);
 }
-@media (hover: none) {
-  .work__cta {
-    background: var(--coral);
-    color: #fff;
-  }
-}
 @media (hover: hover) {
   .pcard__link:hover,
   .nf__links a:hover {
@@ -8026,4 +8020,29 @@ button {
 }
 .gal__dots button.is-active {
   background: var(--coral);
+}
+
+/* "Our Work": the button is always visible. White on the teal card; when the card is hovered it turns coral. */
+.work__card .work__cta {
+  opacity: 1;
+  transform: none;
+  background: #fff;
+  color: var(--brand);
+  --hover-text: #fff;
+  transition: opacity 0.3s, transform 0.3s, background-color 0.3s ease, color 0.3s ease;
+}
+.work__card .work__cta .arrow-r {
+  background: var(--coral);
+  color: #fff;
+  transition: translate 0.5s var(--spring), background-color 0.3s ease, color 0.3s ease;
+}
+.work__card:hover .work__cta,
+.work__card:focus-within .work__cta {
+  background: var(--coral);
+  color: #fff;
+}
+.work__card:hover .work__cta .arrow-r,
+.work__card:focus-within .work__cta .arrow-r {
+  background: #fff;
+  color: var(--coral);
 }
