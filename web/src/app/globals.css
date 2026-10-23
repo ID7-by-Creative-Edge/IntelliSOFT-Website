@@ -7816,25 +7816,78 @@ button {
   }
 }
 
-/* ---------- brand trial: the coral accent (brand guidelines) on the home page only ----------
-   Coral is for calls to action, key stats and highlights, never for backgrounds or body text (aim: 60% teal, 30% mint/grey, 10% accent). */
+/* ---------- brand accent: coral (brand guidelines), used the way the reference site uses its one accent ----------
+   Coral is for calls to action, key stats and small highlights, never for backgrounds or body text (aim: 60% teal,
+   30% mint and grey, 10% accent). Four moves, repeated on every page so it reads as a system:
+   1. the filled button is coral, with its arrow in a small white circle;
+   2. every section label (eyebrow) starts with a small coral dot;
+   3. key stats get a coral meter that fills as the number counts up;
+   4. thin coral lines mark the current or hovered row in lists. */
 :root {
   --coral: #e8663f;
   --coral-tint: #fbd9cc;
 }
-/* every filled button on the home page (and the header's) is coral; outline buttons stay teal as the quieter choice */
-body:has(.home) .header .btn--dark,
-.home .btn--dark,
-.home .btn--light,
-.home .btn--navy,
-.home .btn--primary {
+
+/* 1. buttons: every filled button is coral; outline buttons stay teal as the quieter choice */
+.btn--dark,
+.btn--light,
+.btn--navy,
+.btn--primary,
+.btn--brand,
+.btn--white {
   background: var(--coral);
   color: #fff;
-  --fill: var(--brand);
+  --fill: var(--deep);
   --hover-text: #fff;
 }
-/* key stats: the numbers stay dark teal. Under each is a thin meter that fills in coral as the number counts up. */
-.home .stat__value::after {
+.btn--dark .arrow-r,
+.btn--light .arrow-r,
+.btn--navy .arrow-r,
+.btn--primary .arrow-r,
+.btn--brand .arrow-r,
+.btn--white .arrow-r {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin: -4px -10px -4px 2px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--coral);
+  transition: translate 0.5s var(--spring), color 0.35s ease 0.1s;
+}
+@media (hover: hover) {
+  .btn--dark:hover .arrow-r,
+  .btn--light:hover .arrow-r,
+  .btn--navy:hover .arrow-r,
+  .btn--primary:hover .arrow-r,
+  .btn--brand:hover .arrow-r,
+  .btn--white:hover .arrow-r {
+    color: var(--deep);
+  }
+}
+
+/* 2. section labels: a small coral dot */
+.eyebrow::before,
+.whero__eyebrow::before,
+.solhero__eyebrow::before,
+.abt__eyebrow::before,
+.car__eyebrow::before,
+.legal__eyebrow::before,
+.wmap__eyebrow::before,
+.rcase__eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+  vertical-align: 0.08em;
+}
+
+/* 3. key stats: the numbers stay dark teal; a thin meter under each fills in coral as the number counts up */
+.stat__value::after {
   content: "";
   display: block;
   width: 64px;
@@ -7844,17 +7897,33 @@ body:has(.home) .header .btn--dark,
   background: linear-gradient(var(--coral), var(--coral)) no-repeat left center / 100% 100%, #e4eef0;
   transition: background-size 2.6s cubic-bezier(0.165, 0.84, 0.44, 1) calc(var(--i, 0) * 350ms);
 }
-.home .stats__grid.is-armed:not(.is-in) .stat__value::after {
+.stats__grid.is-armed:not(.is-in) .stat__value::after {
   background-size: 0 100%, 100% 100%;
   transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .home .stat__value::after {
+  .stat__value::after {
     transition: none;
   }
 }
 
-/* one featured card on "Who we work with": the Coral Tint with a coral arrow */
+/* 4. thin coral lines in lists: the hovered "what we do" row, the section being read in a legal page */
+.sollayer__list li {
+  transition: border-color 0.35s ease;
+}
+@media (hover: hover) {
+  .sollayer__list li:hover {
+    border-bottom-color: var(--coral);
+  }
+}
+.legal__toc a[aria-current="true"] span {
+  color: var(--coral);
+}
+.legal__toc a[aria-current="true"] {
+  box-shadow: -14px 0 0 -12px var(--coral);
+}
+
+/* the one featured card on the home page's "Who we work with": the Coral Tint with a coral arrow */
 .home .audience__card--feature {
   background: var(--coral-tint);
 }
