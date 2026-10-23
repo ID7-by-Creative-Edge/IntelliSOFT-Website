@@ -6594,6 +6594,13 @@ button {
   max-width: var(--solw);
   margin: 0 auto;
 }
+/* the label, icon and name stay in view while you read the layer's text (they scroll the height of their section) */
+@media (min-width: 1001px) {
+  .sollayer__id {
+    position: sticky;
+    top: 120px;
+  }
+}
 .sollayer__n {
   margin: 0 0 clamp(12px, 1.2vw, 20px);
   font-size: calc(12px * var(--ts) * var(--lg));
