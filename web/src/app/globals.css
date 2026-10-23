@@ -8074,3 +8074,19 @@ button {
 .solution__go {
   background: var(--coral);
 }
+
+/* arrows that mean "go here" use the accent; decorative symbols (icons, ticks, plus and minus, the flow arrows) do not */
+.arrow-r {
+  color: var(--coral);
+}
+.aflow .arrow-r {
+  color: inherit;
+}
+@media (hover: hover) {
+  .btn--outline:hover .arrow-r {
+    color: #fff;
+  }
+}
+.sollayer__list svg {
+  color: var(--coral);
+}
