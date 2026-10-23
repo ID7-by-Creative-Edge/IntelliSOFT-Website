@@ -5730,6 +5730,8 @@ button {
 .wmap__info {
   position: absolute;
   inset: 0;
+  /* above the dots (their list items have a z-index of 1 or 2), so a dot never shows through the card */
+  z-index: 3;
   pointer-events: none;
 }
 .wmap__card {
