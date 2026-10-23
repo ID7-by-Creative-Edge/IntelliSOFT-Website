@@ -14,9 +14,6 @@ const DEFAULT_PAGES: Record<string, string> = {
   "Researchers and Global Health Institutions": "/who-we-work-with/researchers-and-global-health-institutions",
 };
 
-/** The card shown in the accent colour (brand trial: the one page that is live). */
-const FEATURED = "/who-we-work-with/development-partners";
-
 export function AudienceGrid({ heading, items, collage }: Omit<AudiencesSection, "__component">) {
   return (
     <div className="pattern-wrap">
@@ -33,7 +30,7 @@ export function AudienceGrid({ heading, items, collage }: Omit<AudiencesSection,
             const target = card.url ?? DEFAULT_PAGES[card.title];
             const it = { ...card, url: target && audiencePageLive(target.split("/").pop() ?? "") ? target : null };
             return (
-            <li key={it.title} className={`audience__card reveal${it.url === FEATURED ? " audience__card--feature" : ""}`}>
+            <li key={it.title} className="audience__card reveal">
               <span className="audience__icon">
                 <Icon name={it.icon} />
               </span>
