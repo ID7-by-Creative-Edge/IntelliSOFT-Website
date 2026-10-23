@@ -29,10 +29,6 @@
     },
     "practice": {
       "type": "text"
-    },
-    "highlighted": {
-      "type": "boolean",
-      "default": false
     }
   }
 }

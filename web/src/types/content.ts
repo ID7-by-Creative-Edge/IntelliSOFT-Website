@@ -441,7 +441,6 @@ export interface AboutValue {
   title: string;
   text: string;
   practice?: string | null;
-  highlighted?: boolean | null;
 }
 export interface AboutPerson {
   name: string;

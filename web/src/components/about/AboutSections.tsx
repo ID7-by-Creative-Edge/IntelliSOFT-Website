@@ -71,7 +71,7 @@ export function MissionVision({ page }: { page: AboutPage }) {
   );
 }
 
-/** Six values on a light panel, the first one highlighted. */
+/** Six values on a light panel: white cards that turn teal on hover. */
 export function Values({ page }: { page: AboutPage }) {
   if (!page.values?.length) return null;
   return (
@@ -89,7 +89,7 @@ export function Values({ page }: { page: AboutPage }) {
           </div>
           <ul className="abt__values">
             {page.values.map((v) => (
-              <li key={v.title} className={`abt__value${v.highlighted ? " is-hot" : ""}`}>
+              <li key={v.title} className="abt__value">
                 <span className="abt__vicon">
                   <AboutIcon name={v.icon} size={22} />
                 </span>
