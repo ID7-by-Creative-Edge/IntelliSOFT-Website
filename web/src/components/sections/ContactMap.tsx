@@ -38,7 +38,7 @@ export function ContactMap({ query, label }: { query: string; label: string }) {
           </svg>
           <span className="cmap__pin" aria-hidden="true">
             <svg width="34" height="44" viewBox="0 0 34 44" fill="none">
-              <path d="M17 43C17 43 32 27.5 32 16.5 32 8 25.3 1.5 17 1.5S2 8 2 16.5C2 27.5 17 43 17 43Z" fill="#0f7a96" />
+              <path d="M17 43C17 43 32 27.5 32 16.5 32 8 25.3 1.5 17 1.5S2 8 2 16.5C2 27.5 17 43 17 43Z" fill="#e8663f" />
               <circle cx="17" cy="16.5" r="5.5" fill="#fff" />
             </svg>
           </span>

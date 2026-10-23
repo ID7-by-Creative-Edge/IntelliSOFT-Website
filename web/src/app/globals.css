@@ -8007,3 +8007,13 @@ button {
 .play {
   color: var(--coral);
 }
+
+/* maps: the active location (the selected dot, its card's pin) is coral */
+.wmap__dot.is-active,
+.wmap__dot:hover {
+  --dot: var(--coral);
+  --dot-core: #fff1ea;
+}
+.wmap__pin {
+  background: var(--coral);
+}
