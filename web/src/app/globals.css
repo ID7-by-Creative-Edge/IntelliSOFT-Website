@@ -7089,25 +7089,27 @@ button {
   border-radius: 14px;
   background: #fff;
   color: var(--ink);
-  transition: translate 0.5s var(--spring), box-shadow 0.4s ease;
+  transition: translate 0.5s var(--spring), box-shadow 0.4s ease, background-color 0.4s ease, color 0.4s ease;
 }
+/* every card is white; the hovered one turns brand teal (this is how the first card looked in the design) */
 @media (hover: hover) {
   .abt__value:hover {
     translate: 0 -4px;
+    background: var(--brand);
+    color: #fff;
     box-shadow: 0 18px 36px -24px rgba(0, 97, 125, 0.35);
   }
-}
-.abt__value.is-hot {
-  background: var(--brand);
-  color: #fff;
 }
 .abt__vicon {
   display: block;
   margin-bottom: clamp(12px, 1.2vw, 20px);
   color: var(--teal);
+  transition: color 0.4s ease;
 }
-.abt__value.is-hot .abt__vicon {
-  color: #fff;
+@media (hover: hover) {
+  .abt__value:hover .abt__vicon {
+    color: #fff;
+  }
 }
 .abt__value h3 {
   margin: 0 0 clamp(8px, 0.8vw, 14px);
@@ -7126,13 +7128,16 @@ button {
   border-top: 1px solid #e3edef;
   font-size: calc(10.5px * var(--ts) * var(--lg));
   color: var(--muted);
+  transition: color 0.4s ease, border-color 0.4s ease;
 }
 .abt__value > p:not(.abt__practice) {
   margin-bottom: clamp(14px, 1.3vw, 22px);
 }
-.abt__value.is-hot .abt__practice {
-  border-top-color: rgba(255, 255, 255, 0.35);
-  color: rgba(255, 255, 255, 0.85);
+@media (hover: hover) {
+  .abt__value:hover .abt__practice {
+    border-top-color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.85);
+  }
 }
 
 /* why IntelliSOFT */

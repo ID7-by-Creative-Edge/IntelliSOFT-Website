@@ -49,7 +49,6 @@ export interface AboutValue extends Struct.ComponentSchema {
     icon: 'heart';
   };
   attributes: {
-    highlighted: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     icon: Schema.Attribute.Enumeration<
       ['check', 'plus', 'sprout', 'stethoscope', 'people', 'refresh']
     > &

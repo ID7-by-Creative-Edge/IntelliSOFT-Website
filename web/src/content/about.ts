@@ -41,7 +41,7 @@ export const fallbackAboutPage: AboutPage = {
   valuesHeading: "How we choose to work.",
   valuesNote: "Draft wording: explanations await brand-guideline approval. Examples illustrate practice, not past client events.",
   values: [
-    { icon: "check", title: "Expertise & Professionalism", text: "Bring rigour, care and accountability to every technical decision.", practice: "In practice: review code and document decisions before release.", highlighted: true },
+    { icon: "check", title: "Expertise & Professionalism", text: "Bring rigour, care and accountability to every technical decision.", practice: "In practice: review code and document decisions before release." },
     { icon: "plus", title: "Value Addition", text: "Solve the real problem, not just the specification.", practice: "In practice: simplify a workflow so a health worker can focus on care." },
     { icon: "sprout", title: "Sustainability", text: "Build for ownership, maintenance and long-term usefulness.", practice: "In practice: pair deployment with documentation and skills transfer." },
     { icon: "stethoscope", title: "Intelligent Engineering", text: "Choose practical architecture for the context it must serve.", practice: "In practice: design offline workflows for unreliable connectivity." },
