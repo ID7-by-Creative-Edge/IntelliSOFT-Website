@@ -36,7 +36,7 @@ export const fallbackContent: SiteContent = {
       { label: "Resources", url: "/#resources" },
     ],
     footerColumns: [
-      { title: "IntelliSOFT", links: [{ label: "Company", url: "#" }, { label: "About us", url: "/about" }, { label: "Contact us", url: "/contact" }] },
+      { title: "IntelliSOFT", links: [{ label: "About us", url: "/about" }, { label: "Careers", url: "/careers" }, { label: "Contact us", url: "/contact" }] },
       { title: "Solutions", links: [{ label: "eHospital", url: "/solutions#facility-systems" }, { label: "National Systems", url: "/solutions#national-systems" }] },
       { title: "Our Work", links: [{ label: "AI in Health", url: "/#ai" }, { label: "Consulting", url: "#" }] },
       { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "Blog", url: "#" }] },
