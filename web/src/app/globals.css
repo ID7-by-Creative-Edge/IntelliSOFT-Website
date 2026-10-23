@@ -8046,3 +8046,31 @@ button {
   background: #fff;
   color: var(--coral);
 }
+
+/* link rows at the bottom of cards ("Explore this work", "View the project", ...): visible in teal at rest,
+   and they turn coral when the card or the link is hovered. */
+.pcard__go,
+.rcase__go,
+.solfeat__link,
+.solcard__link {
+  transition: color 0.3s ease;
+}
+@media (hover: hover) {
+  .pcard__link:hover .pcard__go,
+  .rcase:hover .rcase__go,
+  .solfeat:hover .solfeat__link,
+  .solcard:hover .solcard__link {
+    color: var(--coral);
+  }
+  .alink:hover {
+    color: var(--coral-tint);
+  }
+}
+.rcase__go:focus-visible,
+.solfeat__link:focus-visible,
+.solcard__link:focus-visible {
+  color: var(--coral);
+}
+.solution__go {
+  background: var(--coral);
+}
