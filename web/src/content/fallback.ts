@@ -33,12 +33,12 @@ export const fallbackContent: SiteContent = {
       { label: "Our Work", url: "/work" },
       { label: "AI in Health", url: "/#ai" },
       { label: "About", url: "/about" },
-      { label: "Resources", url: "/#resources" },
+      { label: "Resources", url: "/work" },
     ],
     footerColumns: [
       { title: "IntelliSOFT", links: [{ label: "About us", url: "/about" }, { label: "Careers", url: "/careers" }, { label: "Contact us", url: "/contact" }] },
       { title: "Solutions", links: [{ label: "eHospital", url: "/solutions#facility-systems" }, { label: "National Systems", url: "/solutions#national-systems" }] },
-      { title: "Our Work", links: [{ label: "AI in Health", url: "/#ai" }, { label: "Consulting", url: "#" }] },
+      { title: "Our Work", links: [{ label: "AI in Health", url: "/#ai" }, { label: "Consulting", url: "/solutions#policy-advisory" }] },
       { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "Blog", url: "#" }] },
       { title: "Legals", links: [{ label: "Privacy Policy", url: "/privacy-policy" }, { label: "Terms of Use", url: "/terms-of-use" }] },
       { title: "Social", links: [{ label: "LinkedIn", url: "#" }, { label: "Twitter", url: "#" }] },
@@ -147,7 +147,7 @@ export const fallbackContent: SiteContent = {
             title: "Community Health Systems",
             summary: "Equipping community health programmes with digital tools for data collection, referrals, and follow-up.",
             description: "Equipping community health programmes with digital tools for data collection, referrals, and follow-up. We develop applications that reflect frontline workflows and account for limited connectivity.",
-            link: { label: "Explore eHospital", url: "#", trackingId: "solutions_ehospital" },
+            link: { label: "Explore eHospital", url: "/solutions#facility-systems", trackingId: "solutions_ehospital" },
             image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records"),
           },
           {
