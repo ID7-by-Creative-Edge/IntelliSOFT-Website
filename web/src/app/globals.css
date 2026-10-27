@@ -8097,3 +8097,12 @@ button {
 .sollayer__list svg {
   color: var(--coral);
 }
+
+/* real portraits: tall photos, framed from the top so faces are not cropped */
+.abt__portrait--photo img {
+  object-fit: cover;
+  object-position: center top;
+}
+.abt__leader .abt__portrait--photo {
+  aspect-ratio: 3 / 4;
+}

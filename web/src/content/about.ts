@@ -69,6 +69,7 @@ export const fallbackAboutPage: AboutPage = {
   founderText:
     "That founding story continues through IntelliSOFT's mission: the meaningful use of technology to transform human lives, health and well-being. It is the purpose connecting the first registry to the systems we build and support today.",
   founderNote: "Founder profile based on supplied facts. Portrait and expanded biography to be supplied.",
+  founderPhoto: photo("team/steven-macharia", "Steven Wanyee Macharia, founder of IntelliSOFT"),
   founderSlotText: "Founder photo — to be supplied",
   founderSlotNote: "Real photograph to be supplied",
   leadershipHeading: "Leadership team",
