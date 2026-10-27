@@ -5,6 +5,7 @@
   --mint: #8fc6c0;
   --deep: #053a47;
   --brand: #00617d; /* the brand teal used for the dark cards and panels */
+  --eyebrow-color:var(--coral);
   --charcoal: #1c1c1c;
   --green: #14493f;
   --navy: #0e2a47;
@@ -3740,7 +3741,7 @@ button {
   letter-spacing: 0.01em;
   line-height: 1.3;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--eyebrow-color);
 }
 
 /* arrows on buttons and links nudge forward on hover */
@@ -4073,7 +4074,7 @@ button {
   font-size: calc(11.5px * var(--ts));
   font-weight: 600;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--eyebrow-color);
 }
 .pcard__title {
   margin: 10px 0 0;
@@ -5308,7 +5309,7 @@ button {
   font-size: calc(clamp(11px, 0.78vw, 15px) * var(--ts));
   font-weight: 500;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--eyebrow-color);
 }
 .rcase__title {
   margin: clamp(10px, 1vw, 18px) 0 0;
@@ -6744,7 +6745,7 @@ button {
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--eyebrow-color);
 }
 .solfeat__title {
   margin: 10px 6px 0;
@@ -6946,11 +6947,11 @@ button {
 }
 .abt__eyebrow {
   margin: 0 0 clamp(12px, 1.2vw, 22px);
-  font-size: calc(10.5px * var(--ts) * var(--lg));
+  font-size: calc(12.5px * var(--ts) * var(--lg));
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--eyebrow-color);
 }
 .abt__title {
   margin: 0;
@@ -7005,7 +7006,7 @@ button {
   display: flex;
   align-items: center;
   gap: clamp(12px, 1.2vw, 22px);
-  max-width: 34em;
+  max-width: 38em;
   margin: clamp(20px, 2vw, 36px) 0 0;
   padding: clamp(14px, 1.3vw, 22px) clamp(16px, 1.5vw, 26px);
   border-radius: 14px;
@@ -7013,12 +7014,12 @@ button {
 }
 .abt__stat strong {
   font-size: calc(clamp(24px, 2.1vw, 40px) * var(--ts));
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--brand);
 }
 .abt__stat span {
-  font-size: calc(12px * var(--ts) * var(--lg));
+  font-size: calc(13px * var(--ts) * var(--lg));
   color: var(--ink);
 }
 .abt__prose p {
@@ -7052,26 +7053,40 @@ button {
   background: var(--mist);
   color: var(--ink);
 }
-.abt__mvcard--mission {
+
+.abt__mvcard:hover{
   background: var(--brand);
   color: #fff;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
+
+.abt__mvcard:hover .abt__mvlabel {
+   color: #fff;
+   transition: color 0.4s ease;
+}
+/* .abt__mvcard--mission {
+  background: var(--brand);
+  color: #fff;
+} */
 .abt__mvlabel {
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin: 0 0 clamp(14px, 1.4vw, 24px);
-  font-size: calc(9.5px * var(--ts) * var(--lg));
+  font-size: calc(13px * var(--ts) * var(--lg));
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   opacity: 0.9;
+  color: var(--eyebrow-color);
 }
+
 .abt__mvtext {
   margin: 0;
-  font-size: calc(clamp(20px, 1.75vw, 33px) * var(--ts));
+  font-size: calc(clamp(18px, 1.45vw, 26px) * var(--ts));
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  font-weight: 500;
 }
 
 /* values */
@@ -7134,7 +7149,7 @@ button {
 .abt__value .abt__practice {
   margin-top: auto;
   padding-top: clamp(12px, 1.1vw, 18px);
-  border-top: 1px solid #e3edef;
+  border-top: 2px solid #e3edef;
   font-size: calc(10.5px * var(--ts) * var(--lg));
   color: var(--muted);
   transition: color 0.4s ease, border-color 0.4s ease;
@@ -7323,45 +7338,50 @@ button {
 /* awards */
 .abt__awards {
   display: grid;
-  grid-template-columns: minmax(0, 2.25fr) repeat(4, minmax(0, 1fr));
+  /* grid-template-columns: minmax(0, 2.25fr) repeat(4, minmax(0, 1fr)); */
+  grid-template-columns: repeat(5, 1fr);   
   gap: clamp(8px, 0.8vw, 14px);
   margin: clamp(18px, 1.8vw, 32px) 0 0;
   padding: 0;
   list-style: none;
 }
 .abt__award {
-  min-height: clamp(180px, 15vw, 280px);
+  min-height: min-content;
   padding: clamp(14px, 1.2vw, 22px);
   border: 1px solid #e6eff1;
   border-radius: 14px;
-  background: #fff;
+  background: #EDF5F6;
 }
 .abt__award h3 {
   margin: 0;
-  font-size: calc(clamp(16px, 1.25vw, 24px) * var(--ts));
+  font-size: calc(clamp(14px, 1.2vw, 17px) * var(--ts));
   font-weight: 500;
   line-height: 1.25;
   color: var(--brand);
 }
 .abt__award p {
   margin: clamp(14px, 1.4vw, 24px) 0 0;
-  font-size: calc(10px * var(--ts) * var(--lg));
+  font-size: calc(13px * var(--ts) * var(--lg));
   line-height: 1.6;
   color: var(--ink);
 }
-.abt__award--wide h3 {
+/* .abt__award--wide h3 {
   margin-top: 14px;
 }
 .abt__award--wide p {
   margin-top: 12px;
-}
-.abt__logo {
+} */
+/* .abt__logo {
+  display: none;
   position: relative;
   aspect-ratio: 2.1 / 1;
   border-radius: 8px;
   background: #dbe8e5;
   overflow: hidden;
-}
+
+} */
+
+
 
 @media (max-width: 1000px) {
   .abt__two,
@@ -7383,9 +7403,9 @@ button {
   .abt__awards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .abt__award--wide {
-    grid-column: 1 / -1;
-  }
+  /* .abt__award--wide {
+    grid-column: unset!important;
+  } */
 }
 @media (max-width: 640px) {
   .abt__mv,
@@ -7463,7 +7483,7 @@ button {
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--eyebrow-color);
 }
 .car__title {
   margin: 0;
@@ -7691,7 +7711,7 @@ button {
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--brand);
+  color: var(--eyebrow-color);
 }
 .legal__title {
   margin: 0;

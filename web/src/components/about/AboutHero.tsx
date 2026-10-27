@@ -51,7 +51,7 @@ export function AboutHero({ page }: { page: AboutPage }) {
                     sizes="(max-width: 900px) 100vw, 48vw"
                   />
                 </div>
-                {page.heroCaption && <figcaption>{page.heroCaption}</figcaption>}
+                {/* {page.heroCaption && <figcaption>{page.heroCaption}</figcaption>} */}
               </figure>
             </div>
           )}

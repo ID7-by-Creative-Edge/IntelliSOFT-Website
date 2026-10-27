@@ -7,6 +7,12 @@ import { AboutIcon } from "./AboutIcon";
 const lines = (text: string) => text.split("\n");
 const paragraphs = (text?: string | null) => (text ?? "").split(/\n\s*\n/).filter(Boolean);
 
+type Partner = {
+  name: string;
+  logo: string;
+  url?: string;
+};
+
 /** Heading that may run over several lines (separated by a line break). */
 function Lines({ text }: { text: string }) {
   return (
@@ -52,7 +58,7 @@ export function MissionVision({ page }: { page: AboutPage }) {
   return (
     <section className="abt abt--mv" aria-label="Mission and vision">
       <div className="abt__inner abt__mv reveal">
-        <article className="abt__mvcard abt__mvcard--mission">
+        <article className="abt__mvcard">
           <p className="abt__mvlabel">
             {page.missionLabel}
             <AboutIcon name="pulse" size={22} />
@@ -95,7 +101,7 @@ export function Values({ page }: { page: AboutPage }) {
                 </span>
                 <h3>{v.title}</h3>
                 <p>{v.text}</p>
-                {v.practice && <p className="abt__practice">{v.practice}</p>}
+                {v.practice && <p className="abt__practice"></p>}
               </li>
             ))}
           </ul>
@@ -106,33 +112,33 @@ export function Values({ page }: { page: AboutPage }) {
 }
 
 /** Why IntelliSOFT: a short pitch on the left and a numbered list on the right. */
-export function Why({ page }: { page: AboutPage }) {
-  if (!page.whyPoints?.length) return null;
-  return (
-    <section className="abt" aria-labelledby="why-h">
-      <div className="abt__inner abt__two abt__two--why reveal">
-        <div>
-          {page.whyEyebrow && <p className="abt__eyebrow">{page.whyEyebrow}</p>}
-          <h2 id="why-h" className="abt__title abt__title--lg">
-            <Lines text={page.whyHeading ?? ""} />
-          </h2>
-          {page.whyText && <p className="abt__lede">{page.whyText}</p>}
-        </div>
-        <ol className="abt__why">
-          {page.whyPoints.map((p, i) => (
-            <li key={p.title}>
-              <span className="abt__whyn">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3>{p.title}</h3>
-                {p.text && <p>{p.text}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
+// export function Why({ page }: { page: AboutPage }) {
+//   if (!page.whyPoints?.length) return null;
+//   return (
+//     <section className="abt" aria-labelledby="why-h">
+//       <div className="abt__inner abt__two abt__two--why reveal">
+//         <div>
+//           {page.whyEyebrow && <p className="abt__eyebrow">{page.whyEyebrow}</p>}
+//           <h2 id="why-h" className="abt__title abt__title--lg">
+//             <Lines text={page.whyHeading ?? ""} />
+//           </h2>
+//           {page.whyText && <p className="abt__lede">{page.whyText}</p>}
+//         </div>
+//         <ol className="abt__why">
+//           {page.whyPoints.map((p, i) => (
+//             <li key={p.title}>
+//               <span className="abt__whyn">{String(i + 1).padStart(2, "0")}</span>
+//               <div>
+//                 <h3>{p.title}</h3>
+//                 {p.text && <p>{p.text}</p>}
+//               </div>
+//             </li>
+//           ))}
+//         </ol>
+//       </div>
+//     </section>
+//   );
+// }
 
 /** A portrait, or (until there is one) a soft placeholder that says so. */
 function Portrait({ photo, slotText, slotNote, label = "Portrait slot" }: { photo?: Media | null; slotText?: string | null; slotNote?: string | null; label?: string }) {
@@ -209,11 +215,11 @@ export function Team({ page }: { page: AboutPage }) {
 
         {page.disciplinesHeading && (
           <div className="abt__disc">
-            <div>
+            {/* <div>
               <h3 className="abt__sub">{page.disciplinesHeading}</h3>
               {page.disciplinesText && <p className="abt__discp">{page.disciplinesText}</p>}
               {page.disciplinesNote && <p className="abt__fine">{page.disciplinesNote}</p>}
-            </div>
+            </div> */}
             {page.disciplinesCta && <Button cta={page.disciplinesCta} location="about_team" arrow />}
           </div>
         )}
@@ -221,6 +227,7 @@ export function Team({ page }: { page: AboutPage }) {
     </section>
   );
 }
+
 
 /** Recognitions: one wide card (with room for a logo) and a row of narrow ones. */
 export function Awards({ page }: { page: AboutPage }) {
@@ -234,18 +241,18 @@ export function Awards({ page }: { page: AboutPage }) {
         </h2>
         <ul className="abt__awards">
           {page.awards.map((a) => (
-            <li key={a.name} className={`abt__award${a.featured ? " abt__award--wide" : ""}`}>
-              {a.featured && (
+            <li key={a.name} className={"abt__award"}>
+              {/* {a.featured && (
                 <div className="abt__logo">
                   {a.image && <SiteImage src={a.image.url} alt={a.image.alternativeText ?? a.name} fill sizes="30vw" />}
                 </div>
-              )}
+              )} */}
               <h3>{a.name}</h3>
               {a.text && <p>{a.text}</p>}
             </li>
           ))}
         </ul>
-        {page.awardsNote && <p className="abt__fine abt__fine--below">{page.awardsNote}</p>}
+        {/* {page.awardsNote && <p className="abt__fine abt__fine--below">{page.awardsNote}</p>} */}
       </div>
     </section>
   );

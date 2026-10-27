@@ -53,7 +53,7 @@ export const fallbackAboutPage: AboutPage = {
   heroCaption: "Illustrative health-system context — not IntelliSOFT personnel or project documentation.",
 
   storyEyebrow: "Our story / since 2008",
-  storyHeading: "We started in 2008 with a single clinical trials registry. We haven't stopped since.",
+  storyHeading: "Founded in early 2008. Building health information systems since 2009.",
   storyStat: "2008",
   storyStatText: "One registry. A lasting commitment to meaningful technology.",
   storyText: [
@@ -69,7 +69,7 @@ export const fallbackAboutPage: AboutPage = {
 
   valuesEyebrow: "Our values",
   valuesHeading: "How we choose to work.",
-  valuesNote: "Draft wording: explanations await brand-guideline approval. Examples illustrate practice, not past client events.",
+  // valuesNote: "Draft wording: explanations await brand-guideline approval. Examples illustrate practice, not past client events.",
   values: [
     { icon: "check", title: "Expertise & Professionalism", text: "Bring rigour, care and accountability to every technical decision.", practice: "In practice: review code and document decisions before release." },
     { icon: "plus", title: "Value Addition", text: "Solve the real problem, not just the specification.", practice: "In practice: simplify a workflow so a health worker can focus on care." },
@@ -100,25 +100,25 @@ export const fallbackAboutPage: AboutPage = {
     "That founding story continues through IntelliSOFT's mission: the meaningful use of technology to transform human lives, health and well-being. It is the purpose connecting the first registry to the systems we build and support today.",
   founderPhoto: photo("team/steven-macharia", "Steven Wanyee Macharia, founder of IntelliSOFT"),
   founderSlotText: "Founder photo — to be supplied",
-  founderSlotNote: "Real photograph to be supplied",
+  // founderSlotNote: "Real photograph to be supplied",
   leadershipHeading: "Leadership team",
   leaders: TEAM_PHOTOS.filter((p) => LEADERS.includes(p.name)),
   disciplinesHeading: "Different disciplines. One purpose.",
   disciplinesText:
     "Engineering, interoperability, implementation, policy and lifecycle support all contribute to the work. It takes more than code to build a system that lasts.",
   disciplinesNote: "Draft team summary based on services; team details to be confirmed. No headcount stated.",
-  disciplinesCta: { label: "Explore careers", url: "/careers", variant: "primary", trackingId: "about_careers" },
+  disciplinesCta: { label: "Meet The Team", url: "/team", variant: "primary", trackingId: "about_careers" },
 
   awardsEyebrow: "Awards & recognitions",
   awardsHeading: "Recognised for work that matters.",
   awards: [
-    { name: "Gates Foundation", text: "Grand Challenges winner", featured: true },
-    { name: "Digital Public Goods Alliance", text: "Listed: PvERS II and Newborn Nutrition App" },
     { name: "Principles for Digital Development", text: "Gold-Level Endorser" },
-    { name: "PATH", text: "Listed Africa-based digital health entrepreneur" },
-    { name: "WHO / IndiaAI", text: "Featured in the AI in Health Compendium" },
+    { name: "Digital Public Goods Alliance", text: "2 apps on the DPG Regsitry" },
+    { name: "Gates Foundation", text: "Grand Challenges garantee, AI" },
+    { name: "PATH and Medic", text: "1 of 4 organisations funded" },
+    { name: "WHO / IndiaAI", text: "AI Compendium" },
   ],
-  awardsNote: "Recognitions supplied by IntelliSOFT. Typographic marks are used in place of official logos.",
+  // awardsNote: "Recognitions supplied by IntelliSOFT. Typographic marks are used in place of official logos.",
 
   ctaEyebrow: "Let's have a conversation",
   ctaHeading: "What could we build together?",

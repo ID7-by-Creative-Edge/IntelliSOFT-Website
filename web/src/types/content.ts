@@ -499,6 +499,7 @@ export interface AboutPage {
   leadershipHeading?: string | null;
   leadershipNote?: string | null;
   leaders?: AboutPerson[] | null;
+  leadershipCta?: Cta | null;
   disciplinesHeading?: string | null;
   disciplinesText?: string | null;
   disciplinesNote?: string | null;
