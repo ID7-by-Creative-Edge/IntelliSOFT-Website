@@ -1,6 +1,36 @@
-import type { AboutPage, Media } from "@/types/content";
+import type { AboutPage, AboutPerson, Media } from "@/types/content";
 
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
+
+/** Everyone with a portrait in public/images/team. The About page shows only the leaders listed in LEADERS; a Team page will show the rest. */
+const TEAM_PHOTOS: AboutPerson[] = [
+  { name: "Abigael Gichana", photo: photo("team/abigael-gichana", "Abigael Gichana") },
+  { name: "Bonface Nzomo", photo: photo("team/bonface-nzomo", "Bonface Nzomo") },
+  { name: "Brian Amolo", photo: photo("team/brian-amolo", "Brian Amolo") },
+  { name: "Chelsea Kariuki", photo: photo("team/chelsea-kariuki", "Chelsea Kariuki") },
+  { name: "Davidi Njau", photo: photo("team/davidi-njau", "Davidi Njau") },
+  { name: "Esther Njoroge", photo: photo("team/esther-njoroge", "Esther Njoroge") },
+  { name: "Faith Wachira", photo: photo("team/faith-wachira", "Faith Wachira") },
+  { name: "Flora Alindi", photo: photo("team/flora-alindi", "Flora Alindi") },
+  { name: "Japheth Kiprotich", photo: photo("team/japheth-kiprotich", "Japheth Kiprotich") },
+  { name: "Jean Kasudi", photo: photo("team/jean-kasudi", "Jean Kasudi") },
+  { name: "Kathrine Ganda", photo: photo("team/kathrine-ganda", "Kathrine Ganda") },
+  { name: "Kenneth Ochieng", photo: photo("team/kenneth-ochieng", "Kenneth Ochieng") },
+  { name: "Kiragu Ngunya", photo: photo("team/kiragu-ngunya", "Kiragu Ngunya") },
+  { name: "Lynette Awino", photo: photo("team/lynette-awino", "Lynette Awino") },
+  { name: "Mark Wandera", photo: photo("team/mark-wandera", "Mark Wandera") },
+  { name: "Mathew Wahome", photo: photo("team/mathew-wahome", "Mathew Wahome") },
+  { name: "Mercy Kamau", photo: photo("team/mercy-kamau", "Mercy Kamau") },
+  { name: "Mercy Wanjama", photo: photo("team/mercy-wanjama", "Mercy Wanjama") },
+  { name: "Natalie Wanjiru", photo: photo("team/natalie-wanjiru", "Natalie Wanjiru") },
+  { name: "Steve Ochieng", photo: photo("team/steve-ochieng", "Steve Ochieng") },
+  { name: "Terry Mochire", photo: photo("team/terry-mochire", "Terry Mochire") },
+  { name: "Virginia Gathigia", photo: photo("team/virginia-gathigia", "Virginia Gathigia") },
+  { name: "Willie Kimani", photo: photo("team/willie-kimani", "Willie Kimani") },
+];
+
+/** Names (as above) of the people shown under "Leadership team". Titles and bios can be added in TEAM_PHOTOS. */
+const LEADERS: string[] = [];
 
 /**
  * The /about page, used until the "About Page" entry is published in Strapi.
@@ -72,31 +102,7 @@ export const fallbackAboutPage: AboutPage = {
   founderSlotText: "Founder photo — to be supplied",
   founderSlotNote: "Real photograph to be supplied",
   leadershipHeading: "Leadership team",
-  leaders: [
-    { name: "Abigael Gichana", photo: photo("team/abigael-gichana", "Abigael Gichana") },
-    { name: "Bonface Nzomo", photo: photo("team/bonface-nzomo", "Bonface Nzomo") },
-    { name: "Brian Amolo", photo: photo("team/brian-amolo", "Brian Amolo") },
-    { name: "Chelsea Kariuki", photo: photo("team/chelsea-kariuki", "Chelsea Kariuki") },
-    { name: "Davidi Njau", photo: photo("team/davidi-njau", "Davidi Njau") },
-    { name: "Esther Njoroge", photo: photo("team/esther-njoroge", "Esther Njoroge") },
-    { name: "Faith Wachira", photo: photo("team/faith-wachira", "Faith Wachira") },
-    { name: "Flora Alindi", photo: photo("team/flora-alindi", "Flora Alindi") },
-    { name: "Japheth Kiprotich", photo: photo("team/japheth-kiprotich", "Japheth Kiprotich") },
-    { name: "Jean Kasudi", photo: photo("team/jean-kasudi", "Jean Kasudi") },
-    { name: "Kathrine Ganda", photo: photo("team/kathrine-ganda", "Kathrine Ganda") },
-    { name: "Kenneth Ochieng", photo: photo("team/kenneth-ochieng", "Kenneth Ochieng") },
-    { name: "Kiragu Ngunya", photo: photo("team/kiragu-ngunya", "Kiragu Ngunya") },
-    { name: "Lynette Awino", photo: photo("team/lynette-awino", "Lynette Awino") },
-    { name: "Mark Wandera", photo: photo("team/mark-wandera", "Mark Wandera") },
-    { name: "Mathew Wahome", photo: photo("team/mathew-wahome", "Mathew Wahome") },
-    { name: "Mercy Kamau", photo: photo("team/mercy-kamau", "Mercy Kamau") },
-    { name: "Mercy Wanjama", photo: photo("team/mercy-wanjama", "Mercy Wanjama") },
-    { name: "Natalie Wanjiru", photo: photo("team/natalie-wanjiru", "Natalie Wanjiru") },
-    { name: "Steve Ochieng", photo: photo("team/steve-ochieng", "Steve Ochieng") },
-    { name: "Terry Mochire", photo: photo("team/terry-mochire", "Terry Mochire") },
-    { name: "Virginia Gathigia", photo: photo("team/virginia-gathigia", "Virginia Gathigia") },
-    { name: "Willie Kimani", photo: photo("team/willie-kimani", "Willie Kimani") },
-  ],
+  leaders: TEAM_PHOTOS.filter((p) => LEADERS.includes(p.name)),
   disciplinesHeading: "Different disciplines. One purpose.",
   disciplinesText:
     "Engineering, interoperability, implementation, policy and lifecycle support all contribute to the work. It takes more than code to build a system that lasts.",
