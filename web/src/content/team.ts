@@ -8,7 +8,7 @@ const noPhoto = (name: string, role: string): TeamMember => ({ name, role });
 
 /**
  * The /team page, used until the "Team Page" entry is published in Strapi. Names and roles are read from the design;
- * check spellings and roles with the client. "Role to be confirmed" is the design's own wording.
+ * check spellings and roles with the client.
  */
 export const fallbackTeamPage: TeamPage = {
   seo: {
@@ -44,7 +44,6 @@ export const fallbackTeamPage: TeamPage = {
         person("Virginia Gathigia", "Human Resource Officer", "virginia-gathigia"),
         person("Florah Alindi", "Operations & Logistics Coordinator", "flora-alindi"),
         noPhoto("Mishael Mwangi", "Finance Associate"),
-        noPhoto("Samuel Kinyua", "Role to be confirmed"),
       ],
     },
     {
