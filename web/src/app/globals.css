@@ -2480,48 +2480,6 @@ button {
   opacity: 0;
 }
 
-/* live Nairobi time */
-.footer__time {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  font-size: calc(11px * var(--ts));
-  letter-spacing: 0.04em;
-  opacity: 0.9;
-}
-.footer__time time {
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-}
-.footer__time-dot {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #7ef0c1;
-  flex: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .footer__time-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: inherit;
-    animation: live-pulse 2.4s ease-out infinite;
-  }
-}
-@keyframes live-pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(3.2);
-    opacity: 0;
-  }
-}
 .footer__legal {
   margin-top: 24px;
   display: grid;
@@ -6327,9 +6285,6 @@ button {
     font-size: calc(10px * var(--ts) * var(--f));
   }
   .footer__cols a {
-    font-size: calc(11px * var(--ts) * var(--f));
-  }
-  .footer__time {
     font-size: calc(11px * var(--ts) * var(--f));
   }
   .footer__legal {

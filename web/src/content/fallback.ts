@@ -41,7 +41,7 @@ export const fallbackContent: SiteContent = {
       { title: "Our Work", links: [{ label: "AI in Health", url: "/#ai" }, { label: "Consulting", url: "/solutions#policy-advisory" }] },
       { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "Blog", url: "#" }] },
       { title: "Legals", links: [{ label: "Privacy Policy", url: "/privacy-policy" }, { label: "Terms of Use", url: "/terms-of-use" }] },
-      { title: "Social", links: [{ label: "LinkedIn", url: "#" }, { label: "Twitter", url: "#" }] },
+      { title: "Social", links: [{ label: "LinkedIn", url: "#" }, { label: "Twitter", url: "#" }, { label: "Facebook", url: "#" }, { label: "Instagram", url: "#" }] },
     ],
   },
   homepage: {

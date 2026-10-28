@@ -5,7 +5,6 @@ import { LetterReveal } from "@/components/ui/LetterReveal";
 import { Roll } from "@/components/ui/Roll";
 import type { SiteSettings } from "@/types/content";
 import { FooterWordmark } from "./FooterWordmark";
-import { NairobiClock } from "./NairobiClock";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const [place, reach] = settings.address.split("\n");
@@ -24,7 +23,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                 </>
               )}
             </p>
-            <NairobiClock place="Nairobi" />
             <p className="footer__summary">{settings.summary}</p>
           </div>
           <div className="footer__logo reveal">
