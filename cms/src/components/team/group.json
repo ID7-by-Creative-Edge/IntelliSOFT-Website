@@ -1,0 +1,41 @@
+{
+  "collectionName": "components_team_groups",
+  "info": {
+    "displayName": "Group",
+    "icon": "user"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "text"
+    },
+    "tone": {
+      "type": "enumeration",
+      "enum": [
+        "white",
+        "mist"
+      ],
+      "default": "white"
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "standard",
+        "large"
+      ],
+      "default": "standard"
+    },
+    "members": {
+      "type": "component",
+      "repeatable": true,
+      "component": "team.member"
+    }
+  }
+}

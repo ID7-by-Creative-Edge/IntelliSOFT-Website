@@ -12,6 +12,7 @@ const PUBLIC_READ = [
   'api::about-page.about-page',
   'api::careers-page.careers-page',
   'api::legal-page.legal-page',
+  'api::team-page.team-page',
 ];
 
 /** Of those, the ones that hold many entries (the rest are single pages with only `find`). */

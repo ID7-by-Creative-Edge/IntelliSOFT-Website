@@ -123,6 +123,7 @@ async function main() {
     await legalDocs.publish({ documentId: doc.documentId });
   }
   console.log('  published ' + (data.legalPages || []).length + ' legal pages');
+  if (data.teamPage) await saveSingle('api::team-page.team-page', await withMediaIds(data.teamPage));
   if (data.careersPage) await saveSingle('api::careers-page.careers-page', await withMediaIds(data.careersPage));
   if (data.aboutPage) await saveSingle('api::about-page.about-page', await withMediaIds(data.aboutPage));
   if (data.solutionsPage) await saveSingle('api::solutions-page.solutions-page', await withMediaIds(data.solutionsPage));

@@ -5,9 +5,10 @@ import { fallbackCaseStudies, fallbackCaseStudiesPage } from "@/content/case-stu
 import { fallbackContactPage, fallbackContent } from "@/content/fallback";
 import { fallbackAboutPage } from "@/content/about";
 import { fallbackCareersPage } from "@/content/careers";
+import { fallbackTeamPage } from "@/content/team";
 import { fallbackLegalPages } from "@/content/legal";
 import { fallbackSolutionsPage } from "@/content/solutions";
-import type { AboutPage, AudiencePage, CareersPage, LegalPage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionsPage } from "@/types/content";
+import type { TeamPage, AboutPage, AudiencePage, CareersPage, LegalPage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionsPage } from "@/types/content";
 
 const BASE = process.env.STRAPI_URL;
 const TOKEN = process.env.STRAPI_API_TOKEN;
@@ -224,6 +225,22 @@ export async function getCareersPage(): Promise<CareersPage> {
   } catch (err) {
     if (BASE) console.error("[strapi] careers page: using bundled content:", (err as Error).message);
     return fallbackCareersPage;
+  }
+}
+
+/** The Team page: everyone, in groups. */
+export async function getTeamPage(): Promise<TeamPage> {
+  const draft = await isDraft();
+  try {
+    const page = await strapiGet<TeamPage>(
+      "team-page?populate[seo][populate]=shareImage&populate[cta]=true&populate[groups][populate][members][populate]=photo",
+      draft,
+    );
+    if (!page?.heading || !page.groups?.length) throw new Error("Team page is empty");
+    return absolutize(page);
+  } catch (err) {
+    if (BASE) console.error("[strapi] team page: using bundled content:", (err as Error).message);
+    return fallbackTeamPage;
   }
 }
 

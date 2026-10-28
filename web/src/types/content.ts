@@ -580,3 +580,27 @@ export interface LegalPage {
   questionsLabel?: string | null;
   questionsEmail?: string | null;
 }
+
+/** The /team page: people in groups. A member without a photo shows their initials. */
+export interface TeamMember {
+  name: string;
+  role?: string | null;
+  photo?: Media | null;
+}
+export interface TeamGroup {
+  eyebrow?: string | null;
+  heading: string;
+  intro?: string | null;
+  tone?: "white" | "mist" | null;
+  layout?: "standard" | "large" | null;
+  members: TeamMember[];
+}
+export interface TeamPage {
+  seo: Seo;
+  eyebrow?: string | null;
+  heading: string;
+  groups: TeamGroup[];
+  ctaEyebrow?: string | null;
+  ctaHeading?: string | null;
+  cta?: Cta | null;
+}

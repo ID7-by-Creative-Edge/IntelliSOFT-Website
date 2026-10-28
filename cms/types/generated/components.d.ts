@@ -749,6 +749,37 @@ export interface StoryTextBlock extends Struct.ComponentSchema {
   };
 }
 
+export interface TeamGroup extends Struct.ComponentSchema {
+  collectionName: 'components_team_groups';
+  info: {
+    displayName: 'Group';
+    icon: 'user';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.Text;
+    layout: Schema.Attribute.Enumeration<['standard', 'large']> &
+      Schema.Attribute.DefaultTo<'standard'>;
+    members: Schema.Attribute.Component<'team.member', true>;
+    tone: Schema.Attribute.Enumeration<['white', 'mist']> &
+      Schema.Attribute.DefaultTo<'white'>;
+  };
+}
+
+export interface TeamMember extends Struct.ComponentSchema {
+  collectionName: 'components_team_members';
+  info: {
+    displayName: 'Member';
+    icon: 'user';
+  };
+  attributes: {
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    photo: Schema.Attribute.Media<'images'>;
+    role: Schema.Attribute.String;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
@@ -797,6 +828,8 @@ declare module '@strapi/strapi' {
       'story.connection': StoryConnection;
       'story.pull-quote': StoryPullQuote;
       'story.text-block': StoryTextBlock;
+      'team.group': TeamGroup;
+      'team.member': TeamMember;
     }
   }
 }
