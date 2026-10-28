@@ -36,17 +36,14 @@ export default async function CaseStudyPage({ params }: Params) {
   const { slug } = await params;
   const [{ settings }, page, studies] = await Promise.all([getSiteContent(), getCaseStudiesPage(), getCaseStudies()]);
   const study = studies.find((c) => c.slug === slug);
-  if (!study) notFound();
+  // projects that only appear in the /work list (no story yet) have no page of their own
+  if (!study?.story?.length) notFound();
 
   const story = study.story ?? [];
-  // the "In this story" menu lists every section that was given a menu label
-  const toc: TocItem[] = story.flatMap((b) =>
-    (b.__component === "story.text-block" || b.__component === "story.bullet-list") && b.navLabel
-      ? [{ id: b.anchor, label: b.navLabel }]
-      : [],
-  );
+  // the design has no "In this story" menu beside the story, so the aside only shows the project facts and the call to action
+  const toc: TocItem[] = [];
   const images = study.gallery?.length ? study.gallery : study.cover ? [study.cover] : [];
-  const others = studies.filter((c) => c.slug !== slug).slice(0, 3);
+  const others = studies.filter((c) => c.slug !== slug && c.story?.length).slice(0, 3);
 
   return (
     <>

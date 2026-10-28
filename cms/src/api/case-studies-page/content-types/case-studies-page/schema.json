@@ -78,6 +78,20 @@
       "repeatable": false,
       "component": "shared.cta",
       "required": true
+    },
+    "ctaSecondary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "filterLabel": {
+      "type": "string"
+    },
+    "selectionNote": {
+      "type": "string"
+    },
+    "totalLabel": {
+      "type": "string"
     }
   }
 }

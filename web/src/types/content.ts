@@ -209,6 +209,19 @@ export interface CaseStudy {
   galleryCaption?: string | null;
   spotlightTitle?: string | null;
   spotlightText?: string | null;
+  /** Short text for the card on /work (the design's wording), when the full summary is longer. */
+  cardText?: string | null;
+  /** Where it happened, as the card shows it: "Kenya", "Six African countries", "7 IGAD member states". */
+  region?: string | null;
+  /** ISO code of a single country (KE, BW, SS) to show its flag; anything else shows a globe. */
+  regionCode?: string | null;
+  /** The note on the grey picture block while there is no photo. */
+  photoNote?: string | null;
+  /** Values the filters on /work match against. */
+  filterCountry?: string | null;
+  filterSolution?: string | null;
+  filterArea?: string | null;
+  filterPartner?: string | null;
   /** "Project at a glance" rows. */
   facts?: ContactDetail[] | null;
   story?: StoryBlock[] | null;
@@ -297,6 +310,12 @@ export interface CaseStudiesPage {
   ctaHeading: string;
   ctaText?: string | null;
   cta: Cta;
+  /** The second button next to the call to action ("Submit RFP"). */
+  ctaSecondary?: Cta | null;
+  filterLabel?: string | null;
+  selectionNote?: string | null;
+  /** "50+" in "Showing 1-12 of 50+ projects". */
+  totalLabel?: string | null;
 }
 export interface CaseStudiesSection {
   __component: "sections.case-studies";

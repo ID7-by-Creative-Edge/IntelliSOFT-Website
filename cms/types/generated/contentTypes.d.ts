@@ -665,8 +665,10 @@ export interface ApiCaseStudiesPageCaseStudiesPage
       Schema.Attribute.Required;
     ctaEyebrow: Schema.Attribute.String;
     ctaHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    ctaSecondary: Schema.Attribute.Component<'shared.cta', false>;
     ctaText: Schema.Attribute.Text;
     eyebrow: Schema.Attribute.String;
+    filterLabel: Schema.Attribute.String;
     heading: Schema.Attribute.Text & Schema.Attribute.Required;
     intro: Schema.Attribute.Text & Schema.Attribute.Required;
     listEyebrow: Schema.Attribute.String;
@@ -678,8 +680,10 @@ export interface ApiCaseStudiesPageCaseStudiesPage
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    selectionNote: Schema.Attribute.String;
     seo: Schema.Attribute.Component<'shared.seo', false> &
       Schema.Attribute.Required;
+    totalLabel: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -697,6 +701,7 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    cardText: Schema.Attribute.Text;
     category: Schema.Attribute.String;
     country: Schema.Attribute.String;
     cover: Schema.Attribute.Media<'images'>;
@@ -710,6 +715,10 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     eyebrow: Schema.Attribute.String;
     facts: Schema.Attribute.Component<'shared.detail', true>;
     featured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    filterArea: Schema.Attribute.String;
+    filterCountry: Schema.Attribute.String;
+    filterPartner: Schema.Attribute.String;
+    filterSolution: Schema.Attribute.String;
     gallery: Schema.Attribute.Media<'images', true>;
     galleryCaption: Schema.Attribute.String;
     illustration: Schema.Attribute.Enumeration<
@@ -723,7 +732,10 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    photoNote: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    region: Schema.Attribute.String;
+    regionCode: Schema.Attribute.String;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     sidebarHeading: Schema.Attribute.String;
     sidebarText: Schema.Attribute.Text;

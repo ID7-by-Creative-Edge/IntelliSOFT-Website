@@ -120,6 +120,30 @@
       "repeatable": false,
       "component": "shared.seo",
       "required": false
+    },
+    "region": {
+      "type": "string"
+    },
+    "regionCode": {
+      "type": "string"
+    },
+    "photoNote": {
+      "type": "string"
+    },
+    "filterCountry": {
+      "type": "string"
+    },
+    "filterSolution": {
+      "type": "string"
+    },
+    "filterArea": {
+      "type": "string"
+    },
+    "filterPartner": {
+      "type": "string"
+    },
+    "cardText": {
+      "type": "text"
     }
   }
 }

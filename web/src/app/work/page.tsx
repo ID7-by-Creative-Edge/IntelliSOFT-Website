@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { ClosingCta } from "@/components/work/ClosingCta";
-import { ExpertiseBand } from "@/components/work/ExpertiseBand";
+import { Button } from "@/components/ui/Button";
 import { ProjectExplorer } from "@/components/work/ProjectExplorer";
 import { WorkHero } from "@/components/work/WorkHero";
 import { getCaseStudies, getCaseStudiesPage, getSiteContent } from "@/lib/strapi/client";
@@ -19,17 +18,28 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function WorkPage() {
   const [{ settings }, page, studies] = await Promise.all([getSiteContent(), getCaseStudiesPage(), getCaseStudies()]);
-  const featured = studies.find((s) => s.featured) ?? studies[0];
 
   return (
     <>
       <OrganizationSchema settings={settings} />
       <SiteHeader settings={settings} />
       <main id="main" className="workpage">
-        <WorkHero page={page} featured={featured} />
-        <ProjectExplorer eyebrow={page.listEyebrow} heading={page.listHeading} studies={studies} />
-        <ExpertiseBand page={page} />
-        <ClosingCta eyebrow={page.ctaEyebrow} heading={page.ctaHeading} text={page.ctaText} cta={page.cta} location="work_closing" />
+        <WorkHero page={page} />
+        <ProjectExplorer label={page.filterLabel} selectionNote={page.selectionNote} totalLabel={page.totalLabel} studies={studies} />
+
+        <section className="wcta" aria-labelledby="wcta-h">
+          <div className="wcta__inner">
+            <div>
+              {page.ctaEyebrow && <p className="wcta__eyebrow">{page.ctaEyebrow}</p>}
+              <h2 id="wcta-h">{page.ctaHeading}</h2>
+              {page.ctaText && <p>{page.ctaText}</p>}
+            </div>
+            <div className="wcta__buttons">
+              <Button cta={page.cta} location="work_closing" arrow />
+              {page.ctaSecondary && <Button cta={page.ctaSecondary} location="work_closing" arrow />}
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter settings={settings} />
     </>

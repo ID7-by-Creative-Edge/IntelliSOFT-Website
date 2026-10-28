@@ -177,7 +177,7 @@ export async function getCaseStudiesPage(): Promise<CaseStudiesPage> {
   const draft = await isDraft();
   try {
     const page = await strapiGet<CaseStudiesPage>(
-      "case-studies-page?populate[seo][populate]=shareImage&populate[bandCta]=true&populate[bandItems]=true&populate[cta]=true",
+      "case-studies-page?populate[seo][populate]=shareImage&populate[bandCta]=true&populate[bandItems]=true&populate[cta]=true&populate[ctaSecondary]=true",
       draft,
     );
     if (!page?.heading) throw new Error("Case studies page is empty");

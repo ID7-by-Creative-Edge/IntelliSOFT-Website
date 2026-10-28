@@ -1,106 +1,189 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { WordReveal } from "@/components/ui/WordReveal";
+import { ArrowRight } from "@/components/ui/ArrowRight";
 import { track } from "@/lib/analytics/track";
 import type { CaseStudy } from "@/types/content";
-import { ProjectCard } from "./ProjectCard";
+import { WorkCard } from "./WorkCard";
 
-const ALL = "All projects";
+const PAGE_SIZE = 12;
 
-/** Everything searchable about a project, lower-cased once. */
-const haystack = (c: CaseStudy) =>
-  [c.title, c.summary, c.eyebrow, c.category, c.country, ...(c.facts ?? []).map((f) => f.value)].filter(Boolean).join(" ").toLowerCase();
+type Filters = { country: string; solution: string; area: string; partner: string };
+const NONE: Filters = { country: "", solution: "", area: "", partner: "" };
+
+const distinct = (values: (string | null | undefined)[]) =>
+  [...new Set(values.filter((v): v is string => !!v))].sort((a, b) => a.localeCompare(b));
 
 /**
- * "Explore our projects": filter chips (one per category) and a search box over the project grid.
- * Filtering happens in the browser, instantly, because there are only a handful of studies.
+ * "Find a comparable project": four drop-downs, "All projects / Case studies" chips, the project grid, a note and
+ * (once there are more than 12 projects) page numbers. Filtering happens in the browser, instantly.
  */
-export function ProjectExplorer({ eyebrow, heading, studies }: { eyebrow?: string | null; heading: string; studies: CaseStudy[] }) {
+export function ProjectExplorer({
+  label,
+  selectionNote,
+  totalLabel,
+  studies,
+}: {
+  label?: string | null;
+  selectionNote?: string | null;
+  totalLabel?: string | null;
+  studies: CaseStudy[];
+}) {
   const uid = useId();
-  const [category, setCategory] = useState(ALL);
-  const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState<Filters>(NONE);
+  const [onlyStories, setOnlyStories] = useState(false);
+  const [page, setPage] = useState(1);
 
-  const categories = useMemo(() => {
-    const seen: string[] = [];
-    for (const s of studies) if (s.category && !seen.includes(s.category)) seen.push(s.category);
-    return seen;
-  }, [studies]);
+  const options = useMemo(
+    () => ({
+      country: distinct(studies.map((s) => s.filterCountry)),
+      solution: distinct(studies.map((s) => s.filterSolution)),
+      area: distinct(studies.map((s) => s.filterArea)),
+      partner: distinct(studies.map((s) => s.filterPartner)),
+    }),
+    [studies],
+  );
 
-  const shown = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return studies.filter((s) => (category === ALL || s.category === category) && (!q || haystack(s).includes(q)));
-  }, [studies, category, query]);
+  const shown = useMemo(
+    () =>
+      studies.filter(
+        (s) =>
+          (!filters.country || s.filterCountry === filters.country) &&
+          (!filters.solution || s.filterSolution === filters.solution) &&
+          (!filters.area || s.filterArea === filters.area) &&
+          (!filters.partner || s.filterPartner === filters.partner) &&
+          (!onlyStories || !!s.story?.length),
+      ),
+    [studies, filters, onlyStories],
+  );
 
-  const filtered = category !== ALL || query.trim() !== "";
+  const active = Object.values(filters).filter(Boolean).length;
+  const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
+  const current = Math.min(page, pages);
+  const visible = shown.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+  const from = shown.length ? (current - 1) * PAGE_SIZE + 1 : 0;
+
+  const set = (key: keyof Filters) => (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setFilters((f) => ({ ...f, [key]: e.target.value }));
+    setPage(1);
+    track("cta_click", { cta_id: "work_filter", cta_text: `${key}: ${e.target.value || "all"}`, location: "work" });
+  };
   const reset = () => {
-    setCategory(ALL);
-    setQuery("");
+    setFilters(NONE);
+    setOnlyStories(false);
+    setPage(1);
   };
 
+  const select = (key: keyof Filters, text: string, all: string) => (
+    <div className="wx__field">
+      <label htmlFor={`${uid}-${key}`}>{text}</label>
+      <select id={`${uid}-${key}`} value={filters[key]} onChange={set(key)}>
+        <option value="">{all}</option>
+        {options[key].map((o) => (
+          <option key={o}>{o}</option>
+        ))}
+      </select>
+    </div>
+  );
+
+  // page numbers: first, the ones around the current page, last, with "…" for the gaps
+  const numbers: (number | "gap")[] = [];
+  for (let n = 1; n <= pages; n++) {
+    if (n === 1 || n === pages || Math.abs(n - current) <= 1) numbers.push(n);
+    else if (numbers[numbers.length - 1] !== "gap") numbers.push("gap");
+  }
+
   return (
-    <section className="section section--wide explorer" aria-labelledby={`${uid}-h`}>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 id={`${uid}-h`} className="explorer__title">
-        <WordReveal text={heading} />
-      </h2>
-
-      <div className="explorer__bar">
-        <div className="chips" role="group" aria-label="Filter projects by topic">
-          {[ALL, ...categories].map((c) => (
-            <button
-              key={c}
-              type="button"
-              className={`chip${category === c ? " is-active" : ""}`}
-              aria-pressed={category === c}
-              onClick={() => {
-                setCategory(c);
-                track("cta_click", { cta_id: "work_filter", cta_text: c, location: "work" });
-              }}
-            >
-              {c}
-              {c === ALL && <span className="chip__count">{studies.length}</span>}
-            </button>
-          ))}
-        </div>
-
-        <div className="search">
-          <svg className="search__icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.4" />
-            <path d="M12.2 12.2 16 16" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          </svg>
-          <label htmlFor={`${uid}-q`} className="sr-only">
-            Search projects
-          </label>
-          <input
-            id={`${uid}-q`}
-            type="search"
-            className="search__input"
-            placeholder="Search projects"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </div>
-      </div>
-
-      {shown.length > 0 ? (
-        <ul className="pgrid">
-          {shown.map((s) => (
-            <ProjectCard key={s.slug} study={s} location="work_list" />
-          ))}
-        </ul>
-      ) : (
-        <div className="explorer__empty">
-          <p>No projects match that search.</p>
-          <button type="button" className="btn btn--outline" onClick={reset}>
-            Show all projects
+    <section className="wx" aria-label="Projects">
+      <div className="wx__inner">
+        <div className="wx__top">
+          <p className="wx__label">{label ?? "Find a comparable project"}</p>
+          <button type="button" className="wx__reset" onClick={reset}>
+            Reset filters
           </button>
         </div>
-      )}
 
-      <p className="explorer__count" role="status" aria-live="polite">
-        {filtered ? `Showing ${shown.length} of ${studies.length} projects` : `Showing all ${studies.length} projects`}
-      </p>
+        <div className="wx__filters">
+          {select("country", "Country", "All countries")}
+          {select("solution", "Solution Type", "All solution types")}
+          {select("area", "Health Area", "All health areas")}
+          {select("partner", "Partner/Funder", "All partners & funders")}
+        </div>
+
+        <div className="wx__bar">
+          <div className="wx__chips" role="group" aria-label="Show">
+            <button
+              type="button"
+              className={`wx__chip${!onlyStories ? " is-on" : ""}`}
+              aria-pressed={!onlyStories}
+              onClick={() => {
+                setOnlyStories(false);
+                setPage(1);
+              }}
+            >
+              All projects
+            </button>
+            <button
+              type="button"
+              className={`wx__chip${onlyStories ? " is-on" : ""}`}
+              aria-pressed={onlyStories}
+              onClick={() => {
+                setOnlyStories(true);
+                setPage(1);
+              }}
+            >
+              Case studies
+            </button>
+          </div>
+          <p className="wx__status" role="status" aria-live="polite">
+            {active || onlyStories ? `${shown.length} matching projects` : "No filters selected"} · {selectionNote ?? "Browse selected work below"}
+          </p>
+        </div>
+
+        {visible.length > 0 ? (
+          <ul className="wgrid">
+            {visible.map((s) => (
+              <WorkCard key={s.slug} study={s} />
+            ))}
+          </ul>
+        ) : (
+          <div className="wx__empty">
+            <p>No projects match those filters.</p>
+            <button type="button" className="btn btn--outline" onClick={reset}>
+              Reset filters
+            </button>
+          </div>
+        )}
+
+        <p className="wx__note">A selection from 50+ projects in 20+ countries. Ask us for a project brief with references and delivery scope.</p>
+
+        {pages > 1 && (
+          <nav className="wx__pager" aria-label="Pages">
+            <button type="button" className="wx__pg wx__pg--wide" disabled={current === 1} onClick={() => setPage(current - 1)}>
+              <ArrowRight size={14} />
+              Previous
+            </button>
+            {numbers.map((n, i) =>
+              n === "gap" ? (
+                <span key={`g${i}`} className="wx__pg wx__pg--gap" aria-hidden="true">
+                  …
+                </span>
+              ) : (
+                <button key={n} type="button" className={`wx__pg${n === current ? " is-on" : ""}`} aria-current={n === current ? "page" : undefined} onClick={() => setPage(n)}>
+                  {n}
+                </button>
+              ),
+            )}
+            <button type="button" className="wx__pg wx__pg--wide" disabled={current === pages} onClick={() => setPage(current + 1)}>
+              Next
+              <ArrowRight size={14} />
+            </button>
+          </nav>
+        )}
+        <p className="wx__count">
+          {shown.length ? `Showing ${from}–${from + visible.length - 1} of ${active || onlyStories ? shown.length : (totalLabel ?? shown.length)} projects` : "Showing 0 projects"}
+        </p>
+      </div>
     </section>
   );
 }
