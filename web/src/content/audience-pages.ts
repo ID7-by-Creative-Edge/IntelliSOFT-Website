@@ -159,35 +159,30 @@ export const fallbackAudiencePages: AudiencePage[] = [
     hero: {
       variant: "photo",
       eyebrow: "Development Partners and Programme Teams",
-      heading: "Turn programme ambition into practical digital systems.",
-      intro:
-        "Translating programme objectives into practical digital systems. We bring technical expertise to implementation, integration, and reporting across diverse delivery settings.",
+      heading: "Digital Health systems for development partners",
+      intro: "",
       ctaLabel: "Discuss your programme",
       secondaryLabel: "Explore our work",
       secondaryUrl: "/work",
       image: photo("working-meeting", "Three colleagues around a table with a laptop and printed documents"),
       imageCaption: CAPTION,
-      chips: [{ text: "Programme objectives \u2192 Technical scope \u2192 Implementation in context" }],
     },
     challenge: {
       eyebrow: "The information challenge",
       heading: "The programme is shared. The delivery settings are not.",
-      text: "A digital system must reflect programme objectives without overlooking how teams work in each setting. The challenge is to make implementation, integration and reporting fit together.",
       items: [
-        { title: "Objectives need a technical translation", text: "Programme priorities need to become clear information needs, workflows and a manageable development scope before development begins." },
-        { title: "Implementation happens in context", text: "Existing platforms, team responsibilities and local information practices shape how a programme system can be introduced." },
-        { title: "Reporting needs a shared foundation", text: "Cross-setting reporting depends on understanding definitions, collection practices and the information available in each environment." },
+        { title: "Objectives need translating", text: "Priorities must become clear data needs and a workable scope." },
+        { title: "Every site is different", text: "Local platforms and teams shape how a system lands." },
+        { title: "Reporting must line up", text: "Cross-country projects need shared definitions from day one." },
       ],
     },
     help: {
-      eyebrow: "How we can help",
-      heading: "Technical expertise across the programme journey.",
-      text: "Connect the programme brief to the systems and information practices needed to deliver it. We help bring the technical and operational questions into view.",
+      heading: "How we help",
       items: [
-        { icon: "target", title: "Objective-to-system scoping", text: "Define what the programme needs and how it should be collected, connected and used by different teams." },
-        { icon: "workflow", title: "Development & implementation", text: "Translate agreed requirements into practical digital systems, with the delivery setting considered alongside the technical work." },
-        { icon: "network", title: "Integration in context", text: "Identify where programme information needs to connect with existing health platforms and institutional systems." },
-        { icon: "chart", title: "Reporting & assessment", text: "Consider shared reporting needs and use assessment to understand the information landscape that future planning depends on." },
+        { icon: "target", title: "Scoping", text: "Define what data the programme needs and who uses it." },
+        { icon: "workflow", title: "Build and deploy", text: "Turn requirements into a system that fits each setting." },
+        { icon: "network", title: "Integration", text: "Connect programme data to national platforms such as DHIS2." },
+        { icon: "chart", title: "Reporting and assessment", text: "Shared reporting, plus registry assessments like our UNICEF work in six countries." },
       ],
     },
     lens: {
@@ -225,8 +220,8 @@ export const fallbackAudiencePages: AudiencePage[] = [
       text: "Our project stories illustrate standards-led enhancement and assessment for planning across different health information contexts.",
     },
     relatedCases: [
-      related("chanjoke", "Shows a technical contribution made with a development partner and ministry, enhancing an existing platform rather than creating a separate system.", "View the ChanjoKE Project"),
-      related("registry-assessment", "Assessment across six African countries provides strategic insights for future planning and monitoring in a funded programme context.", "Explore the project"),
+      { ...related("chanjoke", "", "View the ChanjoKE Project"), blurb: "With PATH Digital Square and Kenya's Ministry of Health, we extended ChanjoKE from a COVID-19 registry to all routine immunisations, with WHO SMART Guidelines, FHIR, offline use and recognised vaccination certificates." },
+      { ...related("registry-assessment", "", "Explore the project"), blurb: "In a UNICEF-funded project, we are conducting an assessment of community health worker registries across six African countries to generate strategic insights for future planning and monitoring." },
     ],
     working: {
       eyebrow: "Working together",
@@ -243,8 +238,7 @@ export const fallbackAudiencePages: AudiencePage[] = [
     },
     faq: {
       eyebrow: "Before we begin",
-      heading: "Make the first conversation useful.",
-      text: "Bring the programme logic and the delivery context. We can explore the technical questions even when the system requirements are still taking shape.",
+      heading: "Frequently Asked Questions",
       ctaLabel: "Talk to Us",
       items: [
         { title: "Can we begin before a technical scope is final?", text: "Share the programme objectives, expected information use and the main delivery questions. These can guide a discussion about assessment, requirements and technical scope." },
@@ -258,8 +252,32 @@ export const fallbackAudiencePages: AudiencePage[] = [
       text: "Tell us about the objectives, the delivery settings and the information challenge. Let's explore the way forward.",
       note: CONTEXT_LINE,
     },
-    // the design places "How we can help" and "The solution lens" in this order
-    sectionOrder: ["challenge", "help", "lens", "cases", "outcomes", "working", "faq", "conversation"],
+    showcase: {
+      eyebrow: "Product in use",
+      heading: "Contraceptive Innovation Business Intelligence Hub",
+      text: "One place to see the contraceptive innovation pipeline, from target persons to product families.",
+      items: [
+        { placeholder: "Screenshot to be supplied: the Hub landing page.", caption: "The Hub landing page, which explains the platform and how to start exploring." },
+        { placeholder: "Screenshot to be supplied: the pipeline dashboard.", caption: "The pipeline dashboard, showing innovations by product family and stage." },
+      ],
+    },
+    logos: {
+      eyebrow: "Partners",
+      heading: "Development partners we have worked with",
+      names: [
+        { text: "CDC" },
+        { text: "PATH" },
+        { text: "GIZ" },
+        { text: "Google Health" },
+        { text: "IntraHealth International" },
+        { text: "I-TECH" },
+        { text: "Management Sciences for Health" },
+        { text: "PharmAccess Foundation" },
+        { text: "Medic" },
+        { text: "World Health Organization" },
+      ],
+    },
+    sectionOrder: ["challenge", "help", "product", "logos", "cases", "faq", "conversation"],
     messageLabel: "What programme objectives should the digital system support?",
     formNote: FORM_NOTE,
   },

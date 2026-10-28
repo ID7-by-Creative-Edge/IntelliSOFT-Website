@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_audience_showcases",
+  "info": {
+    "displayName": "Showcase",
+    "icon": "picture"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.showcase-item"
+    }
+  }
+}

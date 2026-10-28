@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AudienceHero } from "@/components/audience/AudienceHero";
-import { Challenge, Conversation, Faq, Help, Lens, Outcomes, RelatedCases, Working } from "@/components/audience/AudienceSections";
+import { Challenge, Conversation, Faq, Help, Lens, Outcomes, PartnerLogos, RelatedCases, Showcase, Working } from "@/components/audience/AudienceSections";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import type { AudienceSectionKey } from "@/types/content";
@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function AudiencePageRoute({ params }: Params) {
   const { slug } = await params;
   if (!audiencePageLive(slug)) notFound(); // hidden until the designs are approved (see lib/features.ts)
-  const [{ settings }, page, contact] = await Promise.all([getSiteContent(), getAudiencePage(slug), getContactPage()]);
+  const [{ settings, homepage }, page, contact] = await Promise.all([getSiteContent(), getAudiencePage(slug), getContactPage()]);
+  const strip = homepage.sections.find((s) => s.__component === "sections.logo-strip");
+  const partners = strip && "partners" in strip ? strip.partners : [];
   if (!page) notFound();
 
   const phone = contact.details.find((d) => /phone/i.test(d.label))?.value;
@@ -45,6 +47,8 @@ export default async function AudiencePageRoute({ params }: Params) {
     cases: <RelatedCases key="cases" block={page.cases} cases={page.relatedCases ?? []} />,
     working: <Working key="working" block={page.working} />,
     faq: <Faq key="faq" block={page.faq} />,
+    product: page.showcase ? <Showcase key="product" block={page.showcase} /> : null,
+    logos: page.logos ? <PartnerLogos key="logos" block={page.logos} partners={partners} /> : null,
     conversation: (
       <Conversation
         key="conversation"

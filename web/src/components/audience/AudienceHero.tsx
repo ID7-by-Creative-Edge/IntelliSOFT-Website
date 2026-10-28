@@ -156,7 +156,7 @@ export function AudienceHero({ title, hero }: { title: string; hero: Hero }) {
             <div className="aud__copy">
               {hero.eyebrow && <p className="whero__eyebrow">{hero.eyebrow}</p>}
               {heading}
-              <p className="aud__intro">{hero.intro}</p>
+              {hero.intro && <p className="aud__intro">{hero.intro}</p>}
               {(cta || secondary) && (
                 <div className="aud__ctas">
                   {cta}

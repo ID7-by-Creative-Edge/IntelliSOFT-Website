@@ -12,12 +12,14 @@
       "target": "api::case-study.case-study"
     },
     "relevance": {
-      "type": "text",
-      "required": true
+      "type": "text"
     },
     "linkLabel": {
       "type": "string",
       "required": false
+    },
+    "blurb": {
+      "type": "text"
     }
   }
 }

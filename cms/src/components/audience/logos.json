@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_audience_logos",
+  "info": {
+    "displayName": "Partner logos",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "names": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.bullet"
+    }
+  }
+}

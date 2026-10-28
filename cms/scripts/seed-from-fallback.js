@@ -93,6 +93,7 @@ async function main() {
     const related = (page.relatedCases || []).map((r) => ({
       relevance: r.relevance,
       linkLabel: r.linkLabel,
+      blurb: r.blurb,
       caseStudy: documentIdBySlug.has(r.caseStudy && r.caseStudy.slug) ? { connect: [{ documentId: documentIdBySlug.get(r.caseStudy.slug) }] } : undefined,
     }));
     const payload = await withMediaIds({ ...page, relatedCases: related });

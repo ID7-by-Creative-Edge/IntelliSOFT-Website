@@ -150,6 +150,8 @@ const AUDIENCE_POPULATE = [
   "populate[working][populate][1]=image",
   "populate[faq][populate]=items",
   "populate[conversation]=true",
+  "populate[showcase][populate]=items.image",
+  "populate[logos][populate]=names",
 ].join("&");
 
 /** All "Who we work with" pages, in CMS order. Falls back to the bundled pages if the CMS is empty or unreachable. */

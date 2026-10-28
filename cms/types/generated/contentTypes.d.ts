@@ -560,6 +560,7 @@ export interface ApiAudiencePageAudiencePage
       'api::audience-page.audience-page'
     > &
       Schema.Attribute.Private;
+    logos: Schema.Attribute.Component<'audience.logos', false>;
     messageLabel: Schema.Attribute.String;
     order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     outcomes: Schema.Attribute.Component<'audience.block', false> &
@@ -568,6 +569,7 @@ export interface ApiAudiencePageAudiencePage
     relatedCases: Schema.Attribute.Component<'items.related-case', true>;
     sectionOrder: Schema.Attribute.JSON;
     seo: Schema.Attribute.Component<'shared.seo', false>;
+    showcase: Schema.Attribute.Component<'audience.showcase', false>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;

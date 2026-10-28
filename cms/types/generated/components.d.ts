@@ -128,6 +128,33 @@ export interface AudienceLens extends Struct.ComponentSchema {
   };
 }
 
+export interface AudienceLogos extends Struct.ComponentSchema {
+  collectionName: 'components_audience_logos';
+  info: {
+    displayName: 'Partner logos';
+    icon: 'grid';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    names: Schema.Attribute.Component<'items.bullet', true>;
+  };
+}
+
+export interface AudienceShowcase extends Struct.ComponentSchema {
+  collectionName: 'components_audience_showcases';
+  info: {
+    displayName: 'Showcase';
+    icon: 'picture';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    items: Schema.Attribute.Component<'items.showcase-item', true>;
+    text: Schema.Attribute.Text;
+  };
+}
+
 export interface CareersCard extends Struct.ComponentSchema {
   collectionName: 'components_careers_cards';
   info: {
@@ -293,12 +320,26 @@ export interface ItemsRelatedCase extends Struct.ComponentSchema {
     icon: 'briefcase';
   };
   attributes: {
+    blurb: Schema.Attribute.Text;
     caseStudy: Schema.Attribute.Relation<
       'oneToOne',
       'api::case-study.case-study'
     >;
     linkLabel: Schema.Attribute.String;
-    relevance: Schema.Attribute.Text & Schema.Attribute.Required;
+    relevance: Schema.Attribute.Text;
+  };
+}
+
+export interface ItemsShowcaseItem extends Struct.ComponentSchema {
+  collectionName: 'components_items_showcase_items';
+  info: {
+    displayName: 'Showcase item';
+    icon: 'picture';
+  };
+  attributes: {
+    caption: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    placeholder: Schema.Attribute.String;
   };
 }
 
@@ -790,6 +831,8 @@ declare module '@strapi/strapi' {
       'audience.block': AudienceBlock;
       'audience.hero': AudienceHero;
       'audience.lens': AudienceLens;
+      'audience.logos': AudienceLogos;
+      'audience.showcase': AudienceShowcase;
       'careers.card': CareersCard;
       'careers.slot': CareersSlot;
       'items.audience-item': ItemsAudienceItem;
@@ -801,6 +844,7 @@ declare module '@strapi/strapi' {
       'items.partner': ItemsPartner;
       'items.problem-card': ItemsProblemCard;
       'items.related-case': ItemsRelatedCase;
+      'items.showcase-item': ItemsShowcaseItem;
       'items.solution-item': ItemsSolutionItem;
       'items.testimonial': ItemsTestimonial;
       'legal.section': LegalSection;

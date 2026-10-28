@@ -101,6 +101,16 @@
     "sectionOrder": {
       "type": "json",
       "required": false
+    },
+    "showcase": {
+      "type": "component",
+      "repeatable": false,
+      "component": "audience.showcase"
+    },
+    "logos": {
+      "type": "component",
+      "repeatable": false,
+      "component": "audience.logos"
     }
   }
 }

@@ -149,7 +149,7 @@ export interface FeatureBannerSection {
 export type IllustrationKind = "connected-information" | "medical-records" | "registry" | "continuity";
 
 /** The little line drawings used on the "Who we work with" pages (see components/audience/AudienceIcon.tsx). */
-export type AudienceSectionKey = "challenge" | "lens" | "help" | "outcomes" | "cases" | "working" | "faq" | "conversation";
+export type AudienceSectionKey = "challenge" | "lens" | "help" | "outcomes" | "cases" | "working" | "faq" | "conversation" | "product" | "logos";
 export type AudienceIconName = "documents" | "workflow" | "network" | "sliders" | "exchange" | "clipboard" | "chart" | "bank" | "target";
 
 export interface InfoCard {
@@ -266,8 +266,10 @@ export interface AudienceLens extends Omit<AudienceBlock, "note" | "ctaLabel" | 
 }
 export interface RelatedCase {
   caseStudy?: CaseStudy | null;
-  /** The "why this is relevant" line shown on the card. */
-  relevance: string;
+  /** The "why this is relevant" line shown on the card (left empty, the box is not shown). */
+  relevance?: string | null;
+  /** Text for the card in place of the project's own summary. */
+  blurb?: string | null;
   linkLabel?: string | null;
 }
 export interface AudiencePage {
@@ -288,6 +290,10 @@ export interface AudiencePage {
   /** Label of the big message box in the form. */
   /** Order of the sections under the hero, for pages whose design differs from the usual order. */
   sectionOrder?: AudienceSectionKey[] | null;
+  /** "Product in use": a heading and a pair of pictures (used by the Development partners page). */
+  showcase?: AudienceShowcase | null;
+  /** A grid of partner logos, picked by name from the home page's logo strip. */
+  logos?: AudienceLogos | null;
   messageLabel?: string | null;
   formNote?: string | null;
 }
@@ -622,4 +628,16 @@ export interface TeamPage {
   ctaEyebrow?: string | null;
   ctaHeading?: string | null;
   cta?: Cta | null;
+}
+
+export interface AudienceShowcase {
+  eyebrow?: string | null;
+  heading: string;
+  text?: string | null;
+  items?: { image?: Media | null; caption?: string | null; placeholder?: string | null }[] | null;
+}
+export interface AudienceLogos {
+  eyebrow?: string | null;
+  heading: string;
+  names?: { text: string }[] | null;
 }
