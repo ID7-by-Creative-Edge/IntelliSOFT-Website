@@ -1,6 +1,7 @@
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { VideoModal } from "@/components/sections/VideoModal";
 import { Button } from "@/components/ui/Button";
+import { CtaBand } from "@/components/ui/CtaBand";
 import { PointerGlow } from "@/components/ui/PointerGlow";
 import SiteImage from "@/components/ui/SiteImage";
 import { WordReveal } from "@/components/ui/WordReveal";
@@ -181,25 +182,10 @@ export function Life({ page }: { page: CareersPage }) {
   );
 }
 
-/** The closing band: questions before registering interest. */
+/** The closing band: questions before registering interest (the shared closing band). */
 export function Questions({ page }: { page: CareersPage }) {
-  if (!page.ctaHeading) return null;
-  return (
-    <section className="car car--panel car--sand" aria-labelledby="car-cta-h">
-      <div className="car__panel">
-        <div className="car__inner car__cta reveal">
-          <div>
-            {page.ctaEyebrow && <p className="car__eyebrow">{page.ctaEyebrow}</p>}
-            <h2 id="car-cta-h" className="car__title car__title--md">
-              {page.ctaHeading}
-            </h2>
-            {page.ctaText && <p className="car__text">{page.ctaText}</p>}
-          </div>
-          {page.cta && <Button cta={page.cta} location="careers_closing" arrow />}
-        </div>
-      </div>
-    </section>
-  );
+  if (!page.ctaHeading || !page.cta) return null;
+  return <CtaBand eyebrow={page.ctaEyebrow} heading={page.ctaHeading} text={page.ctaText} cta={page.cta} location="careers_closing" />;
 }
 
 /** "Check back soon.": no open roles yet, and a form to register interest. */

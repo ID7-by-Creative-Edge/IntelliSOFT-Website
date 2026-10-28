@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import { CtaBand } from "@/components/ui/CtaBand";
 import { PointerGlow } from "@/components/ui/PointerGlow";
 import SiteImage from "@/components/ui/SiteImage";
 import { WordReveal } from "@/components/ui/WordReveal";
@@ -86,20 +86,8 @@ export function Group({ group, index }: { group: TeamGroup; index: number }) {
   );
 }
 
-/** "Want to work with us?" */
+/** "Want to work with us?" (the shared closing band). */
 export function CareersBand({ page }: { page: TeamPage }) {
-  if (!page.ctaHeading) return null;
-  return (
-    <section className="tm tm--mist tm--band" aria-labelledby="tm-cta-h">
-      <div className="tm__inner">
-        <div className="tm__cta">
-          <div>
-            {page.ctaEyebrow && <p className="tm__ctaeyebrow">{page.ctaEyebrow}</p>}
-            <h2 id="tm-cta-h">{page.ctaHeading}</h2>
-          </div>
-          {page.cta && <Button cta={page.cta} location="team_closing" arrow />}
-        </div>
-      </div>
-    </section>
-  );
+  if (!page.ctaHeading || !page.cta) return null;
+  return <CtaBand eyebrow={page.ctaEyebrow} heading={page.ctaHeading} cta={page.cta} location="team_closing" />;
 }
