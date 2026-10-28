@@ -189,10 +189,11 @@
       "component": "shared.cta",
       "required": true
     },
-    "leadershipCta": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.cta"
+    "partnersEyebrow": {
+      "type": "string"
+    },
+    "partnersHeading": {
+      "type": "string"
     }
   }
 }

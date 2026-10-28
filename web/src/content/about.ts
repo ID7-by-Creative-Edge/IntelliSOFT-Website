@@ -29,8 +29,12 @@ const TEAM_PHOTOS: AboutPerson[] = [
   { name: "Willie Kimani", photo: photo("team/willie-kimani", "Willie Kimani") },
 ];
 
-/** Names (as above) of the people shown under "Leadership team". Titles and bios can be added in TEAM_PHOTOS. */
-const LEADERS: string[] = [];
+/** The people shown under "Leadership team" (names as in TEAM_PHOTOS) and their titles. The rest will be on a Team page. */
+const LEADERS: Record<string, string> = {
+  "Esther Njoroge": "Head of Corporate Services",
+  "Kenneth Ochieng": "Head of DISAH",
+  "Kiragu Ngunya": "Head of Project Management Office",
+};
 
 /**
  * The /about page, used until the "About Page" entry is published in Strapi.
@@ -57,9 +61,9 @@ export const fallbackAboutPage: AboutPage = {
   storyStat: "2008",
   storyStatText: "One registry. A lasting commitment to meaningful technology.",
   storyText: [
-    "IntelliSOFT's story begins with Steven Wanyee Macharia, Biomedical Informatics and KEMRI. In 2008, a first clinical trials registry project became the starting point for the company. It was a focused beginning: organise information in a way that could serve the people who depended on it.",
+    "IntelliSOFT was founded in early 2008 by Steven Wanyee Macharia, a Biomedical Informatics specialist. Our first project was a Clinical Trials Registry for KEMRI and the Pharmacy and Poisons Board. In 2012 we won our first contracts with I-TECH Kenya, the CDC Foundation and Management Sciences for Health.",
     "That single registry opened up a wider question: how can technology be made meaningful in health? The work grew beyond one system, while keeping the same concern for usefulness, context and the human lives behind the information.",
-    "Today, IntelliSOFT designs, develops, implements and supports digital health systems across community care, facilities, health information exchange and national programmes. Our work also reaches policy and advisory practice. The scale has changed; the purpose has not.",
+    "Today we design, build, implement and support digital health systems from community care to national programmes, with 50+ projects delivered in 20+ countries, from Kenya and Botswana to Haiti and Indonesia.",
   ].join("\n\n"),
 
   missionLabel: "Our mission",
@@ -71,54 +75,46 @@ export const fallbackAboutPage: AboutPage = {
   valuesHeading: "How we choose to work.",
   // valuesNote: "Draft wording: explanations await brand-guideline approval. Examples illustrate practice, not past client events.",
   values: [
-    { icon: "check", title: "Expertise & Professionalism", text: "Bring rigour, care and accountability to every technical decision.", practice: "In practice: review code and document decisions before release." },
-    { icon: "plus", title: "Value Addition", text: "Solve the real problem, not just the specification.", practice: "In practice: simplify a workflow so a health worker can focus on care." },
-    { icon: "sprout", title: "Sustainability", text: "Build for ownership, maintenance and long-term usefulness.", practice: "In practice: pair deployment with documentation and skills transfer." },
-    { icon: "stethoscope", title: "Intelligent Engineering", text: "Choose practical architecture for the context it must serve.", practice: "In practice: design offline workflows for unreliable connectivity." },
-    { icon: "people", title: "Collaboration", text: "Make room for shared knowledge and different perspectives.", practice: "In practice: test a workflow with the people who will use it." },
-    { icon: "refresh", title: "Adaptability", text: "Keep learning as needs, evidence and environments change.", practice: "In practice: refine a system after listening to frontline feedback." },
-  ],
-
-  whyEyebrow: "Why IntelliSOFT",
-  whyHeading: "A partner in the work.\nNot just a vendor.",
-  whyText: "Local context, open technology and a commitment that extends beyond launch. These are the foundations we bring to every health system.",
-  whyPoints: [
-    { title: "Kenyan-owned and Africa-embedded", text: "Not a foreign vendor trying to enter Africa. We build from within the health-system context we serve." },
-    { title: "Full lifecycle support" },
-    { title: "Open source always" },
-    { title: "Standards-compliant" },
-    { title: "15+ years of experience" },
+    { icon: "check", title: "Expertise & Professionalism", text: "High quality, ethical, top-tier digital health solutions in every engagement." },
+    { icon: "plus", title: "Value Addition", text: "Going beyond to deliver well-rounded, sustainable outcomes." },
+    { icon: "sprout", title: "Sustainability", text: "Scalable, adaptable solutions and local capacity that outlive the project." },
+    { icon: "stethoscope", title: "Intelligent Engineering", text: "Standards-based, evidence-driven solutions that use technical innovation for good." },
+    { icon: "people", title: "Collaboration", text: "Working in tandem with clients through open communication toward shared goals." },
+    { icon: "refresh", title: "Adaptability", text: "Solutions built to evolve with the changing needs of healthcare and patients." },
   ],
 
   teamEyebrow: "The team",
-  teamHeading: "Meet the people who build, implement, and support the systems.",
+  teamHeading: "Our team",
   founderLabel: "Founder",
   founderName: "Steven Wanyee Macharia",
   founderIntro:
-    "Steven is the founder of IntelliSOFT. The company's beginning is rooted in Biomedical Informatics, KEMRI and a first clinical trials registry project in 2008.",
+    "Steven is IntelliSOFT's founder and CEO, a Biomedical Informatics specialist with more than 20 years in health. He sits on the OpenMRS Community board and the Bahmni Governing Committee, and is a founding member and Secretary General of the Kenya Health Informatics Association (KeHIA).",
   founderText:
-    "That founding story continues through IntelliSOFT's mission: the meaningful use of technology to transform human lives, health and well-being. It is the purpose connecting the first registry to the systems we build and support today.",
+    "“I think a lot about how I can use technology to change people's lives.” Steven Wanyee, speaking to Google Health.",
   founderPhoto: photo("team/steven-macharia", "Steven Wanyee Macharia, founder of IntelliSOFT"),
   founderSlotText: "Founder photo — to be supplied",
   // founderSlotNote: "Real photograph to be supplied",
   leadershipHeading: "Leadership team",
-  leaders: TEAM_PHOTOS.filter((p) => LEADERS.includes(p.name)),
+  leadershipNote: "The people who lead our operations, delivery and projects, alongside our founder.",
+  leaders: TEAM_PHOTOS.filter((p) => p.name in LEADERS).map((p) => ({ ...p, title: LEADERS[p.name], name: p.name === "Kenneth Ochieng" ? "Kenneth Ochieng'" : p.name })),
   disciplinesHeading: "Different disciplines. One purpose.",
   disciplinesText:
     "Engineering, interoperability, implementation, policy and lifecycle support all contribute to the work. It takes more than code to build a system that lasts.",
   disciplinesNote: "Draft team summary based on services; team details to be confirmed. No headcount stated.",
-  disciplinesCta: { label: "Meet The Team", url: "/team", variant: "primary", trackingId: "about_careers" },
+  disciplinesCta: { label: "Meet the whole team", url: "/team", variant: "primary", trackingId: "about_careers" },
 
-  awardsEyebrow: "Awards & recognitions",
-  awardsHeading: "Recognised for work that matters.",
+  awardsEyebrow: "Recognition",
+  awardsHeading: "Recognised for open, standards-based work",
   awards: [
     { name: "Principles for Digital Development", text: "Gold-Level Endorser" },
-    { name: "Digital Public Goods Alliance", text: "2 apps on the DPG Regsitry" },
-    { name: "Gates Foundation", text: "Grand Challenges garantee, AI" },
+    { name: "Digital Public Goods Alliance", text: "2 apps on the DPG Registry" },
+    { name: "Gates Foundation", text: "Grand Challenges grantee, AI" },
     { name: "PATH and Medic", text: "1 of 4 organisations funded" },
-    { name: "WHO / IndiaAI", text: "AI Compendium" },
+    { name: "WHO and IndiaAI", text: "AI Compendium 2024" },
   ],
-  // awardsNote: "Recognitions supplied by IntelliSOFT. Typographic marks are used in place of official logos.",
+
+  partnersEyebrow: "Partners and clients",
+  partnersHeading: "Organisations we have worked with",
 
   ctaEyebrow: "Let's have a conversation",
   ctaHeading: "What could we build together?",

@@ -499,7 +499,6 @@ export interface AboutPage {
   leadershipHeading?: string | null;
   leadershipNote?: string | null;
   leaders?: AboutPerson[] | null;
-  leadershipCta?: Cta | null;
   disciplinesHeading?: string | null;
   disciplinesText?: string | null;
   disciplinesNote?: string | null;
@@ -508,6 +507,8 @@ export interface AboutPage {
   awardsHeading?: string | null;
   awards?: AboutAward[] | null;
   awardsNote?: string | null;
+  partnersEyebrow?: string | null;
+  partnersHeading?: string | null;
   ctaEyebrow?: string | null;
   ctaHeading: string;
   ctaText?: string | null;

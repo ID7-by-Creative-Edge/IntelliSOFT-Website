@@ -1,30 +1,11 @@
 import SiteImage from "@/components/ui/SiteImage";
 import { Button } from "@/components/ui/Button";
 import { WordReveal } from "@/components/ui/WordReveal";
-import type { AboutPage, AboutPerson, Media } from "@/types/content";
+import type { AboutPage, AboutPerson, Media, Partner } from "@/types/content";
 import { AboutIcon } from "./AboutIcon";
 
 const lines = (text: string) => text.split("\n");
 const paragraphs = (text?: string | null) => (text ?? "").split(/\n\s*\n/).filter(Boolean);
-
-type Partner = {
-  name: string;
-  logo: string;
-  url?: string;
-};
-
-/** Heading that may run over several lines (separated by a line break). */
-function Lines({ text }: { text: string }) {
-  return (
-    <>
-      {lines(text).map((l, i) => (
-        <span key={i} className="abt__line">
-          {l}
-        </span>
-      ))}
-    </>
-  );
-}
 
 /** Our story: headline and the 2008 note on the left, three paragraphs on the right. */
 export function Story({ page }: { page: AboutPage }) {
@@ -101,7 +82,7 @@ export function Values({ page }: { page: AboutPage }) {
                 </span>
                 <h3>{v.title}</h3>
                 <p>{v.text}</p>
-                {v.practice && <p className="abt__practice"></p>}
+                <p className="abt__practice">{v.practice}</p>
               </li>
             ))}
           </ul>
@@ -110,35 +91,6 @@ export function Values({ page }: { page: AboutPage }) {
     </section>
   );
 }
-
-/** Why IntelliSOFT: a short pitch on the left and a numbered list on the right. */
-// export function Why({ page }: { page: AboutPage }) {
-//   if (!page.whyPoints?.length) return null;
-//   return (
-//     <section className="abt" aria-labelledby="why-h">
-//       <div className="abt__inner abt__two abt__two--why reveal">
-//         <div>
-//           {page.whyEyebrow && <p className="abt__eyebrow">{page.whyEyebrow}</p>}
-//           <h2 id="why-h" className="abt__title abt__title--lg">
-//             <Lines text={page.whyHeading ?? ""} />
-//           </h2>
-//           {page.whyText && <p className="abt__lede">{page.whyText}</p>}
-//         </div>
-//         <ol className="abt__why">
-//           {page.whyPoints.map((p, i) => (
-//             <li key={p.title}>
-//               <span className="abt__whyn">{String(i + 1).padStart(2, "0")}</span>
-//               <div>
-//                 <h3>{p.title}</h3>
-//                 {p.text && <p>{p.text}</p>}
-//               </div>
-//             </li>
-//           ))}
-//         </ol>
-//       </div>
-//     </section>
-//   );
-// }
 
 /** A portrait, or (until there is one) a soft placeholder that says so. */
 function Portrait({ photo, slotText, slotNote, label = "Portrait slot" }: { photo?: Media | null; slotText?: string | null; slotNote?: string | null; label?: string }) {
@@ -178,7 +130,7 @@ function Leader({ p }: { p: AboutPerson }) {
   );
 }
 
-/** The team: the founder, the leadership slots and the "different disciplines" note. */
+/** The team: the founder, the leadership team and a link to the whole team. */
 export function Team({ page }: { page: AboutPage }) {
   return (
     <section id="team" className="abt abt--team" aria-labelledby="team-h">
@@ -213,14 +165,9 @@ export function Team({ page }: { page: AboutPage }) {
           </>
         )}
 
-        {page.disciplinesHeading && (
+        {page.disciplinesCta && (
           <div className="abt__disc">
-            {/* <div>
-              <h3 className="abt__sub">{page.disciplinesHeading}</h3>
-              {page.disciplinesText && <p className="abt__discp">{page.disciplinesText}</p>}
-              {page.disciplinesNote && <p className="abt__fine">{page.disciplinesNote}</p>}
-            </div> */}
-            {page.disciplinesCta && <Button cta={page.disciplinesCta} location="about_team" arrow />}
+            <Button cta={page.disciplinesCta} location="about_team" arrow />
           </div>
         )}
       </div>
@@ -229,30 +176,62 @@ export function Team({ page }: { page: AboutPage }) {
 }
 
 
-/** Recognitions: one wide card (with room for a logo) and a row of narrow ones. */
+/** Recognition: a row of small cards, each with a short coral bar on top. */
 export function Awards({ page }: { page: AboutPage }) {
   if (!page.awards?.length) return null;
   return (
-    <section className="abt" aria-labelledby="awards-h">
+    <section className="abt abt--awards" aria-labelledby="awards-h">
       <div className="abt__inner reveal">
         {page.awardsEyebrow && <p className="abt__eyebrow">{page.awardsEyebrow}</p>}
-        <h2 id="awards-h" className="abt__title abt__title--lg">
+        <h2 id="awards-h" className="abt__title abt__title--awards">
           {page.awardsHeading}
         </h2>
         <ul className="abt__awards">
           {page.awards.map((a) => (
-            <li key={a.name} className={"abt__award"}>
-              {/* {a.featured && (
-                <div className="abt__logo">
-                  {a.image && <SiteImage src={a.image.url} alt={a.image.alternativeText ?? a.name} fill sizes="30vw" />}
-                </div>
-              )} */}
+            <li key={a.name} className="abt__award">
               <h3>{a.name}</h3>
               {a.text && <p>{a.text}</p>}
             </li>
           ))}
         </ul>
-        {/* {page.awardsNote && <p className="abt__fine abt__fine--below">{page.awardsNote}</p>} */}
+      </div>
+    </section>
+  );
+}
+
+/** The order the logos appear in the design; any partner not listed follows. */
+const LOGO_ORDER = [
+  "Ministry of Health", "Google Health", "CDC", "World Health Organization", "GIZ", "PATH",
+  "Medic", "I-TECH", "Management Sciences for Health", "Savannah Informatics", "PharmAccess Foundation", "IGAD",
+  "Pharmacy and Poisons Board", "National Cancer Institute of Kenya", "Stanford Medicine", "IntraHealth International",
+  "University of Nairobi", "Kabarak University", "Kenya Health Informatics Association", "Safaricom", "Carepay", "Children's National",
+];
+
+/** "Organisations we have worked with": every partner logo in a white tile. */
+export function Partners({ page, partners }: { page: AboutPage; partners: Partner[] }) {
+  const logos = partners.filter((p) => p.logo);
+  if (!logos.length) return null;
+  const rank = (n: string) => (LOGO_ORDER.includes(n) ? LOGO_ORDER.indexOf(n) : LOGO_ORDER.length);
+  const sorted = [...logos].sort((a, b) => rank(a.name) - rank(b.name));
+  return (
+    <section className="abt abt--partners" aria-labelledby="partners-h">
+      <div className="abt__inner reveal">
+        {page.partnersEyebrow && <p className="abt__eyebrow">{page.partnersEyebrow}</p>}
+        <h2 id="partners-h" className="abt__title abt__title--lg">
+          {page.partnersHeading}
+        </h2>
+        <ul className="abt__logos">
+          {sorted.map((p) => (
+            <li key={p.name}>
+              <SiteImage
+                src={p.logo!.url}
+                alt={p.logo!.alternativeText ?? p.name}
+                width={p.logo!.width ?? 150}
+                height={p.logo!.height ?? 48}
+              />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

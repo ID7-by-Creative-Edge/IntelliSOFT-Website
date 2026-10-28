@@ -17,7 +17,7 @@ export const fallbackContent: SiteContent = {
   settings: {
     siteName: "IntelliSOFT Consulting",
     tagline: "Health IT Systems for Africa",
-    address: "Nairobi, Kenya\nServing 10+ African Countries",
+    address: "Nairobi, Kenya\nWorking in 20+ countries across Africa",
     summary:
       "For over 15 years, IntelliSOFT, a Kenyan digital health company, has designed, developed, implemented and maintained digital health solutions that solve problems across Africa's health systems. In that time, IntelliSOFT has grown into a deeply trusted technical partner to governments, regional health bodies and global health partners.",
     copyright: "© 2026 IntelliSOFT Consulting Ltd - All rights reserved",

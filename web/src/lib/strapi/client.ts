@@ -241,7 +241,6 @@ export async function getAboutPage(): Promise<AboutPage> {
         "populate[leaders][populate]=photo",
         "populate[awards][populate]=image",
         "populate[disciplinesCta]=true",
-        "populate[leadershipCta]=true",
         "populate[cta]=true",
       ].join("&"),
       draft,

@@ -496,6 +496,8 @@ export interface ApiAboutPageAboutPage extends Struct.SingleTypeSchema {
       Schema.Attribute.Private;
     missionLabel: Schema.Attribute.String;
     missionText: Schema.Attribute.Text;
+    partnersEyebrow: Schema.Attribute.String;
+    partnersHeading: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     seo: Schema.Attribute.Component<'shared.seo', false> &
       Schema.Attribute.Required;
