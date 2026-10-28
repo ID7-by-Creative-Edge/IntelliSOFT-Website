@@ -8833,3 +8833,21 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* about: a larger founder portrait */
+.abt__founder {
+  grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr);
+  align-items: center;
+}
+.abt__founder .abt__portrait {
+  aspect-ratio: 1 / 1.04;
+  min-height: 0;
+}
+@media (max-width: 1000px) {
+  .abt__founder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .abt__founder .abt__portrait {
+    aspect-ratio: 4 / 3.6;
+  }
+}
