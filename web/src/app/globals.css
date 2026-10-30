@@ -6037,10 +6037,20 @@ button {
   }
 
   /* ----- the wide column (same as /work) for every home and contact section ----- */
-  .section:not(.section--wide):not(.ccta):not(.contact) {
+  .section:not(.section--wide):not(.section--soft):not(.ccta):not(.contact) {
     max-width: calc(1744px + var(--wpad) * 2);
     padding-inline: var(--wpad);
     padding-top: calc(88px * var(--lg));
+  }
+  /* soft panels span the page (12px in from each side, like the other panels); their content takes the wide column */
+  .section.section--soft,
+  .section.section--soft.section--tight,
+  .section.section--soft.section--wide {
+    --soft-w: 1744px;
+    padding-inline: max(var(--wpad), calc((100% - var(--soft-w)) / 2));
+  }
+  .recog .recog__inner {
+    max-width: 1744px;
   }
   .section.section--flush:not(.section--wide) {
     padding-top: calc(72px * var(--lg));
