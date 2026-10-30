@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CareersBand, Group, TeamHero } from "@/components/team/TeamSections";
@@ -23,6 +24,7 @@ export default async function TeamPage() {
       <SiteHeader settings={settings} current="/about" />
       <main id="main" className="teampage">
         <TeamHero page={page} />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About", href: "/about" }, { label: "Our team" }]} />
         {page.groups.map((g, i) => (
           <Group key={g.heading} group={g} index={i} />
         ))}

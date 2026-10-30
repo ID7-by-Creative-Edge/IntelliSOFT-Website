@@ -82,7 +82,7 @@ function Photo({ hero, className = "" }: { hero: Hero; className?: string }) {
 }
 
 /** Teal intro of a "Who we work with" page. The layout follows `hero.variant`: photo, network drawing, or photo plus flow. */
-export function AudienceHero({ title, hero }: { title: string; hero: Hero }) {
+export function AudienceHero({ hero }: { hero: Hero }) {
   const lines = hero.heading.split("\n");
   const heading = (
     <h1 id="aud-h1" className="whero__title whero__title--aud">
@@ -123,17 +123,6 @@ export function AudienceHero({ title, hero }: { title: string; hero: Hero }) {
       <PointerGlow />
 
       <div className="whero__inner">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <Link href="/#audiences">Who We Work With</Link>
-            </li>
-            <li aria-current="page">
-              <span>{title}</span>
-            </li>
-          </ol>
-        </nav>
-
         {hero.variant === "flow" ? (
           <>
             <div className="aud__flowhead">

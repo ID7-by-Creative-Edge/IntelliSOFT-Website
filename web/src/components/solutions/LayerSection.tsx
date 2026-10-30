@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/ui/ArrowRight";
 import { ArrowUpRight } from "@/components/ui/ArrowUpRight";
+import { Button } from "@/components/ui/Button";
 import SiteImage from "@/components/ui/SiteImage";
 import type { SolutionLayer } from "@/types/content";
 import { SolutionIcon } from "./SolutionIcon";
@@ -84,15 +85,11 @@ export function LayerSection({ layer, index, total, label }: { layer: SolutionLa
             ))}
           </ul>
 
-          {layer.tools && layer.tools.length > 0 && (
-            <>
-              <h3 className="sollayer__label">{layer.toolsLabel ?? "Open source tools"}</h3>
-              <ul className="solchips">
-                {layer.tools.map((t) => (
-                  <li key={t.text}>{t.text}</li>
-                ))}
-              </ul>
-            </>
+          {layer.learnMoreUrl && (
+            <Button
+              cta={{ label: "Learn More", url: layer.learnMoreUrl, variant: "primary", trackingId: `solutions_${layer.slug}_learn` }}
+              location="solutions_layer"
+            />
           )}
         </div>
 

@@ -29,11 +29,6 @@
       "type": "text",
       "required": true
     },
-    "tags": {
-      "type": "component",
-      "repeatable": true,
-      "component": "items.bullet"
-    },
     "linkLabel": {
       "type": "string"
     },

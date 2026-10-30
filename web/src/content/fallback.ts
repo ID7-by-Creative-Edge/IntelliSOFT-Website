@@ -167,7 +167,7 @@ export const fallbackContent: SiteContent = {
       {
         __component: "sections.audiences",
         heading: "Who We Work With",
-        collage: photo("collage-clinic", "A doctor at her desk with a patient list on the computer screen beside her"),
+        collage: photo("clinic-computer", "A doctor at her desk with a patient list on the computer screen beside her"),
         items: [
           { icon: "hospital", title: "Ministries of Health and Public Agencies", url: "/who-we-work-with/ministries-of-health", description: "Developing coordinated digital health infrastructure that supports national priorities, connects institutions, and improves access to information for planning and oversight." },
           { icon: "globe", title: "Development Partners and Programme Teams", url: "/who-we-work-with/development-partners", description: "Translating programme objectives into practical digital systems. We bring technical expertise to implementation, integration, and reporting across diverse delivery settings." },
@@ -211,6 +211,23 @@ export const fallbackContent: SiteContent = {
         cta: { label: "Explore Our AI Work", url: "#", variant: "light", trackingId: "ai_explore" },
         poster: photo("clinic-desk", "A clinic consultation room with a laptop on the desk"),
         videoUrl: "https://www.youtube.com/watch?v=rHWFDxl27d0", // placeholder: the only video on intellisoftkenya.com (community health volunteers); swap for the AI video when it exists
+        // placeholder projects, taken from the case studies below: replace with the two projects to lead with
+        moreSlides: [
+          {
+            heading: "ChanjoKE",
+            body: "Working with PATH Digital Square and Kenya's Ministry of Health, we contributed to enhancing ChanjoKE for routine immunisation, using FHIR and WHO SMART Guidelines to support interoperability.",
+            icon: "records",
+            cta: { label: "View the ChanjoKE Project", url: "/work/chanjoke", variant: "light", trackingId: "feature_chanjoke" },
+            poster: photo("blood-pressure", "A health worker taking a patient's blood pressure"),
+          },
+          {
+            heading: "National EMR in Botswana",
+            body: "Through a government-funded programme implemented by BITRI, our role spans development, deployment, support, and maintenance of a centralised electronic medical records system.",
+            icon: "hospital",
+            cta: { label: "View the Project", url: "/work/botswana-emr", variant: "light", trackingId: "feature_botswana" },
+            poster: photo("clinic-waiting-room", "A clinic waiting room"),
+          },
+        ],
       },
       {
         __component: "sections.case-studies",
@@ -226,22 +243,48 @@ export const fallbackContent: SiteContent = {
       },
       {
         __component: "sections.testimonials",
-        heading: "Reviews that speak volumes",
+        heading: "What health workers say",
         items: [
-          { name: "Dr. Sarah Kimani", role: "MoH Kenya", organisation: "Ministry of Health Kenya", quote: "IntelliSOFT delivered a national immunization registry that meets WHO SMART Guidelines. Their team understood our constraints and built something that actually works at facility level.", avatar: img("avatar-1") },
-          { name: "David Ochieng", role: "Programme Director, PATH East Africa", organisation: "PATH East Africa", quote: "We needed a technical partner who could navigate USAID compliance while delivering real results on the ground. IntelliSOFT exceeded expectations on every milestone.", avatar: img("avatar-2") },
-          { name: "James Mutua", role: "Nakuru County Hospital", organisation: "Nakuru County Hospital", quote: "eHospital transformed how we manage patient records. We went from paper-based chaos to a unified digital system in under six months.", avatar: img("avatar-3") },
+          { name: "Ted Okatch", role: "Radiologist", organisation: "AIC-Cure International Hospital, Kijabe", quote: "The system allows me to view the radiology patient queue and upload X-rays directly to the patient dashboard. I am happy we are now turning into a digital hospital." },
+          { name: "Regina Muthoni", role: "Clinical Officer", organisation: "AIC-Cure International Hospital, Kijabe", quote: "The system has reduced the amount of paperwork and allows for easier patient record retrieval. The system is a positive addition to the hospital." },
+          { name: "Dr. Edwin", role: "Clinician", organisation: "St. Joseph Health Centre, Nairobi", quote: "The system is a lovely one to view the patient queue and access past patient records, which helps with diagnosis for patients who lose their books." },
           // Placeholders so the carousel has the five pages shown in the design; replace with approved quotes.
-          { name: "Name Surname", role: "Role, Organisation", organisation: "Organisation", quote: "Placeholder testimonial. Replace with a client-approved quote about working with IntelliSOFT.", avatar: img("avatar-1") },
-          { name: "Name Surname", role: "Role, Organisation", organisation: "Organisation", quote: "Placeholder testimonial. Replace with a client-approved quote about working with IntelliSOFT.", avatar: img("avatar-2") },
+          { name: "Name Surname", role: "Role, Organisation", organisation: "Organisation", quote: "Placeholder testimonial. Replace with a client-approved quote about working with IntelliSOFT." },
+          { name: "Name Surname", role: "Role, Organisation", organisation: "Organisation", quote: "Placeholder testimonial. Replace with a client-approved quote about working with IntelliSOFT." },
         ],
       },
       {
-        __component: "sections.lead-form",
+        __component: "sections.recognition",
+        eyebrow: "Recognition",
+        heading: "Recognised for open, standards-based work",
+        items: [
+          { title: "Principles for Digital Development", detail: "Gold-Level Endorser" },
+          { title: "Digital Public Goods Alliance", detail: "2 apps on the DPG Registry" },
+          { title: "Gates Foundation", detail: "Grand Challenges grantee, AI" },
+          { title: "PATH and Medic", detail: "1 of 4 organisations funded" },
+          { title: "WHO and IndiaAI", detail: "AI Compendium 2026" },
+        ],
+      },
+      {
+        __component: "sections.news",
+        eyebrow: "Latest from IntelliSOFT",
+        heading: "News and insights",
+        intro: "What we're building, what we're learning, and where you can meet our team.",
+        cta: { label: "View all insights", url: "#", variant: "outline", trackingId: "news_all" },
+        items: [
+          // The first item is the large one. The pictures are stand-ins from the site's own photos until each story has its own.
+          { title: "IntelliSOFT Projects Earn Recognition as Digital Public Goods from the Digital Public Goods Alliance", category: "News", meta: "January 12, 2023 · 3 min read", excerpt: "The Digital Public Goods Alliance Honors Two Applications Developed by IntelliSOFT…", url: "#", image: photo("dashboard-laptop", "A laptop showing a health information dashboard") },
+          { title: "Celebrating World Blood Donor Day: Improving Accessibility and Safety of Blood in Resource-Constrained Countries", category: "News", meta: "2026 · 2 min read", url: "#", image: photo("blood-pressure", "A health worker taking a patient's blood pressure") },
+          { title: "Designing with the User: Empowering Healthcare through Digital Solutions", category: "Article", meta: "7 min read", url: "#", image: photo("working-records", "Colleagues reviewing patient records together") },
+          { title: "World Hemophilia Day 2026", category: "Event", meta: "2024 · Recap", url: "#", image: photo("clinic-desk", "A clinic consultation room with a laptop on the desk") },
+        ],
+      },
+      {
+        __component: "sections.closing-cta",
+        eyebrow: "Let's have a conversation",
         heading: "Working on a digital health project?",
-        intro: "Tell us what you're trying to solve. We'll respond within 24 hours.",
-        submitLabel: "Send a message",
-        footnote: "Let's have a conversation.",
+        text: "Tell us what you're trying to solve. We'll respond within 24 hours.",
+        cta: { label: "Talk to us", url: "/contact", variant: "dark", trackingId: "home_closing" },
       },
     ],
   },
@@ -254,8 +297,8 @@ export const fallbackContactPage: ContactPage = {
     metaDescription:
       "Talk to IntelliSOFT Consulting about digital health systems, interoperability and implementation across Africa. We respond within 24 hours.",
   },
-  heading: "Contact Us",
-  intro: "Tell us what you're trying to solve. We'll respond within 24 hours.",
+  heading: "Talk to us",
+  intro: "We respond within 24 hours.",
   mapQuery: "IntelliSOFT Consulting, One Padmore Place, George Padmore Road, Nairobi, Kenya",
   details: [
     { label: "Email", value: "info@intellisoftkenya.com" },
@@ -282,15 +325,12 @@ export const fallbackContactPage: ContactPage = {
   rfpEmail: "info@intellisoftkenya.com",
   rfpEmailFoot: "We'll confirm receipt and route it to the right team.",
   faqHeading: "Frequently asked questions",
-  // Only the first answer comes from the design; the rest are draft copy for the client to confirm.
+  // The design shows five questions and only the first answer; the other answers are draft copy for the client to confirm.
   faqs: [
     { label: "What types of organisations do you work with?", value: "We partner with government ministries, donor programmes, NGOs, hospitals, facilities, research institutions, and regional health bodies across Africa and beyond." },
     { label: "Which countries are you active in?", value: "We are based in Nairobi and deliver across Africa. Get in touch and we will tell you where we have worked and who we can bring in locally." },
     { label: "Do you work with open source systems only?", value: "No. We favour open standards and open source where it serves the programme, and we also integrate with commercial and legacy systems." },
-    { label: "What does a typical engagement look like?", value: "We start with a short discovery to understand your systems and goals, agree a scope and plan, then build and deploy in stages with your team involved throughout." },
     { label: "Can you work in low-connectivity environments?", value: "Yes. We design for offline-first use, light data loads and sync when a connection is available, so facilities with limited connectivity can still rely on the system." },
-    { label: "What happens after deployment — do you provide ongoing support?", value: "Yes. We offer training, hosting and maintenance, and support agreements so the system keeps working well after go-live." },
     { label: "Are you available as a subcontractor under a prime implementer?", value: "Yes. We regularly work as a technical partner or subcontractor alongside prime implementers and consortia." },
-    { label: "How quickly do you respond to enquiries?", value: "We respond to every enquiry within 24 hours, and acknowledge all RFPs within 24 hours." },
   ],
 };

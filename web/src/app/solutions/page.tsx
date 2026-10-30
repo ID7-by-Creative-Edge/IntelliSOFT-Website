@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { FindSolution } from "@/components/solutions/FindSolution";
@@ -25,6 +26,7 @@ export default async function SolutionsPage() {
       <SiteHeader settings={settings} current="/solutions" />
       <main id="main" className="solpage">
         <SolutionsHero page={page} />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Solutions" }]} />
         {page.layers.map((layer, i) => (
           <LayerSection key={layer.slug} layer={layer} index={i} total={page.layers.length} label={page.layersLabel ?? ""} />
         ))}

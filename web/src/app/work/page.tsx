@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CtaBand } from "@/components/ui/CtaBand";
@@ -25,6 +26,7 @@ export default async function WorkPage() {
       <SiteHeader settings={settings} />
       <main id="main" className="workpage">
         <WorkHero page={page} />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Our Work" }]} />
         <ProjectExplorer label={page.filterLabel} selectionNote={page.selectionNote} totalLabel={page.totalLabel} studies={studies} />
 
         <CtaBand

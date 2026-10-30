@@ -28,9 +28,6 @@
       "type": "text",
       "required": true
     },
-    "introNote": {
-      "type": "text"
-    },
     "layersLabel": {
       "type": "string"
     },

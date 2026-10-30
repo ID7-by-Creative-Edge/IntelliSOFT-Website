@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_sections_news",
+  "info": {
+    "displayName": "News and insights",
+    "icon": "newspaper"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "string",
+      "required": false
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.news-item",
+      "required": true
+    }
+  }
+}

@@ -225,6 +225,27 @@ export interface ItemsConnectionNode extends Struct.ComponentSchema {
   };
 }
 
+export interface ItemsFeatureSlide extends Struct.ComponentSchema {
+  collectionName: 'components_items_feature_slides';
+  info: {
+    displayName: 'Feature slide';
+    icon: 'monitor';
+  };
+  attributes: {
+    body: Schema.Attribute.Text & Schema.Attribute.Required;
+    cta: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    icon: Schema.Attribute.Enumeration<
+      ['hospital', 'globe', 'records', 'handshake', 'ai']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'records'>;
+    poster: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    videoUrl: Schema.Attribute.String;
+  };
+}
+
 export interface ItemsHeroSlide extends Struct.ComponentSchema {
   collectionName: 'components_items_hero_slides';
   info: {
@@ -288,6 +309,24 @@ export interface ItemsLocation extends Struct.ComponentSchema {
   };
 }
 
+export interface ItemsNewsItem extends Struct.ComponentSchema {
+  collectionName: 'components_items_news_items';
+  info: {
+    displayName: 'News item';
+    icon: 'newspaper';
+  };
+  attributes: {
+    category: Schema.Attribute.Enumeration<['News', 'Article', 'Event']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'News'>;
+    excerpt: Schema.Attribute.Text;
+    image: Schema.Attribute.Media<'images'>;
+    meta: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface ItemsPartner extends Struct.ComponentSchema {
   collectionName: 'components_items_partners';
   info: {
@@ -310,6 +349,19 @@ export interface ItemsProblemCard extends Struct.ComponentSchema {
   attributes: {
     caption: Schema.Attribute.String & Schema.Attribute.Required;
     image: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+  };
+}
+
+export interface ItemsRecognitionItem extends Struct.ComponentSchema {
+  collectionName: 'components_items_recognition_items';
+  info: {
+    displayName: 'Recognition item';
+    icon: 'medal';
+  };
+  attributes: {
+    detail: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
   };
 }
 
@@ -417,6 +469,21 @@ export interface SectionsCaseStudies extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsClosingCta extends Struct.ComponentSchema {
+  collectionName: 'components_sections_closing_ctas';
+  info: {
+    displayName: 'Closing call to action';
+    icon: 'cursor';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    text: Schema.Attribute.String;
+  };
+}
+
 export interface SectionsFeatureBanner extends Struct.ComponentSchema {
   collectionName: 'components_sections_feature_banners';
   info: {
@@ -433,6 +500,7 @@ export interface SectionsFeatureBanner extends Struct.ComponentSchema {
     > &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'ai'>;
+    moreSlides: Schema.Attribute.Component<'items.feature-slide', true>;
     poster: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
     videoUrl: Schema.Attribute.String;
   };
@@ -497,6 +565,23 @@ export interface SectionsLogoStrip extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsNews extends Struct.ComponentSchema {
+  collectionName: 'components_sections_news';
+  info: {
+    displayName: 'News and insights';
+    icon: 'newspaper';
+  };
+  attributes: {
+    cta: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.String;
+    items: Schema.Attribute.Component<'items.news-item', true> &
+      Schema.Attribute.Required;
+  };
+}
+
 export interface SectionsProblemCards extends Struct.ComponentSchema {
   collectionName: 'components_sections_problem_cardss';
   info: {
@@ -508,6 +593,20 @@ export interface SectionsProblemCards extends Struct.ComponentSchema {
       Schema.Attribute.Required;
     heading: Schema.Attribute.String & Schema.Attribute.Required;
     intro: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsRecognition extends Struct.ComponentSchema {
+  collectionName: 'components_sections_recognitions';
+  info: {
+    displayName: 'Recognition';
+    icon: 'medal';
+  };
+  attributes: {
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    items: Schema.Attribute.Component<'items.recognition-item', true> &
+      Schema.Attribute.Required;
   };
 }
 
@@ -665,7 +764,6 @@ export interface SolutionsContextCard extends Struct.ComponentSchema {
       Schema.Attribute.DefaultTo<'bank'>;
     linkLabel: Schema.Attribute.String;
     linkUrl: Schema.Attribute.String;
-    tags: Schema.Attribute.Component<'items.bullet', true>;
     text: Schema.Attribute.Text & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
@@ -703,11 +801,9 @@ export interface SolutionsLayer extends Struct.ComponentSchema {
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'home'>;
     intro: Schema.Attribute.Text & Schema.Attribute.Required;
+    learnMoreUrl: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
-    shortName: Schema.Attribute.String;
     slug: Schema.Attribute.String & Schema.Attribute.Required;
-    tools: Schema.Attribute.Component<'items.bullet', true>;
-    toolsLabel: Schema.Attribute.String;
     whatWeDo: Schema.Attribute.Component<'items.bullet', true>;
   };
 }
@@ -838,11 +934,14 @@ declare module '@strapi/strapi' {
       'items.audience-item': ItemsAudienceItem;
       'items.bullet': ItemsBullet;
       'items.connection-node': ItemsConnectionNode;
+      'items.feature-slide': ItemsFeatureSlide;
       'items.hero-slide': ItemsHeroSlide;
       'items.info-card': ItemsInfoCard;
       'items.location': ItemsLocation;
+      'items.news-item': ItemsNewsItem;
       'items.partner': ItemsPartner;
       'items.problem-card': ItemsProblemCard;
+      'items.recognition-item': ItemsRecognitionItem;
       'items.related-case': ItemsRelatedCase;
       'items.showcase-item': ItemsShowcaseItem;
       'items.solution-item': ItemsSolutionItem;
@@ -850,12 +949,15 @@ declare module '@strapi/strapi' {
       'legal.section': LegalSection;
       'sections.audiences': SectionsAudiences;
       'sections.case-studies': SectionsCaseStudies;
+      'sections.closing-cta': SectionsClosingCta;
       'sections.feature-banner': SectionsFeatureBanner;
       'sections.hero-slider': SectionsHeroSlider;
       'sections.lead-form': SectionsLeadForm;
       'sections.locations': SectionsLocations;
       'sections.logo-strip': SectionsLogoStrip;
+      'sections.news': SectionsNews;
       'sections.problem-cards': SectionsProblemCards;
+      'sections.recognition': SectionsRecognition;
       'sections.solutions': SectionsSolutions;
       'sections.stats': SectionsStats;
       'sections.testimonials': SectionsTestimonials;

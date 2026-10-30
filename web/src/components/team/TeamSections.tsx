@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PointerGlow } from "@/components/ui/PointerGlow";
 import SiteImage from "@/components/ui/SiteImage";
@@ -15,7 +14,7 @@ const initials = (name: string) =>
     .join("")
     .toUpperCase();
 
-/** Teal intro: breadcrumb, label and the headline. */
+/** Teal intro: label and the headline. */
 export function TeamHero({ page }: { page: TeamPage }) {
   return (
     <section className="whero teamhero" aria-labelledby="team-h1">
@@ -27,19 +26,6 @@ export function TeamHero({ page }: { page: TeamPage }) {
       <span className="chero__pattern" aria-hidden="true" />
       <PointerGlow />
       <div className="whero__inner">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <Link href="/">Home</Link>
-            </li>
-            <li>
-              <Link href="/about">About</Link>
-            </li>
-            <li aria-current="page">
-              <span>Our team</span>
-            </li>
-          </ol>
-        </nav>
         {page.eyebrow && <p className="whero__eyebrow">{page.eyebrow}</p>}
         <h1 id="team-h1" className="whero__title teamhero__title">
           <WordReveal text={page.heading} />

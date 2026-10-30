@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_items_news_items",
+  "info": {
+    "displayName": "News item",
+    "icon": "newspaper"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "News",
+        "Article",
+        "Event"
+      ],
+      "required": true,
+      "default": "News"
+    },
+    "meta": {
+      "type": "string",
+      "required": false
+    },
+    "excerpt": {
+      "type": "text",
+      "required": false
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

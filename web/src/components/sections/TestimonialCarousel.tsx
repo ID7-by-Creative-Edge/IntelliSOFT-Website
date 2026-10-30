@@ -37,12 +37,27 @@ const SLOT0 = slotLayout(0);
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
 function ReviewCard({ t }: { t: Testimonial }) {
   return (
     <figure className="review">
       <div className="review__inner">
         <figcaption className="review__who">
-          {t.avatar && <Image src={t.avatar.url} alt="" width={44} height={44} className="review__avatar" />}
+          {t.avatar ? (
+            <Image src={t.avatar.url} alt="" width={44} height={44} className="review__avatar" />
+          ) : (
+            <span className="review__avatar review__avatar--initials" aria-hidden="true">
+              {initials(t.name)}
+            </span>
+          )}
           <span>
             <strong>{t.name}</strong>
             <small>{t.role}</small>

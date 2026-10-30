@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AudienceHero } from "@/components/audience/AudienceHero";
 import { Challenge, Conversation, Faq, Help, Lens, Outcomes, PartnerLogos, RelatedCases, Showcase, Working } from "@/components/audience/AudienceSections";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import type { AudienceSectionKey } from "@/types/content";
@@ -69,7 +70,8 @@ export default async function AudiencePageRoute({ params }: Params) {
       <OrganizationSchema settings={settings} />
       <SiteHeader settings={settings} />
       <main id="main" className="audpage">
-        <AudienceHero title={page.title} hero={page.hero} />
+        <AudienceHero hero={page.hero} />
+        <Breadcrumbs items={[{ label: "Who We Work With", href: "/#audiences" }, { label: page.title }]} />
         {order.map((key) => sections[key])}
       </main>
       <SiteFooter settings={settings} />

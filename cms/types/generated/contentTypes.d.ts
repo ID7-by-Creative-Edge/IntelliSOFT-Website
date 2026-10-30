@@ -594,11 +594,7 @@ export interface ApiCareersPageCareersPage extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    cta: Schema.Attribute.Component<'shared.cta', false>;
-    ctaEyebrow: Schema.Attribute.String;
-    ctaHeading: Schema.Attribute.String;
     ctaLabel: Schema.Attribute.String;
-    ctaText: Schema.Attribute.Text;
     ctaUrl: Schema.Attribute.String;
     eyebrow: Schema.Attribute.String;
     formHeading: Schema.Attribute.String;
@@ -606,21 +602,13 @@ export interface ApiCareersPageCareersPage extends Struct.SingleTypeSchema {
     formSubmitLabel: Schema.Attribute.String;
     formText: Schema.Attribute.Text;
     heading: Schema.Attribute.Text & Schema.Attribute.Required;
-    intro: Schema.Attribute.Text & Schema.Attribute.Required;
-    lifeEyebrow: Schema.Attribute.String;
-    lifeHeading: Schema.Attribute.Text;
-    lifeNote: Schema.Attribute.String;
-    lifeSlots: Schema.Attribute.Component<'careers.slot', true>;
-    lifeText: Schema.Attribute.Text;
+    intro: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::careers-page.careers-page'
     > &
       Schema.Attribute.Private;
-    panelHeading: Schema.Attribute.Text;
-    panelNote: Schema.Attribute.String;
-    panelText: Schema.Attribute.Text;
     publishedAt: Schema.Attribute.DateTime;
     rolesEyebrow: Schema.Attribute.String;
     rolesHeading: Schema.Attribute.String;
@@ -634,12 +622,6 @@ export interface ApiCareersPageCareersPage extends Struct.SingleTypeSchema {
     whyEyebrow: Schema.Attribute.String;
     whyHeading: Schema.Attribute.String;
     whyText: Schema.Attribute.Text;
-    workEyebrow: Schema.Attribute.String;
-    workHeading: Schema.Attribute.Text;
-    workImage: Schema.Attribute.Media<'images'>;
-    workText: Schema.Attribute.Text;
-    workVideoTitle: Schema.Attribute.String;
-    workVideoUrl: Schema.Attribute.String;
   };
 }
 
@@ -843,7 +825,9 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
         'sections.feature-banner',
         'sections.case-studies',
         'sections.testimonials',
-        'sections.lead-form',
+        'sections.recognition',
+        'sections.news',
+        'sections.closing-cta',
       ]
     >;
     seo: Schema.Attribute.Component<'shared.seo', false> &
@@ -948,7 +932,6 @@ export interface ApiSolutionsPageSolutionsPage extends Struct.SingleTypeSchema {
     findText: Schema.Attribute.Text;
     heading: Schema.Attribute.String & Schema.Attribute.Required;
     intro: Schema.Attribute.Text & Schema.Attribute.Required;
-    introNote: Schema.Attribute.Text;
     layers: Schema.Attribute.Component<'solutions.layer', true> &
       Schema.Attribute.Required;
     layersLabel: Schema.Attribute.String;

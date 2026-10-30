@@ -25,22 +25,12 @@
       "required": true
     },
     "intro": {
-      "type": "text",
-      "required": true
+      "type": "text"
     },
     "ctaLabel": {
       "type": "string"
     },
     "ctaUrl": {
-      "type": "string"
-    },
-    "panelHeading": {
-      "type": "text"
-    },
-    "panelText": {
-      "type": "text"
-    },
-    "panelNote": {
       "type": "string"
     },
     "whyEyebrow": {
@@ -56,45 +46,6 @@
       "type": "component",
       "repeatable": true,
       "component": "careers.card"
-    },
-    "workEyebrow": {
-      "type": "string"
-    },
-    "workHeading": {
-      "type": "text"
-    },
-    "workText": {
-      "type": "text"
-    },
-    "workImage": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": [
-        "images"
-      ]
-    },
-    "workVideoUrl": {
-      "type": "string"
-    },
-    "workVideoTitle": {
-      "type": "string"
-    },
-    "lifeEyebrow": {
-      "type": "string"
-    },
-    "lifeHeading": {
-      "type": "text"
-    },
-    "lifeText": {
-      "type": "text"
-    },
-    "lifeSlots": {
-      "type": "component",
-      "repeatable": true,
-      "component": "careers.slot"
-    },
-    "lifeNote": {
-      "type": "string"
     },
     "rolesEyebrow": {
       "type": "string"
@@ -116,20 +67,6 @@
     },
     "formNote": {
       "type": "string"
-    },
-    "ctaEyebrow": {
-      "type": "string"
-    },
-    "ctaHeading": {
-      "type": "string"
-    },
-    "ctaText": {
-      "type": "text"
-    },
-    "cta": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.cta"
     }
   }
 }

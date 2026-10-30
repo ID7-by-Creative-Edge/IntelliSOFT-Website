@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AboutHero } from "@/components/about/AboutHero";
 import { Awards, MissionVision, Partners, Story, Team, Values } from "@/components/about/AboutSections";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ClosingCta } from "@/components/work/ClosingCta";
@@ -28,6 +29,7 @@ export default async function AboutPage() {
       <SiteHeader settings={settings} current="/about" />
       <main id="main" className="aboutpage">
         <AboutHero page={page} />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
         <Story page={page} />
         <MissionVision page={page} />
         <Values page={page} />

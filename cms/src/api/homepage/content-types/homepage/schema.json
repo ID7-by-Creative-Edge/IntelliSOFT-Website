@@ -30,7 +30,9 @@
         "sections.feature-banner",
         "sections.case-studies",
         "sections.testimonials",
-        "sections.lead-form"
+        "sections.recognition",
+        "sections.news",
+        "sections.closing-cta"
       ]
     }
   }

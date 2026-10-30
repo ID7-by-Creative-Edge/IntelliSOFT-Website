@@ -1,9 +1,6 @@
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { VideoModal } from "@/components/sections/VideoModal";
 import { Button } from "@/components/ui/Button";
-import { CtaBand } from "@/components/ui/CtaBand";
 import { PointerGlow } from "@/components/ui/PointerGlow";
-import SiteImage from "@/components/ui/SiteImage";
 import { WordReveal } from "@/components/ui/WordReveal";
 import type { CareersPage } from "@/types/content";
 
@@ -21,21 +18,6 @@ const ICONS = {
     </>
   ),
   code: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" />,
-  network: (
-    <>
-      <rect x="9" y="3" width="6" height="5" rx="1" />
-      <rect x="3" y="16" width="6" height="5" rx="1" />
-      <rect x="15" y="16" width="6" height="5" rx="1" />
-      <path d="M12 8v4M6 16v-4h12v4" />
-    </>
-  ),
-  image: (
-    <>
-      <rect x="4" y="4.5" width="16" height="15" rx="2" />
-      <circle cx="9" cy="9.5" r="1.5" />
-      <path d="m4.5 17 4.5-4.5 3 3 3-3.5 4.5 5" />
-    </>
-  ),
 };
 
 function Icon({ name, size = 22 }: { name: keyof typeof ICONS; size?: number }) {
@@ -46,7 +28,7 @@ function Icon({ name, size = 22 }: { name: keyof typeof ICONS; size?: number }) 
   );
 }
 
-/** Teal intro: the headline, a short intro with one button, and a glass card with the mission. */
+/** Teal intro: the label, the headline and one button. */
 export function CareersHero({ page }: { page: CareersPage }) {
   return (
     <section className="whero whero--aud whero--aud-photo carhero" aria-labelledby="careers-h1">
@@ -64,7 +46,7 @@ export function CareersHero({ page }: { page: CareersPage }) {
             <h1 id="careers-h1" className="whero__title whero__title--aud">
               <WordReveal text={page.heading} />
             </h1>
-            <p className="aud__intro">{page.intro}</p>
+            {page.intro && <p className="aud__intro">{page.intro}</p>}
             {page.ctaLabel && (
               <div className="aud__ctas">
                 <Button
@@ -75,23 +57,13 @@ export function CareersHero({ page }: { page: CareersPage }) {
               </div>
             )}
           </div>
-          {page.panelHeading && (
-            <aside className="carpanel">
-              <span className="carpanel__icon">
-                <Icon name="network" size={28} />
-              </span>
-              <h2>{page.panelHeading}</h2>
-              {page.panelText && <p>{page.panelText}</p>}
-              {page.panelNote && <p className="carpanel__note">{page.panelNote}</p>}
-            </aside>
-          )}
         </div>
       </div>
     </section>
   );
 }
 
-/** "Three reasons. No grand promises." */
+/** "Three reasons.": three short cards on what the work is like. */
 export function Why({ page }: { page: CareersPage }) {
   return (
     <section className="car" aria-labelledby="why-h">
@@ -115,77 +87,6 @@ export function Why({ page }: { page: CareersPage }) {
       </div>
     </section>
   );
-}
-
-/** "Real systems. Real questions.": text on the left, a photo with a play button on the right. */
-export function Work({ page }: { page: CareersPage }) {
-  return (
-    <section className="car" aria-labelledby="work-h">
-      <div className="car__inner car__split reveal">
-        <div>
-          {page.workEyebrow && <p className="car__eyebrow">{page.workEyebrow}</p>}
-          <h2 id="work-h" className="car__title car__title--md">
-            {(page.workHeading ?? "").split("\n").map((l, i) => (
-              <span key={i} className="car__line">
-                {l}
-              </span>
-            ))}
-          </h2>
-          {page.workText && <p className="car__text">{page.workText}</p>}
-        </div>
-        {page.workImage && (
-          <div className="car__media">
-            <SiteImage src={page.workImage.url} alt={page.workImage.alternativeText ?? ""} fill sizes="(max-width: 900px) 100vw, 55vw" />
-            <VideoModal videoId="careers-life" src={page.workVideoUrl ?? null} title={page.workVideoTitle ?? "Life at IntelliSOFT"} />
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-/** "People behind the practice": three soft photo slots until real photos are supplied. */
-export function Life({ page }: { page: CareersPage }) {
-  return (
-    <section className="car" aria-labelledby="life-h">
-      <div className="car__inner reveal">
-        <div className="car__row">
-          <div>
-            {page.lifeEyebrow && <p className="car__eyebrow">{page.lifeEyebrow}</p>}
-            <h2 id="life-h" className="car__title car__title--md">
-              {page.lifeHeading}
-            </h2>
-          </div>
-          {page.lifeText && <p className="car__text car__text--right">{page.lifeText}</p>}
-        </div>
-        <ul className="car__slots">
-          {(page.lifeSlots ?? []).map((s) => (
-            <li key={s.title} className={`car__slot${s.photo ? " car__slot--photo" : ""}`}>
-              {s.photo ? (
-                <SiteImage src={s.photo.url} alt={s.photo.alternativeText ?? s.title} fill sizes="(max-width: 900px) 100vw, 30vw" />
-              ) : (
-                <>
-                  <span className="car__slotlabel">Photo slot</span>
-                  <span className="car__slotmain">
-                    <Icon name="image" />
-                    {s.title}
-                  </span>
-                  <span className="car__slotnote">{s.note}</span>
-                </>
-              )}
-            </li>
-          ))}
-        </ul>
-        {page.lifeNote && <p className="car__fine">{page.lifeNote}</p>}
-      </div>
-    </section>
-  );
-}
-
-/** The closing band: questions before registering interest (the shared closing band). */
-export function Questions({ page }: { page: CareersPage }) {
-  if (!page.ctaHeading || !page.cta) return null;
-  return <CtaBand eyebrow={page.ctaEyebrow} heading={page.ctaHeading} text={page.ctaText} cta={page.cta} location="careers_closing" />;
 }
 
 /** "Check back soon.": no open roles yet, and a form to register interest. */

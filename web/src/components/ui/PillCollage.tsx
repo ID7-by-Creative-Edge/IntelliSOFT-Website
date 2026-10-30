@@ -4,32 +4,32 @@ import { useEffect, useId, useRef } from "react";
 import { optimizedImageUrl } from "@/lib/image-url";
 import type { Media } from "@/types/content";
 
-// Pill shapes in a 400x400 box, each rotated -45deg: [centre x, centre y, width, height]. Scaled about the centre
-// (larger = more of the photo shows). The image should be a square crop with its subject in the middle.
-const S = 0.9;
-const PILLS = ([[120, 95, 230, 92], [165, 225, 220, 82], [300, 150, 240, 92], [310, 300, 230, 88], [80, 240, 110, 78]] as const).map(
-  ([cx, cy, w, h]) => ({ cx: 200 + (cx - 200) * S, cy: 200 + (cy - 200) * S, w: w * S, h: h * S }),
-);
-const DOTS = ([[318, 48, 9], [48, 150, 9], [108, 370, 9]] as const).map(([cx, cy, r]) => ({
-  cx: 200 + (cx - 200) * S,
-  cy: 200 + (cy - 200) * S,
-  r: r * S,
-}));
+// The shapes from the design (Figma "Union", a 802x838 frame): five capsules of one thickness, all at the same angle,
+// plus three small discs. [centre x, centre y, length]
+const W = 802;
+const H = 838;
+const THICK = 185;
+const ANGLE = -37;
+const PILLS = [[257, 178, 476], [336, 357, 794], [589, 405, 428], [581, 647, 512], [294, 628, 302]] as const;
+const DOTS = [[733, 183], [87, 375], [325, 779]] as const;
+const DOT_R = 23.5;
+// The photo is the design's: clinic-computer.webp, as tall as the frame and shifted left so the sign, the man, the
+// monitor and the hand fall where the design has them.
+const PHOTO = { x: -390, y: 0, width: 1490, height: H };
 // How far (in drawing units) each shape drifts with the cursor: nearer shapes move more.
-const DEPTH = [14, 26, 20, 32, 10, 18, 12, 24];
+const DEPTH = [28, 52, 40, 64, 20, 36, 24, 48];
 
 /**
  * The photo collage as separate pills (one continuous image cut into shapes). Each pill slides in
  * diagonally, one after another with a springy settle, when the section first scrolls into view; the
- * shapes drift at different depths as the cursor moves; and hovering an audience card highlights its
- * pill (see `.audience:has(...)` in globals.css).
+ * shapes drift at different depths as the cursor moves over the image (the audience cards do not affect it).
  */
 export function PillCollage({ image }: { image: Media }) {
   const uid = useId().replace(/:/g, "");
   const svg = useRef<SVGSVGElement>(null);
   // An SVG <image> cannot use <Image>, so build the URL here: CMS images come through the site's own image route
   // (resized WebP) instead of straight from the CMS, which a visitor's browser may not be able to reach.
-  const src = optimizedImageUrl(image.url, 828);
+  const src = optimizedImageUrl(image.url, 1920);
 
   useEffect(() => {
     const el = svg.current;
@@ -57,38 +57,37 @@ export function PillCollage({ image }: { image: Media }) {
       el.style.setProperty("--px", "0");
       el.style.setProperty("--py", "0");
     };
-    const area = el.closest(".audience") ?? el; // react to the cursor over the whole row, not only the collage
-    area.addEventListener("pointermove", onMove as EventListener);
-    area.addEventListener("pointerleave", onLeave);
+    el.addEventListener("pointermove", onMove as EventListener);
+    el.addEventListener("pointerleave", onLeave);
     return () => {
       io.disconnect();
-      area.removeEventListener("pointermove", onMove as EventListener);
-      area.removeEventListener("pointerleave", onLeave);
+      el.removeEventListener("pointermove", onMove as EventListener);
+      el.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 
   const img = (clip: string) => (
-    <image href={src} width="400" height="400" preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
+    <image href={src} {...PHOTO} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clip})`} />
   );
 
   return (
-    <svg ref={svg} className="collage" viewBox="0 0 400 400" role="img" aria-label={image.alternativeText ?? ""}>
+    <svg ref={svg} className="collage" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={image.alternativeText ?? ""}>
       <defs>
-        {PILLS.map((p, i) => (
+        {PILLS.map(([cx, cy, length], i) => (
           <clipPath id={`${uid}-p${i}`} key={`cp${i}`}>
             <rect
-              x={p.cx - p.w / 2}
-              y={p.cy - p.h / 2}
-              width={p.w}
-              height={p.h}
-              rx={p.h / 2}
-              transform={`rotate(-45 ${p.cx} ${p.cy})`}
+              x={cx - length / 2}
+              y={cy - THICK / 2}
+              width={length}
+              height={THICK}
+              rx={THICK / 2}
+              transform={`rotate(${ANGLE} ${cx} ${cy})`}
             />
           </clipPath>
         ))}
         {DOTS.map((d, i) => (
           <clipPath id={`${uid}-d${i}`} key={`cd${i}`}>
-            <circle cx={d.cx} cy={d.cy} r={d.r} />
+            <circle cx={d[0]} cy={d[1]} r={DOT_R} />
           </clipPath>
         ))}
       </defs>
@@ -96,7 +95,7 @@ export function PillCollage({ image }: { image: Media }) {
         <g
           key={`p${i}`}
           className={`pill pill--${i + 1}`}
-          style={{ "--i": i, "--depth": DEPTH[i], transformOrigin: `${p.cx}px ${p.cy}px` } as React.CSSProperties}
+          style={{ "--i": i, "--depth": DEPTH[i], transformOrigin: `${p[0]}px ${p[1]}px` } as React.CSSProperties}
         >
           {img(`${uid}-p${i}`)}
         </g>
@@ -105,7 +104,7 @@ export function PillCollage({ image }: { image: Media }) {
         <g
           key={`d${i}`}
           className="pill pill--dot"
-          style={{ "--i": PILLS.length + i, "--depth": DEPTH[PILLS.length + i], transformOrigin: `${d.cx}px ${d.cy}px` } as React.CSSProperties}
+          style={{ "--i": PILLS.length + i, "--depth": DEPTH[PILLS.length + i], transformOrigin: `${d[0]}px ${d[1]}px` } as React.CSSProperties}
         >
           {img(`${uid}-d${i}`)}
         </g>

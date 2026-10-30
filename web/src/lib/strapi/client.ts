@@ -27,12 +27,17 @@ const HOMEPAGE_POPULATE = [
   "populate[sections][on][sections.audiences][populate][items]=true",
   "populate[sections][on][sections.audiences][populate][collage]=true",
   "populate[sections][on][sections.logo-strip][populate][partners][populate]=logo",
-  "populate[sections][on][sections.feature-banner][populate][0]=cta",
-  "populate[sections][on][sections.feature-banner][populate][1]=poster",
+  "populate[sections][on][sections.feature-banner][populate][cta]=true",
+  "populate[sections][on][sections.feature-banner][populate][poster]=true",
+  "populate[sections][on][sections.feature-banner][populate][moreSlides][populate][0]=cta",
+  "populate[sections][on][sections.feature-banner][populate][moreSlides][populate][1]=poster",
   "populate[sections][on][sections.case-studies][populate][0]=caseStudies",
   "populate[sections][on][sections.case-studies][populate][1]=cta",
   "populate[sections][on][sections.testimonials][populate][items][populate]=avatar",
-  "populate[sections][on][sections.lead-form][populate]=*",
+  "populate[sections][on][sections.recognition][populate]=items",
+  "populate[sections][on][sections.news][populate][0]=cta",
+  "populate[sections][on][sections.news][populate][1]=items.image",
+  "populate[sections][on][sections.closing-cta][populate]=*",
 ].join("&");
 
 const SETTINGS_POPULATE =
@@ -208,7 +213,7 @@ export async function getLegalPage(slug: string): Promise<LegalPage | null> {
   }
 }
 
-/** The Careers page: why work here, life at IntelliSOFT and the register-your-interest form. */
+/** The Careers page: why work here and the register-your-interest form. */
 export async function getCareersPage(): Promise<CareersPage> {
   const draft = await isDraft();
   try {

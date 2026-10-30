@@ -16,10 +16,6 @@
       "type": "string",
       "required": true
     },
-    "shortName": {
-      "type": "string",
-      "required": false
-    },
     "icon": {
       "type": "enumeration",
       "enum": [
@@ -44,14 +40,6 @@
       "required": true
     },
     "whatWeDo": {
-      "type": "component",
-      "repeatable": true,
-      "component": "items.bullet"
-    },
-    "toolsLabel": {
-      "type": "string"
-    },
-    "tools": {
       "type": "component",
       "repeatable": true,
       "component": "items.bullet"
@@ -85,6 +73,9 @@
       "component": "items.bullet"
     },
     "flowCaption": {
+      "type": "string"
+    },
+    "learnMoreUrl": {
       "type": "string"
     }
   }

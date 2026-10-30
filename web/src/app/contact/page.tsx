@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ContactHero } from "@/components/sections/ContactHero";
@@ -31,6 +32,7 @@ export default async function ContactPage() {
       <main id="main" className="cpage">
         <ContactMotion />
         <ContactHero heading={page.heading} intro={page.intro} />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact" }]} />
 
         <div className="section section--tight cpage__grid">
           <div className="cpage__info reveal">

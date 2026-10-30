@@ -30,7 +30,7 @@ export function LocationsMap({ heading, legend, statValue, statLabel, statCaptio
   });
 
   return (
-    <section className="section section--wide wmap" aria-labelledby="wmap-h">
+    <section className="section section--wide section--soft wmap" aria-labelledby="wmap-h">
       <h2 id="wmap-h" className="h2">
         <WordReveal text={heading} />
       </h2>

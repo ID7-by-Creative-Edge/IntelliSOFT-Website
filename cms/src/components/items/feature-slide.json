@@ -1,0 +1,48 @@
+{
+  "collectionName": "components_items_feature_slides",
+  "info": {
+    "displayName": "Feature slide",
+    "icon": "monitor"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text",
+      "required": true
+    },
+    "icon": {
+      "type": "enumeration",
+      "enum": [
+        "hospital",
+        "globe",
+        "records",
+        "handshake",
+        "ai"
+      ],
+      "required": true,
+      "default": "records"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta",
+      "required": true
+    },
+    "poster": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "videoUrl": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

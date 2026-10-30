@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CareersHero, Life, Questions, Roles, Why, Work } from "@/components/careers/CareersSections";
+import { CareersHero, Roles, Why } from "@/components/careers/CareersSections";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { getCareersPage, getSiteContent } from "@/lib/strapi/client";
@@ -23,11 +24,9 @@ export default async function CareersPage() {
       <SiteHeader settings={settings} />
       <main id="main" className="carpage">
         <CareersHero page={page} />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Careers" }]} />
         <Why page={page} />
-        <Work page={page} />
-        <Life page={page} />
         <Roles page={page} />
-        <Questions page={page} />
       </main>
       <SiteFooter settings={settings} />
     </>

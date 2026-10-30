@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { LegalPage, SiteSettings } from "@/types/content";
 import { LegalToc } from "./LegalToc";
 
@@ -17,6 +18,7 @@ export function LegalView({ page, settings }: { page: LegalPage; settings: SiteS
       <SiteHeader settings={settings} />
       <main id="main" className="legalpage">
         <div className="legal__band" aria-hidden="true" />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: page.title }]} />
         <div className="legal">
           <header className="legal__head">
             {page.eyebrow && <p className="legal__eyebrow">{page.eyebrow}</p>}

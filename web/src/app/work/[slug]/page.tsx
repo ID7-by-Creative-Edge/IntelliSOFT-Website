@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CaseAside, type TocItem } from "@/components/work/CaseAside";
@@ -51,6 +52,7 @@ export default async function CaseStudyPage({ params }: Params) {
       <SiteHeader settings={settings} />
       <main id="main" className="casepage">
         <CaseHero study={study} />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Our Work", href: "/work" }, { label: study.title }]} />
         {images.length > 0 && <CaseGallery images={images} caption={study.galleryCaption} slug={study.slug} />}
 
         <div className="slayout">

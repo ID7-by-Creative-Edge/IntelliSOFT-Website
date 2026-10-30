@@ -1,13 +1,15 @@
 import type { Section } from "@/types/content";
 import { AudienceGrid } from "./AudienceGrid";
 import { CaseStudyGrid } from "./CaseStudyGrid";
+import { ClosingCtaSection } from "./ClosingCtaSection";
 import { FeatureBanner } from "./FeatureBanner";
 import { HeroSlider } from "./HeroSlider";
-import { LeadForm } from "./LeadForm";
 import { LocationsMap } from "./LocationsMap";
+import { NewsInsights } from "./NewsInsights";
 import { LogoMarquee } from "./LogoMarquee";
 import { ProblemCards } from "./ProblemCards";
 import { SolutionsCarousel } from "./SolutionsCarousel";
+import { RecognitionStrip } from "./RecognitionStrip";
 import { StatsRow } from "./StatsRow";
 import { TestimonialCarousel } from "./TestimonialCarousel";
 
@@ -34,8 +36,12 @@ export function SectionRenderer({ section }: { section: Section }) {
       return <CaseStudyGrid {...section} />;
     case "sections.testimonials":
       return <TestimonialCarousel {...section} />;
-    case "sections.lead-form":
-      return <LeadForm {...section} />;
+    case "sections.recognition":
+      return <RecognitionStrip {...section} />;
+    case "sections.news":
+      return <NewsInsights {...section} />;
+    case "sections.closing-cta":
+      return <ClosingCtaSection {...section} />;
     default:
       return null;
   }

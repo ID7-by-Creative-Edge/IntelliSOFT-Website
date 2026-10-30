@@ -43,6 +43,12 @@
     "videoUrl": {
       "type": "string",
       "required": false
+    },
+    "moreSlides": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.feature-slide",
+      "required": false
     }
   }
 }

@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_sections_closing_ctas",
+  "info": {
+    "displayName": "Closing call to action",
+    "icon": "cursor"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "required": false
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "string",
+      "required": false
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta",
+      "required": true
+    }
+  }
+}

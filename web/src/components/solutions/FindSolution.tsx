@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/ui/ArrowRight";
 import { Button } from "@/components/ui/Button";
+import { audiencePageLive } from "@/lib/features";
 import type { SolutionsPage } from "@/types/content";
 import { SolutionIcon } from "./SolutionIcon";
 
-/** "Find the right solution": three starting points (government, donor programme, hospital) and a Talk to Us button. */
+const AUDIENCE_PATH = "/who-we-work-with/";
+/** An audience page that is not live yet is not linked, so the card shows no dead link. */
+const isLive = (url: string) => !url.startsWith(AUDIENCE_PATH) || audiencePageLive(url.slice(AUDIENCE_PATH.length));
+
+/** "Find the right solution": one card per audience and a Talk to Us button. */
 export function FindSolution({ page }: { page: SolutionsPage }) {
   return (
     <section className="solfind" aria-labelledby="solfind-h">
@@ -28,14 +33,7 @@ export function FindSolution({ page }: { page: SolutionsPage }) {
               </span>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
-              {c.tags && c.tags.length > 0 && (
-                <ul className="solchips solchips--white">
-                  {c.tags.map((t) => (
-                    <li key={t.text}>{t.text}</li>
-                  ))}
-                </ul>
-              )}
-              {c.linkUrl && (
+              {c.linkUrl && isLive(c.linkUrl) && (
                 <Link
                   href={c.linkUrl}
                   className="solcard__link"
@@ -43,7 +41,7 @@ export function FindSolution({ page }: { page: SolutionsPage }) {
                   data-track-id={c.title}
                   data-track-location="solutions_find"
                 >
-                  <span>{c.linkLabel ?? "View relevant work"}</span>
+                  <span>{c.linkLabel ?? "Learn More"}</span>
                   <ArrowRight size={16} />
                 </Link>
               )}

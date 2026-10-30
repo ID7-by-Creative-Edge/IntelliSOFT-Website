@@ -135,14 +135,20 @@ export interface LogoStripSection {
   partners: Partner[];
 }
 
-export interface FeatureBannerSection {
-  __component: "sections.feature-banner";
+/** One slide of the feature banner. */
+export interface FeatureSlide {
   heading: string;
   body: string;
   icon: IconName;
   cta: Cta;
   poster: Media;
   videoUrl?: string | null;
+}
+
+/** The first slide is the section itself; `moreSlides` are the other projects shown after it. */
+export interface FeatureBannerSection extends FeatureSlide {
+  __component: "sections.feature-banner";
+  moreSlides?: FeatureSlide[] | null;
 }
 
 /** Which small drawn graphic a case-study card shows (see components/work/CaseIllustration.tsx). */
@@ -344,12 +350,42 @@ export interface TestimonialsSection {
   items: Testimonial[];
 }
 
-export interface LeadFormSection {
-  __component: "sections.lead-form";
+export interface RecognitionItem {
+  title: string;
+  detail?: string | null;
+  url?: string | null;
+}
+export interface RecognitionSection {
+  __component: "sections.recognition";
+  eyebrow?: string | null;
   heading: string;
-  intro: string;
-  submitLabel: string;
-  footnote: string;
+  items: RecognitionItem[];
+}
+
+export interface NewsItem {
+  title: string;
+  category: "News" | "Article" | "Event";
+  meta?: string | null;
+  excerpt?: string | null;
+  url: string;
+  image?: Media | null;
+}
+/** The first item is the large one on the left; the rest form the list beside it. */
+export interface NewsSection {
+  __component: "sections.news";
+  eyebrow?: string | null;
+  heading: string;
+  intro?: string | null;
+  cta: Cta;
+  items: NewsItem[];
+}
+
+export interface ClosingCtaSection {
+  __component: "sections.closing-cta";
+  eyebrow?: string | null;
+  heading: string;
+  text?: string | null;
+  cta: Cta;
 }
 
 export type Section =
@@ -363,7 +399,9 @@ export type Section =
   | FeatureBannerSection
   | CaseStudiesSection
   | TestimonialsSection
-  | LeadFormSection;
+  | RecognitionSection
+  | NewsSection
+  | ClosingCtaSection;
 
 export interface Homepage {
   seo: Seo;
@@ -413,15 +451,12 @@ export interface SolutionLayer {
   /** Anchor on the page (/solutions#national-systems). */
   slug: string;
   name: string;
-  /** Shorter name used on the button in the hero. */
-  shortName?: string | null;
   icon: SolutionIconName;
   heading: string;
   intro: string;
   whatWeDo: { text: string }[];
-  /** "Open source tools" (or "Our approach") and the chips under it. */
-  toolsLabel?: string | null;
-  tools?: { text: string }[] | null;
+  /** Where the "Learn More" button goes (the solution's own page). The button is hidden while this is empty. */
+  learnMoreUrl?: string | null;
   /** One line per project (separate lines with a line break). */
   featuredTitle: string;
   featuredCategory?: string | null;
@@ -438,7 +473,6 @@ export interface SolutionContextCard {
   icon: SolutionIconName;
   title: string;
   text: string;
-  tags?: { text: string }[] | null;
   linkLabel?: string | null;
   linkUrl?: string | null;
 }
@@ -448,7 +482,6 @@ export interface SolutionsPage {
   eyebrow?: string | null;
   heading: string;
   intro: string;
-  introNote?: string | null;
   layersLabel?: string | null;
   layers: SolutionLayer[];
   findEyebrow?: string | null;
@@ -546,37 +579,17 @@ export interface CareersCard {
   title: string;
   text: string;
 }
-export interface CareersSlot {
-  title: string;
-  note?: string | null;
-  photo?: Media | null;
-}
 export interface CareersPage {
   seo: Seo;
   eyebrow?: string | null;
   heading: string;
-  intro: string;
+  intro?: string | null;
   ctaLabel?: string | null;
   ctaUrl?: string | null;
-  panelHeading?: string | null;
-  panelText?: string | null;
-  panelNote?: string | null;
   whyEyebrow?: string | null;
   whyHeading?: string | null;
   whyText?: string | null;
   whyCards?: CareersCard[] | null;
-  workEyebrow?: string | null;
-  workHeading?: string | null;
-  workText?: string | null;
-  workImage?: Media | null;
-  /** YouTube link or video file for the play button; the button is hidden when empty. */
-  workVideoUrl?: string | null;
-  workVideoTitle?: string | null;
-  lifeEyebrow?: string | null;
-  lifeHeading?: string | null;
-  lifeText?: string | null;
-  lifeSlots?: CareersSlot[] | null;
-  lifeNote?: string | null;
   rolesEyebrow?: string | null;
   rolesHeading?: string | null;
   rolesText?: string | null;
@@ -584,10 +597,6 @@ export interface CareersPage {
   formText?: string | null;
   formSubmitLabel?: string | null;
   formNote?: string | null;
-  ctaEyebrow?: string | null;
-  ctaHeading?: string | null;
-  ctaText?: string | null;
-  cta?: Cta | null;
 }
 
 /** A legal page such as the Terms of Use: numbered sections with a table of contents. */

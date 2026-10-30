@@ -232,7 +232,7 @@ export function SolutionsCarousel({ heading, intro, items }: Omit<SolutionsSecti
   const activeBg = items[active]?.image.url;
 
   return (
-    <section className="section section--tight" id="solutions" aria-labelledby="solutions-h">
+    <section className="section section--tight section--soft" id="solutions" aria-labelledby="solutions-h">
       <h2 id="solutions-h" className="h2">
         <WordReveal text={heading} />
       </h2>

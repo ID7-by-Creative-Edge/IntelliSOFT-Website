@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_items_recognition_items",
+  "info": {
+    "displayName": "Recognition item",
+    "icon": "medal"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "detail": {
+      "type": "string",
+      "required": false
+    },
+    "url": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

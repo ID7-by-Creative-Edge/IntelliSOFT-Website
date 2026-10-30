@@ -91,12 +91,12 @@ intellisoft/
 
 | Route | Page | Content source |
 |---|---|---|
-| `/` | Homepage (hero, numbers, Where We Work map, challenge, solutions, audiences, partners, video banner, case studies, testimonials, enquiry form) | CMS "Homepage" |
+| `/` | Homepage (hero, numbers, Where We Work map, challenge, solutions, audiences, partners, video banner, case studies, testimonials, closing call to action) | CMS "Homepage" |
 | `/terms-of-use`, `/privacy-policy` | Terms of Use and Privacy Policy (draft text from the client, both need legal review), one shared layout | CMS "Legal page" (one entry per page, by slug) |
 | `/team` | Our team: senior management, corporate services, engineering and design, business analysis, project delivery | CMS "Team page" |
-| `/careers` | Careers: why work here, life at IntelliSOFT, open roles with a register-your-interest form | CMS "Careers page" |
+| `/careers` | Careers: why work here, open roles with a register-your-interest form | CMS "Careers page" |
 | `/about` | About: story since 2008, mission and vision, values, why IntelliSOFT, founder and leadership slots, awards | CMS "About page" |
-| `/solutions` | Our Solutions: five layers (community health, facility systems, health information exchange, national systems, policy and advisory), each with what we do, tools and featured work, then "Find the right solution" | CMS "Solutions page" |
+| `/solutions` | Our Solutions: five layers (community health, facility systems, health information exchange, national systems, policy and advisory), each with what we do and featured work, then "Find the right solution" | CMS "Solutions page" |
 | `/work` | Case studies list | CMS "Case studies page" and "Case study" |
 | `/work/[slug]` | A single case study | CMS "Case study" |
 | `/who-we-work-with/[slug]` | The four audience pages (Hospitals, Ministries, Researchers, Development Partners). **Hidden for now** (404) until the designs are approved, except **Development Partners**, which is approved and live (the list `APPROVED_AUDIENCE_PAGES` in `web/src/lib/features.ts`; add a slug there as each page is approved); see `SHOW_AUDIENCE_PAGES` in section 8 | CMS "Audience page" |
@@ -116,7 +116,7 @@ Entirely new layouts or new homepage section types need a developer (code plus a
 | Content type | Kind | Notes |
 |---|---|---|
 | Site settings | Single | Logo, header buttons, menu, footer columns |
-| Homepage | Single | A list of sections: hero slider, stats, locations map, problem cards, solutions, audiences, logo strip, feature banner, case studies, testimonials, lead form |
+| Homepage | Single | A list of sections: hero slider, stats, locations map, problem cards, solutions, audiences, logo strip, feature banner, case studies, testimonials, closing call to action |
 | Contact page | Single | Heading, details, map query, form labels |
 | Case studies page | Single | Copy for `/work` |
 | Case study | Collection | Cover, gallery, facts, story blocks, SEO |
