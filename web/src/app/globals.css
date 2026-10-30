@@ -8805,7 +8805,7 @@ button {
 .ctab__title {
   margin: 0;
   max-width: 16em;
-  font-size: calc(clamp(28px, 3.5vw, 66px) * var(--ts));
+  font-size: calc(clamp(26px, 2.6vw, 50px) * var(--ts));
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.035em;
