@@ -1,14 +1,16 @@
 import "server-only";
 import { draftMode } from "next/headers";
 import { fallbackAudiencePages } from "@/content/audience-pages";
+import { fallbackSolutionPages } from "@/content/solution-pages";
 import { fallbackCaseStudies, fallbackCaseStudiesPage } from "@/content/case-studies";
 import { fallbackContactPage, fallbackContent } from "@/content/fallback";
 import { fallbackAboutPage } from "@/content/about";
+import { fallbackAiHealthPage } from "@/content/ai-health";
 import { fallbackCareersPage } from "@/content/careers";
 import { fallbackTeamPage } from "@/content/team";
 import { fallbackLegalPages } from "@/content/legal";
 import { fallbackSolutionsPage } from "@/content/solutions";
-import type { TeamPage, AboutPage, AudiencePage, CareersPage, LegalPage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionsPage } from "@/types/content";
+import type { AiHealthPage, TeamPage, AboutPage, AudiencePage, CareersPage, LegalPage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionPage, SolutionsPage } from "@/types/content";
 
 const BASE = process.env.STRAPI_URL;
 const TOKEN = process.env.STRAPI_API_TOKEN;
@@ -179,6 +181,40 @@ export async function getAudiencePage(slug: string): Promise<AudiencePage | null
   return (await getAudiencePages()).find((p) => p.slug === slug) ?? null;
 }
 
+/** Everything a /solutions/[slug] page needs. */
+const SOLUTION_POPULATE = [
+  "populate[seo][populate]=shareImage",
+  "populate[cta]=true",
+  "populate[ctaSecondary]=true",
+  "populate[badges]=true",
+  "populate[image]=true",
+  "populate[deliver]=true",
+  "populate[steps]=true",
+  "populate[projectsCta]=true",
+  "populate[projects][populate]=image",
+  "populate[quotes]=true",
+  "populate[faqs]=true",
+  "populate[closeCta]=true",
+  "populate[closeCtaSecondary]=true",
+].join("&");
+
+/** All solution pages. Falls back to the bundled pages if the CMS is empty or unreachable. */
+export async function getSolutionPages(): Promise<SolutionPage[]> {
+  const draft = await isDraft();
+  try {
+    const list = await strapiGet<SolutionPage[]>(`solution-pages?${SOLUTION_POPULATE}&pagination[pageSize]=50`, draft);
+    if (!list?.length) throw new Error("No solution pages published");
+    return absolutize(list);
+  } catch (err) {
+    if (BASE) console.error("[strapi] solution pages: using bundled content:", (err as Error).message);
+    return fallbackSolutionPages;
+  }
+}
+
+export async function getSolutionPage(slug: string): Promise<SolutionPage | null> {
+  return (await getSolutionPages()).find((p) => p.slug === slug) ?? null;
+}
+
 /** Copy for the /work page. */
 export async function getCaseStudiesPage(): Promise<CaseStudiesPage> {
   const draft = await isDraft();
@@ -210,6 +246,32 @@ export async function getLegalPage(slug: string): Promise<LegalPage | null> {
   } catch (err) {
     if (BASE) console.error(`[strapi] legal page ${slug}: using bundled content:`, (err as Error).message);
     return bundled;
+  }
+}
+
+/** The AI in Health page: the demo, how we build AI, the projects, questions and the call to action. */
+export async function getAiHealthPage(): Promise<AiHealthPage> {
+  const draft = await isDraft();
+  try {
+    const page = await strapiGet<AiHealthPage>(
+      [
+        "ai-health-page?populate[seo][populate]=shareImage",
+        "populate[cta]=true",
+        "populate[poster]=true",
+        "populate[approachCards]=true",
+        "populate[workCta]=true",
+        "populate[projects][populate]=image",
+        "populate[faqs]=true",
+        "populate[ctaPrimary]=true",
+        "populate[ctaSecondary]=true",
+      ].join("&"),
+      draft,
+    );
+    if (!page?.heading) throw new Error("AI Health page is empty");
+    return absolutize(page);
+  } catch (err) {
+    if (BASE) console.error("[strapi] ai health page: using bundled content:", (err as Error).message);
+    return fallbackAiHealthPage;
   }
 }
 

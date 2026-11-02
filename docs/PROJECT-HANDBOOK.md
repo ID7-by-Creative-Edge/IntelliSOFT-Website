@@ -99,7 +99,9 @@ intellisoft/
 | `/solutions` | Our Solutions: five layers (community health, facility systems, health information exchange, national systems, policy and advisory), each with what we do and featured work, then "Find the right solution" | CMS "Solutions page" |
 | `/work` | Case studies list | CMS "Case studies page" and "Case study" |
 | `/work/[slug]` | A single case study | CMS "Case study" |
-| `/who-we-work-with/[slug]` | The four audience pages (Hospitals, Ministries, Researchers, Development Partners). **Hidden for now** (404) until the designs are approved, except **Development Partners**, which is approved and live (the list `APPROVED_AUDIENCE_PAGES` in `web/src/lib/features.ts`; add a slug there as each page is approved); see `SHOW_AUDIENCE_PAGES` in section 8 | CMS "Audience page" |
+| `/who-we-work-with/[slug]` | The four audience pages (Hospitals, Ministries, Researchers, Development Partners). All four are live: the list `APPROVED_AUDIENCE_PAGES` in `web/src/lib/features.ts` decides which show (a slug missing from it gives a 404 unless `SHOW_AUDIENCE_PAGES` is `true`, see section 8). Each page lists its sections in the **Section order** field | CMS "Audience page" |
+| `/solutions/[slug]` | A solution page: Community Health (`community-health`) and eHospital (`ehospital`). Hero, then only the sections that have content: the problem, what we deliver, implementation steps, projects, staff quotes, questions, closing band. The "Learn More" button on `/solutions` points here | CMS "Solution page" |
+| `/ai-in-health` | AI in Health: hero with demo video, how we build AI, projects, questions | CMS "AI Health Page" |
 | `/contact` | Contact page with form and map | CMS "Contact page" |
 | `/api/lead` | Receives the enquiry form and emails it | SMTP settings |
 | `/api/revalidate` | Strapi webhook target; refreshes cached content | `REVALIDATE_SECRET` |
@@ -121,6 +123,7 @@ Entirely new layouts or new homepage section types need a developer (code plus a
 | Case studies page | Single | Copy for `/work` |
 | Case study | Collection | Cover, gallery, facts, story blocks, SEO |
 | Audience page | Collection | Hero (3 layouts), challenge, lens, help, outcomes, cases, working together, FAQ, conversation |
+| Solution page | Collection | Hero, problem, what we deliver, steps, projects, quotes, FAQs, closing band (every section after the hero is optional) |
 
 Rules the CMS enforces:
 

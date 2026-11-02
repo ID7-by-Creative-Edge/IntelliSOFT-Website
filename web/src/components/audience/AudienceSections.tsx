@@ -163,7 +163,7 @@ export function RelatedCases({ block, cases }: { block: AudienceBlock; cases: Re
             />
           }
         />
-        <ul className="rcases">
+        <ul className={`rcases${shown.length === 1 ? " rcases--single" : ""}`}>
           {shown.map(({ caseStudy: s, relevance, blurb, linkLabel }) => (
             <li key={s!.slug} className="rcase reveal">
               <div className="rcase__art" aria-hidden="true">
@@ -246,7 +246,7 @@ export function Faq({ block }: { block: AudienceBlock }) {
           </div>
           <div className="afaq__list">
             {(block.items ?? []).map((it) => (
-              <details key={it.title} open>
+              <details key={it.title}>
                 <summary>
                   <span>{it.title}</span>
                   <svg className="afaq__arrow" width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">

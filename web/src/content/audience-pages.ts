@@ -18,9 +18,10 @@ const related = (slug: string, relevance: string, linkLabel?: string): RelatedCa
 /**
  * Used until the pages are published in Strapi. Same shape as the CMS response.
  *
- * Hospitals and Ministries are the full pages from the design. For Researchers the design shows the intro and the
- * "information challenge"; the rest of that page and all of Development Partners are DRAFTS written in the same
- * voice (process and aims only, no results or numbers) for the client to review and replace.
+ * All four pages follow the revised design: hero, challenge, how we help, (product / partner logos), case studies,
+ * FAQ and the closing conversation (see each page's `sectionOrder`). The lens, outcomes and working blocks are kept
+ * as data from the earlier design but are no longer shown. The FAQ answers that are collapsed in the Researchers
+ * design (questions 2 and 3) are drafts written in the same voice, for the client to review.
  */
 export const fallbackAudiencePages: AudiencePage[] = [
   /* ------------------------------------------------------------------ Ministries (from the design) */
@@ -34,44 +35,32 @@ export const fallbackAudiencePages: AudiencePage[] = [
         "Coordinated digital health infrastructure that supports national priorities, connects institutions and improves access to information for planning and oversight.",
     },
     hero: {
-      variant: "network",
-      eyebrow: "Ministries of Health and Public Agencies",
-      heading: "A connected foundation for national health priorities.",
-      intro:
-        "Developing coordinated digital health infrastructure that supports national priorities, connects institutions, and improves access to information for planning and oversight.",
+      variant: "photo",
+      eyebrow: "Ministries of Health",
+      heading: "Digital health systems for ministries of health",
+      intro: "",
       ctaLabel: "Discuss your national priorities",
       secondaryLabel: "Explore our work",
       secondaryUrl: "/work",
-      panelEyebrow: "A connected information landscape",
-      panelNodes: [
-        { title: "Connected national information", highlighted: true },
-        { title: "Public agencies" },
-        { title: "Health facilities" },
-        { title: "Programme teams" },
-        { title: "Planning & oversight" },
-      ],
-      panelNote: "Conceptual illustration · Not a technical architecture.",
-      calloutText: "From individual institutions to a shared national view. Start with the information your health system needs to use.",
+      image: photo("clinic-computer", "A clinician at a computer showing a patient list, talking with a patient"),
+      imageCaption: CAPTION,
     },
     challenge: {
       eyebrow: "The information challenge",
-      heading: "National priorities. Many systems. One information challenge.",
-      text: "Health information is created across institutions, facilities and programmes. Coordinating that landscape means considering the systems already in place, the people responsible for them and the decisions information must support.",
+      heading: "Many systems, one national picture",
       items: [
-        { title: "Separate information landscapes", text: "Institutional systems can serve local needs while making it difficult to bring information together for national planning." },
-        { title: "Different responsibilities", text: "Public agencies, programme teams and facilities need clear roles in how information is collected, shared and used." },
-        { title: "Planning beyond a single platform", text: "Infrastructure choices need to consider national priorities, existing investments and the practical realities of implementation." },
+        { title: "Separate systems", text: "Each institution's system works locally but can't feed national planning." },
+        { title: "Unclear ownership", text: "Agencies, programmes and facilities need clear roles for sharing data." },
+        { title: "Past investments", text: "New systems must work with the platforms you already paid for." },
       ],
     },
     help: {
-      eyebrow: "How we can help",
-      heading: "Build the connections that matter.",
-      text: "We bring digital health expertise from community to national level, connecting technical design with the institutional context in which a system will operate.",
+      heading: "How we help",
       items: [
-        { icon: "network", title: "Coordinated system design", text: "Translate national information priorities into a practical system scope that recognises existing platforms and institutional responsibilities." },
-        { icon: "exchange", title: "Standards-led integration", text: "Consider how information moves between systems. Our ChanjoKE contribution used FHIR and WHO SMART Guidelines to support interoperability." },
-        { icon: "sliders", title: "Implementation & continuity", text: "Bring development, deployment, support and maintenance into the discussion, rather than treating launch as the end of the work." },
-        { icon: "clipboard", title: "Assessment for planning", text: "Understand the registry and information landscape before deciding what to strengthen, connect or develop next." },
+        { icon: "network", title: "System design", text: "Scope a system that fits the platforms you already run." },
+        { icon: "exchange", title: "Standards-based integration", text: "Connect systems with FHIR and WHO SMART Guidelines, as we did for ChanjoKE." },
+        { icon: "sliders", title: "Long-term support", text: "We deploy, support and maintain systems after launch, as in Botswana." },
+        { icon: "clipboard", title: "Assessment", text: "Map what exists before deciding what to build next." },
       ],
     },
     lens: {
@@ -106,11 +95,10 @@ export const fallbackAudiencePages: AudiencePage[] = [
     cases: {
       eyebrow: "Our work / Case studies",
       heading: "National systems, grounded in delivery.",
-      text: "These projects show how standards alignment and implementation work meet real public-sector information needs.",
     },
     relatedCases: [
-      related("chanjoke", "A contribution to an existing national immunisation platform, with interoperability at the centre of the work.", "View the ChanjoKE Project"),
-      related("botswana-emr", "A national EMR programme where our role spans the system lifecycle, from development to maintenance."),
+      { ...related("chanjoke", "", "View the ChanjoKE Project"), blurb: "With PATH Digital Square and Kenya's Ministry of Health, we extended ChanjoKE from a COVID-19 registry to all routine immunisations, with WHO SMART Guidelines, FHIR, offline use and recognised vaccination certificates." },
+      { ...related("botswana-emr", ""), blurb: "Through a government-funded programme implemented by BITRI, our role spans development, deployment, support, and maintenance of a centralised electronic medical records system." },
     ],
     working: {
       eyebrow: "Working together",
@@ -127,8 +115,7 @@ export const fallbackAudiencePages: AudiencePage[] = [
     },
     faq: {
       eyebrow: "Before we begin",
-      heading: "Questions worth bringing to the table.",
-      text: "You do not need a complete technical specification to begin. A clear description of the information challenge is a useful starting point.",
+      heading: "Frequently Asked Questions",
       ctaLabel: "Talk to Us",
       items: [
         { title: "Can the conversation start with existing systems?", text: "Yes. Share what is already in place, what works today and where information stops moving. This helps frame whether the next step is assessment, integration or development." },
@@ -138,10 +125,21 @@ export const fallbackAudiencePages: AudiencePage[] = [
     },
     conversation: {
       eyebrow: "Let's have a conversation",
-      heading: "What does your national information landscape need next?",
+      heading: "What national system are you planning?",
       text: "Tell us about your priorities, the institutions involved and the connections you want to strengthen.",
       note: CONTEXT_LINE,
     },
+    logos: {
+      eyebrow: "Partners",
+      heading: "Public bodies we have worked with",
+      names: [
+        { text: "Ministry of Health" },
+        { text: "National Cancer Institute of Kenya" },
+        { text: "Pharmacy and Poisons Board" },
+        { text: "IGAD" },
+      ],
+    },
+    sectionOrder: ["challenge", "help", "logos", "cases", "faq", "conversation"],
     messageLabel: "What national digital health priority are you working on?",
     formNote: FORM_NOTE,
   },
@@ -294,34 +292,29 @@ export const fallbackAudiencePages: AudiencePage[] = [
     },
     hero: {
       variant: "photo",
-      eyebrow: "Hospitals and Healthcare Providers",
-      heading: "Connected records. Workflows that fit your teams.",
-      intro:
-        "Improving how information moves through your facility. We help connect patient records and operational workflows around the needs of your teams.",
+      eyebrow: "Hospitals and Clinics",
+      heading: "Digital Health systems for hospitals and clinics",
+      intro: "",
       ctaLabel: "Talk about your facility",
       image: photo("clinic-computer", "A clinician at a computer showing a patient list, talking with a patient"),
       imageCaption: CAPTION,
-      chips: [{ text: "Patient information" }, { text: "Team workflows" }, { text: "Care continuity" }],
     },
     challenge: {
       eyebrow: "The information challenge",
       heading: "Information should move with care.",
-      text: "Patient information passes through different people and tasks during a visit and across subsequent care. A useful digital system needs to understand those handoffs, not just replace a paper form.",
       items: [
-        { title: "Records in different places", text: "When information sits across separate records and systems, teams can find it difficult to build a clear view of the care journey." },
-        { title: "Handoffs between teams", text: "Clinical and operational teams need information at different points. The system must reflect how they work together." },
-        { title: "Change in everyday practice", text: "Introducing digital workflows is also an operational change. Existing routines and responsibilities need to be understood before design decisions are made." },
+        { title: "Records in different places", text: "Paper files and separate systems hide the patient's full history." },
+        { title: "Handoffs between teams", text: "Clinicians, lab, pharmacy and billing each need the record at a different moment." },
+        { title: "Change takes support", text: "New systems need training and an in-house champion to stick." },
       ],
     },
     help: {
-      eyebrow: "How we can help",
-      heading: "Digital health around the way care is delivered.",
-      text: "Bring clinical, operational and technical perspectives into the same scope. Our EMR experience connects system development with practical implementation.",
+      heading: "How we help",
       items: [
-        { icon: "documents", title: "Electronic medical records", text: "Develop and implement systems that organise patient information around the clinical context and intended workflows." },
-        { icon: "workflow", title: "Workflow-led design", text: "Understand the responsibilities and information needs of facility teams before shaping the digital approach." },
-        { icon: "network", title: "Connected information flows", text: "Consider where records and operational information need to move between teams and existing systems." },
-        { icon: "sliders", title: "Implementation & support", text: "Include deployment, support and maintenance in planning for a system that becomes part of everyday facility practice." },
+        { icon: "documents", title: "eHospital", text: "Our open-source hospital system: records, lab, pharmacy, billing and stock." },
+        { icon: "workflow", title: "Workflow-led design", text: "We map how your departments work before we configure anything." },
+        { icon: "network", title: "Integration", text: "Connect to DHIS2, insurers such as M-TIBA, and national systems." },
+        { icon: "sliders", title: "Training and support", text: "Training by department and a champion on your own staff." },
       ],
     },
     lens: {
@@ -356,11 +349,10 @@ export const fallbackAudiencePages: AudiencePage[] = [
     cases: {
       eyebrow: "Our work / Case studies",
       heading: "EMR experience in real health settings.",
-      text: "These stories describe our contribution to electronic medical records implementation and the information needs it supports.",
     },
     relatedCases: [
-      related("south-sudan-emr", "An eHospital adaptation built on Bahmni, with HIV patient management and care continuity at high-volume facilities as its focus."),
-      related("botswana-emr", "Centralised electronic records work spanning development, deployment, support and maintenance within a national programme."),
+      { ...related("south-sudan-emr", ""), blurb: "In collaboration with IntraHealth, we developed and implemented the first EMR in South Sudan, an adaptation of eHospital built on Bahmni, strengthening HIV patient management and care continuity at high-volume facilities." },
+      { ...related("botswana-emr", ""), blurb: "Through a government-funded programme implemented by BITRI, our role spans development, deployment, support, and maintenance of a centralised electronic medical records system." },
     ],
     working: {
       eyebrow: "Working together",
@@ -377,8 +369,7 @@ export const fallbackAudiencePages: AudiencePage[] = [
     },
     faq: {
       eyebrow: "Before we begin",
-      heading: "Practical questions before changing a workflow.",
-      text: "A clear picture of your facility is more useful than a long feature wishlist. Begin with the information your teams need and the tasks they carry out.",
+      heading: "Frequently Asked Questions",
       ctaLabel: "Talk to Us",
       items: [
         { title: "Do we need to replace everything at once?", text: "The scope should follow the information challenge and the systems already in place. Start by describing what works, what needs to connect and which workflows are a priority." },
@@ -392,6 +383,33 @@ export const fallbackAudiencePages: AudiencePage[] = [
       text: "Tell us about your teams, current records and the workflows you want to connect. Let's explore a practical way forward.",
       note: CONTEXT_LINE,
     },
+    showcase: {
+      eyebrow: "Product in use",
+      heading: "Inside the Liberia EMR",
+      text: "Service queues, patient search, billing and maternity records in one system.",
+      items: [
+        { placeholder: "Screenshot to be supplied: the Liberia EMR service queues.", caption: "Service queues show who is waiting, and for what, across the clinic." },
+        { placeholder: "Screenshot to be supplied: patient search.", caption: "Find a patient registered at another facility." },
+        { placeholder: "Screenshot to be supplied: the digital partograph.", caption: "Track labour on a digital partograph." },
+      ],
+    },
+    logos: {
+      eyebrow: "Partners",
+      heading: "Hospitals and Clinics we have worked with",
+      names: [
+        { text: "CDC" },
+        { text: "PATH" },
+        { text: "GIZ" },
+        { text: "Google Health" },
+        { text: "IntraHealth International" },
+        { text: "I-TECH" },
+        { text: "Management Sciences for Health" },
+        { text: "PharmAccess Foundation" },
+        { text: "Medic" },
+        { text: "World Health Organization" },
+      ],
+    },
+    sectionOrder: ["challenge", "help", "product", "logos", "cases", "faq", "conversation"],
     messageLabel: "Which patient records or facility workflows need to connect?",
     formNote: FORM_NOTE,
   },
@@ -407,39 +425,30 @@ export const fallbackAudiencePages: AudiencePage[] = [
         "Systems that support structured data collection, research coordination and analysis, with information governance considered from the outset.",
     },
     hero: {
-      variant: "flow",
-      eyebrow: "Researchers and Global Health Institutions",
-      heading: "Structured information.\nA stronger basis for inquiry.",
-      intro:
-        "Building systems that support structured data collection, research coordination, and analysis, with information governance considered from the outset.",
+      variant: "photo",
+      eyebrow: "Researchers and Institutions",
+      heading: "Digital Health systems for Researchers and Institutions",
+      intro: "",
       ctaLabel: "Discuss your research context",
-      ctaStyle: "link",
       image: photo("research-laptop", "Two colleagues at a table with a laptop and paperwork"),
       imageCaption: CAPTION,
-      panelEyebrow: "From a question to usable information",
-      panelHeading: "Design the information journey before the collection begins.",
-      panelNodes: [{ title: "Collect" }, { title: "Coordinate" }, { title: "Analyse" }],
-      panelNote: "Conceptual research information flow · Not a product interface.",
     },
     challenge: {
       eyebrow: "The information challenge",
       heading: "Useful analysis begins before a dataset exists.",
-      text: "Collection practices, shared definitions and governance decisions shape what information can be used later. Research systems need to connect those choices with the people coordinating the work.",
       items: [
-        { title: "Structure at the point of collection", text: "Information collected in different ways can be harder to interpret together. The intended analysis should help shape the collection design." },
-        { title: "Coordination across teams", text: "Different contributors need a shared understanding of what to collect, how to describe it and who is responsible for each step." },
-        { title: "Governance from the outset", text: "Information use, access and institutional responsibilities should be considered early, rather than added after collection has begun." },
+        { title: "Structure at collection", text: "Plan the analysis before you design the forms." },
+        { title: "Many contributors", text: "Sites need shared definitions and clear roles." },
+        { title: "Governance first", text: "Agree access and ownership before collection starts." },
       ],
     },
     help: {
-      eyebrow: "How we can help",
-      heading: "Systems that support the research process.",
-      text: "We help research teams and institutions design information systems around the questions they want to answer, the people coordinating the work and the way information will be governed.",
+      heading: "How we help",
       items: [
-        { icon: "clipboard", title: "Structured data collection", text: "Design collection tools and data structures around the analysis the research needs to support." },
-        { icon: "network", title: "Research coordination", text: "Connect the people, sites and institutions involved so contributors share the same definitions and responsibilities." },
-        { icon: "chart", title: "Analysis-ready information", text: "Organise information so it can be reviewed, linked and analysed with a clear view of how it was collected." },
-        { icon: "documents", title: "Information governance", text: "Consider access, ownership and institutional responsibilities early, alongside the technical design." },
+        { icon: "clipboard", title: "Registries", text: "Clinical trial and disease registries, from KEMRI and PPB to NaCaRe-KE." },
+        { icon: "network", title: "Data collection", text: "Offline-first collection tools built on FHIR and ODK-X." },
+        { icon: "chart", title: "Analysis and AI", text: "Dashboards and machine learning on registry data." },
+        { icon: "documents", title: "Governance", text: "Designed to the Kenya Data Protection Act and ethics requirements." },
       ],
     },
     lens: {
@@ -473,12 +482,14 @@ export const fallbackAudiencePages: AudiencePage[] = [
     },
     cases: {
       eyebrow: "Our work / Case studies",
-      heading: "Standards and structure in real programmes.",
-      text: "These projects show how structured information and agreed standards support coordination across institutions.",
+      heading: "Research systems we have built and run.",
+      text: "From Kenya's first clinical trials registry to AI modelling of national cancer registry data, our research work sits close to regulators, cancer institutes and universities.",
     },
     relatedCases: [
-      related("registry-assessment", "An assessment of community health worker registries across six African countries, generating insights for planning and monitoring."),
-      related("chanjoke", "Standards-led work, using FHIR and WHO SMART Guidelines, to support interoperability.", "View the ChanjoKE Project"),
+      {
+        ...related("nacare-ke", ""),
+        blurb: "We designed, built and support Kenya's first national digital cancer registry, launched in 2021. Its data informed the Status of Cancer in Kenya Report 2022/23, and we now model registry data with machine learning to support earlier referral.",
+      },
     ],
     working: {
       eyebrow: "Working together",
@@ -495,22 +506,33 @@ export const fallbackAudiencePages: AudiencePage[] = [
     },
     faq: {
       eyebrow: "Before we begin",
-      heading: "Questions worth settling before collection begins.",
-      text: "You do not need a finished protocol to begin. A clear description of the question and the people involved is a useful starting point.",
+      heading: "Frequently Asked Questions",
       ctaLabel: "Talk to Us",
       items: [
-        { title: "Can we start before the study design is final?", text: "Yes. Early conversations can shape how information will be collected and described, which is easier than changing it later." },
-        { title: "Who should be involved?", text: "Include the people designing the study, those collecting and coordinating information, and the institutions responsible for governance." },
-        { title: "What should we prepare?", text: "Bring the research questions, a description of the contributors and any existing tools or data sources. Avoid sharing identifiable participant information." },
+        { title: "Can we discuss a system before collection starts?", text: "Yes. Early discussion can connect the collection structure, coordination needs and intended analysis with the scope of the digital work." },
+        { title: "How should governance enter the conversation?", text: "Raise access, ownership and institutional responsibilities early, alongside the technical design. Governance choices shape what can be collected and shared." },
+        { title: "What is useful to prepare?", text: "Bring the research question, a description of the contributors and any existing tools or data sources. Avoid sharing identifiable participant information." },
       ],
     },
     conversation: {
       eyebrow: "Let's have a conversation",
-      heading: "What does your research need to connect?",
-      text: "Tell us about your research question, the teams involved and the information you want to bring together.",
+      heading: "What are you researching?",
+      text: "Tell us about the question, the collection context and the coordination or governance considerations. Let's explore the digital work together.",
       note: CONTEXT_LINE,
     },
-    messageLabel: "What research question or information challenge are you working on?",
+    logos: {
+      eyebrow: "Partners",
+      heading: "Research partners and funders we have worked with",
+      names: [
+        { text: "Stanford Medicine" },
+        { text: "Children's National" },
+        { text: "National Cancer Institute of Kenya" },
+        { text: "University of Nairobi" },
+        { text: "Kabarak University" },
+      ],
+    },
+    sectionOrder: ["challenge", "help", "logos", "cases", "faq", "conversation"],
+    messageLabel: "What data collection, coordination or analysis challenge are you addressing?",
     formNote: FORM_NOTE,
   },
 ];

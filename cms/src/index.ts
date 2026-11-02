@@ -8,15 +8,22 @@ const PUBLIC_READ = [
   'api::case-studies-page.case-studies-page',
   'api::case-study.case-study',
   'api::audience-page.audience-page',
+  'api::solution-page.solution-page',
   'api::solutions-page.solutions-page',
   'api::about-page.about-page',
   'api::careers-page.careers-page',
+  'api::ai-health-page.ai-health-page',
   'api::legal-page.legal-page',
   'api::team-page.team-page',
 ];
 
 /** Of those, the ones that hold many entries (the rest are single pages with only `find`). */
-const COLLECTION_TYPES = ['api::case-study.case-study', 'api::audience-page.audience-page', 'api::legal-page.legal-page'];
+const COLLECTION_TYPES = [
+  'api::case-study.case-study',
+  'api::audience-page.audience-page',
+  'api::legal-page.legal-page',
+  'api::solution-page.solution-page',
+];
 
 export default {
   register() {},

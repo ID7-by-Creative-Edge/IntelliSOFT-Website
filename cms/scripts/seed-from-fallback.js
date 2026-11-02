@@ -106,6 +106,18 @@ async function main() {
   }
   console.log('  published ' + audienceCount + ' audience pages');
 
+  // the /solutions/[slug] pages (Community Health, eHospital)
+  const solutionDocs = app.documents('api::solution-page.solution-page');
+  for (const page of data.solutionPages || []) {
+    const payload = await withMediaIds(page);
+    const found = await solutionDocs.findFirst({ filters: { slug: page.slug } });
+    const doc = found
+      ? await solutionDocs.update({ documentId: found.documentId, data: payload })
+      : await solutionDocs.create({ data: payload });
+    await solutionDocs.publish({ documentId: doc.documentId });
+  }
+  console.log('  published ' + (data.solutionPages || []).length + ' solution pages');
+
   // the homepage "Our Work" section picks four of them by slug
   const caseStudySection = data.homepage.sections.find((s) => s.__component === 'sections.case-studies');
   if (caseStudySection) {
@@ -125,6 +137,7 @@ async function main() {
   }
   console.log('  published ' + (data.legalPages || []).length + ' legal pages');
   if (data.teamPage) await saveSingle('api::team-page.team-page', await withMediaIds(data.teamPage));
+  if (data.aiHealthPage) await saveSingle('api::ai-health-page.ai-health-page', await withMediaIds(data.aiHealthPage));
   if (data.careersPage) await saveSingle('api::careers-page.careers-page', await withMediaIds(data.careersPage));
   if (data.aboutPage) await saveSingle('api::about-page.about-page', await withMediaIds(data.aboutPage));
   if (data.solutionsPage) await saveSingle('api::solutions-page.solutions-page', await withMediaIds(data.solutionsPage));

@@ -580,6 +580,59 @@ export interface ApiAudiencePageAudiencePage
   };
 }
 
+export interface ApiAiHealthPageAiHealthPage extends Struct.SingleTypeSchema {
+  collectionName: 'ai_health_pages';
+  info: {
+    displayName: 'AI Health Page';
+    pluralName: 'ai-health-pages';
+    singularName: 'ai-health-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    approachCards: Schema.Attribute.Component<'ai.card', true>;
+    approachEyebrow: Schema.Attribute.String;
+    approachHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    cta: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    ctaEyebrow: Schema.Attribute.String;
+    ctaHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    ctaPrimary: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    ctaSecondary: Schema.Attribute.Component<'shared.cta', false>;
+    eyebrow: Schema.Attribute.String;
+    faqEyebrow: Schema.Attribute.String;
+    faqHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    faqs: Schema.Attribute.Component<'shared.detail', true>;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::ai-health-page.ai-health-page'
+    > &
+      Schema.Attribute.Private;
+    poster: Schema.Attribute.Media<'images'>;
+    posterCaption: Schema.Attribute.String;
+    projects: Schema.Attribute.Component<'ai.project', true>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false> &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    videoButtonLabel: Schema.Attribute.String;
+    videoUrl: Schema.Attribute.String;
+    workCta: Schema.Attribute.Component<'shared.cta', false>;
+    workEyebrow: Schema.Attribute.String;
+    workHeading: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface ApiCareersPageCareersPage extends Struct.SingleTypeSchema {
   collectionName: 'careers_pages';
   info: {
@@ -1498,6 +1551,7 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::about-page.about-page': ApiAboutPageAboutPage;
       'api::audience-page.audience-page': ApiAudiencePageAudiencePage;
+      'api::ai-health-page.ai-health-page': ApiAiHealthPageAiHealthPage;
       'api::careers-page.careers-page': ApiCareersPageCareersPage;
       'api::case-studies-page.case-studies-page': ApiCaseStudiesPageCaseStudiesPage;
       'api::case-study.case-study': ApiCaseStudyCaseStudy;

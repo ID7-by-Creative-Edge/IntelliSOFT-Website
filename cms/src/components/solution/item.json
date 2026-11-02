@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_solution_items",
+  "info": {
+    "displayName": "Card or step",
+    "icon": "layer",
+    "description": "A heading with an optional line under it. Used for the 'What we deliver' cards and the implementation steps."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": false
+    }
+  }
+}

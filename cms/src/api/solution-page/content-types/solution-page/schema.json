@@ -1,0 +1,150 @@
+{
+  "kind": "collectionType",
+  "collectionName": "solution_pages",
+  "info": {
+    "singularName": "solution-page",
+    "pluralName": "solution-pages",
+    "displayName": "Solution Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta",
+      "required": true
+    },
+    "ctaSecondary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "badges": {
+      "type": "component",
+      "repeatable": true,
+      "component": "solution.badge"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "problemEyebrow": {
+      "type": "string"
+    },
+    "problemHeading": {
+      "type": "string"
+    },
+    "problemText": {
+      "type": "text"
+    },
+    "deliverEyebrow": {
+      "type": "string"
+    },
+    "deliverHeading": {
+      "type": "string"
+    },
+    "deliver": {
+      "type": "component",
+      "repeatable": true,
+      "component": "solution.item"
+    },
+    "stepsEyebrow": {
+      "type": "string"
+    },
+    "stepsHeading": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "solution.item"
+    },
+    "projectsEyebrow": {
+      "type": "string"
+    },
+    "projectsHeading": {
+      "type": "string"
+    },
+    "projectsCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "projectLinkLabel": {
+      "type": "string"
+    },
+    "projects": {
+      "type": "component",
+      "repeatable": true,
+      "component": "ai.project"
+    },
+    "quotes": {
+      "type": "component",
+      "repeatable": true,
+      "component": "solution.quote"
+    },
+    "faqEyebrow": {
+      "type": "string"
+    },
+    "faqHeading": {
+      "type": "string"
+    },
+    "faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.detail"
+    },
+    "closeEyebrow": {
+      "type": "string"
+    },
+    "closeHeading": {
+      "type": "string",
+      "required": true
+    },
+    "closeText": {
+      "type": "text"
+    },
+    "closeCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta",
+      "required": true
+    },
+    "closeCtaSecondary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

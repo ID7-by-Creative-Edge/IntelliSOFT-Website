@@ -1,5 +1,33 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface AiCard extends Struct.ComponentSchema {
+  collectionName: 'components_ai_cards';
+  info: {
+    displayName: 'AI card';
+    icon: 'shield';
+  };
+  attributes: {
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface AiProject extends Struct.ComponentSchema {
+  collectionName: 'components_ai_projects';
+  info: {
+    displayName: 'AI project';
+    icon: 'bulb';
+  };
+  attributes: {
+    client: Schema.Attribute.String & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    tag: Schema.Attribute.String & Schema.Attribute.Required;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
+  };
+}
+
 export interface AboutAward extends Struct.ComponentSchema {
   collectionName: 'components_about_awards';
   info: {
@@ -931,6 +959,8 @@ declare module '@strapi/strapi' {
       'audience.showcase': AudienceShowcase;
       'careers.card': CareersCard;
       'careers.slot': CareersSlot;
+      'ai.card': AiCard;
+      'ai.project': AiProject;
       'items.audience-item': ItemsAudienceItem;
       'items.bullet': ItemsBullet;
       'items.connection-node': ItemsConnectionNode;

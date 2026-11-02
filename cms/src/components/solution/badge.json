@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_solution_badges",
+  "info": {
+    "displayName": "Badge",
+    "icon": "check"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

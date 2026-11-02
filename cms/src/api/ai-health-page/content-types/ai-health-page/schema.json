@@ -1,0 +1,113 @@
+{
+  "kind": "singleType",
+  "collectionName": "ai_health_pages",
+  "info": {
+    "singularName": "ai-health-page",
+    "pluralName": "ai-health-pages",
+    "displayName": "AI Health Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "text"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta",
+      "required": true
+    },
+    "videoUrl": {
+      "type": "string"
+    },
+    "videoButtonLabel": {
+      "type": "string"
+    },
+    "poster": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "posterCaption": {
+      "type": "string"
+    },
+    "approachEyebrow": {
+      "type": "string"
+    },
+    "approachHeading": {
+      "type": "string",
+      "required": true
+    },
+    "approachCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "ai.card"
+    },
+    "workEyebrow": {
+      "type": "string"
+    },
+    "workHeading": {
+      "type": "string",
+      "required": true
+    },
+    "workCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    },
+    "projects": {
+      "type": "component",
+      "repeatable": true,
+      "component": "ai.project"
+    },
+    "faqEyebrow": {
+      "type": "string"
+    },
+    "faqHeading": {
+      "type": "string",
+      "required": true
+    },
+    "faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.detail"
+    },
+    "ctaEyebrow": {
+      "type": "string"
+    },
+    "ctaHeading": {
+      "type": "string",
+      "required": true
+    },
+    "ctaPrimary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta",
+      "required": true
+    },
+    "ctaSecondary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

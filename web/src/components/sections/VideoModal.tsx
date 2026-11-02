@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Roll } from "@/components/ui/Roll";
 import { track } from "@/lib/analytics/track";
 import { lockScroll } from "@/lib/scroll";
 
@@ -17,8 +18,9 @@ export function youtubeId(url: string | null | undefined) {
  * `src` can be a YouTube link or a direct video file. YouTube is only loaded once the visitor opens the video
  * (privacy-enhanced youtube-nocookie.com domain, nothing is requested before the click) and is unloaded on close,
  * which also stops playback.
+ * With `label` the opener is a text button; without it, the round play icon that sits on top of a poster image.
  */
-export function VideoModal({ videoId, src, title }: { videoId: string; src: string | null; title: string }) {
+export function VideoModal({ videoId, src, title, label }: { videoId: string; src: string | null; title: string; label?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
@@ -74,11 +76,17 @@ export function VideoModal({ videoId, src, title }: { videoId: string; src: stri
 
   return (
     <>
-      <button type="button" className="play" aria-label={`Play video: ${title}`} onClick={show}>
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 4.500v15l13-7.500z" fill="currentColor" />
-        </svg>
-      </button>
+      {label ? (
+        <button type="button" className="btn btn--outline" onClick={show}>
+          <Roll>{label}</Roll>
+        </button>
+      ) : (
+        <button type="button" className="play" aria-label={`Play video: ${title}`} onClick={show}>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 4.500v15l13-7.500z" fill="currentColor" />
+          </svg>
+        </button>
+      )}
       <dialog
         ref={dialog}
         className="modal"

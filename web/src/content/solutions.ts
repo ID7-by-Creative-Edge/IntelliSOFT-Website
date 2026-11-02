@@ -22,6 +22,7 @@ export const fallbackSolutionsPage: SolutionsPage = {
   layers: [
     {
       slug: "community-health",
+      learnMoreUrl: "/solutions/community-health",
       name: "Community Health",
       icon: "home",
       heading: "Health starts at home, not at the hospital.",
@@ -42,6 +43,7 @@ export const fallbackSolutionsPage: SolutionsPage = {
     },
     {
       slug: "facility-systems",
+      learnMoreUrl: "/solutions/ehospital",
       name: "Facility Systems",
       icon: "facility",
       heading: "Running a hospital on data, not paper.",

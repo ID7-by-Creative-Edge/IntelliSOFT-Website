@@ -579,6 +579,105 @@ export interface CareersCard {
   title: string;
   text: string;
 }
+/** A short card on the AI in Health page ("How we build AI responsibly"). */
+export interface AiCard {
+  title: string;
+  text: string;
+}
+
+/** One AI project on the AI in Health page. The link is left out until the project has a page of its own. */
+export interface AiProject {
+  tag: string;
+  client: string;
+  title: string;
+  text: string;
+  image?: Media | null;
+  url?: string | null;
+}
+
+/** /ai-in-health: the hero with a demo video, how we build AI, the projects running today, questions and a call to action. */
+export interface AiHealthPage {
+  seo: Seo;
+  eyebrow?: string | null;
+  heading: string;
+  intro?: string | null;
+  cta: Cta;
+  /** The demo video: a YouTube link or a video file. Without it the poster and the demo button are hidden. */
+  videoUrl?: string | null;
+  videoButtonLabel?: string | null;
+  poster?: Media | null;
+  posterCaption?: string | null;
+  approachEyebrow?: string | null;
+  approachHeading: string;
+  approachCards: AiCard[];
+  workEyebrow?: string | null;
+  workHeading: string;
+  workCta?: Cta | null;
+  projects: AiProject[];
+  faqEyebrow?: string | null;
+  faqHeading: string;
+  faqs: ContactDetail[];
+  ctaEyebrow?: string | null;
+  ctaHeading: string;
+  ctaPrimary: Cta;
+  ctaSecondary?: Cta | null;
+}
+
+/** A heading and an optional line under it: a "what we deliver" card or one step of an implementation. */
+export interface SolutionCard {
+  title: string;
+  text?: string | null;
+}
+
+export interface SolutionQuote {
+  quote: string;
+  name: string;
+  role: string;
+}
+
+/**
+ * One page under /solutions/[slug] (Community Health, eHospital...). Every section after the hero is optional and
+ * shows only when it has content, always in this order: problem, deliver, steps, projects, quotes, questions.
+ */
+export interface SolutionPage {
+  slug: string;
+  /** The page name used in the breadcrumb and the tab title, e.g. "Community health systems". */
+  title: string;
+  seo?: Seo | null;
+  eyebrow?: string | null;
+  heading: string;
+  intro?: string | null;
+  cta: Cta;
+  ctaSecondary?: Cta | null;
+  /** Short facts under the buttons, e.g. "Powered by Bahmni". */
+  badges?: { text: string }[] | null;
+  image?: Media | null;
+  problemEyebrow?: string | null;
+  problemHeading?: string | null;
+  problemText?: string | null;
+  deliverEyebrow?: string | null;
+  deliverHeading?: string | null;
+  /** Cards. With a line of text each they show as full cards, without as plain labels. */
+  deliver?: SolutionCard[] | null;
+  stepsEyebrow?: string | null;
+  stepsHeading?: string | null;
+  steps?: SolutionCard[] | null;
+  projectsEyebrow?: string | null;
+  projectsHeading?: string | null;
+  projectsCta?: Cta | null;
+  projectLinkLabel?: string | null;
+  projects?: AiProject[] | null;
+  quotes?: SolutionQuote[] | null;
+  faqEyebrow?: string | null;
+  faqHeading?: string | null;
+  faqs?: ContactDetail[] | null;
+  closeEyebrow?: string | null;
+  closeHeading: string;
+  closeText?: string | null;
+  closeCta: Cta;
+  closeCtaSecondary?: Cta | null;
+}
+
 export interface CareersPage {
   seo: Seo;
   eyebrow?: string | null;

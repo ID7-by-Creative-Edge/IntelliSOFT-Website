@@ -1,6 +1,6 @@
 import type { ContactDetail } from "@/types/content";
 
-/** Questions as a list of cards; the first starts open and the icon flips from + to − when one opens. */
+/** Questions as a list of cards; all start closed and the icon flips from + to − when one opens. */
 export function ContactFaq({ heading, faqs }: { heading?: string | null; faqs: ContactDetail[] }) {
   if (!faqs.length) return null;
   return (
@@ -9,8 +9,8 @@ export function ContactFaq({ heading, faqs }: { heading?: string | null; faqs: C
         {heading ?? "Frequently asked questions"}
       </h2>
       <div className="cfaq__list" data-stagger>
-        {faqs.map((f, i) => (
-          <details key={f.label} open={i === 0}>
+        {faqs.map((f) => (
+          <details key={f.label}>
             <summary>
               <span>{f.label}</span>
               <span className="cfaq__icon" aria-hidden="true" />
