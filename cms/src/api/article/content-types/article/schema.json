@@ -1,0 +1,93 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "Article"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": [
+        "News",
+        "Article",
+        "Event"
+      ],
+      "required": true,
+      "default": "Article"
+    },
+    "tagLabel": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "date": {
+      "type": "date",
+      "required": true
+    },
+    "featuredRank": {
+      "type": "integer",
+      "min": 1
+    },
+    "dateLabel": {
+      "type": "string"
+    },
+    "readMinutes": {
+      "type": "integer"
+    },
+    "meta": {
+      "type": "string"
+    },
+    "excerpt": {
+      "type": "text"
+    },
+    "linkLabel": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageCaption": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "component",
+      "repeatable": true,
+      "component": "solution.badge"
+    },
+    "body": {
+      "type": "component",
+      "repeatable": true,
+      "component": "article.block"
+    }
+  }
+}

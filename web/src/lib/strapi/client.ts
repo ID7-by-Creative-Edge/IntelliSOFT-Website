@@ -1,6 +1,7 @@
 import "server-only";
 import { draftMode } from "next/headers";
 import { fallbackAudiencePages } from "@/content/audience-pages";
+import { fallbackArticles, fallbackInsightsPage } from "@/content/articles";
 import { fallbackSolutionPages } from "@/content/solution-pages";
 import { fallbackCaseStudies, fallbackCaseStudiesPage } from "@/content/case-studies";
 import { fallbackContactPage, fallbackContent } from "@/content/fallback";
@@ -10,7 +11,7 @@ import { fallbackCareersPage } from "@/content/careers";
 import { fallbackTeamPage } from "@/content/team";
 import { fallbackLegalPages } from "@/content/legal";
 import { fallbackSolutionsPage } from "@/content/solutions";
-import type { AiHealthPage, TeamPage, AboutPage, AudiencePage, CareersPage, LegalPage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionPage, SolutionsPage } from "@/types/content";
+import type { AiHealthPage, Article, InsightsPage, TeamPage, AboutPage, AudiencePage, CareersPage, LegalPage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionPage, SolutionsPage } from "@/types/content";
 
 const BASE = process.env.STRAPI_URL;
 const TOKEN = process.env.STRAPI_API_TOKEN;
@@ -213,6 +214,39 @@ export async function getSolutionPages(): Promise<SolutionPage[]> {
 
 export async function getSolutionPage(slug: string): Promise<SolutionPage | null> {
   return (await getSolutionPages()).find((p) => p.slug === slug) ?? null;
+}
+
+/** All articles, newest first. Falls back to the bundled articles if the CMS is empty or unreachable. */
+export async function getArticles(): Promise<Article[]> {
+  const draft = await isDraft();
+  try {
+    const list = await strapiGet<Article[]>(
+      "articles?populate[image]=true&populate[tags]=true&populate[body][populate]=*&sort=date:desc&pagination[pageSize]=100",
+      draft,
+    );
+    if (!list?.length) throw new Error("No articles published");
+    return absolutize(list);
+  } catch (err) {
+    if (BASE) console.error("[strapi] articles: using bundled content:", (err as Error).message);
+    return [...fallbackArticles].sort((a, b) => b.date.localeCompare(a.date));
+  }
+}
+
+export async function getArticle(slug: string): Promise<Article | null> {
+  return (await getArticles()).find((a) => a.slug === slug) ?? null;
+}
+
+/** The words around the /insights list. */
+export async function getInsightsPage(): Promise<InsightsPage> {
+  const draft = await isDraft();
+  try {
+    const page = await strapiGet<InsightsPage>("insights-page?populate[seo][populate]=shareImage&populate[publications]=true", draft);
+    if (!page?.heading) throw new Error("Insights page is empty");
+    return absolutize(page);
+  } catch (err) {
+    if (BASE) console.error("[strapi] insights page: using bundled content:", (err as Error).message);
+    return fallbackInsightsPage;
+  }
 }
 
 /** Copy for the /work page. */

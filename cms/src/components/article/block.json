@@ -1,0 +1,47 @@
+{
+  "collectionName": "components_article_blocks",
+  "info": {
+    "displayName": "Article block",
+    "icon": "align-left",
+    "description": "One piece of an article. Pick the type, then fill the fields that type uses."
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "heading",
+        "subheading",
+        "text",
+        "quote",
+        "stat",
+        "image",
+        "cta"
+      ],
+      "required": true,
+      "default": "text"
+    },
+    "text": {
+      "type": "text"
+    },
+    "caption": {
+      "type": "string"
+    },
+    "value": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

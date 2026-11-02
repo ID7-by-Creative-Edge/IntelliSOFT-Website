@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import { ArrowRight } from "@/components/ui/ArrowRight";
+import { Dropdown } from "@/components/ui/Dropdown";
 import { track } from "@/lib/analytics/track";
 import type { CaseStudy } from "@/types/content";
 import { WorkCard } from "./WorkCard";
@@ -63,10 +64,10 @@ export function ProjectExplorer({
   const visible = shown.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
   const from = shown.length ? (current - 1) * PAGE_SIZE + 1 : 0;
 
-  const set = (key: keyof Filters) => (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setFilters((f) => ({ ...f, [key]: e.target.value }));
+  const set = (key: keyof Filters) => (value: string) => {
+    setFilters((f) => ({ ...f, [key]: value }));
     setPage(1);
-    track("cta_click", { cta_id: "work_filter", cta_text: `${key}: ${e.target.value || "all"}`, location: "work" });
+    track("cta_click", { cta_id: "work_filter", cta_text: `${key}: ${value || "all"}`, location: "work" });
   };
   const reset = () => {
     setFilters(NONE);
@@ -77,12 +78,12 @@ export function ProjectExplorer({
   const select = (key: keyof Filters, text: string, all: string) => (
     <div className="wx__field">
       <label htmlFor={`${uid}-${key}`}>{text}</label>
-      <select id={`${uid}-${key}`} value={filters[key]} onChange={set(key)}>
-        <option value="">{all}</option>
-        {options[key].map((o) => (
-          <option key={o}>{o}</option>
-        ))}
-      </select>
+      <Dropdown
+        id={`${uid}-${key}`}
+        value={filters[key]}
+        onChange={set(key)}
+        options={[{ value: "", label: all }, ...options[key].map((o) => ({ value: o, label: o }))]}
+      />
     </div>
   );
 

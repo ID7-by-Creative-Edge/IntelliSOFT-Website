@@ -37,6 +37,12 @@ export async function POST(req: Request) {
   const lead = Object.fromEntries(FIELDS.map((f) => [f, clean(body[f], MAX[f])])) as Record<(typeof FIELDS)[number], string>;
   // `message` may legitimately contain newlines
   lead.message = typeof body.message === "string" ? body.message.trim().slice(0, MAX.message) : "";
+  // A newsletter sign-up is only an email address; the rest is filled in so it reads like any other lead.
+  const newsletter = body.kind === "newsletter";
+  if (newsletter) {
+    lead.name = "Newsletter subscriber";
+    lead.message = "Please add this address to the newsletter.";
+  }
   if (!lead.name || !/^\S+@\S+\.\S+$/.test(lead.email) || !lead.message) {
     return NextResponse.json({ error: "invalid" }, { status: 422 });
   }
@@ -71,7 +77,7 @@ export async function POST(req: Request) {
       from: LEAD_FROM_EMAIL ?? LEAD_TO_EMAIL,
       to: LEAD_TO_EMAIL,
       replyTo: lead.email,
-      subject: `Website enquiry from ${lead.name}`,
+      subject: newsletter ? `Newsletter sign-up: ${lead.email}` : `Website enquiry from ${lead.name}`,
       text,
     });
     return NextResponse.json({ ok: true, eventId });

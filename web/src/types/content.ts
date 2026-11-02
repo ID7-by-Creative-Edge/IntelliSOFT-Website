@@ -678,6 +678,77 @@ export interface SolutionPage {
   closeCtaSecondary?: Cta | null;
 }
 
+export type ArticleCategory = "News" | "Article" | "Event";
+
+/** One piece of an article's body. Which fields apply depends on `type`; the rest are left empty. */
+export interface ArticleBlock {
+  type: "heading" | "subheading" | "text" | "quote" | "stat" | "image" | "cta";
+  /** heading: a section heading (it also appears in "On this page"). subheading: a heading that does not. text: paragraphs (a blank line starts a new one). quote: the quote. stat: the line beside the number. */
+  text?: string | null;
+  /** quote: who said it. image: the caption. */
+  caption?: string | null;
+  /** stat: the big number, e.g. "25,821". */
+  value?: string | null;
+  image?: Media | null;
+  cta?: Cta | null;
+}
+
+/** A news item, article or event recap, listed on /insights. It gets its own page at /insights/[slug] once it has a body. */
+export interface Article {
+  slug: string;
+  title: string;
+  category: ArticleCategory;
+  /** Replaces the category in the little tag, e.g. "Recognition" on a news item. */
+  tagLabel?: string | null;
+  topic?: string | null;
+  country?: string | null;
+  /** ISO date (2026-07-01): what the list sorts by. */
+  date: string;
+  /** What shows instead of the full date, e.g. "July 2026" or "2026". */
+  dateLabel?: string | null;
+  readMinutes?: number | null;
+  /** Puts the item in the featured block at the top of /insights: 1 is the large story, 2 to 5 the "Latest" list, in that order. */
+  featuredRank?: number | null;
+  /** Extra words on the card's meta line, e.g. "Event recap". */
+  meta?: string | null;
+  excerpt?: string | null;
+  /** The card's link text. Defaults to "Read more". */
+  linkLabel?: string | null;
+  image?: Media | null;
+  imageCaption?: string | null;
+  author?: string | null;
+  updated?: string | null;
+  tags?: { text: string }[] | null;
+  /** Without a body the item shows in the list but has no page of its own. */
+  body?: ArticleBlock[] | null;
+}
+
+export interface Publication {
+  title: string;
+  text: string;
+  fileType?: string | null;
+  /** The document to download. The card shows no download arrow until this is set. */
+  url?: string | null;
+}
+
+/** /insights: the words around the list. The articles themselves are separate entries. */
+export interface InsightsPage {
+  seo: Seo;
+  eyebrow?: string | null;
+  heading: string;
+  intro?: string | null;
+  latestLabel?: string | null;
+  allHeading?: string | null;
+  publicationsEyebrow?: string | null;
+  publicationsText?: string | null;
+  publications?: Publication[] | null;
+  newsletterEyebrow?: string | null;
+  newsletterHeading: string;
+  /** The band at the foot of each article. */
+  articleNewsletterEyebrow?: string | null;
+  articleNewsletterHeading: string;
+}
+
 export interface CareersPage {
   seo: Seo;
   eyebrow?: string | null;

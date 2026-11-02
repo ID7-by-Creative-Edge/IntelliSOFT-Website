@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_article_publications",
+  "info": {
+    "displayName": "Publication",
+    "icon": "file"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "fileType": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

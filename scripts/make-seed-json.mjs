@@ -19,6 +19,7 @@ const cases = await load("case-studies.ts");
 const audiences = await load("audience-pages.ts");
 const solutions = await load("solutions.ts");
 const solutionPages = await load("solution-pages.ts");
+const articles = await load("articles.ts");
 const about = await load("about.ts");
 const careers = await load("careers.ts");
 const aiHealth = await load("ai-health.ts");
@@ -39,6 +40,8 @@ writeFileSync(
       audiencePages: audiences.fallbackAudiencePages,
       solutionsPage: solutions.fallbackSolutionsPage,
       solutionPages: solutionPages.fallbackSolutionPages,
+      articles: articles.fallbackArticles,
+      insightsPage: articles.fallbackInsightsPage,
       aboutPage: about.fallbackAboutPage,
       careersPage: careers.fallbackCareersPage,
       aiHealthPage: aiHealth.fallbackAiHealthPage,

@@ -33,13 +33,13 @@ export const fallbackContent: SiteContent = {
       { label: "Our Work", url: "/work" },
       { label: "AI in Health", url: "/ai-in-health" },
       { label: "About", url: "/about" },
-      { label: "Resources", url: "/work" },
+      { label: "Insights", url: "/insights" },
     ],
     footerColumns: [
       { title: "IntelliSOFT", links: [{ label: "About us", url: "/about" }, { label: "Careers", url: "/careers" }, { label: "Contact us", url: "/contact" }] },
       { title: "Solutions", links: [{ label: "eHospital", url: "/solutions/ehospital" }, { label: "National Systems", url: "/solutions#national-systems" }] },
       { title: "Our Work", links: [{ label: "AI in Health", url: "/ai-in-health" }, { label: "Consulting", url: "/solutions#policy-advisory" }] },
-      { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "Blog", url: "#" }] },
+      { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "News & Articles", url: "/insights" }] },
       { title: "Legals", links: [{ label: "Privacy Policy", url: "/privacy-policy" }, { label: "Terms of Use", url: "/terms-of-use" }] },
       { title: "Social", links: [{ label: "LinkedIn", url: "#" }, { label: "Twitter", url: "#" }, { label: "Facebook", url: "#" }, { label: "Instagram", url: "#" }] },
     ],
@@ -270,7 +270,7 @@ export const fallbackContent: SiteContent = {
         eyebrow: "Latest from IntelliSOFT",
         heading: "News and insights",
         intro: "What we're building, what we're learning, and where you can meet our team.",
-        cta: { label: "View all insights", url: "#", variant: "outline", trackingId: "news_all" },
+        cta: { label: "View all insights", url: "/insights", variant: "outline", trackingId: "news_all" },
         items: [
           // The first item is the large one. The pictures are stand-ins from the site's own photos until each story has its own.
           { title: "IntelliSOFT Projects Earn Recognition as Digital Public Goods from the Digital Public Goods Alliance", category: "News", meta: "January 12, 2023 · 3 min read", excerpt: "The Digital Public Goods Alliance Honors Two Applications Developed by IntelliSOFT…", url: "#", image: photo("dashboard-laptop", "A laptop showing a health information dashboard") },

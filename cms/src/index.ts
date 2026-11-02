@@ -9,6 +9,8 @@ const PUBLIC_READ = [
   'api::case-study.case-study',
   'api::audience-page.audience-page',
   'api::solution-page.solution-page',
+  'api::article.article',
+  'api::insights-page.insights-page',
   'api::solutions-page.solutions-page',
   'api::about-page.about-page',
   'api::careers-page.careers-page',
@@ -23,6 +25,7 @@ const COLLECTION_TYPES = [
   'api::audience-page.audience-page',
   'api::legal-page.legal-page',
   'api::solution-page.solution-page',
+  'api::article.article',
 ];
 
 export default {

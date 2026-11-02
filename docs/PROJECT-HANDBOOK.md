@@ -101,6 +101,8 @@ intellisoft/
 | `/work/[slug]` | A single case study | CMS "Case study" |
 | `/who-we-work-with/[slug]` | The four audience pages (Hospitals, Ministries, Researchers, Development Partners). All four are live: the list `APPROVED_AUDIENCE_PAGES` in `web/src/lib/features.ts` decides which show (a slug missing from it gives a 404 unless `SHOW_AUDIENCE_PAGES` is `true`, see section 8). Each page lists its sections in the **Section order** field | CMS "Audience page" |
 | `/solutions/[slug]` | A solution page: Community Health (`community-health`) and eHospital (`ehospital`). Hero, then only the sections that have content: the problem, what we deliver, implementation steps, projects, staff quotes, questions, closing band. The "Learn More" button on `/solutions` points here | CMS "Solution page" |
+| `/insights` | News, articles and event recaps: featured story and a Latest list, a filter bar (type, search, topic, country, sort), the list with Load more, publications, and a newsletter band | CMS "Article" and "Insights page" |
+| `/insights/[slug]` | A single article: header, picture, an On this page list, the text, tags, author, Keep reading and a newsletter band. Only articles with body text get a page (others show in the list without a link) | CMS "Article" |
 | `/ai-in-health` | AI in Health: hero with demo video, how we build AI, projects, questions | CMS "AI Health Page" |
 | `/contact` | Contact page with form and map | CMS "Contact page" |
 | `/api/lead` | Receives the enquiry form and emails it | SMTP settings |
@@ -124,6 +126,8 @@ Entirely new layouts or new homepage section types need a developer (code plus a
 | Case study | Collection | Cover, gallery, facts, story blocks, SEO |
 | Audience page | Collection | Hero (3 layouts), challenge, lens, help, outcomes, cases, working together, FAQ, conversation |
 | Solution page | Collection | Hero, problem, what we deliver, steps, projects, quotes, FAQs, closing band (every section after the hero is optional) |
+| Article | Collection | Title, type (News, Article, Event), topic, country, date, summary, picture and a body made of blocks (heading, text, quote, stat, image, button). `featuredRank` 1 to 5 picks the featured story and the Latest list |
+| Insights page | Single | The words around the list: heading, intro, publications and the two newsletter bands |
 
 Rules the CMS enforces:
 

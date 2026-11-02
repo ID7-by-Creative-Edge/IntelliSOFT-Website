@@ -118,6 +118,18 @@ async function main() {
   }
   console.log('  published ' + (data.solutionPages || []).length + ' solution pages');
 
+  // the /insights articles (listed newest first on the page)
+  const articleDocs = app.documents('api::article.article');
+  for (const article of data.articles || []) {
+    const payload = await withMediaIds(article);
+    const found = await articleDocs.findFirst({ filters: { slug: article.slug } });
+    const doc = found
+      ? await articleDocs.update({ documentId: found.documentId, data: payload })
+      : await articleDocs.create({ data: payload });
+    await articleDocs.publish({ documentId: doc.documentId });
+  }
+  console.log('  published ' + (data.articles || []).length + ' articles');
+
   // the homepage "Our Work" section picks four of them by slug
   const caseStudySection = data.homepage.sections.find((s) => s.__component === 'sections.case-studies');
   if (caseStudySection) {
@@ -140,6 +152,7 @@ async function main() {
   if (data.aiHealthPage) await saveSingle('api::ai-health-page.ai-health-page', await withMediaIds(data.aiHealthPage));
   if (data.careersPage) await saveSingle('api::careers-page.careers-page', await withMediaIds(data.careersPage));
   if (data.aboutPage) await saveSingle('api::about-page.about-page', await withMediaIds(data.aboutPage));
+  if (data.insightsPage) await saveSingle('api::insights-page.insights-page', await withMediaIds(data.insightsPage));
   if (data.solutionsPage) await saveSingle('api::solutions-page.solutions-page', await withMediaIds(data.solutionsPage));
 
   console.log(`done: ${uploaded.size} images uploaded, ${skipped} svg placeholders skipped`);

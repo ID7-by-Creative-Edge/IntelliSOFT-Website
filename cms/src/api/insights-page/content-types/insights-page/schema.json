@@ -1,0 +1,62 @@
+{
+  "kind": "singleType",
+  "collectionName": "insights_pages",
+  "info": {
+    "singularName": "insights-page",
+    "pluralName": "insights-pages",
+    "displayName": "Insights Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo",
+      "required": true
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "text"
+    },
+    "latestLabel": {
+      "type": "string"
+    },
+    "allHeading": {
+      "type": "string"
+    },
+    "publicationsEyebrow": {
+      "type": "string"
+    },
+    "publicationsText": {
+      "type": "text"
+    },
+    "publications": {
+      "type": "component",
+      "repeatable": true,
+      "component": "article.publication"
+    },
+    "newsletterEyebrow": {
+      "type": "string"
+    },
+    "newsletterHeading": {
+      "type": "string",
+      "required": true
+    },
+    "articleNewsletterEyebrow": {
+      "type": "string"
+    },
+    "articleNewsletterHeading": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
