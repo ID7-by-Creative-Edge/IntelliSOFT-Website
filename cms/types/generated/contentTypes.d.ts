@@ -524,6 +524,113 @@ export interface ApiAboutPageAboutPage extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiAiHealthPageAiHealthPage extends Struct.SingleTypeSchema {
+  collectionName: 'ai_health_pages';
+  info: {
+    displayName: 'AI Health Page';
+    pluralName: 'ai-health-pages';
+    singularName: 'ai-health-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    approachCards: Schema.Attribute.Component<'ai.card', true>;
+    approachEyebrow: Schema.Attribute.String;
+    approachHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    cta: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    ctaEyebrow: Schema.Attribute.String;
+    ctaHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    ctaPrimary: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    ctaSecondary: Schema.Attribute.Component<'shared.cta', false>;
+    eyebrow: Schema.Attribute.String;
+    faqEyebrow: Schema.Attribute.String;
+    faqHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    faqs: Schema.Attribute.Component<'shared.detail', true>;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::ai-health-page.ai-health-page'
+    > &
+      Schema.Attribute.Private;
+    poster: Schema.Attribute.Media<'images'>;
+    posterCaption: Schema.Attribute.String;
+    projects: Schema.Attribute.Component<'ai.project', true>;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false> &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    videoButtonLabel: Schema.Attribute.String;
+    videoUrl: Schema.Attribute.String;
+    workCta: Schema.Attribute.Component<'shared.cta', false>;
+    workEyebrow: Schema.Attribute.String;
+    workHeading: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
+  collectionName: 'articles';
+  info: {
+    displayName: 'Article';
+    pluralName: 'articles';
+    singularName: 'article';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    author: Schema.Attribute.String;
+    body: Schema.Attribute.Component<'article.block', true>;
+    category: Schema.Attribute.Enumeration<['News', 'Article', 'Event']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Article'>;
+    country: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    date: Schema.Attribute.Date & Schema.Attribute.Required;
+    dateLabel: Schema.Attribute.String;
+    excerpt: Schema.Attribute.Text;
+    featuredRank: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    image: Schema.Attribute.Media<'images'>;
+    imageCaption: Schema.Attribute.String;
+    linkLabel: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::article.article'
+    > &
+      Schema.Attribute.Private;
+    meta: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    readMinutes: Schema.Attribute.Integer;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    tagLabel: Schema.Attribute.String;
+    tags: Schema.Attribute.Component<'solution.badge', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    topic: Schema.Attribute.String;
+    updated: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiAudiencePageAudiencePage
   extends Struct.CollectionTypeSchema {
   collectionName: 'audience_pages';
@@ -577,59 +684,6 @@ export interface ApiAudiencePageAudiencePage
       Schema.Attribute.Private;
     working: Schema.Attribute.Component<'audience.block', false> &
       Schema.Attribute.Required;
-  };
-}
-
-export interface ApiAiHealthPageAiHealthPage extends Struct.SingleTypeSchema {
-  collectionName: 'ai_health_pages';
-  info: {
-    displayName: 'AI Health Page';
-    pluralName: 'ai-health-pages';
-    singularName: 'ai-health-page';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    approachCards: Schema.Attribute.Component<'ai.card', true>;
-    approachEyebrow: Schema.Attribute.String;
-    approachHeading: Schema.Attribute.String & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    cta: Schema.Attribute.Component<'shared.cta', false> &
-      Schema.Attribute.Required;
-    ctaEyebrow: Schema.Attribute.String;
-    ctaHeading: Schema.Attribute.String & Schema.Attribute.Required;
-    ctaPrimary: Schema.Attribute.Component<'shared.cta', false> &
-      Schema.Attribute.Required;
-    ctaSecondary: Schema.Attribute.Component<'shared.cta', false>;
-    eyebrow: Schema.Attribute.String;
-    faqEyebrow: Schema.Attribute.String;
-    faqHeading: Schema.Attribute.String & Schema.Attribute.Required;
-    faqs: Schema.Attribute.Component<'shared.detail', true>;
-    heading: Schema.Attribute.String & Schema.Attribute.Required;
-    intro: Schema.Attribute.Text;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::ai-health-page.ai-health-page'
-    > &
-      Schema.Attribute.Private;
-    poster: Schema.Attribute.Media<'images'>;
-    posterCaption: Schema.Attribute.String;
-    projects: Schema.Attribute.Component<'ai.project', true>;
-    publishedAt: Schema.Attribute.DateTime;
-    seo: Schema.Attribute.Component<'shared.seo', false> &
-      Schema.Attribute.Required;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    videoButtonLabel: Schema.Attribute.String;
-    videoUrl: Schema.Attribute.String;
-    workCta: Schema.Attribute.Component<'shared.cta', false>;
-    workEyebrow: Schema.Attribute.String;
-    workHeading: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -891,6 +945,48 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiInsightsPageInsightsPage extends Struct.SingleTypeSchema {
+  collectionName: 'insights_pages';
+  info: {
+    displayName: 'Insights Page';
+    pluralName: 'insights-pages';
+    singularName: 'insights-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    allHeading: Schema.Attribute.String;
+    articleNewsletterEyebrow: Schema.Attribute.String;
+    articleNewsletterHeading: Schema.Attribute.String &
+      Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    eyebrow: Schema.Attribute.String;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.Text;
+    latestLabel: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::insights-page.insights-page'
+    > &
+      Schema.Attribute.Private;
+    newsletterEyebrow: Schema.Attribute.String;
+    newsletterHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    publications: Schema.Attribute.Component<'article.publication', true>;
+    publicationsEyebrow: Schema.Attribute.String;
+    publicationsText: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    seo: Schema.Attribute.Component<'shared.seo', false> &
+      Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiLegalPageLegalPage extends Struct.CollectionTypeSchema {
   collectionName: 'legal_pages';
   info: {
@@ -957,6 +1053,69 @@ export interface ApiSiteSettingSiteSetting extends Struct.SingleTypeSchema {
     siteName: Schema.Attribute.String & Schema.Attribute.Required;
     summary: Schema.Attribute.Text & Schema.Attribute.Required;
     tagline: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSolutionPageSolutionPage
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'solution_pages';
+  info: {
+    displayName: 'Solution Page';
+    pluralName: 'solution-pages';
+    singularName: 'solution-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    badges: Schema.Attribute.Component<'solution.badge', true>;
+    closeCta: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    closeCtaSecondary: Schema.Attribute.Component<'shared.cta', false>;
+    closeEyebrow: Schema.Attribute.String;
+    closeHeading: Schema.Attribute.String & Schema.Attribute.Required;
+    closeText: Schema.Attribute.Text;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    cta: Schema.Attribute.Component<'shared.cta', false> &
+      Schema.Attribute.Required;
+    ctaSecondary: Schema.Attribute.Component<'shared.cta', false>;
+    deliver: Schema.Attribute.Component<'solution.item', true>;
+    deliverEyebrow: Schema.Attribute.String;
+    deliverHeading: Schema.Attribute.String;
+    eyebrow: Schema.Attribute.String;
+    faqEyebrow: Schema.Attribute.String;
+    faqHeading: Schema.Attribute.String;
+    faqs: Schema.Attribute.Component<'shared.detail', true>;
+    heading: Schema.Attribute.String & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    intro: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::solution-page.solution-page'
+    > &
+      Schema.Attribute.Private;
+    problemEyebrow: Schema.Attribute.String;
+    problemHeading: Schema.Attribute.String;
+    problemText: Schema.Attribute.Text;
+    projectLinkLabel: Schema.Attribute.String;
+    projects: Schema.Attribute.Component<'ai.project', true>;
+    projectsCta: Schema.Attribute.Component<'shared.cta', false>;
+    projectsEyebrow: Schema.Attribute.String;
+    projectsHeading: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    quotes: Schema.Attribute.Component<'solution.quote', true>;
+    seo: Schema.Attribute.Component<'shared.seo', false>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    steps: Schema.Attribute.Component<'solution.item', true>;
+    stepsEyebrow: Schema.Attribute.String;
+    stepsHeading: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1550,15 +1709,18 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::about-page.about-page': ApiAboutPageAboutPage;
-      'api::audience-page.audience-page': ApiAudiencePageAudiencePage;
       'api::ai-health-page.ai-health-page': ApiAiHealthPageAiHealthPage;
+      'api::article.article': ApiArticleArticle;
+      'api::audience-page.audience-page': ApiAudiencePageAudiencePage;
       'api::careers-page.careers-page': ApiCareersPageCareersPage;
       'api::case-studies-page.case-studies-page': ApiCaseStudiesPageCaseStudiesPage;
       'api::case-study.case-study': ApiCaseStudyCaseStudy;
       'api::contact-page.contact-page': ApiContactPageContactPage;
       'api::homepage.homepage': ApiHomepageHomepage;
+      'api::insights-page.insights-page': ApiInsightsPageInsightsPage;
       'api::legal-page.legal-page': ApiLegalPageLegalPage;
       'api::site-setting.site-setting': ApiSiteSettingSiteSetting;
+      'api::solution-page.solution-page': ApiSolutionPageSolutionPage;
       'api::solutions-page.solutions-page': ApiSolutionsPageSolutionsPage;
       'api::team-page.team-page': ApiTeamPageTeamPage;
       'plugin::content-releases.release': PluginContentReleasesRelease;

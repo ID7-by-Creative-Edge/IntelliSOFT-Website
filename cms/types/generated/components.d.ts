@@ -1,33 +1,5 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
-export interface AiCard extends Struct.ComponentSchema {
-  collectionName: 'components_ai_cards';
-  info: {
-    displayName: 'AI card';
-    icon: 'shield';
-  };
-  attributes: {
-    text: Schema.Attribute.Text & Schema.Attribute.Required;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
-  };
-}
-
-export interface AiProject extends Struct.ComponentSchema {
-  collectionName: 'components_ai_projects';
-  info: {
-    displayName: 'AI project';
-    icon: 'bulb';
-  };
-  attributes: {
-    client: Schema.Attribute.String & Schema.Attribute.Required;
-    image: Schema.Attribute.Media<'images'>;
-    tag: Schema.Attribute.String & Schema.Attribute.Required;
-    text: Schema.Attribute.Text & Schema.Attribute.Required;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
-    url: Schema.Attribute.String;
-  };
-}
-
 export interface AboutAward extends Struct.ComponentSchema {
   collectionName: 'components_about_awards';
   info: {
@@ -85,6 +57,69 @@ export interface AboutValue extends Struct.ComponentSchema {
     practice: Schema.Attribute.Text;
     text: Schema.Attribute.Text & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface AiCard extends Struct.ComponentSchema {
+  collectionName: 'components_ai_cards';
+  info: {
+    displayName: 'AI card';
+    icon: 'shield';
+  };
+  attributes: {
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface AiProject extends Struct.ComponentSchema {
+  collectionName: 'components_ai_projects';
+  info: {
+    displayName: 'AI project';
+    icon: 'bulb';
+  };
+  attributes: {
+    client: Schema.Attribute.String & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    tag: Schema.Attribute.String & Schema.Attribute.Required;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface ArticleBlock extends Struct.ComponentSchema {
+  collectionName: 'components_article_blocks';
+  info: {
+    description: 'One piece of an article. Pick the type, then fill the fields that type uses.';
+    displayName: 'Article block';
+    icon: 'align-left';
+  };
+  attributes: {
+    caption: Schema.Attribute.String;
+    cta: Schema.Attribute.Component<'shared.cta', false>;
+    image: Schema.Attribute.Media<'images'>;
+    text: Schema.Attribute.Text;
+    type: Schema.Attribute.Enumeration<
+      ['heading', 'subheading', 'text', 'quote', 'stat', 'image', 'cta']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'text'>;
+    value: Schema.Attribute.String;
+  };
+}
+
+export interface ArticlePublication extends Struct.ComponentSchema {
+  collectionName: 'components_article_publications';
+  info: {
+    displayName: 'Publication';
+    icon: 'file';
+  };
+  attributes: {
+    fileType: Schema.Attribute.String;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
   };
 }
 
@@ -769,6 +804,43 @@ export interface SharedStat extends Struct.ComponentSchema {
   };
 }
 
+export interface SolutionBadge extends Struct.ComponentSchema {
+  collectionName: 'components_solution_badges';
+  info: {
+    displayName: 'Badge';
+    icon: 'check';
+  };
+  attributes: {
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SolutionItem extends Struct.ComponentSchema {
+  collectionName: 'components_solution_items';
+  info: {
+    description: "A heading with an optional line under it. Used for the 'What we deliver' cards and the implementation steps.";
+    displayName: 'Card or step';
+    icon: 'layer';
+  };
+  attributes: {
+    text: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SolutionQuote extends Struct.ComponentSchema {
+  collectionName: 'components_solution_quotes';
+  info: {
+    displayName: 'Quote';
+    icon: 'quote';
+  };
+  attributes: {
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    quote: Schema.Attribute.Text & Schema.Attribute.Required;
+    role: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SolutionsContextCard extends Struct.ComponentSchema {
   collectionName: 'components_solutions_context_cards';
   info: {
@@ -952,6 +1024,10 @@ declare module '@strapi/strapi' {
       'about.person': AboutPerson;
       'about.point': AboutPoint;
       'about.value': AboutValue;
+      'ai.card': AiCard;
+      'ai.project': AiProject;
+      'article.block': ArticleBlock;
+      'article.publication': ArticlePublication;
       'audience.block': AudienceBlock;
       'audience.hero': AudienceHero;
       'audience.lens': AudienceLens;
@@ -959,8 +1035,6 @@ declare module '@strapi/strapi' {
       'audience.showcase': AudienceShowcase;
       'careers.card': CareersCard;
       'careers.slot': CareersSlot;
-      'ai.card': AiCard;
-      'ai.project': AiProject;
       'items.audience-item': ItemsAudienceItem;
       'items.bullet': ItemsBullet;
       'items.connection-node': ItemsConnectionNode;
@@ -997,6 +1071,9 @@ declare module '@strapi/strapi' {
       'shared.nav-link': SharedNavLink;
       'shared.seo': SharedSeo;
       'shared.stat': SharedStat;
+      'solution.badge': SolutionBadge;
+      'solution.item': SolutionItem;
+      'solution.quote': SolutionQuote;
       'solutions.context-card': SolutionsContextCard;
       'solutions.layer': SolutionsLayer;
       'story.bullet-list': StoryBulletList;

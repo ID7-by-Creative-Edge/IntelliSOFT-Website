@@ -11,7 +11,7 @@ export const fallbackAiHealthPage: AiHealthPage = {
   seo: {
     metaTitle: "AI in Health | IntelliSOFT Consulting",
     metaDescription:
-      "Clinical decision support built on WHO guidelines, with a clinician making every call. See how IntelliSOFT builds health AI responsibly and where it runs in Kenyan health facilities today.",
+      "Clinical decision support built on WHO guidelines, with a clinician making every call. See how IntelliSOFT builds health AI responsibly and where it runs in Kenya today.",
   },
   eyebrow: "AI in Health",
   heading: "AI that clinicians can check",
