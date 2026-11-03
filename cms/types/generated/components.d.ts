@@ -803,6 +803,21 @@ export interface SharedSeo extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedSocialLink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_social_links';
+  info: {
+    displayName: 'Social link';
+    icon: 'earth';
+  };
+  attributes: {
+    platform: Schema.Attribute.Enumeration<
+      ['linkedin', 'x', 'facebook', 'instagram']
+    > &
+      Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedStat extends Struct.ComponentSchema {
   collectionName: 'components_shared_stats';
   info: {
@@ -1084,6 +1099,7 @@ declare module '@strapi/strapi' {
       'shared.nav-link': SharedNavLink;
       'shared.nav-sublink': SharedNavSublink;
       'shared.seo': SharedSeo;
+      'shared.social-link': SharedSocialLink;
       'shared.stat': SharedStat;
       'solution.badge': SolutionBadge;
       'solution.item': SolutionItem;

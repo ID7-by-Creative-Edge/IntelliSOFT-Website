@@ -5,6 +5,7 @@ import { LetterReveal } from "@/components/ui/LetterReveal";
 import { Roll } from "@/components/ui/Roll";
 import type { SiteSettings } from "@/types/content";
 import { FooterWordmark } from "./FooterWordmark";
+import { SocialIcons } from "./SocialIcons";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const [place, reach] = settings.address.split("\n");
@@ -56,8 +57,10 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         </div>
         <div className="footer__legal">
           <span>{settings.copyright}</span>
-          <span>{settings.ownership}</span>
-          <a href="#top">Back to top ↑</a>
+          <div className="footer__legal-end">
+            <span>{settings.ownership}</span>
+            <SocialIcons links={settings.socialLinks} />
+          </div>
         </div>
         <FooterWordmark text={settings.siteName.split(" ")[0]} />
       </div>

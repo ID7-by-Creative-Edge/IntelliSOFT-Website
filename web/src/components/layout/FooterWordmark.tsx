@@ -33,15 +33,28 @@ export function FooterWordmark({ text }: { text: string }) {
     let raf = 0;
     let px = -1;
     let py = -1;
+    // each letter's centre, measured once (and again on resize): the letters only move up and down, so it never changes.
+    // Reading positions while also writing styles made the browser re-lay-out the page for every letter on every mouse move.
+    let centres: number[] = [];
+    const measure = () => {
+      centres = letters.map((l) => {
+        const r = l.getBoundingClientRect();
+        return r.left + r.width / 2;
+      });
+    };
+    measure();
+    document.fonts?.ready.then(measure); // letter widths change once the web font arrives
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
     const apply = () => {
       raf = 0;
-      const box = el.getBoundingClientRect();
+      const box = el.getBoundingClientRect(); // the only layout read this frame
       const near = px >= 0 && py >= box.top - 80 && py <= box.bottom + 40;
-      for (const l of letters) {
-        const r = l.getBoundingClientRect();
-        const k = near ? Math.exp(-(((px - (r.left + r.width / 2)) / 150) ** 2)) : 0;
-        l.style.translate = k > 0.01 ? `0 ${(-k * box.height * 0.08).toFixed(1)}px` : "";
-      }
+      letters.forEach((l, i) => {
+        const k = near ? Math.exp(-(((px - centres[i]!) / 150) ** 2)) : 0;
+        const next = k > 0.01 ? `0 ${(-k * box.height * 0.08).toFixed(1)}px` : "";
+        if (l.style.translate !== next) l.style.translate = next;
+      });
     };
     const onMove = (e: Event) => {
       const pe = e as PointerEvent;
@@ -58,6 +71,7 @@ export function FooterWordmark({ text }: { text: string }) {
     area.addEventListener("pointerleave", onLeave);
     return () => {
       io.disconnect();
+      ro.disconnect();
       cancelAnimationFrame(raf);
       area.removeEventListener("pointermove", onMove);
       area.removeEventListener("pointerleave", onLeave);

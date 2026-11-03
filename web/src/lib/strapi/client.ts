@@ -44,7 +44,7 @@ const HOMEPAGE_POPULATE = [
 ].join("&");
 
 const SETTINGS_POPULATE =
-  "populate[logo]=true&populate[headerCtas]=true&populate[navigation][populate]=children&populate[footerColumns][populate]=links";
+  "populate[logo]=true&populate[headerCtas]=true&populate[navigation][populate]=children&populate[footerColumns][populate]=links&populate[socialLinks]=true";
 
 async function strapiGet<T>(path: string, draft: boolean): Promise<T> {
   if (!BASE) throw new Error("STRAPI_URL is not set");

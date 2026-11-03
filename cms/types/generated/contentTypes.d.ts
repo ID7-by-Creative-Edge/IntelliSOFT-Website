@@ -1048,6 +1048,7 @@ export interface ApiSiteSettingSiteSetting extends Struct.SingleTypeSchema {
     ownership: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     siteName: Schema.Attribute.String & Schema.Attribute.Required;
+    socialLinks: Schema.Attribute.Component<'shared.social-link', true>;
     summary: Schema.Attribute.Text & Schema.Attribute.Required;
     tagline: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;

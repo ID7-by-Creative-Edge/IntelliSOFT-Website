@@ -13,9 +13,9 @@ export const fallbackCareersPage: CareersPage = {
   },
   eyebrow: "Careers",
   heading: "Build health systems that actually matter.",
-  // the external careers portal: the buttons appear once the link is set (here, or in the CMS "Careers Page")
+  // the external careers portal (can be changed in the CMS "Careers Page"; the buttons are hidden if the link is empty)
   ctaLabel: "View open roles",
-  ctaUrl: "",
+  ctaUrl: "https://careers.intellisoftkenya.com/",
   whyEyebrow: "Why work here",
   whyHeading: "Three reasons.",
   whyText:

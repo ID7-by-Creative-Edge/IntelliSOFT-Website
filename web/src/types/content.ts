@@ -40,6 +40,14 @@ export interface SiteSettings {
   headerCtas: Cta[];
   navigation: NavLink[];
   footerColumns: { title: string; links: NavLink[] }[];
+  /** The social accounts shown as icons in the footer. */
+  socialLinks?: SocialLink[] | null;
+}
+
+export type SocialPlatform = "linkedin" | "x" | "facebook" | "instagram";
+export interface SocialLink {
+  platform: SocialPlatform;
+  url: string;
 }
 
 export type IconName = "hospital" | "globe" | "records" | "handshake" | "ai";

@@ -2566,9 +2566,6 @@ button {
     opacity: 1;
   }
 }
-.footer__legal a:hover {
-  opacity: 0.7;
-}
 
 /* wordmark letters: rise in one by one (springy), and lift near the cursor (see FooterWordmark.tsx) */
 .wm__l {
@@ -2584,16 +2581,38 @@ button {
 .footer__legal {
   margin-top: 24px;
   display: grid;
-  grid-template-columns: 1.1fr 0.8fr 1.4fr;
+  grid-template-columns: 1fr auto;
+  align-items: center;
   gap: 32px;
   font-size: calc(10.5px * var(--ts));
 }
-.footer__legal span:nth-child(2) {
-  text-align: center;
+.footer__legal-end {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
-.footer__legal a {
-  justify-self: end;
-  text-decoration: none;
+.footer__social {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  color: #fff;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.footer__social a:hover,
+.footer__social a:focus-visible {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
 }
 .footer__wordmark {
   margin-top: clamp(24px, 4vw, 48px);
@@ -2620,10 +2639,9 @@ button {
     grid-template-columns: 1fr;
     gap: 8px;
   }
-  .footer__legal span:nth-child(2),
-  .footer__legal a {
-    text-align: left;
-    justify-self: start;
+  .footer__legal-end {
+    flex-wrap: wrap;
+    gap: 12px 20px;
   }
 }
 @media (max-width: 520px) {
@@ -6858,12 +6876,12 @@ button {
 
 /* header: the page you are on is underlined */
 .header__nav a[aria-current="page"] {
-  border-bottom-color: var(--brand);
+  border-bottom-color: var(--coral);
 }
 @media (min-width: 901px) {
   /* desktop links are pills without a border, so the mark is a line drawn inside the pill, under the text */
   .header__nav a[aria-current="page"] {
-    background: linear-gradient(var(--brand), var(--brand)) no-repeat 18px calc(100% - 5px) / calc(100% - 36px) 2px;
+    background: linear-gradient(var(--coral), var(--coral)) no-repeat 18px calc(100% - 5px) / calc(100% - 36px) 2px;
   }
   .header__nav a[aria-current="page"].is-hot {
     background-image: none;
@@ -7612,8 +7630,12 @@ button {
   background: var(--mist);
 }
 .car__split--roles {
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
+}
+/* a smaller headline here, so "See where you could fit." stays on one line */
+.car__split--roles .car__title {
+  font-size: calc(clamp(26px, 2.3vw, 42px) * var(--ts));
 }
 .car__form {
   padding: clamp(18px, 1.8vw, 32px);
@@ -10518,5 +10540,61 @@ a.inspub__card:hover {
   .header__nav .navsub a::before,
   .header__nav .navsub a::after {
     display: none;
+  }
+}
+
+/* ---------- header menu: the coral accent ---------- */
+.navgroup__btn {
+  color: var(--coral);
+}
+@media (min-width: 901px) {
+  /* items turn coral-tinted on hover, with an arrow that slides in */
+  .header__nav .navsub a {
+    position: relative;
+    padding-right: 34px;
+  }
+  .header__nav .navsub a::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    width: 14px;
+    height: 14px;
+    background: var(--coral);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h12M10 4l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h12M10 4l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0;
+    transform: translate(-8px, -50%);
+    transition: opacity 0.2s ease, transform 0.3s ease;
+  }
+  .header__nav .navsub a:hover,
+  .header__nav .navsub a:focus-visible {
+    background: var(--coral-tint);
+    color: var(--coral-deep);
+  }
+  .header__nav .navsub a:hover::after,
+  .header__nav .navsub a:focus-visible::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+  .header__nav .navsub a[aria-current="page"] {
+    color: var(--coral-deep);
+  }
+  /* in the list, the current page is shown by its colour, not the underline */
+  .header__nav .navsub a[aria-current="page"] {
+    background-image: none;
+  }
+}
+@media (max-width: 900px) {
+  .header__nav .navsub a:active,
+  .header__nav .navsub a:hover {
+    color: var(--coral-deep);
+  }
+  .header__nav .navsub a[aria-current="page"] {
+    color: var(--coral-deep);
+    font-weight: 600;
+  }
+  .header__nav .navgroup.is-open > .navlink {
+    color: var(--coral-deep);
   }
 }

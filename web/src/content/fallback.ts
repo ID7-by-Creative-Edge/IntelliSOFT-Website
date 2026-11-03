@@ -62,12 +62,17 @@ export const fallbackContent: SiteContent = {
       { label: "Insights", url: "/insights" },
     ],
     footerColumns: [
-      { title: "IntelliSOFT", links: [{ label: "About us", url: "/about" }, { label: "Our team", url: "/team" }, { label: "Careers", url: "/careers" }, { label: "Contact us", url: "/contact" }] },
+      { title: "IntelliSOFT", links: [{ label: "About us", url: "/about" }, { label: "Careers", url: "/careers" }, { label: "Contact us", url: "/contact" }] },
       { title: "Solutions", links: [{ label: "eHospital", url: "/solutions/ehospital" }, { label: "National Systems", url: "/solutions#national-systems" }] },
       { title: "Our Work", links: [{ label: "AI in Health", url: "/ai-in-health" }, { label: "Consulting", url: "/solutions#policy-advisory" }] },
       { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "News & Articles", url: "/insights" }] },
       { title: "Legals", links: [{ label: "Privacy Policy", url: "/privacy-policy" }, { label: "Terms of Use", url: "/terms-of-use" }] },
-      { title: "Social", links: [{ label: "LinkedIn", url: "#" }, { label: "Twitter", url: "#" }, { label: "Facebook", url: "#" }, { label: "Instagram", url: "#" }] },
+    ],
+    // official accounts (Instagram: none found for IntelliSOFT Consulting, so it is not listed)
+    socialLinks: [
+      { platform: "linkedin", url: "https://www.linkedin.com/company/intellisoft-consulting-ltd" },
+      { platform: "x", url: "https://x.com/intellisoftltd" },
+      { platform: "facebook", url: "https://www.facebook.com/intelliSOFTConsulting/" },
     ],
   },
   homepage: {
