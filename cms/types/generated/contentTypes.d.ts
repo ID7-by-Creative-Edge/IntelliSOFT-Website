@@ -704,10 +704,6 @@ export interface ApiCareersPageCareersPage extends Struct.SingleTypeSchema {
     ctaLabel: Schema.Attribute.String;
     ctaUrl: Schema.Attribute.String;
     eyebrow: Schema.Attribute.String;
-    formHeading: Schema.Attribute.String;
-    formNote: Schema.Attribute.String;
-    formSubmitLabel: Schema.Attribute.String;
-    formText: Schema.Attribute.Text;
     heading: Schema.Attribute.Text & Schema.Attribute.Required;
     intro: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -717,6 +713,7 @@ export interface ApiCareersPageCareersPage extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    rolesCardHeading: Schema.Attribute.String;
     rolesEyebrow: Schema.Attribute.String;
     rolesHeading: Schema.Attribute.String;
     rolesText: Schema.Attribute.Text;

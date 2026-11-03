@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_nav_sublinks",
+  "info": {
+    "displayName": "Sub link",
+    "icon": "link"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

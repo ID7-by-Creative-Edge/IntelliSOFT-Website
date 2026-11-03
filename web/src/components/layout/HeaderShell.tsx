@@ -8,6 +8,9 @@ const DESKTOP = "(min-width: 901px)";
 type PillKey = "x" | "y" | "w" | "s" | "o";
 type PillPose = Record<PillKey, number>;
 
+/** The top-level link a hovered or focused element belongs to: itself, or the link of the drop-down group it sits in. */
+const topLink = (el: Element) => el.closest(".navgroup")?.querySelector("a.navlink") ?? el.closest("a.navlink");
+
 /**
  * Client shell: scroll state, mobile drawer, and the desktop nav hover.
  *
@@ -53,13 +56,15 @@ export function HeaderShell({ brand, nav, ctas }: { brand: ReactNode; nav: React
     const pillEl = pillRef.current;
     if (!navEl || !pillEl) return;
 
-    const firstLink = () => navEl.querySelector<HTMLElement>("a");
+    const firstLink = () => navEl.querySelector<HTMLElement>("a.navlink");
+    // a link's left edge inside the nav (links in a drop-down group are measured from the nav, not from their group)
+    const left = (a: HTMLElement) => a.getBoundingClientRect().left - navEl.getBoundingClientRect().left;
     const parked = (): PillPose => {
       const first = firstLink();
       const h = first?.offsetHeight ?? 40;
-      return { x: first?.offsetLeft ?? 0, y: h * 1.35, w: first?.offsetWidth ?? 80, s: 0.4, o: 0 };
+      return { x: first ? left(first) : 0, y: h * 1.35, w: first?.offsetWidth ?? 80, s: 0.4, o: 0 };
     };
-    const hovered = (a: HTMLElement): PillPose => ({ x: a.offsetLeft, y: 0, w: a.offsetWidth, s: 1, o: 1 });
+    const hovered = (a: HTMLElement): PillPose => ({ x: left(a), y: 0, w: a.offsetWidth, s: 1, o: 1 });
     const apply = (v: PillPose) => {
       pillEl.style.width = `${v.w}px`;
       pillEl.style.opacity = String(Math.max(0, Math.min(1, v.o)));
@@ -110,9 +115,9 @@ export function HeaderShell({ brand, nav, ctas }: { brand: ReactNode; nav: React
             className="header__nav"
             aria-label="Primary"
             ref={navRef}
-            onPointerOver={(e) => e.pointerType === "mouse" && highlight((e.target as Element).closest("a"))}
+            onPointerOver={(e) => e.pointerType === "mouse" && highlight(topLink(e.target as Element))}
             onPointerLeave={() => highlight(null)}
-            onFocus={(e) => highlight((e.target as Element).closest("a"))}
+            onFocus={(e) => highlight(topLink(e.target as Element))}
             onBlur={() => highlight(null)}
           >
             <span className="header__pill" ref={pillRef} aria-hidden="true" />

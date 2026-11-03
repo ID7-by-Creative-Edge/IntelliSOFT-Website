@@ -1,4 +1,3 @@
-import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Button } from "@/components/ui/Button";
 import { PointerGlow } from "@/components/ui/PointerGlow";
 import { WordReveal } from "@/components/ui/WordReveal";
@@ -47,10 +46,10 @@ export function CareersHero({ page }: { page: CareersPage }) {
               <WordReveal text={page.heading} />
             </h1>
             {page.intro && <p className="aud__intro">{page.intro}</p>}
-            {page.ctaLabel && (
+            {page.ctaLabel && page.ctaUrl && (
               <div className="aud__ctas">
                 <Button
-                  cta={{ label: page.ctaLabel, url: page.ctaUrl ?? "#open-roles", variant: "white", trackingId: page.ctaLabel }}
+                  cta={{ label: page.ctaLabel, url: page.ctaUrl, variant: "white", trackingId: "careers_portal_hero" }}
                   location="careers_hero"
                   arrow
                 />
@@ -89,7 +88,7 @@ export function Why({ page }: { page: CareersPage }) {
   );
 }
 
-/** "Check back soon.": no open roles yet, and a form to register interest. */
+/** "Open roles": vacancies are not listed here; one button sends people to the external careers portal. */
 export function Roles({ page }: { page: CareersPage }) {
   return (
     <section id="open-roles" className="car car--panel" aria-labelledby="roles-h">
@@ -102,19 +101,12 @@ export function Roles({ page }: { page: CareersPage }) {
             </h2>
             {page.rolesText && <p className="car__text">{page.rolesText}</p>}
           </div>
-          <div className="car__form">
-            <h3>{page.formHeading}</h3>
-            {page.formText && <p className="car__formtext">{page.formText}</p>}
-            <EnquiryForm
-              short
-              formId="careers_interest"
-              submitLabel={page.formSubmitLabel ?? "Send"}
-              footnote={page.formNote}
-              buttonClass="btn--brand"
-              messageLabel="What would you like to build?"
-              compact
-            />
-          </div>
+          {page.ctaLabel && page.ctaUrl && (
+            <div className="car__form car__portal">
+              {page.rolesCardHeading && <h3>{page.rolesCardHeading}</h3>}
+              <Button cta={{ label: page.ctaLabel, url: page.ctaUrl, variant: "primary", trackingId: "careers_portal_roles" }} location="careers_roles" arrow />
+            </div>
+          )}
         </div>
       </div>
     </section>

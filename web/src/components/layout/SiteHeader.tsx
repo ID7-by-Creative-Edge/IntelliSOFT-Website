@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Roll } from "@/components/ui/Roll";
 import type { SiteSettings } from "@/types/content";
 import { HeaderShell } from "./HeaderShell";
+import { NavGroup } from "./NavGroup";
 
 /** `current` is the path of the page being shown (for example "/solutions"): its link in the menu is marked. */
 export function SiteHeader({ settings, current }: { settings: SiteSettings; current?: string }) {
@@ -22,11 +23,32 @@ export function SiteHeader({ settings, current }: { settings: SiteSettings; curr
           )}
         </Link>
       }
-      nav={settings.navigation.map((l) => (
-        <Link key={l.label} href={l.url} data-track="nav" data-track-location="header" aria-current={l.url === current ? "page" : undefined}>
-          <Roll>{l.label}</Roll>
-        </Link>
-      ))}
+      nav={settings.navigation.map((l) => {
+        const top = (
+          <Link
+            key={l.label}
+            href={l.url}
+            className="navlink"
+            data-track="nav"
+            data-track-location="header"
+            aria-current={l.url === current ? "page" : undefined}
+          >
+            <Roll>{l.label}</Roll>
+          </Link>
+        );
+        if (!l.children?.length) return top;
+        return (
+          <NavGroup key={l.label} label={l.label} top={top}>
+            {l.children.map((c) => (
+              <li key={c.url}>
+                <Link href={c.url} data-track="nav" data-track-location="header_dropdown" aria-current={c.url === current ? "page" : undefined}>
+                  {c.label}
+                </Link>
+              </li>
+            ))}
+          </NavGroup>
+        );
+      })}
       ctas={settings.headerCtas.map((c) => (
         <Button key={c.label} cta={c} location="header" />
       ))}

@@ -25,6 +25,8 @@ export interface Seo {
 export interface NavLink {
   label: string;
   url: string;
+  /** Pages listed in a drop-down under this link (the link itself still goes to `url`). */
+  children?: NavLink[] | null;
 }
 
 export interface SiteSettings {
@@ -754,6 +756,7 @@ export interface CareersPage {
   eyebrow?: string | null;
   heading: string;
   intro?: string | null;
+  /** The button to the external careers portal; without a link, no button is shown. */
   ctaLabel?: string | null;
   ctaUrl?: string | null;
   whyEyebrow?: string | null;
@@ -763,10 +766,8 @@ export interface CareersPage {
   rolesEyebrow?: string | null;
   rolesHeading?: string | null;
   rolesText?: string | null;
-  formHeading?: string | null;
-  formText?: string | null;
-  formSubmitLabel?: string | null;
-  formNote?: string | null;
+  /** Small heading on the card that holds the portal button. */
+  rolesCardHeading?: string | null;
 }
 
 /** A legal page such as the Terms of Use: numbered sections with a table of contents. */

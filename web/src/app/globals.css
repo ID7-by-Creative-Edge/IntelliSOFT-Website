@@ -7634,6 +7634,12 @@ button {
 .car__form .form {
   margin-top: 20px;
 }
+.car__portal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
 
 @media (max-width: 900px) {
   .carhero__grid,
@@ -10369,5 +10375,148 @@ a.inspub__card:hover {
   from {
     opacity: 0;
     transform: translateY(-4px);
+  }
+}
+
+/* ---------- header drop-downs (NavGroup) ---------- */
+.navgroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.navgroup__btn {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.navgroup__btn svg {
+  transition: transform 0.25s ease;
+}
+.navgroup.is-open .navgroup__btn svg {
+  transform: rotate(180deg);
+}
+.navsub {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.navgroup__panel {
+  visibility: hidden;
+}
+.navgroup.is-open .navgroup__panel {
+  visibility: visible;
+}
+
+@media (min-width: 901px) {
+  /* the arrow sits inside the link's right padding, so the hover pill covers both */
+  .header__nav .navgroup > .navlink {
+    display: block; /* a block, like the plain links, so every item sits on the same line */
+    padding-right: 30px;
+  }
+  .navgroup__btn {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 4px;
+    bottom: 0;
+    width: 24px;
+    transition: color 0.3s ease 0.1s;
+  }
+  .navgroup > .navlink.is-hot + .navgroup__btn {
+    color: #fff;
+  }
+  .navgroup__panel {
+    position: absolute;
+    z-index: 5;
+    top: 100%;
+    left: 0;
+    min-width: 250px;
+    padding-top: 12px; /* a bridge, so the pointer can travel from the link to the list */
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.2s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+  }
+  .navgroup.is-open .navgroup__panel {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s ease, transform 0.25s ease, visibility 0s;
+  }
+  .navsub {
+    padding: 8px;
+    border: 1px solid #dbe8ea;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 22px 44px -16px rgba(12, 59, 71, 0.3);
+  }
+  .header__nav .navsub a {
+    z-index: auto;
+    display: block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: calc(13.5px * var(--ts));
+    line-height: 1.3;
+    white-space: nowrap;
+    color: var(--ink);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .header__nav .navsub a:hover,
+  .header__nav .navsub a:focus-visible {
+    background: var(--mist);
+    color: var(--teal);
+    outline: none;
+  }
+  .header__nav .navsub a[aria-current="page"] {
+    font-weight: 600;
+    color: var(--teal);
+  }
+}
+
+@media (max-width: 900px) {
+  /* in the menu: the link on the left, an arrow button on the right, the list opens underneath */
+  .navgroup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    border-bottom: 1px solid #e3edee;
+  }
+  .header__nav .navgroup > .navlink {
+    border-bottom: 0;
+  }
+  .header__nav .navgroup > .navlink::after {
+    display: none;
+  }
+  .navgroup__btn {
+    width: 44px;
+    height: 44px;
+    color: var(--teal);
+  }
+  .navgroup__panel {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
+  }
+  .navgroup.is-open .navgroup__panel {
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.35s ease, visibility 0s;
+  }
+  .navsub {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .header__nav .navsub a {
+    counter-increment: none;
+    padding: 11px 0 11px 42px;
+    border-bottom: 0;
+    font-size: calc(16px * var(--ts));
+    color: var(--ink);
+  }
+  .header__nav .navsub a::before,
+  .header__nav .navsub a::after {
+    display: none;
   }
 }

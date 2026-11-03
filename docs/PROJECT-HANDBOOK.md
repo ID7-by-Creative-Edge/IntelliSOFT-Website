@@ -94,7 +94,7 @@ intellisoft/
 | `/` | Homepage (hero, numbers, Where We Work map, challenge, solutions, audiences, partners, video banner, case studies, testimonials, closing call to action) | CMS "Homepage" |
 | `/terms-of-use`, `/privacy-policy` | Terms of Use and Privacy Policy (draft text from the client, both need legal review), one shared layout | CMS "Legal page" (one entry per page, by slug) |
 | `/team` | Our team: senior management, corporate services, engineering and design, business analysis, project delivery | CMS "Team page" |
-| `/careers` | Careers: why work here, open roles with a register-your-interest form | CMS "Careers page" |
+| `/careers` | Careers: why work here, and a button to the external careers portal (no vacancies listed here) | CMS "Careers page" |
 | `/about` | About: story since 2008, mission and vision, values, why IntelliSOFT, founder and leadership slots, awards | CMS "About page" |
 | `/solutions` | Our Solutions: five layers (community health, facility systems, health information exchange, national systems, policy and advisory), each with what we do and featured work, then "Find the right solution" | CMS "Solutions page" |
 | `/work` | Case studies list | CMS "Case studies page" and "Case study" |

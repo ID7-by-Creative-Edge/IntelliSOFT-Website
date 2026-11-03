@@ -762,6 +762,19 @@ export interface SharedNavLink extends Struct.ComponentSchema {
     icon: 'link';
   };
   attributes: {
+    children: Schema.Attribute.Component<'shared.nav-sublink', true>;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedNavSublink extends Struct.ComponentSchema {
+  collectionName: 'components_shared_nav_sublinks';
+  info: {
+    displayName: 'Sub link';
+    icon: 'link';
+  };
+  attributes: {
     label: Schema.Attribute.String & Schema.Attribute.Required;
     url: Schema.Attribute.String & Schema.Attribute.Required;
   };
@@ -1069,6 +1082,7 @@ declare module '@strapi/strapi' {
       'shared.detail': SharedDetail;
       'shared.footer-column': SharedFooterColumn;
       'shared.nav-link': SharedNavLink;
+      'shared.nav-sublink': SharedNavSublink;
       'shared.seo': SharedSeo;
       'shared.stat': SharedStat;
       'solution.badge': SolutionBadge;

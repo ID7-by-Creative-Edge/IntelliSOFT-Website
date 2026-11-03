@@ -2,18 +2,20 @@ import type { CareersPage } from "@/types/content";
 
 /**
  * The /careers page, used until the "Careers Page" entry is published in Strapi.
- * Copy is from the design, except the "Open roles" form: the design shows no form, so its wording and fields are drafts to confirm.
+ * Copy is from the design, except the "Open roles" wording, which is a draft. Vacancies are not listed here: the buttons
+ * link to the external careers portal.
  */
 export const fallbackCareersPage: CareersPage = {
   seo: {
     metaTitle: "Careers at IntelliSOFT Consulting | Build Health Systems That Matter",
     metaDescription:
-      "Work on real African health systems with an open source, globally connected team. See how to register your interest in joining IntelliSOFT.",
+      "Work on real African health systems with an open source, globally connected team. See why people join IntelliSOFT and find our open roles.",
   },
   eyebrow: "Careers",
   heading: "Build health systems that actually matter.",
-  ctaLabel: "Register your interest",
-  ctaUrl: "#open-roles",
+  // the external careers portal: the buttons appear once the link is set (here, or in the CMS "Careers Page")
+  ctaLabel: "View open roles",
+  ctaUrl: "",
   whyEyebrow: "Why work here",
   whyHeading: "Three reasons.",
   whyText:
@@ -26,10 +28,7 @@ export const fallbackCareersPage: CareersPage = {
 
   // draft wording: not visible in the design
   rolesEyebrow: "Open roles",
-  rolesHeading: "Check back soon.",
-  rolesText: "We don't always have open vacancies, but we keep every expression of interest on file and contact you when a role fits. Recent graduates and early-career engineers are welcome too.",
-  formHeading: "Tell us what you'd like to build.",
-  formText: "Share a little about your interests and experience. We read every message.",
-  formSubmitLabel: "Send",
-  formNote: "Please do not include sensitive personal information.",
+  rolesHeading: "See where you could fit.",
+  rolesText: "Every current vacancy is listed on our careers portal, where you can read the role and apply. Recent graduates and early-career engineers are welcome too.",
+  rolesCardHeading: "Apply on our careers portal",
 };

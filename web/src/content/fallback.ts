@@ -29,14 +29,40 @@ export const fallbackContent: SiteContent = {
     ],
     // "/#..." (not "#...") so these links also work from other pages such as /contact
     navigation: [
-      { label: "Solutions", url: "/solutions" },
+      {
+        label: "Solutions",
+        url: "/solutions",
+        children: [
+          { label: "All solutions", url: "/solutions" },
+          { label: "eHospital", url: "/solutions/ehospital" },
+          { label: "Community Health", url: "/solutions/community-health" },
+        ],
+      },
+      {
+        label: "Who we work with",
+        url: "/#audiences",
+        children: [
+          { label: "Ministries of Health", url: "/who-we-work-with/ministries-of-health" },
+          { label: "Development Partners", url: "/who-we-work-with/development-partners" },
+          { label: "Hospitals and Healthcare Providers", url: "/who-we-work-with/hospitals-and-healthcare-providers" },
+          { label: "Researchers and Global Health Institutions", url: "/who-we-work-with/researchers-and-global-health-institutions" },
+        ],
+      },
       { label: "Our Work", url: "/work" },
       { label: "AI in Health", url: "/ai-in-health" },
-      { label: "About", url: "/about" },
+      {
+        label: "About",
+        url: "/about",
+        children: [
+          { label: "About us", url: "/about" },
+          { label: "Our team", url: "/team" },
+          { label: "Careers", url: "/careers" },
+        ],
+      },
       { label: "Insights", url: "/insights" },
     ],
     footerColumns: [
-      { title: "IntelliSOFT", links: [{ label: "About us", url: "/about" }, { label: "Careers", url: "/careers" }, { label: "Contact us", url: "/contact" }] },
+      { title: "IntelliSOFT", links: [{ label: "About us", url: "/about" }, { label: "Our team", url: "/team" }, { label: "Careers", url: "/careers" }, { label: "Contact us", url: "/contact" }] },
       { title: "Solutions", links: [{ label: "eHospital", url: "/solutions/ehospital" }, { label: "National Systems", url: "/solutions#national-systems" }] },
       { title: "Our Work", links: [{ label: "AI in Health", url: "/ai-in-health" }, { label: "Consulting", url: "/solutions#policy-advisory" }] },
       { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "News & Articles", url: "/insights" }] },
