@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArticleCard } from "./ArticleCard";
 import { ShareButton } from "./ShareButton";
 import { Button } from "@/components/ui/Button";
@@ -10,18 +9,13 @@ import type { Article, ArticleBlock } from "@/types/content";
 const readTime = (a: Article) =>
   [a.readMinutes ? `${a.readMinutes} min read` : null, a.updated ? `Updated ${a.updated}` : null].filter(Boolean).join(" · ");
 
-/** Breadcrumb, tags, headline and byline. */
+/** Tags, headline and byline. The breadcrumb row follows it. */
 export function ArticleHeader({ article }: { article: Article }) {
   const isNews = article.category === "News" && !article.tagLabel;
   const time = readTime(article);
   return (
     <header className="arthead">
       <div className="arthead__inner">
-        <nav className="solhero__crumbs" aria-label="Breadcrumb">
-          <Link href="/insights">Insights</Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{article.category}s</span>
-        </nav>
         <p className="news__meta arthead__tags">
           <span className={`news__tag${isNews ? " news__tag--news" : ""}`}>{tagText(article)}</span>
           {article.topic && <span className="news__tag">{article.topic}</span>}

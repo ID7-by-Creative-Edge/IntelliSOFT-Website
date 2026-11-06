@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { ArrowIcon } from "./HeroSlider";
 
 const AUTOPLAY_MS = 7000;
 
@@ -38,6 +39,18 @@ export function FeatureSlides({ slides, labels }: { slides: ReactNode[]; labels:
 
       {count > 1 && (
         <div className={`feature__controls${paused ? " is-paused" : ""}`}>
+          <div className="hero__arrows feature__arrows">
+            <span className="hero__arrow-slot hero__arrow-slot--prev">
+              <button type="button" aria-label="Previous project" onClick={() => step(-1)}>
+                <ArrowIcon dir="left" />
+              </button>
+            </span>
+            <span className="hero__arrow-slot hero__arrow-slot--next">
+              <button type="button" aria-label="Next project" onClick={() => step(1)}>
+                <ArrowIcon dir="right" />
+              </button>
+            </span>
+          </div>
           <div className="dots dots--progress" role="tablist" aria-label="Choose project">
             {labels.map((label, i) => (
               <button

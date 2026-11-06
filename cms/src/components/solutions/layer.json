@@ -42,7 +42,7 @@
     "whatWeDo": {
       "type": "component",
       "repeatable": true,
-      "component": "items.bullet"
+      "component": "items.solution-link"
     },
     "featuredTitle": {
       "type": "text",

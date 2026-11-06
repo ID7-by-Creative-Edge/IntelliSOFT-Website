@@ -21,8 +21,8 @@ export const fallbackTeamPage: TeamPage = {
   groups: [
     {
       eyebrow: "Leadership",
-      heading: "Senior management",
-      intro: "The four people who set direction and run the company.",
+      heading: "Senior Management and Leadership",
+      intro: "The people who set direction and run the company.",
       tone: "white",
       layout: "large",
       members: [

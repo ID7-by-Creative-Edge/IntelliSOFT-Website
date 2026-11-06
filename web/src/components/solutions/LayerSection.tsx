@@ -79,8 +79,17 @@ export function LayerSection({ layer, index, total, label }: { layer: SolutionLa
           <ul className="sollayer__list">
             {layer.whatWeDo.map((w) => (
               <li key={w.text}>
-                <ArrowUpRight size={11} />
-                {w.text}
+                {w.url ? (
+                  <Link href={w.url} data-track="solutions_item" data-track-id={w.url} data-track-location="solutions_layer">
+                    <ArrowUpRight size={11} />
+                    {w.text}
+                  </Link>
+                ) : (
+                  <>
+                    <ArrowUpRight size={11} />
+                    {w.text}
+                  </>
+                )}
               </li>
             ))}
           </ul>

@@ -3,6 +3,7 @@ import type { Media, SolutionsPage } from "@/types/content";
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
 const CAPTION = "Illustrative image · Not project documentation.";
 const list = (...items: string[]) => items.map((text) => ({ text }));
+const solution = (text: string, slug: string) => ({ text, url: `/solutions/${slug}` });
 
 /**
  * The /solutions page, used until the "Solutions Page" entry is published in Strapi.
@@ -27,14 +28,14 @@ export const fallbackSolutionsPage: SolutionsPage = {
       icon: "home",
       heading: "Health starts at home, not at the hospital.",
       intro: "Put practical information in the hands of community health workers — and connect their work to supervisors and the wider health system.",
-      whatWeDo: list(
-        "Community Health Information Systems",
-        "Community Health Toolkit integrations",
-        "mHealth tools for CHWs",
-        "Offline-first mobile tools",
-        "Supervisor applications",
-        "CHW registry systems",
-      ),
+      whatWeDo: [
+        solution("Community Health Information Systems", "community-health-information-systems"),
+        solution("Community Health Toolkit integrations", "cht-integrations"),
+        solution("mHealth tools for CHWs", "mhealth-tools-for-chws"),
+        solution("Offline-first mobile tools", "offline-first-mobile-tools"),
+        solution("Supervisor applications", "supervisor-applications"),
+        solution("CHW registry systems", "chw-registry-systems"),
+      ],
       featuredTitle: "eCHIS V3.0\nLiving Goods NGSA",
       featuredCategory: "Community care & supervision",
       featuredCaption: CAPTION,
@@ -43,19 +44,19 @@ export const fallbackSolutionsPage: SolutionsPage = {
     },
     {
       slug: "facility-systems",
-      learnMoreUrl: "/solutions/ehospital",
+      learnMoreUrl: "/solutions/facility-systems",
       name: "Facility Systems",
       icon: "facility",
       heading: "Running a hospital on data, not paper.",
       intro: "Connect patient records and operational workflows around the way teams deliver care, including environments where connectivity is limited.",
-      whatWeDo: list(
-        "eHospital (Bahmni-powered)",
-        "OpenMRS deployments",
-        "Lab systems (OpenELIS)",
-        "Pharmacy management",
-        "Billing",
-        "Offline EMR for low-connectivity environments",
-      ),
+      whatWeDo: [
+        solution("eHospital (Bahmni-powered)", "ehospital"),
+        solution("OpenMRS deployments", "openmrs-deployments"),
+        solution("Lab systems (OpenELIS)", "lab-systems-openelis"),
+        solution("Pharmacy management", "pharmacy-management"),
+        solution("Billing", "billing"),
+        solution("Offline EMR for low-connectivity environments", "offline-emr"),
+      ],
       featuredTitle: "Botswana National EMR\nSouth Sudan EMR",
       featuredCategory: "Electronic medical records",
       featuredCaption: CAPTION,
@@ -68,14 +69,14 @@ export const fallbackSolutionsPage: SolutionsPage = {
       icon: "network",
       heading: "Making data flow between systems, between facilities, between countries.",
       intro: "Design the connections that let information travel with care. Standards and governance belong in the architecture from the beginning.",
-      whatWeDo: list(
-        "HIE design and implementation",
-        "Shared Health Records",
-        "FHIR interoperability",
-        "OpenHIM deployments",
-        "Digital Health Passports",
-        "Cross-border data exchange",
-      ),
+      whatWeDo: [
+        solution("HIE design and implementation", "hie-design-and-implementation"),
+        solution("Shared Health Records", "shared-health-records"),
+        solution("FHIR interoperability", "fhir-interoperability"),
+        solution("OpenHIM deployments", "openhim-deployments"),
+        solution("Digital Health Passports", "digital-health-passports"),
+        solution("Cross-border data exchange", "cross-border-data-exchange"),
+      ],
       featuredTitle: "Kisumu HIE Safe Mama Tech\nKenya Digital Health Superhighway",
       featuredCategory: "Connected health information",
       featuredUrl: "/work",
@@ -88,16 +89,16 @@ export const fallbackSolutionsPage: SolutionsPage = {
       icon: "trend",
       heading: "When a country needs to see the full picture.",
       intro: "Bring clinical and programme information into a coordinated national view for reporting, monitoring and public-health decision-making.",
-      whatWeDo: list(
-        "National immunization registries",
-        "Disease surveillance",
-        "Cancer registries",
-        "Pharmacovigilance systems",
-        "DHIS2 & aggregate reporting",
-        "National clinical trial registries",
-        "SDG monitoring",
-      ),
-      featuredTitle: "ChanjoKE\nNaCaRe-KE\nNPHIIS",
+      whatWeDo: [
+        solution("National immunization registries", "immunization-registries"),
+        solution("Disease surveillance", "disease-surveillance"),
+        solution("Cancer registries", "cancer-registries"),
+        solution("Pharmacovigilance systems", "pharmacovigilance-systems"),
+        solution("DHIS2 & aggregate reporting", "dhis2-reporting"),
+        solution("National clinical trial registries", "clinical-trial-registries"),
+        solution("SDG monitoring", "sdg-monitoring"),
+      ],
+      featuredTitle: "OpenCHANJO\nNaCaRe-KE\nNPHIIS",
       featuredCategory: "National registries & surveillance",
       featuredCaption: CAPTION,
       featuredUrl: "/work/chanjoke",
@@ -109,16 +110,16 @@ export const fallbackSolutionsPage: SolutionsPage = {
       icon: "shield",
       heading: "The rules that govern how systems are built, governed, and sustained.",
       intro: "Make the technical work sustainable through policy, shared standards, institutional capability and realistic ownership frameworks.",
-      whatWeDo: list(
-        "WHO cybersecurity guidelines",
-        "Cross-border data governance (IGAD)",
-        "FHIR and SMART Guidelines capacity building",
-        "Digital health policy domestication",
-        "Africa on FHIR",
-        "DHPNS training",
-        "Total Cost of Ownership frameworks",
-        "AfCFTA pharma initiative",
-      ),
+      whatWeDo: [
+        solution("WHO cybersecurity guidelines", "who-cybersecurity-guidelines"),
+        solution("Cross-border data governance (IGAD)", "igad-data-governance"),
+        solution("FHIR and SMART Guidelines capacity building", "fhir-smart-capacity-building"),
+        solution("Digital health policy domestication", "policy-domestication"),
+        solution("Africa on FHIR", "africa-on-fhir"),
+        solution("DHPNS training", "dhpns-training"),
+        solution("Total Cost of Ownership frameworks", "total-cost-of-ownership"),
+        solution("AfCFTA pharma initiative", "afcfta-pharma-initiative"),
+      ],
       featuredTitle: "WHO Cybersecurity Guidelines\nIGAD Cross-Border Framework",
       featuredCategory: "Policy & institutional capability",
       featuredUrl: "/work",

@@ -789,6 +789,7 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    articleLinks: Schema.Attribute.Component<'items.article-link', true>;
     cardText: Schema.Attribute.Text;
     category: Schema.Attribute.String;
     country: Schema.Attribute.String;
@@ -844,6 +845,8 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    videoTitle: Schema.Attribute.String;
+    videoUrl: Schema.Attribute.String;
   };
 }
 
@@ -1098,6 +1101,8 @@ export interface ApiSolutionPageSolutionPage
       'api::solution-page.solution-page'
     > &
       Schema.Attribute.Private;
+    parentTitle: Schema.Attribute.String;
+    parentUrl: Schema.Attribute.String;
     problemEyebrow: Schema.Attribute.String;
     problemHeading: Schema.Attribute.String;
     problemText: Schema.Attribute.Text;
@@ -1110,6 +1115,9 @@ export interface ApiSolutionPageSolutionPage
     quotes: Schema.Attribute.Component<'solution.quote', true>;
     seo: Schema.Attribute.Component<'shared.seo', false>;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    solutions: Schema.Attribute.Component<'solution.related', true>;
+    solutionsEyebrow: Schema.Attribute.String;
+    solutionsHeading: Schema.Attribute.String;
     steps: Schema.Attribute.Component<'solution.item', true>;
     stepsEyebrow: Schema.Attribute.String;
     stepsHeading: Schema.Attribute.String;

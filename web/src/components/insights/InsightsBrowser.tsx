@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { ALL, distinct, filterArticles, type CategoryFilter, type SortOrder } from "@/lib/articles";
 import { Dropdown } from "@/components/ui/Dropdown";
+import { Roll } from "@/components/ui/Roll";
 import type { Article } from "@/types/content";
 import { ArticleCard } from "./ArticleCard";
 
@@ -121,7 +122,7 @@ export function InsightsBrowser({ articles, heading }: { articles: Article[]; he
           <div className="insmore" aria-live="polite">
             {shown.length < results.length && (
               <button type="button" className="btn btn--outline" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
-                Load more insights
+                <Roll>Load more insights</Roll>
               </button>
             )}
             <span>{results.length ? `Showing ${shown.length} of ${results.length}` : ""}</span>

@@ -159,6 +159,10 @@ export interface FeatureSlide {
 export interface FeatureBannerSection extends FeatureSlide {
   __component: "sections.feature-banner";
   moreSlides?: FeatureSlide[] | null;
+  /** When set, the banner is the home page "Our Work" section: this heading, intro and button frame the slides. */
+  sectionHeading?: string | null;
+  sectionIntro?: string | null;
+  sectionCta?: Cta | null;
 }
 
 /** Which small drawn graphic a case-study card shows (see components/work/CaseIllustration.tsx). */
@@ -206,6 +210,14 @@ export type StoryBlock =
     }
   | { __component: "story.pull-quote"; heading: string; text?: string | null };
 
+/** A link to a long-form article about a project (on another site, or one of ours). */
+export interface ArticleLink {
+  title: string;
+  url: string;
+  /** Where it is published, e.g. "Google Developers Blog". */
+  source?: string | null;
+}
+
 export interface CaseStudy {
   slug: string;
   title: string;
@@ -241,6 +253,10 @@ export interface CaseStudy {
   /** "Project at a glance" rows. */
   facts?: ContactDetail[] | null;
   story?: StoryBlock[] | null;
+  /** A YouTube link; the project page embeds it under the story. */
+  videoUrl?: string | null;
+  videoTitle?: string | null;
+  articleLinks?: ArticleLink[] | null;
   sidebarHeading?: string | null;
   sidebarText?: string | null;
   seo?: Seo | null;
@@ -464,7 +480,8 @@ export interface SolutionLayer {
   icon: SolutionIconName;
   heading: string;
   intro: string;
-  whatWeDo: { text: string }[];
+  /** The solutions in this layer, each linking to its own page (/solutions/[slug]), where its projects are shown. */
+  whatWeDo: { text: string; url?: string | null }[];
   /** Where the "Learn More" button goes (the solution's own page). The button is hidden while this is empty. */
   learnMoreUrl?: string | null;
   /** One line per project (separate lines with a line break). */
@@ -634,6 +651,12 @@ export interface AiHealthPage {
 }
 
 /** A heading and an optional line under it: a "what we deliver" card or one step of an implementation. */
+export interface SolutionLink {
+  title: string;
+  text?: string | null;
+  url: string;
+}
+
 export interface SolutionCard {
   title: string;
   text?: string | null;
@@ -655,6 +678,9 @@ export interface SolutionPage {
   title: string;
   seo?: Seo | null;
   eyebrow?: string | null;
+  /** The category this solution belongs to, shown in the breadcrumb ("Solutions / Facility systems / eHospital"). */
+  parentTitle?: string | null;
+  parentUrl?: string | null;
   heading: string;
   intro?: string | null;
   cta: Cta;
@@ -665,6 +691,10 @@ export interface SolutionPage {
   problemEyebrow?: string | null;
   problemHeading?: string | null;
   problemText?: string | null;
+  /** On a category page: the solutions in the category, each linking to its own page. */
+  solutionsEyebrow?: string | null;
+  solutionsHeading?: string | null;
+  solutions?: SolutionLink[] | null;
   deliverEyebrow?: string | null;
   deliverHeading?: string | null;
   /** Cards. With a line of text each they show as full cards, without as plain labels. */

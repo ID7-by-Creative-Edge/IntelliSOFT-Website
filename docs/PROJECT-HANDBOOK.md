@@ -96,11 +96,11 @@ intellisoft/
 | `/team` | Our team: senior management, corporate services, engineering and design, business analysis, project delivery | CMS "Team page" |
 | `/careers` | Careers: why work here, and a button to the external careers portal (no vacancies listed here) | CMS "Careers page" |
 | `/about` | About: story since 2008, mission and vision, values, why IntelliSOFT, founder and leadership slots, awards | CMS "About page" |
-| `/solutions` | Our Solutions: five layers (community health, facility systems, health information exchange, national systems, policy and advisory), each with what we do and featured work, then "Find the right solution" | CMS "Solutions page" |
+| `/solutions` | Our Solutions: five layers (community health, facility systems, health information exchange, national systems, policy and advisory), each with what we do (every item a link to its solution page) and featured work, then "Find the right solution" | CMS "Solutions page" |
 | `/work` | Case studies list | CMS "Case studies page" and "Case study" |
 | `/work/[slug]` | A single case study | CMS "Case study" |
 | `/who-we-work-with/[slug]` | The four audience pages (Hospitals, Ministries, Researchers, Development Partners). All four are live: the list `APPROVED_AUDIENCE_PAGES` in `web/src/lib/features.ts` decides which show (a slug missing from it gives a 404 unless `SHOW_AUDIENCE_PAGES` is `true`, see section 8). Each page lists its sections in the **Section order** field | CMS "Audience page" |
-| `/solutions/[slug]` | A solution page: Community Health (`community-health`) and eHospital (`ehospital`). Hero, then only the sections that have content: the problem, what we deliver, implementation steps, projects, staff quotes, questions, closing band. The "Learn More" button on `/solutions` points here | CMS "Solution page" |
+| `/solutions/[slug]` | Category pages (one per layer, e.g. `community-health`, `facility-systems`; the page lists the layer's solutions) and solution pages (one per solution listed on `/solutions`, 33; `ehospital` is the template). 38 pages in all. Hero, then only the sections that have content: the problem, what we deliver, implementation steps, projects, staff quotes, questions, closing band. The solution links on `/solutions` point here, and the projects for each solution are shown here | CMS "Solution page" |
 | `/insights` | News, articles and event recaps: featured story and a Latest list, a filter bar (type, search, topic, country, sort), the list with Load more, publications, and a newsletter band | CMS "Article" and "Insights page" |
 | `/insights/[slug]` | A single article: header, picture, an On this page list, the text, tags, author, Keep reading and a newsletter band. Only articles with body text get a page (others show in the list without a link) | CMS "Article" |
 | `/ai-in-health` | AI in Health: hero with demo video, how we build AI, projects, questions | CMS "AI Health Page" |
@@ -120,7 +120,7 @@ Entirely new layouts or new homepage section types need a developer (code plus a
 | Content type | Kind | Notes |
 |---|---|---|
 | Site settings | Single | Logo, header buttons, menu, footer columns |
-| Homepage | Single | A list of sections: hero slider, stats, locations map, problem cards, solutions, audiences, logo strip, feature banner, case studies, testimonials, closing call to action |
+| Homepage | Single | A list of sections: hero slider, stats, locations map, problem cards, solutions, audiences, logo strip, feature banner (the "Our Work" slider), testimonials, closing call to action |
 | Contact page | Single | Heading, details, map query, form labels |
 | Case studies page | Single | Copy for `/work` |
 | Case study | Collection | Cover, gallery, facts, story blocks, SEO |

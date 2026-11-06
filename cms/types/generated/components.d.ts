@@ -246,6 +246,19 @@ export interface CareersSlot extends Struct.ComponentSchema {
   };
 }
 
+export interface ItemsArticleLink extends Struct.ComponentSchema {
+  collectionName: 'components_items_article_links';
+  info: {
+    displayName: 'Article link';
+    icon: 'link';
+  };
+  attributes: {
+    source: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface ItemsAudienceItem extends Struct.ComponentSchema {
   collectionName: 'components_items_audience_items';
   info: {
@@ -473,6 +486,18 @@ export interface ItemsSolutionItem extends Struct.ComponentSchema {
   };
 }
 
+export interface ItemsSolutionLink extends Struct.ComponentSchema {
+  collectionName: 'components_items_solution_links';
+  info: {
+    displayName: 'Solution link';
+    icon: 'link';
+  };
+  attributes: {
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
+  };
+}
+
 export interface ItemsTestimonial extends Struct.ComponentSchema {
   collectionName: 'components_items_testimonials';
   info: {
@@ -565,6 +590,9 @@ export interface SectionsFeatureBanner extends Struct.ComponentSchema {
       Schema.Attribute.DefaultTo<'ai'>;
     moreSlides: Schema.Attribute.Component<'items.feature-slide', true>;
     poster: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    sectionCta: Schema.Attribute.Component<'shared.cta', false>;
+    sectionHeading: Schema.Attribute.String;
+    sectionIntro: Schema.Attribute.Text;
     videoUrl: Schema.Attribute.String;
   };
 }
@@ -869,6 +897,20 @@ export interface SolutionQuote extends Struct.ComponentSchema {
   };
 }
 
+export interface SolutionRelated extends Struct.ComponentSchema {
+  collectionName: 'components_solution_relateds';
+  info: {
+    description: 'A solution listed on a category page, with a line about it and the link to its page.';
+    displayName: 'Related solution';
+    icon: 'link';
+  };
+  attributes: {
+    text: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SolutionsContextCard extends Struct.ComponentSchema {
   collectionName: 'components_solutions_context_cards';
   info: {
@@ -932,7 +974,7 @@ export interface SolutionsLayer extends Struct.ComponentSchema {
     learnMoreUrl: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
     slug: Schema.Attribute.String & Schema.Attribute.Required;
-    whatWeDo: Schema.Attribute.Component<'items.bullet', true>;
+    whatWeDo: Schema.Attribute.Component<'items.solution-link', true>;
   };
 }
 
@@ -1063,6 +1105,7 @@ declare module '@strapi/strapi' {
       'audience.showcase': AudienceShowcase;
       'careers.card': CareersCard;
       'careers.slot': CareersSlot;
+      'items.article-link': ItemsArticleLink;
       'items.audience-item': ItemsAudienceItem;
       'items.bullet': ItemsBullet;
       'items.connection-node': ItemsConnectionNode;
@@ -1077,6 +1120,7 @@ declare module '@strapi/strapi' {
       'items.related-case': ItemsRelatedCase;
       'items.showcase-item': ItemsShowcaseItem;
       'items.solution-item': ItemsSolutionItem;
+      'items.solution-link': ItemsSolutionLink;
       'items.testimonial': ItemsTestimonial;
       'legal.section': LegalSection;
       'sections.audiences': SectionsAudiences;
@@ -1104,6 +1148,7 @@ declare module '@strapi/strapi' {
       'solution.badge': SolutionBadge;
       'solution.item': SolutionItem;
       'solution.quote': SolutionQuote;
+      'solution.related': SolutionRelated;
       'solutions.context-card': SolutionsContextCard;
       'solutions.layer': SolutionsLayer;
       'story.bullet-list': StoryBulletList;

@@ -35,6 +35,12 @@
     "intro": {
       "type": "text"
     },
+    "parentTitle": {
+      "type": "string"
+    },
+    "parentUrl": {
+      "type": "string"
+    },
     "cta": {
       "type": "component",
       "repeatable": false,
@@ -78,6 +84,17 @@
       "type": "component",
       "repeatable": true,
       "component": "solution.item"
+    },
+    "solutionsEyebrow": {
+      "type": "string"
+    },
+    "solutionsHeading": {
+      "type": "string"
+    },
+    "solutions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "solution.related"
     },
     "stepsEyebrow": {
       "type": "string"

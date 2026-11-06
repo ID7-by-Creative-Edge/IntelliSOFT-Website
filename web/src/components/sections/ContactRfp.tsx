@@ -1,3 +1,4 @@
+import { emails } from "@/lib/emails";
 import type { ContactPage } from "@/types/content";
 
 /** "Submit an RFP": what to include, and the email address to send it to. */
@@ -27,9 +28,11 @@ export function ContactRfp({ page }: { page: ContactPage }) {
         <div className="crfp__card">
           <h3>{page.rfpEmailHeading}</h3>
           <p>{page.rfpEmailText}</p>
-          <a className="crfp__mail" href={`mailto:${page.rfpEmail}`}>
-            {page.rfpEmail}
-          </a>
+          {emails(page.rfpEmail).map((a) => (
+            <a key={a} className="crfp__mail" href={`mailto:${a}`}>
+              {a}
+            </a>
+          ))}
           {page.rfpEmailFoot && <p>{page.rfpEmailFoot}</p>}
         </div>
       )}

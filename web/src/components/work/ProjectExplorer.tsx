@@ -3,6 +3,7 @@
 import { useId, useMemo, useState } from "react";
 import { ArrowRight } from "@/components/ui/ArrowRight";
 import { Dropdown } from "@/components/ui/Dropdown";
+import { Roll } from "@/components/ui/Roll";
 import { track } from "@/lib/analytics/track";
 import type { CaseStudy } from "@/types/content";
 import { WorkCard } from "./WorkCard";
@@ -151,7 +152,7 @@ export function ProjectExplorer({
           <div className="wx__empty">
             <p>No projects match those filters.</p>
             <button type="button" className="btn btn--outline" onClick={reset}>
-              Reset filters
+              <Roll>Reset filters</Roll>
             </button>
           </div>
         )}

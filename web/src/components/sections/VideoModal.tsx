@@ -4,14 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { Roll } from "@/components/ui/Roll";
 import { track } from "@/lib/analytics/track";
 import { lockScroll } from "@/lib/scroll";
+import { youtubeId } from "@/lib/youtube";
 
-const YOUTUBE = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/;
 const YOUTUBE_ORIGIN = "https://www.youtube-nocookie.com";
-
-/** The 11-character id of a YouTube link (watch, share, embed or shorts URL), or null for anything else. */
-export function youtubeId(url: string | null | undefined) {
-  return url?.match(YOUTUBE)?.[1] ?? null;
-}
 
 /**
  * Play button + native <dialog> (focus trap, Esc, and top-layer handled by the browser).

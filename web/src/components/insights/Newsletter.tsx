@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { ArrowRight } from "@/components/ui/ArrowRight";
+import { Roll } from "@/components/ui/Roll";
 import { getAttribution } from "@/lib/analytics/attribution";
 import { track } from "@/lib/analytics/track";
 
@@ -69,7 +70,7 @@ export function Newsletter({ eyebrow, heading, formId }: { eyebrow?: string | nu
             />
             <input name="website" tabIndex={-1} autoComplete="off" className="insnews__trap" aria-hidden="true" />
             <button type="submit" className="btn btn--brand" disabled={status === "sending"}>
-              {status === "sending" ? "Sending…" : "Subscribe"} <ArrowRight />
+              <Roll>{status === "sending" ? "Sending…" : "Subscribe"}</Roll> <ArrowRight />
             </button>
             {(error || status === "error") && (
               <p id={`${inputId}-msg`} className="insnews__msg" role="alert">

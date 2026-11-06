@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FaqList, ProjectCards } from "@/components/ai/AiSections";
+import { ArrowRight } from "@/components/ui/ArrowRight";
 import { Button } from "@/components/ui/Button";
 import SiteImage from "@/components/ui/SiteImage";
 import { WordReveal } from "@/components/ui/WordReveal";
@@ -17,17 +18,12 @@ function Title({ id, eyebrow, heading }: { id: string; eyebrow?: string | null; 
   );
 }
 
-/** Pale intro: breadcrumb, label, headline, one line, the buttons, small facts and the picture. */
+/** Pale intro: label, headline, one line, the buttons, small facts and the picture. The breadcrumb row follows it. */
 export function SolutionHero({ page }: { page: SolutionPage }) {
   return (
     <section className="solhero" aria-labelledby="sol-h1">
       <div className="solhero__grid">
         <div className="solhero__copy">
-          <nav className="solhero__crumbs" aria-label="Breadcrumb">
-            <Link href="/solutions">Solutions</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{page.title}</span>
-          </nav>
           {page.eyebrow && <p className="eyebrow">{page.eyebrow}</p>}
           <h1 id="sol-h1" className="solhero__title">
             <WordReveal text={page.heading} />
@@ -85,6 +81,32 @@ export function Deliver({ page }: { page: SolutionPage }) {
             <li key={i.title} className="solcards__card">
               <h3>{i.title}</h3>
               {i.text && <p>{i.text}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** On a category page: the solutions in the category, each a card that links to the solution's own page. */
+export function CategorySolutions({ page }: { page: SolutionPage }) {
+  const items = page.solutions ?? [];
+  if (!page.solutionsHeading || items.length === 0) return null;
+  return (
+    <section className="aisec aisec--mist" aria-labelledby="sol-list-h">
+      <div className="aisec__inner reveal">
+        <Title id="sol-list-h" eyebrow={page.solutionsEyebrow} heading={page.solutionsHeading} />
+        <ul className="solcards solcards--text solcards--links">
+          {items.map((s) => (
+            <li key={s.url}>
+              <Link href={s.url} className="solcards__card" data-track="solution_item" data-track-id={s.url} data-track-location="solution_category">
+                <h3>{s.title}</h3>
+                {s.text && <p>{s.text}</p>}
+                <span className="solcards__go" aria-hidden="true">
+                  <ArrowRight size={16} />
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

@@ -1,3 +1,4 @@
+import { emails } from "@/lib/emails";
 import type { ContactDetail } from "@/types/content";
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -18,7 +19,18 @@ const digits = (v: string) => v.replace(/[^\d+]/g, "");
 /** How a value links: email, WhatsApp chat, or one tel: link per number. */
 function Value({ label, value }: ContactDetail) {
   const k = kind(label);
-  if (k === "email") return <a href={`mailto:${value}`}>{value}</a>;
+  if (k === "email") {
+    return (
+      <>
+        {emails(value).map((a, i) => (
+          <span key={a}>
+            {i > 0 && ", "}
+            <a href={`mailto:${a}`}>{a}</a>
+          </span>
+        ))}
+      </>
+    );
+  }
   if (k === "whatsapp") return <a href={`https://wa.me/${digits(value).replace("+", "")}`} target="_blank" rel="noopener noreferrer">{value}</a>;
   if (k === "phone") {
     return (

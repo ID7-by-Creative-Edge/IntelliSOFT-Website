@@ -144,6 +144,20 @@
     },
     "cardText": {
       "type": "text"
+    },
+    "videoUrl": {
+      "type": "string",
+      "required": false
+    },
+    "videoTitle": {
+      "type": "string",
+      "required": false
+    },
+    "articleLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "items.article-link",
+      "required": false
     }
   }
 }

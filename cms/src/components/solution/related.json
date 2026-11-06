@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_solution_relateds",
+  "info": {
+    "displayName": "Related solution",
+    "icon": "link",
+    "description": "A solution listed on a category page, with a line about it and the link to its page."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text"
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

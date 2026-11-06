@@ -49,6 +49,17 @@
       "repeatable": true,
       "component": "items.feature-slide",
       "required": false
+    },
+    "sectionHeading": {
+      "type": "string"
+    },
+    "sectionIntro": {
+      "type": "text"
+    },
+    "sectionCta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
     }
   }
 }

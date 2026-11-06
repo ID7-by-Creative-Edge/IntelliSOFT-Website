@@ -7,16 +7,16 @@ import type { FeatureBannerSection, FeatureSlide } from "@/types/content";
 import { FeatureSlides } from "./FeatureSlides";
 import { VideoModal } from "./VideoModal";
 
-function Slide({ heading, body, icon, cta, poster, videoUrl }: FeatureSlide, index: number) {
+function Slide({ heading, body, icon, cta, poster, videoUrl }: FeatureSlide, index: number, Title: "h2" | "h3") {
   return (
     <>
       <div className="feature__copy">
         <span className="feature__icon">
           <Icon name={icon} size={72} />
         </span>
-        <h2 className="feature__title">
+        <Title className="feature__title">
           <WordReveal text={heading} />
-        </h2>
+        </Title>
         <p>{body}</p>
         <Button cta={cta} location={index === 0 ? "ai_banner" : `ai_banner_${index + 1}`} />
       </div>
@@ -34,11 +34,28 @@ function Slide({ heading, body, icon, cta, poster, videoUrl }: FeatureSlide, ind
   );
 }
 
-/** The home page feature banner: the AI in healthcare story first, then the other projects we want to lead with. */
-export function FeatureBanner({ moreSlides, ...first }: Omit<FeatureBannerSection, "__component">) {
+/**
+ * The home page "Our Work" section: a heading and intro, the slider of projects we want to lead with (the AI in
+ * healthcare story first), and a button to all work. Without a `sectionHeading` it is just the slider.
+ */
+export function FeatureBanner({ moreSlides, sectionHeading, sectionIntro, sectionCta, ...first }: Omit<FeatureBannerSection, "__component">) {
   const slides = [first, ...(moreSlides ?? [])];
+  const Title = sectionHeading ? "h3" : "h2";
   return (
-    <section className="section section--flush" id="ai" aria-label={first.heading}>
+    <section
+      className={`section${sectionHeading ? "" : " section--flush"}`}
+      id={sectionHeading ? "work" : "ai"}
+      aria-labelledby={sectionHeading ? "work-h" : undefined}
+      aria-label={sectionHeading ? undefined : first.heading}
+    >
+      {sectionHeading && (
+        <>
+          <h2 id="work-h" className="h2">
+            <WordReveal text={sectionHeading} />
+          </h2>
+          {sectionIntro && <p className="lede lede--narrow">{sectionIntro}</p>}
+        </>
+      )}
       <div className="feature">
         {/* calm backdrop: slow soft glows, plus a dot grid revealed by a cursor spotlight (see .feature in globals.css) */}
         <span className="feature__aurora" aria-hidden="true">
@@ -49,8 +66,13 @@ export function FeatureBanner({ moreSlides, ...first }: Omit<FeatureBannerSectio
         <PointerGlow />
         <span className="feature__ring feature__ring--a" aria-hidden="true" />
         <span className="feature__ring feature__ring--b" aria-hidden="true" />
-        <FeatureSlides slides={slides.map(Slide)} labels={slides.map((s) => s.heading)} />
+        <FeatureSlides slides={slides.map((s, i) => Slide(s, i, Title))} labels={slides.map((s) => s.heading)} />
       </div>
+      {sectionCta && (
+        <div className="center">
+          <Button cta={sectionCta} location="work" />
+        </div>
+      )}
     </section>
   );
 }

@@ -13,9 +13,10 @@ const MAX_DPR = 1.5; // sharp enough for thin lines, cheap enough for mid-range 
  * Runs a decorative canvas animation sized to its parent element.
  * - pauses while off-screen or in a background tab
  * - draws a single still frame (no loop) when the visitor prefers reduced motion
+ * - `opts.maxFps` caps the frame rate, for heavy canvases that do not need 60 frames a second
  * Returns a cleanup function.
  */
-export function runCanvas(canvas: HTMLCanvasElement, handlers: CanvasHandlers): () => void {
+export function runCanvas(canvas: HTMLCanvasElement, handlers: CanvasHandlers, opts: { maxFps?: number } = {}): () => void {
   const parent = canvas.parentElement;
   const ctx = canvas.getContext("2d");
   if (!parent || !ctx) return () => {};
@@ -27,6 +28,7 @@ export function runCanvas(canvas: HTMLCanvasElement, handlers: CanvasHandlers): 
   let last = 0;
   let visible = false;
   let running = false;
+  const minGap = opts.maxFps ? 1000 / opts.maxFps - 4 : 0; // a little under the target, so 60Hz screens do not skip every other frame
 
   const size = () => {
     const rect = parent.getBoundingClientRect();
@@ -46,10 +48,11 @@ export function runCanvas(canvas: HTMLCanvasElement, handlers: CanvasHandlers): 
   };
 
   const loop = (t: number) => {
+    raf = requestAnimationFrame(loop);
+    if (last && t - last < minGap) return;
     const dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
     last = t;
     draw(t, dt);
-    raf = requestAnimationFrame(loop);
   };
 
   const update = () => {

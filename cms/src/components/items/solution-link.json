@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_items_solution_links",
+  "info": {
+    "displayName": "Solution link",
+    "icon": "link"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

@@ -8,19 +8,20 @@ const meeting = photo("clinic-computer", "A clinician at a computer showing a pa
 const dashboard = photo("dashboard-laptop", "A laptop showing a health dashboard on a desk");
 const waiting = photo("clinic-waiting-room", "Mothers and children waiting in a health clinic while health workers prepare to see them");
 const records = photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records");
+const openchanjo = photo("work/openchanjo", "The OpenCHANJO self-service portal of the Ministry of Health");
 const desk = photo("clinic-desk", "A clinic consultation room with a laptop on the desk");
 
 const PLACEHOLDER = "Placeholder: replace with the client-approved description of this project.";
 
 /**
  * Used until the case studies are published in Strapi. Same shape as the CMS response.
- * ChanjoKE is the full story from the design. The other three use what we know about them plus clearly marked
+ * OpenCHANJO is the full story from the design. The other three use what we know about them plus clearly marked
  * placeholder text for the client to replace.
  */
 export const fallbackCaseStudies: CaseStudy[] = [
   {
     slug: "chanjoke",
-    cardText: "Extended ChanjoKE from a COVID-19 registry to all routine immunisations, with WHO SMART Guidelines, FHIR, offline use and vaccination certificates.",
+    cardText: "Extended OpenCHANJO from a COVID-19 registry to all routine immunisations, with WHO SMART Guidelines, FHIR, offline use and vaccination certificates.",
     region: "Kenya",
     regionCode: "KE",
     photoNote: "Real photo or product screenshot: Strengthening Immunisation Information in Kenya (Kenya).",
@@ -30,23 +31,23 @@ export const fallbackCaseStudies: CaseStudy[] = [
     filterPartner: "PATH Digital Square",
     title: "Strengthening Immunisation Information in Kenya",
     summary:
-      "Working with PATH Digital Square and Kenya's Ministry of Health, we contributed to enhancing ChanjoKE for routine immunisation, using FHIR and WHO SMART Guidelines to support interoperability.",
-    ctaLabel: "View the ChanjoKE Project",
+      "Working with PATH Digital Square and Kenya's Ministry of Health, we contributed to enhancing OpenCHANJO for routine immunisation, using FHIR and WHO SMART Guidelines to support interoperability.",
+    ctaLabel: "View the OpenCHANJO Project",
     eyebrow: "Kenya · Immunisation & Interoperability",
     category: "Immunisation",
     country: "Kenya",
     featured: true,
     order: 1,
     illustration: "connected-information",
-    cover: meeting,
-    coverCaption: "Illustrative image · Digital health delivery in context",
-    gallery: [meeting, dashboard, waiting, records],
-    galleryCaption: "Illustrative image · Health information teams working with digital and paper records. Not project documentation.",
-    spotlightTitle: "ChanjoKE",
+    cover: openchanjo,
+    coverCaption: "OpenCHANJO: the Ministry of Health self-service portal",
+    gallery: [openchanjo, meeting, dashboard, waiting, records],
+    galleryCaption: "The first image is the OpenCHANJO portal. The others are illustrative images of health information teams at work, not project documentation.",
+    spotlightTitle: "OpenCHANJO",
     spotlightText: "Routine immunisation",
     facts: [
       { label: "Country", value: "Kenya" },
-      { label: "Platform", value: "ChanjoKE" },
+      { label: "Platform", value: "OpenCHANJO" },
       { label: "Focus", value: "Routine immunisation" },
       { label: "Working with", value: "PATH Digital Square and Kenya's Ministry of Health" },
       { label: "Standards", value: "FHIR · WHO SMART Guidelines" },
@@ -54,9 +55,9 @@ export const fallbackCaseStudies: CaseStudy[] = [
     sidebarHeading: "Connecting health information?",
     sidebarText: "Let's talk about your system and its context.",
     seo: {
-      metaTitle: "ChanjoKE: Strengthening Immunisation Information in Kenya",
+      metaTitle: "OpenCHANJO: Strengthening Immunisation Information in Kenya",
       metaDescription:
-        "How IntelliSOFT, with PATH Digital Square and Kenya's Ministry of Health, helped enhance ChanjoKE for routine immunisation using FHIR and WHO SMART Guidelines.",
+        "How IntelliSOFT, with PATH Digital Square and Kenya's Ministry of Health, helped enhance OpenCHANJO for routine immunisation using FHIR and WHO SMART Guidelines.",
     },
     story: [
       {
@@ -65,7 +66,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
         navLabel: "Project overview",
         eyebrow: "Project overview",
         heading: "A standards-led contribution to routine immunisation.",
-        body: "Working with PATH Digital Square and Kenya's Ministry of Health, we contributed to enhancing ChanjoKE for routine immunisation, using FHIR and WHO SMART Guidelines to support interoperability.",
+        body: "Working with PATH Digital Square and Kenya's Ministry of Health, we contributed to enhancing OpenCHANJO for routine immunisation, using FHIR and WHO SMART Guidelines to support interoperability.",
         lead: true,
         ruleBelow: true,
       },
@@ -75,7 +76,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
         navLabel: "The challenge",
         eyebrow: "The challenge",
         heading: "Health information needs to connect.",
-        body: "Routine immunisation relies on information that can support both care delivery and programme management. When information is held in separate systems, it can be harder to use it across those different needs. The focus of this work was enhancing ChanjoKE for routine immunisation, with interoperability at the centre.",
+        body: "Routine immunisation relies on information that can support both care delivery and programme management. When information is held in separate systems, it can be harder to use it across those different needs. The focus of this work was enhancing OpenCHANJO for routine immunisation, with interoperability at the centre.",
       },
       {
         __component: "story.text-block",
@@ -83,7 +84,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
         navLabel: "Our approach",
         eyebrow: "Our approach",
         heading: "Build on the platform. Align with standards.",
-        body: "Working with PATH Digital Square and Kenya's Ministry of Health, IntelliSOFT contributed to enhancements to ChanjoKE. The work used FHIR and WHO SMART Guidelines to support interoperability rather than treating the platform as an isolated information system.",
+        body: "Working with PATH Digital Square and Kenya's Ministry of Health, IntelliSOFT contributed to enhancements to OpenCHANJO. The work used FHIR and WHO SMART Guidelines to support interoperability rather than treating the platform as an isolated information system.",
       },
       {
         __component: "story.cards-pair",
@@ -105,7 +106,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
         anchor: "solution",
         navLabel: "The solution",
         eyebrow: "The solution",
-        heading: "Enhancing ChanjoKE for routine immunisation.",
+        heading: "Enhancing OpenCHANJO for routine immunisation.",
         body: "The contribution brought together platform enhancement and standards alignment. FHIR and WHO SMART Guidelines provided the basis for supporting interoperability within the routine immunisation context.",
       },
       {
@@ -113,7 +114,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
         eyebrow: "The standards-led connection",
         nodes: [
           { title: "Routine immunisation", subtitle: "Programme context" },
-          { title: "ChanjoKE", subtitle: "Platform enhancements", highlighted: true },
+          { title: "OpenCHANJO", subtitle: "Platform enhancements", highlighted: true },
           { title: "Interoperability", subtitle: "FHIR + WHO SMART" },
         ],
         note: "Conceptual illustration of the project focus, not a technical architecture.",
@@ -125,7 +126,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
         eyebrow: "Outcomes & contribution",
         heading: "What the work supports.",
         intro:
-          "The documented contribution is the enhancement of ChanjoKE for routine immunisation, using FHIR and WHO SMART Guidelines to support interoperability.",
+          "The documented contribution is the enhancement of OpenCHANJO for routine immunisation, using FHIR and WHO SMART Guidelines to support interoperability.",
         items: [
           { text: "An existing immunisation platform enhanced for routine use." },
           { text: "Standards-informed work that supports interoperability." },
@@ -396,7 +397,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
     order: 10,
     cardText: "Built on Open Health Stack with an MVP in 5 business days. Deployed in the September 2025 Mpox response with 216+ surveillance officers.",
     region: "Kenya · Nakuru, Busia, Mombasa",
-    photoNote: "Real photo or product screenshot: NPHIIS (Kenya · Nakuru, Busia, Mombasa).",
+    cover: photo("work/nphiis", "The NPHIIS app on two phones: the sign-in screen and the case list"),
     filterCountry: "Kenya",
     filterSolution: "National health systems",
     filterArea: "Disease surveillance",
@@ -434,6 +435,24 @@ export const fallbackCaseStudies: CaseStudy[] = [
     filterSolution: "Policy & advisory",
     filterArea: "Data governance",
     filterPartner: "IGAD",
+  },
+  {
+    slug: "mamas-hub",
+    title: "Mama's Hub",
+    summary: "The Mother–Child Health Handbook, digitised on Google's Open Health Stack in 3 months instead of an estimated 9. Piloted in 3 Nakuru County facilities, with 50+ nurses and community health workers trained.",
+    ctaLabel: "Read more",
+    eyebrow: "Kenya · Maternal health",
+    category: "Community health",
+    country: "Kenya",
+    order: 13,
+    cardText: "The Mother–Child Health Handbook, digitised on Google's Open Health Stack in 3 months instead of an estimated 9.",
+    region: "Kenya · Nakuru County",
+    regionCode: "KE",
+    cover: photo("work/mamas-hub", "The Mama's Hub apps on three phones: the home screen and the client record"),
+    filterCountry: "Kenya",
+    filterSolution: "Community health",
+    filterArea: "Maternal health",
+    filterPartner: "Kabarak University",
   },
 ];
 

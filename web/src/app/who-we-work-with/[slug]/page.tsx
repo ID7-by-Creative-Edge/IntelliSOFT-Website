@@ -71,7 +71,7 @@ export default async function AudiencePageRoute({ params }: Params) {
       <SiteHeader settings={settings} />
       <main id="main" className="audpage">
         <AudienceHero hero={page.hero} />
-        <Breadcrumbs items={[{ label: "Who We Work With", href: "/#audiences" }, { label: page.title }]} />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Who We Work With", href: "/#audiences" }, { label: page.title }]} />
         {order.map((key) => sections[key])}
       </main>
       <SiteFooter settings={settings} />

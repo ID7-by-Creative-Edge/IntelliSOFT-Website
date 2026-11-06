@@ -1,4 +1,5 @@
 import type { Media, SolutionPage } from "@/types/content";
+import { catalogSolutionPages, categorySolutionPages, solutionLinks } from "./solution-catalog.ts";
 
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
 
@@ -10,6 +11,8 @@ const photo = (name: string, alternativeText: string): Media => ({ url: `/images
  * no case study yet.
  */
 export const fallbackSolutionPages: SolutionPage[] = [
+  ...catalogSolutionPages,
+  ...categorySolutionPages,
   {
     slug: "community-health",
     title: "Community health systems",
@@ -26,45 +29,16 @@ export const fallbackSolutionPages: SolutionPage[] = [
     image: photo("blood-pressure", "A health worker checking a patient's blood pressure"),
     problemEyebrow: "The problem",
     problemHeading: "A community health promoter can carry three apps that don't talk to each other",
+    solutionsEyebrow: "Our solutions",
+    solutionsHeading: "Community health solutions",
+    solutions: solutionLinks("community-health"),
+    projects: [], // the projects are shown on the solution pages
     deliverHeading: "What we deliver",
     deliver: [
       { title: "Household and client apps" },
       { title: "Referrals and follow-up" },
       { title: "Supervision tools" },
       { title: "Registries and master lists" },
-    ],
-    projectsEyebrow: "Featured work",
-    projectsHeading: "Community health projects we've delivered",
-    projectsCta: { label: "View all projects", url: "/work", variant: "outline", trackingId: "solution_community_all" },
-    projectLinkLabel: "Read the project",
-    projects: [
-      {
-        tag: "National",
-        client: "Kenya · Ministry of Health",
-        title: "eCHIS V3.0, Kenya's next community health information system",
-        text: "We are designing and building a single, standards-based care engine for Kenya's Community Health Promoters, linked to the Digital Health Superhighway.",
-        url: "/work/echis-v3",
-      },
-      {
-        tag: "Supervision",
-        client: "Living Goods",
-        title: "Next Generation Supervisor App",
-        text: "A supervisor app and web portal that turn field data into a ranked task list, with SMS checks that confirm visits took place.",
-        url: "/work/living-goods-ngsa",
-      },
-      {
-        tag: "Assessment",
-        client: "UNICEF · six countries",
-        title: "Community health worker registry assessment",
-        text: "A review of CHW registries in Uganda, Rwanda, Liberia, Libya, Zimbabwe and Côte d'Ivoire, with priorities for each country.",
-        url: "/work/registry-assessment",
-      },
-      {
-        tag: "Maternal health",
-        client: "National Research Fund · Kabarak University",
-        title: "Mama's Hub: the Mother–Child Health Handbook, digitised",
-        text: "Built on Google's Open Health Stack in 3 months instead of an estimated 9. Piloted in 3 Nakuru County facilities with 50+ nurses and community health workers trained.",
-      },
     ],
     faqEyebrow: "FAQs",
     faqHeading: "Planning a community health system",
@@ -99,6 +73,8 @@ export const fallbackSolutionPages: SolutionPage[] = [
       metaDescription:
         "One open-source patient record for registration, lab, pharmacy, billing and stock, online or offline. eHospital runs in Kenya, South Sudan, Ethiopia and Nigeria.",
     },
+    parentTitle: "Facility systems",
+    parentUrl: "/solutions/facility-systems",
     eyebrow: "eHospital · Hospital information system",
     heading: "One patient record for the whole hospital, online or offline",
     intro: "Registration, lab, pharmacy, billing and stock in one open-source system, running in Kenya, South Sudan, Ethiopia and Nigeria.",

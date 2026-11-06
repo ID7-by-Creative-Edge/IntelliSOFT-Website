@@ -1,4 +1,5 @@
 import type { Article, InsightsPage, Media } from "@/types/content";
+import { siteArticles } from "./articles-site.ts";
 
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
 
@@ -11,8 +12,10 @@ const photo = (name: string, alternativeText: string): Media => ({ url: `/images
  * homepage news strip.
  */
 export const fallbackArticles: Article[] = [
+  ...siteArticles, // from the previous website (see articles-site.ts)
   {
     slug: "open-health-stack-software-foundation",
+    image: { url: "/images/news/open-digital-health-summit.webp", alternativeText: "A panel at the Open Digital Health Summit discussing interoperable health systems" },
     featuredRank: 1,
     title: "IntelliSOFT backs the launch of the Open Health Stack Software Foundation",
     category: "News",
@@ -27,6 +30,7 @@ export const fallbackArticles: Article[] = [
   },
   {
     slug: "nphiis-mpox-response",
+    image: { url: "/images/work/nphiis.webp", alternativeText: "The NPHIIS app on two phones: the sign-in screen and the case list" },
     featuredRank: 2,
     title: "NPHIIS goes live in Kenya's Mpox response, supporting 216+ surveillance officers",
     category: "News",
@@ -35,19 +39,6 @@ export const fallbackArticles: Article[] = [
     date: "2025-09-01",
     dateLabel: "September 2025",
     readMinutes: 2,
-  },
-  {
-    slug: "digital-public-goods",
-    featuredRank: 3,
-    title: "Two apps we built are now recognised Digital Public Goods",
-    category: "News",
-    topic: "Standards",
-    country: "Global",
-    date: "2023-01-12",
-    dateLabel: "January 2023",
-    readMinutes: 2,
-    excerpt: "PvERS II and the Newborn Nutrition Reference Application meet the DPG standard.",
-    image: photo("dashboard-laptop", "A laptop showing a health information dashboard"),
   },
   {
     slug: "cervical-cancer-ai-compendium",
@@ -62,6 +53,7 @@ export const fallbackArticles: Article[] = [
   },
   {
     slug: "principles-for-digital-development-endorser",
+    image: { url: "/images/news/principles-gold-endorser.webp", alternativeText: "The Principles for Digital Development Gold-Level Endorser badge" },
     featuredRank: 5,
     title: "IntelliSOFT named a Gold-Level Endorser of the Principles for Digital Development",
     category: "News",
@@ -70,77 +62,6 @@ export const fallbackArticles: Article[] = [
     country: "Global",
     date: "2025-06-01",
     readMinutes: 2,
-  },
-  {
-    slug: "redefining-transfusion-medicine",
-    title: "Redefining transfusion medicine: the case for Patient Blood Management",
-    category: "Article",
-    topic: "Blood safety",
-    country: "Kenya",
-    date: "2026-06-14",
-    dateLabel: "2026",
-    author: "Abigael Gichana",
-    excerpt: "World Blood Donor Day 2026 is a chance to move from managing donor supply to managing each patient's own blood.",
-    image: photo("blood-pressure", "A health worker taking a patient's blood pressure"),
-  },
-  {
-    slug: "future-hospital-in-africa-is-digital",
-    title: "The future hospital in Africa is digital",
-    category: "Article",
-    topic: "Hospital systems",
-    country: "Kenya",
-    date: "2022-11-01",
-    dateLabel: "November 2022",
-    readMinutes: 4,
-    excerpt: "How eHospital brings medical records, laboratory and ERP into one system built for African facilities.",
-  },
-  {
-    slug: "designing-with-the-user",
-    title: "Designing with the user: empowering healthcare through digital solutions",
-    category: "Article",
-    topic: "Design",
-    country: "Global",
-    date: "2022-12-01",
-    author: "Mercy Wanjama",
-    readMinutes: 4,
-    excerpt:
-      "What building AMR and hospital-infection surveillance tools with FIND taught us about starting from the user's pain points.",
-    image: photo("working-records", "Colleagues reviewing patient records together"),
-  },
-  {
-    slug: "award-to-expand-community-health-solutions",
-    title: "IntelliSOFT receives award to expand digital health solutions for community health",
-    category: "News",
-    topic: "Community health",
-    country: "Global",
-    date: "2023-01-05",
-    dateLabel: "January 2023",
-    readMinutes: 2,
-    excerpt: "PATH funded four Africa-based organisations to extend tools for community health workers. We are one of them.",
-  },
-  {
-    slug: "tanzania-health-informatics-association-launch",
-    title: "Digital Health Convergence and the launch of the Tanzania Health Informatics Association",
-    category: "Event",
-    topic: "Community",
-    country: "Tanzania",
-    date: "2023-08-01",
-    dateLabel: "August 2023",
-    meta: "Event recap",
-    excerpt:
-      "Our team joined Tanzania's Ministry of Health and partners in Dar es Salaam for the launch of TAHIA.",
-  },
-  {
-    slug: "global-goods-innovators-summit-2023",
-    title: "Global Goods Innovators Summit 2023",
-    category: "Event",
-    topic: "Community",
-    country: "Tanzania",
-    date: "2023-06-01",
-    dateLabel: "June 2023",
-    meta: "Event recap",
-    linkLabel: "Read the recap",
-    excerpt: "Digital health builders from across Africa met in Tanzania to discuss how to sustain global goods. Here is what we took away.",
   },
   {
     slug: "offline-first-emr-south-sudan",

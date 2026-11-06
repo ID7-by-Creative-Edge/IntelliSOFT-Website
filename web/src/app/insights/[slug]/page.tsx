@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ArticleBody, ArticleHeader, ArticleHero, KeepReading } from "@/components/insights/ArticleSections";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArticleToc } from "@/components/insights/ArticleToc";
 import { Newsletter } from "@/components/insights/Newsletter";
 import { hasPage, related, tocItems } from "@/lib/articles";
@@ -37,6 +38,7 @@ export default async function ArticleRoute({ params }: Params) {
       <SiteHeader settings={settings} />
       <main id="main" className="solpage">
         <ArticleHeader article={article} />
+        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Insights", href: "/insights" }, { label: article.title }]} />
         <ArticleHero article={article} />
         <div className="artbody">
           <ArticleToc items={tocItems(article.body)} />

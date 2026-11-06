@@ -1,4 +1,5 @@
-import type { ContactPage, SiteContent } from "@/types/content";
+import type { ContactPage, NewsItem, SiteContent } from "@/types/content";
+import { fallbackArticles } from "./articles.ts";
 
 /** Temporary placeholder art (SVG) for images the client has not supplied yet. */
 const img = (name: string, alt = "") => ({ url: `/placeholders/${name}.svg`, alternativeText: alt });
@@ -11,6 +12,34 @@ const partnerLogo = (file: string, alternativeText: string, width: number, heigh
   width,
   height,
 });
+
+/**
+ * The home page news strip: the stories ranked as featured on /insights, in that order, then the newest of the rest, so
+ * the list beside the large story is as tall as the story. A story with no picture of its own borrows one of the site's
+ * photos until it has one.
+ */
+const NEWS_COUNT = 6;
+const standInPhotos = [
+  photo("dashboard-laptop", "A laptop showing a health information dashboard"),
+  photo("working-records", "Colleagues reviewing patient records together"),
+  photo("clinic-desk", "A clinic consultation room with a laptop on the desk"),
+  photo("office-reports", "Documents and reports on an office desk"),
+  photo("clinic-computer", "A doctor at her desk with a patient list on the computer screen beside her"),
+];
+const newest = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date);
+const homeNews: NewsItem[] = [
+  ...fallbackArticles.filter((a) => a.featuredRank).sort((a, b) => a.featuredRank! - b.featuredRank!),
+  ...fallbackArticles.filter((a) => !a.featuredRank).sort(newest),
+]
+  .slice(0, NEWS_COUNT)
+  .map((a, i) => ({
+    title: a.title,
+    category: a.category,
+    meta: [a.dateLabel, a.readMinutes ? `${a.readMinutes} min read` : null].filter(Boolean).join(" · "),
+    excerpt: a.excerpt,
+    url: a.body?.length ? `/insights/${a.slug}` : "/insights",
+    image: a.image ?? standInPhotos[i % standInPhotos.length],
+  }));
 
 /** Used when Strapi is unreachable or empty. Same shape as the CMS response. Copy is placeholder until the client supplies final content. */
 export const fallbackContent: SiteContent = {
@@ -29,15 +58,7 @@ export const fallbackContent: SiteContent = {
     ],
     // "/#..." (not "#...") so these links also work from other pages such as /contact
     navigation: [
-      {
-        label: "Solutions",
-        url: "/solutions",
-        children: [
-          { label: "All solutions", url: "/solutions" },
-          { label: "eHospital", url: "/solutions/ehospital" },
-          { label: "Community Health", url: "/solutions/community-health" },
-        ],
-      },
+      { label: "Solutions", url: "/solutions" },
       {
         label: "Who we work with",
         url: "/#audiences",
@@ -65,7 +86,7 @@ export const fallbackContent: SiteContent = {
       { title: "IntelliSOFT", links: [{ label: "About us", url: "/about" }, { label: "Careers", url: "/careers" }, { label: "Contact us", url: "/contact" }] },
       { title: "Solutions", links: [{ label: "eHospital", url: "/solutions/ehospital" }, { label: "National Systems", url: "/solutions#national-systems" }] },
       { title: "Our Work", links: [{ label: "AI in Health", url: "/ai-in-health" }, { label: "Consulting", url: "/solutions#policy-advisory" }] },
-      { title: "Resources", links: [{ label: "Case Studies", url: "/work" }, { label: "FHIR Standards", url: "#" }, { label: "News & Articles", url: "/insights" }] },
+      { title: "Resources", links: [{ label: "Work", url: "/work" }, { label: "News & Articles", url: "/insights" }] },
       { title: "Legals", links: [{ label: "Privacy Policy", url: "/privacy-policy" }, { label: "Terms of Use", url: "/terms-of-use" }] },
     ],
     // official accounts (Instagram: none found for IntelliSOFT Consulting, so it is not listed)
@@ -235,42 +256,33 @@ export const fallbackContent: SiteContent = {
         ],
       },
       {
+        // The home page "Our Work" section: the heading and button frame the slides. The first slide is the AI story.
         __component: "sections.feature-banner",
+        sectionHeading: "Our Work",
+        sectionIntro: "Since 2009, we have worked with institutions to develop and implement digital health solutions. These projects illustrate the range of challenges we help address.",
+        sectionCta: { label: "Learn More About Our Work", url: "/work", variant: "outline", trackingId: "work_all" },
         heading: "AI in healthcare",
         body: "We develop and evaluate AI applications for clinical decision support, public health analysis, and access to health information. Each application starts with a specific use case and the evidence needed to assess its value.",
         icon: "ai",
-        cta: { label: "Explore Our AI Work", url: "#", variant: "light", trackingId: "ai_explore" },
+        cta: { label: "Explore Our AI Work", url: "/ai-in-health", variant: "light", trackingId: "ai_explore" },
         poster: photo("clinic-desk", "A clinic consultation room with a laptop on the desk"),
         videoUrl: "https://www.youtube.com/watch?v=rHWFDxl27d0", // placeholder: the only video on intellisoftkenya.com (community health volunteers); swap for the AI video when it exists
-        // placeholder projects, taken from the case studies below: replace with the two projects to lead with
         moreSlides: [
           {
-            heading: "ChanjoKE",
-            body: "Working with PATH Digital Square and Kenya's Ministry of Health, we contributed to enhancing ChanjoKE for routine immunisation, using FHIR and WHO SMART Guidelines to support interoperability.",
+            heading: "Open Health Stack",
+            body: "Google's Open Health Stack is an open-source toolkit for FHIR-based health apps that work offline. We build on it: Mama's Hub, OpenCHANJO, NNDAK, NPHIIS and the OHS Player.",
             icon: "records",
-            cta: { label: "View the ChanjoKE Project", url: "/work/chanjoke", variant: "light", trackingId: "feature_chanjoke" },
-            poster: photo("blood-pressure", "A health worker taking a patient's blood pressure"),
+            cta: { label: "See Our Work", url: "/work", variant: "light", trackingId: "feature_ohs" },
+            poster: photo("working-meeting", "Three colleagues around a table with a laptop and printed documents"),
           },
           {
-            heading: "National EMR in Botswana",
-            body: "Through a government-funded programme implemented by BITRI, our role spans development, deployment, support, and maintenance of a centralised electronic medical records system.",
-            icon: "hospital",
-            cta: { label: "View the Project", url: "/work/botswana-emr", variant: "light", trackingId: "feature_botswana" },
-            poster: photo("clinic-waiting-room", "A clinic waiting room"),
+            heading: "Disease surveillance",
+            body: "NPHIIS was built on Open Health Stack with an MVP in 5 business days. It was deployed in the September 2025 Mpox response with 216+ surveillance officers.",
+            icon: "globe",
+            cta: { label: "See Our Work", url: "/work", variant: "light", trackingId: "feature_nphiis" },
+            poster: photo("research-laptop", "Two colleagues at a table with a laptop and paperwork"),
           },
         ],
-      },
-      {
-        __component: "sections.case-studies",
-        heading: "Our Work",
-        intro: "Since 2009, we have worked with institutions to develop and implement digital health solutions. These projects illustrate the range of challenges we help address.",
-        caseStudies: [
-          { slug: "chanjoke", title: "Strengthening Immunisation Information in Kenya", summary: "Working with PATH Digital Square and Kenya's Ministry of Health, we contributed to enhancing ChanjoKE for routine immunisation, using FHIR and WHO SMART Guidelines to support interoperability.", ctaLabel: "View the ChanjoKE Project" },
-          { slug: "botswana-emr", title: "Supporting National EMR Implementation in Botswana", summary: "Through a government-funded programme implemented by BITRI, our role spans development, deployment, support, and maintenance of a centralised electronic medical records system.", ctaLabel: "View the Project" },
-          { slug: "registry-assessment", title: "Registry Assessment Project", summary: "In a UNICEF-funded project, we are conducting an assessment of community health worker registries across six African countries to generate strategic insights for future planning and monitoring.", ctaLabel: "View the Project" },
-          { slug: "south-sudan-emr", title: "The South Sudan EMR", summary: "In collaboration with IntraHealth, we developed and implemented the first EMR in South Sudan, an adaptation of eHospital built on Bahmni, strengthening HIV patient management and care continuity at high-volume facilities.", ctaLabel: "View the Project" },
-        ],
-        cta: { label: "Learn More About Our Work", url: "/work", variant: "outline", trackingId: "work_all" },
       },
       {
         __component: "sections.testimonials",
@@ -289,11 +301,11 @@ export const fallbackContent: SiteContent = {
         eyebrow: "Recognition",
         heading: "Recognised for open, standards-based work",
         items: [
+          { title: "Compendium on Real World Impact of AI in Health 2026", detail: "Our cervical cancer AI platform is a featured use case" },
           { title: "Principles for Digital Development", detail: "Gold-Level Endorser" },
-          { title: "Digital Public Goods Alliance", detail: "2 apps on the DPG Registry" },
-          { title: "Gates Foundation", detail: "Grand Challenges grantee, AI" },
-          { title: "PATH and Medic", detail: "1 of 4 organisations funded" },
-          { title: "WHO and IndiaAI", detail: "AI Compendium 2026" },
+          { title: "DPG Registry, 2023", detail: "PvERS II and NNDAK listed as Digital Public Goods" },
+          { title: "Digital Health Ecosystem project, 2023", detail: "1 of 4 organisations funded by PATH and Medic" },
+          { title: "Open Health Stack Software Foundation", detail: "Supported the intent to launch, July 2026" },
         ],
       },
       {
@@ -302,13 +314,7 @@ export const fallbackContent: SiteContent = {
         heading: "News and insights",
         intro: "What we're building, what we're learning, and where you can meet our team.",
         cta: { label: "View all insights", url: "/insights", variant: "outline", trackingId: "news_all" },
-        items: [
-          // The first item is the large one. The pictures are stand-ins from the site's own photos until each story has its own.
-          { title: "IntelliSOFT Projects Earn Recognition as Digital Public Goods from the Digital Public Goods Alliance", category: "News", meta: "January 12, 2023 · 3 min read", excerpt: "The Digital Public Goods Alliance Honors Two Applications Developed by IntelliSOFT…", url: "#", image: photo("dashboard-laptop", "A laptop showing a health information dashboard") },
-          { title: "Celebrating World Blood Donor Day: Improving Accessibility and Safety of Blood in Resource-Constrained Countries", category: "News", meta: "2026 · 2 min read", url: "#", image: photo("blood-pressure", "A health worker taking a patient's blood pressure") },
-          { title: "Designing with the User: Empowering Healthcare through Digital Solutions", category: "Article", meta: "7 min read", url: "#", image: photo("working-records", "Colleagues reviewing patient records together") },
-          { title: "World Hemophilia Day 2026", category: "Event", meta: "2024 · Recap", url: "#", image: photo("clinic-desk", "A clinic consultation room with a laptop on the desk") },
-        ],
+        items: homeNews, // the first is the large one
       },
       {
         __component: "sections.closing-cta",
@@ -332,7 +338,7 @@ export const fallbackContactPage: ContactPage = {
   intro: "We respond within 24 hours.",
   mapQuery: "IntelliSOFT Consulting, One Padmore Place, George Padmore Road, Nairobi, Kenya",
   details: [
-    { label: "Email", value: "info@intellisoftkenya.com" },
+    { label: "Email", value: "drioba@intellisoftkenya.com, businessdevelopment@intellisoftkenya.com" },
     { label: "WhatsApp", value: "+254 711 466 263" },
     { label: "Phone", value: "+254 711 466 263 / +254 113 891 261" },
     { label: "Location", value: "One Padmore Place, George Padmore Road, Kilimani, Nairobi" },
@@ -352,8 +358,8 @@ export const fallbackContactPage: ContactPage = {
   ],
   rfpNote: "We acknowledge all RFPs within 24 hours.",
   rfpEmailHeading: "RFP email route",
-  rfpEmailText: "Send your formal request to",
-  rfpEmail: "info@intellisoftkenya.com",
+  rfpEmailText: "Send your formal request to either address",
+  rfpEmail: "drioba@intellisoftkenya.com, businessdevelopment@intellisoftkenya.com",
   rfpEmailFoot: "We'll confirm receipt and route it to the right team.",
   faqHeading: "Frequently asked questions",
   // The design shows five questions and only the first answer; the other answers are draft copy for the client to confirm.

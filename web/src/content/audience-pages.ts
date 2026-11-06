@@ -58,7 +58,7 @@ export const fallbackAudiencePages: AudiencePage[] = [
       heading: "How we help",
       items: [
         { icon: "network", title: "System design", text: "Scope a system that fits the platforms you already run." },
-        { icon: "exchange", title: "Standards-based integration", text: "Connect systems with FHIR and WHO SMART Guidelines, as we did for ChanjoKE." },
+        { icon: "exchange", title: "Standards-based integration", text: "Connect systems with FHIR and WHO SMART Guidelines, as we did for OpenCHANJO." },
         { icon: "sliders", title: "Long-term support", text: "We deploy, support and maintain systems after launch, as in Botswana." },
         { icon: "clipboard", title: "Assessment", text: "Map what exists before deciding what to build next." },
       ],
@@ -97,7 +97,7 @@ export const fallbackAudiencePages: AudiencePage[] = [
       heading: "National systems, grounded in delivery.",
     },
     relatedCases: [
-      { ...related("chanjoke", "", "View the ChanjoKE Project"), blurb: "With PATH Digital Square and Kenya's Ministry of Health, we extended ChanjoKE from a COVID-19 registry to all routine immunisations, with WHO SMART Guidelines, FHIR, offline use and recognised vaccination certificates." },
+      { ...related("chanjoke", "", "View the OpenCHANJO Project"), blurb: "With PATH Digital Square and Kenya's Ministry of Health, we extended OpenCHANJO from a COVID-19 registry to all routine immunisations, with WHO SMART Guidelines, FHIR, offline use and recognised vaccination certificates." },
       { ...related("botswana-emr", ""), blurb: "Through a government-funded programme implemented by BITRI, our role spans development, deployment, support, and maintenance of a centralised electronic medical records system." },
     ],
     working: {
@@ -218,7 +218,7 @@ export const fallbackAudiencePages: AudiencePage[] = [
       text: "Our project stories illustrate standards-led enhancement and assessment for planning across different health information contexts.",
     },
     relatedCases: [
-      { ...related("chanjoke", "", "View the ChanjoKE Project"), blurb: "With PATH Digital Square and Kenya's Ministry of Health, we extended ChanjoKE from a COVID-19 registry to all routine immunisations, with WHO SMART Guidelines, FHIR, offline use and recognised vaccination certificates." },
+      { ...related("chanjoke", "", "View the OpenCHANJO Project"), blurb: "With PATH Digital Square and Kenya's Ministry of Health, we extended OpenCHANJO from a COVID-19 registry to all routine immunisations, with WHO SMART Guidelines, FHIR, offline use and recognised vaccination certificates." },
       { ...related("registry-assessment", "", "Explore the project"), blurb: "In a UNICEF-funded project, we are conducting an assessment of community health worker registries across six African countries to generate strategic insights for future planning and monitoring." },
     ],
     working: {

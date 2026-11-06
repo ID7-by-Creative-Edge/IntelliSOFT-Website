@@ -9,6 +9,8 @@ const ARC_EVERY = 1.7; // seconds between signals leaving Nairobi
 const ARC_TIME = 1.5; // seconds a signal takes to reach its city
 const RING_TIME = 1.5; // seconds a pulse ring expands
 const RING_MAX = 70; // px
+const CELL = 32; // px: dots are bucketed in cells this size, so a ring or the cursor only looks at the dots near it
+const RING_REACH = 3; // a ring lights dots within this many 16px bands of itself (the glow is nil beyond)
 
 interface Arc {
   to: number;
@@ -47,6 +49,12 @@ export function AfricaNetwork() {
     const pointer = trackPointer(parent);
 
     let dots = new Float32Array(0);
+    let base: HTMLCanvasElement | null = null; // the resting dots, drawn once per resize and copied each frame
+    let cellDots: number[][] = []; // dot indexes per cell
+    let cols = 0;
+    let rows = 0;
+    let glow = new Float32Array(0); // how lit each dot is this frame
+    const touched: number[] = [];
     let proj: (lon: number, lat: number) => [number, number] = () => [0, 0];
     let hq: [number, number] = [0, 0];
     let cities: [number, number][] = [];
@@ -79,6 +87,29 @@ export function AfricaNetwork() {
         dots = new Float32Array(pts);
         arcs = [];
         rings = [];
+
+        // bucket the dots, and paint the resting ones once
+        cols = Math.ceil(w / CELL);
+        rows = Math.ceil(h / CELL);
+        cellDots = Array.from({ length: cols * rows }, () => []);
+        for (let i = 0; i < dots.length; i += 2) {
+          const cx = Math.min(cols - 1, Math.max(0, (dots[i] / CELL) | 0));
+          const cy = Math.min(rows - 1, Math.max(0, (dots[i + 1] / CELL) | 0));
+          cellDots[cy * cols + cx].push(i / 2);
+        }
+        glow = new Float32Array(dots.length / 2);
+        const dpr = canvas.width / w;
+        base = document.createElement("canvas");
+        base.width = canvas.width;
+        base.height = canvas.height;
+        const b = base.getContext("2d");
+        if (b) {
+          b.scale(dpr, dpr);
+          b.fillStyle = "rgba(190, 232, 226, 0.27)";
+          b.beginPath();
+          for (let i = 0; i < dots.length; i += 2) b.rect(dots[i] - 1, dots[i + 1] - 1, 2, 2);
+          b.fill();
+        }
       },
       frame(ctx, _w, _h, _t, dt) {
         clock += dt;
@@ -108,32 +139,46 @@ export function AfricaNetwork() {
         });
         const { x: px, y: py, active } = pointer.state;
 
-        // dots: resting ones in one batch, lit ones individually
-        ctx.fillStyle = "rgba(190, 232, 226, 0.27)";
-        ctx.beginPath();
-        const lit: [number, number, number][] = [];
-        for (let i = 0; i < dots.length; i += 2) {
-          const x = dots[i];
-          const y = dots[i + 1];
-          let k = 0;
-          for (const r of live) {
+        // dots: the resting ones are a copy of the cached layer; only the dots near a ring or the cursor are worked out
+        if (base) ctx.drawImage(base, 0, 0, _w, _h);
+        const light = (cx: number, cy: number, reach: number, amount: (x: number, y: number) => number) => {
+          const x0 = Math.max(0, ((cx - reach) / CELL) | 0);
+          const x1 = Math.min(cols - 1, ((cx + reach) / CELL) | 0);
+          const y0 = Math.max(0, ((cy - reach) / CELL) | 0);
+          const y1 = Math.min(rows - 1, ((cy + reach) / CELL) | 0);
+          for (let gy = y0; gy <= y1; gy++) {
+            for (let gx = x0; gx <= x1; gx++) {
+              for (const i of cellDots[gy * cols + gx]) {
+                const k = amount(dots[i * 2], dots[i * 2 + 1]);
+                if (k <= 0) continue;
+                if (glow[i] === 0) touched.push(i);
+                glow[i] += k;
+              }
+            }
+          }
+        };
+        for (const r of live) {
+          light(r.x, r.y, r.radius + 16 * RING_REACH, (x, y) => {
             const e = (Math.hypot(x - r.x, y - r.y) - r.radius) / 16;
-            k += Math.exp(-e * e) * r.amp;
-          }
-          if (active) {
-            const e = Math.hypot(x - px, y - py) / 70;
-            k += Math.exp(-e * e) * 0.6;
-          }
-          if (k > 0.04) lit.push([x, y, Math.min(1, k)]);
-          else ctx.rect(x - 1, y - 1, 2, 2);
+            return Math.abs(e) > RING_REACH ? 0 : Math.exp(-e * e) * r.amp;
+          });
         }
-        ctx.fill();
-        for (const [x, y, k] of lit) {
+        if (active) {
+          light(px, py, 70 * 3, (x, y) => {
+            const e = Math.hypot(x - px, y - py) / 70;
+            return e > 3 ? 0 : Math.exp(-e * e) * 0.6;
+          });
+        }
+        for (const i of touched) {
+          const k = Math.min(1, glow[i]);
+          glow[i] = 0;
+          if (k <= 0.04) continue;
           ctx.fillStyle = `rgba(215, 248, 240, ${0.2 + k * 0.75})`;
           ctx.beginPath();
-          ctx.arc(x, y, 1 + k * 1.8, 0, Math.PI * 2);
+          ctx.arc(dots[i * 2], dots[i * 2 + 1], 1 + k * 1.8, 0, Math.PI * 2);
           ctx.fill();
         }
+        touched.length = 0;
 
         // arcs and the signal travelling along each
         for (const a of arcs) {
@@ -206,7 +251,7 @@ export function AfricaNetwork() {
         ctx.arc(hq[0], hq[1], 3.4, 0, Math.PI * 2);
         ctx.fill();
       },
-    });
+    }, { maxFps: 30 });
     return () => {
       stop();
       pointer.stop();

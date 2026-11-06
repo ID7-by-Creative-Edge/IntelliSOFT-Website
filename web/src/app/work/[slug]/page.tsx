@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { CaseMedia } from "@/components/work/CaseMedia";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CaseAside, type TocItem } from "@/components/work/CaseAside";
@@ -65,6 +66,7 @@ export default async function CaseStudyPage({ params }: Params) {
           <StoryBlocks blocks={story} />
         </div>
 
+        <CaseMedia study={study} />
         <MoreWork studies={others} />
         <ClosingCta eyebrow={page.ctaEyebrow} heading={page.ctaHeading} text={page.ctaText} cta={page.cta} location="case_closing" />
       </main>

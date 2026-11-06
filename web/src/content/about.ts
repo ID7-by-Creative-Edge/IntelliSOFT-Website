@@ -106,11 +106,11 @@ export const fallbackAboutPage: AboutPage = {
   awardsEyebrow: "Recognition",
   awardsHeading: "Recognised for open, standards-based work",
   awards: [
+    { name: "Compendium on Real World Impact of AI in Health 2026", text: "Our cervical cancer AI platform is a featured use case" },
     { name: "Principles for Digital Development", text: "Gold-Level Endorser" },
-    { name: "Digital Public Goods Alliance", text: "2 apps on the DPG Registry" },
-    { name: "Gates Foundation", text: "Grand Challenges grantee, AI" },
-    { name: "PATH and Medic", text: "1 of 4 organisations funded" },
-    { name: "WHO and IndiaAI", text: "AI Compendium 2024" },
+    { name: "DPG Registry, 2023", text: "PvERS II and NNDAK listed as Digital Public Goods" },
+    { name: "Digital Health Ecosystem project, 2023", text: "1 of 4 organisations funded by PATH and Medic" },
+    { name: "Open Health Stack Software Foundation", text: "Supported the intent to launch, July 2026" },
   ],
 
   partnersEyebrow: "Partners and clients",
