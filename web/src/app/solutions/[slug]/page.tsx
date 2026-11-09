@@ -48,7 +48,6 @@ export default async function SolutionPageRoute({ params }: Params) {
         <Quotes page={page} />
         <SolutionQuestions page={page} />
         <CtaBand
-          tone="brand"
           eyebrow={page.closeEyebrow}
           heading={page.closeHeading}
           text={page.closeText}
