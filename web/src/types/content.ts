@@ -44,7 +44,7 @@ export interface SiteSettings {
   socialLinks?: SocialLink[] | null;
 }
 
-export type SocialPlatform = "linkedin" | "x" | "facebook" | "instagram";
+export type SocialPlatform = "linkedin" | "x" | "facebook" | "instagram" | "youtube";
 export interface SocialLink {
   platform: SocialPlatform;
   url: string;
@@ -471,7 +471,7 @@ export interface SiteContent {
 }
 
 /** The /solutions page: five layers, each with what we do and a piece of featured work, then "Find the right solution". */
-export type SolutionIconName = "home" | "facility" | "network" | "trend" | "shield" | "bank" | "globe" | "hospital";
+export type SolutionIconName = "home" | "facility" | "network" | "trend" | "shield" | "bank" | "globe" | "hospital" | "pulse";
 
 export interface SolutionLayer {
   /** Anchor on the page (/solutions#national-systems). */
@@ -722,8 +722,8 @@ export type ArticleCategory = "News" | "Article" | "Event";
 
 /** One piece of an article's body. Which fields apply depends on `type`; the rest are left empty. */
 export interface ArticleBlock {
-  type: "heading" | "subheading" | "text" | "quote" | "stat" | "image" | "cta";
-  /** heading: a section heading (it also appears in "On this page"). subheading: a heading that does not. text: paragraphs (a blank line starts a new one). quote: the quote. stat: the line beside the number. */
+  type: "heading" | "subheading" | "text" | "list" | "quote" | "stat" | "image" | "cta";
+  /** heading: a section heading (it also appears in "On this page"). subheading: a heading that does not. text: paragraphs (a blank line starts a new one). list: a bulleted list, one item per line. quote: the quote. stat: the line beside the number. */
   text?: string | null;
   /** quote: who said it. image: the caption. */
   caption?: string | null;

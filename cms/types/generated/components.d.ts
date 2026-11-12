@@ -101,7 +101,7 @@ export interface ArticleBlock extends Struct.ComponentSchema {
     image: Schema.Attribute.Media<'images'>;
     text: Schema.Attribute.Text;
     type: Schema.Attribute.Enumeration<
-      ['heading', 'subheading', 'text', 'quote', 'stat', 'image', 'cta']
+      ['heading', 'subheading', 'text', 'list', 'quote', 'stat', 'image', 'cta']
     > &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'text'>;

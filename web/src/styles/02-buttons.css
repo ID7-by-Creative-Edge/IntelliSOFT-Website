@@ -1,0 +1,206 @@
+/* Buttons. Imported in order from globals.css: later files override earlier ones. */
+/* ---------- buttons ----------
+   Hover = two things at once:
+   1. the label rolls: the visible copy swings up and out (rotating, fading) while a second copy swings in from below
+   2. a circle grows from the bottom edge and fills the button in the "hover" colour
+   Both run ~0.45s with the same ease-out. Hover colours are set per variant with --fill / --hover-text. */
+:root {
+  /* Text scale: every font-size below is multiplied by this (1.1 = what the site looks like at 110% browser zoom). */
+  --ts: 1.1;
+  /* Large-screen scale: 1 up to 1439px wide, then it steps up (see "large desktops" at the end of this file). */
+  --lg: 1;
+  --roll-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* An under-damped spring (about 4% overshoot, peaks at 0.2s, settled by 0.5s), fitted to Kora's footer
+     links. Use with a 0.5s duration. Gives the "wobble": things overshoot their target, then settle. */
+  --spring: linear(0, 0.0348, 0.1208, 0.2353, 0.3613, 0.4867, 0.6036, 0.7072, 0.7952, 0.8671, 0.9236, 0.9661, 0.9966, 1.0172, 1.0297, 1.0361, 1.038, 1.0368, 1.0336, 1.0293, 1.0245, 1.0197, 1.0153, 1.0113, 1.0079, 1.0052, 1.003, 1.0014, 1.0002, 0.9994, 0.9989, 0.9986, 0.9986, 0.9986, 0.9987, 0.9989, 0.9991, 0.9992, 0.9994, 0.9996, 1);
+}
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: calc(11px * var(--lg)) calc(24px * var(--lg));
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: calc(13px * var(--ts) * var(--lg));
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  --fill: var(--deep);
+  --hover-text: #fff;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--fill);
+  clip-path: circle(0 at 50% 100%);
+  transition: clip-path 0.5s var(--roll-ease);
+}
+.btn:focus-visible::before {
+  clip-path: circle(150% at 50% 100%);
+}
+@media (hover: hover) {
+  .btn:hover::before {
+    clip-path: circle(150% at 50% 100%);
+  }
+}
+.btn:disabled::before {
+  display: none;
+}
+.btn--primary {
+  background: var(--teal);
+  color: #fff;
+  --fill: var(--deep);
+}
+.btn--outline {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: transparent;
+  --fill: var(--teal);
+}
+.btn--dark {
+  background: var(--brand); /* the site has no black buttons: the 'dark' variant is the brand teal */
+  color: #fff;
+  --fill: var(--teal);
+}
+.btn--light {
+  background: #dcdcdc;
+  color: #1a1a1a;
+  --fill: #fff;
+  --hover-text: var(--ink);
+}
+.btn--navy {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 6px;
+  --fill: var(--teal);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* the rolling label (see Roll.tsx) */
+/* The visible label slides out to the right while a second copy slides in from the left, with the
+   spring easing so it overshoots slightly and settles. The label is masked to its own box. */
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding-inline: 0.3em; /* slack so the overshoot isn't clipped */
+  margin-inline: -0.3em;
+}
+.roll__a,
+.roll__b {
+  display: block;
+  transition: transform 0.5s var(--spring), opacity 0.2s ease;
+}
+.roll__b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.3em;
+  right: 0.3em;
+  opacity: 0;
+  color: var(--hover-text, currentColor);
+  transform: translateX(calc(-100% - 0.6em));
+}
+.btn:focus-visible .roll__a,
+.footer__cols a:focus-visible .roll__a {
+  opacity: 0;
+  transform: translateX(calc(100% + 0.6em));
+}
+.btn:focus-visible .roll__b,
+.footer__cols a:focus-visible .roll__b {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .btn:hover .roll__a,
+  .footer__cols a:hover .roll__a {
+    opacity: 0;
+    transform: translateX(calc(100% + 0.6em));
+  }
+  .btn:hover .roll__b,
+  .footer__cols a:hover .roll__b {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* no swinging text and no growing fill: just the colour change */
+  .roll__b {
+    display: none;
+  }
+  .btn:hover .roll__a,
+  .btn:focus-visible .roll__a,
+  .footer__cols a:hover .roll__a,
+  .footer__cols a:focus-visible .roll__a {
+    opacity: 1;
+    transform: none;
+    color: var(--hover-text);
+  }
+  .btn::before,
+  .footer__cols a::before,
+  .footer__cols a::after {
+    transition: none;
+  }
+  .footer__cols a:hover::before,
+  .footer__cols a:focus-visible::before {
+    transition: none;
+  }
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  position: relative;
+}
+.dots button::after {
+  /* larger hit area without changing the look */
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.dots button.is-active {
+  background: #fff;
+}
+
+/* scroll-driven reveal: progressive enhancement, no JS */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+

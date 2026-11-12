@@ -1,4 +1,5 @@
 import type { CaseStudiesPage, CaseStudy, Media } from "@/types/content";
+import { profileCaseStudies } from "./project-profiles.ts";
 
 /** Real photography (small, high-quality WebP: see web/scripts/optimize-images.mjs). */
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
@@ -304,6 +305,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
   },
   {
     slug: "echis-v3",
+    cover: photo("work/echis-v3", "The eCHIS V3.0 Add New Household screens"),
     title: "eCHIS V3.0",
     summary: "Kenya's next-generation community health information system, built on Open Health Stack and the Android FHIR SDK, offline-first.",
     ctaLabel: "Read more",
@@ -320,7 +322,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
   },
   {
     slug: "living-goods-ngsa",
-    title: "Living Goods NGSA",
+    title: "Next Generation Supervisor App (NGSA)",
     summary: "A supervisor app and web portal that turns field data into prioritised tasks, with SMS checks that confirm household visits.",
     ctaLabel: "Read more",
     eyebrow: "Kenya · Community health",
@@ -329,7 +331,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
     order: 6,
     cardText: "A supervisor app and web portal that turns field data into prioritised tasks, with SMS checks that confirm household visits.",
     region: "Kenya",
-    photoNote: "Real photo or product screenshot: Living Goods NGSA (Kenya).",
+    photoNote: "Real photo or product screenshot: Next Generation Supervisor App (NGSA) (Kenya).",
     filterCountry: "Kenya",
     filterSolution: "Community health",
     filterArea: "Community health",
@@ -399,7 +401,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
     region: "Kenya · Nakuru, Busia, Mombasa",
     cover: photo("work/nphiis", "The NPHIIS app on two phones: the sign-in screen and the case list"),
     filterCountry: "Kenya",
-    filterSolution: "National health systems",
+    filterSolution: "Disease surveillance",
     filterArea: "Disease surveillance",
   },
   {
@@ -438,6 +440,8 @@ export const fallbackCaseStudies: CaseStudy[] = [
   },
   {
     slug: "mamas-hub",
+    videoUrl: "https://youtu.be/rHWFDxl27d0",
+    videoTitle: "Mama's Hub demo",
     title: "Mama's Hub",
     summary: "The Mother–Child Health Handbook, digitised on Google's Open Health Stack in 3 months instead of an estimated 9. Piloted in 3 Nakuru County facilities, with 50+ nurses and community health workers trained.",
     ctaLabel: "Read more",
@@ -454,6 +458,7 @@ export const fallbackCaseStudies: CaseStudy[] = [
     filterArea: "Maternal health",
     filterPartner: "Kabarak University",
   },
+  ...profileCaseStudies,
 ];
 
 export const fallbackCaseStudiesPage: CaseStudiesPage = {

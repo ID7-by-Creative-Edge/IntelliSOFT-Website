@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowRight } from "@/components/ui/ArrowRight";
 import { Dropdown } from "@/components/ui/Dropdown";
 import { Roll } from "@/components/ui/Roll";
 import { track } from "@/lib/analytics/track";
+import { jumpToElement } from "@/lib/scroll";
 import type { CaseStudy } from "@/types/content";
 import { WorkCard } from "./WorkCard";
 
@@ -35,6 +36,8 @@ export function ProjectExplorer({
   const [filters, setFilters] = useState<Filters>(NONE);
   const [onlyStories, setOnlyStories] = useState(false);
   const [page, setPage] = useState(1);
+  const section = useRef<HTMLElement>(null);
+  const pageTurned = useRef(false);
 
   const options = useMemo(
     () => ({
@@ -64,6 +67,17 @@ export function ProjectExplorer({
   const current = Math.min(page, pages);
   const visible = shown.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
   const from = shown.length ? (current - 1) * PAGE_SIZE + 1 : 0;
+
+  // A later page can be shorter, which would leave the visitor at the footer: take them back to the top of the list.
+  const goToPage = (n: number) => {
+    pageTurned.current = true;
+    setPage(n);
+  };
+  useEffect(() => {
+    if (!pageTurned.current || !section.current) return;
+    pageTurned.current = false;
+    jumpToElement(section.current);
+  }, [current]);
 
   const set = (key: keyof Filters) => (value: string) => {
     setFilters((f) => ({ ...f, [key]: value }));
@@ -96,7 +110,7 @@ export function ProjectExplorer({
   }
 
   return (
-    <section className="wx" aria-label="Projects">
+    <section className="wx" aria-label="Projects" ref={section}>
       <div className="wx__inner">
         <div className="wx__top">
           <p className="wx__label">{label ?? "Find a comparable project"}</p>
@@ -161,7 +175,7 @@ export function ProjectExplorer({
 
         {pages > 1 && (
           <nav className="wx__pager" aria-label="Pages">
-            <button type="button" className="wx__pg wx__pg--wide" disabled={current === 1} onClick={() => setPage(current - 1)}>
+            <button type="button" className="wx__pg wx__pg--wide" disabled={current === 1} onClick={() => goToPage(current - 1)}>
               <ArrowRight size={14} />
               Previous
             </button>
@@ -171,12 +185,12 @@ export function ProjectExplorer({
                   …
                 </span>
               ) : (
-                <button key={n} type="button" className={`wx__pg${n === current ? " is-on" : ""}`} aria-current={n === current ? "page" : undefined} onClick={() => setPage(n)}>
+                <button key={n} type="button" className={`wx__pg${n === current ? " is-on" : ""}`} aria-current={n === current ? "page" : undefined} onClick={() => goToPage(n)}>
                   {n}
                 </button>
               ),
             )}
-            <button type="button" className="wx__pg wx__pg--wide" disabled={current === pages} onClick={() => setPage(current + 1)}>
+            <button type="button" className="wx__pg wx__pg--wide" disabled={current === pages} onClick={() => goToPage(current + 1)}>
               Next
               <ArrowRight size={14} />
             </button>

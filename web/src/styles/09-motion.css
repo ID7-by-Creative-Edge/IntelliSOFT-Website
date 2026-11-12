@@ -1,0 +1,471 @@
+/* Text animation, stats replay, back to top and the AI backdrop. Imported in order from globals.css: later files override earlier ones. */
+/* ---------- stats replay ----------
+   Labels and captions rise in after their number starts counting, staggered per stat. They reset instantly
+   when the row scrolls out so the next visit replays (see StatsRow.tsx). */
+.stats__grid.is-armed .stat__label,
+.stats__grid.is-armed .stat__caption {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.stats__grid.is-armed:not(.is-in) .stat__label,
+.stats__grid.is-armed:not(.is-in) .stat__caption {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.stats__grid.is-in .stat__label {
+  transition: opacity 0.9s ease calc(0.5s + var(--i, 0) * 0.35s), transform 1.1s var(--spring) calc(0.5s + var(--i, 0) * 0.35s);
+}
+.stats__grid.is-in .stat__caption {
+  transition: opacity 0.9s ease calc(0.65s + var(--i, 0) * 0.35s), transform 1.1s var(--spring) calc(0.65s + var(--i, 0) * 0.35s);
+}
+
+/* ---------- mobile menu: link flip ----------
+   On hover / press the label rotates away on its horizontal axis while a teal copy rotates in, the
+   number circle fills with teal, and the row nudges right. Links also flip in as the menu opens. */
+@media (max-width: 900px) {
+  .header__nav {
+    perspective: 700px;
+  }
+  .header__nav a {
+    transform-origin: 50% 0;
+    transform: translateY(16px) rotateX(-60deg); /* flips down into place when the menu opens */
+  }
+  .header__nav .roll {
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+    perspective: 500px;
+  }
+  .header__nav .roll__a,
+  .header__nav .roll__b {
+    transform-origin: 50% 50%;
+    backface-visibility: hidden;
+    transition: transform 0.7s var(--spring), opacity 0.25s ease;
+  }
+  .header__nav .roll__b {
+    left: 0;
+    right: 0;
+    color: var(--teal);
+    transform: rotateX(-90deg) translateY(45%);
+  }
+  /* the number sits in an outlined circle that fills from the bottom on hover, like the site's other hovers */
+  .header__nav a::before {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    letter-spacing: 0;
+    box-shadow: inset 0 0 0 1px rgba(15, 122, 150, 0.35);
+    background: linear-gradient(var(--teal), var(--teal)) no-repeat 50% 100% / 100% 0%;
+    transition: background-size 0.6s var(--spring), color 0.3s ease 0.05s, box-shadow 0.3s ease;
+  }
+  .header__nav a:active .roll__a,
+  .header__nav a:focus-visible .roll__a {
+    opacity: 0;
+    transform: rotateX(90deg) translateY(-45%);
+  }
+  .header__nav a:active .roll__b,
+  .header__nav a:focus-visible .roll__b {
+    opacity: 1;
+    transform: none;
+  }
+  .header__nav a:active::before,
+  .header__nav a:focus-visible::before {
+    background-size: 100% 100%;
+    color: #fff;
+    box-shadow: inset 0 0 0 1px var(--teal);
+  }
+}
+@media (max-width: 900px) and (hover: hover) {
+  .header__nav a:hover .roll__a {
+    opacity: 0;
+    transform: rotateX(90deg) translateY(-45%);
+  }
+  .header__nav a:hover .roll__b {
+    opacity: 1;
+    transform: none;
+  }
+  .header__nav a:hover::before {
+    background-size: 100% 100%;
+    color: #fff;
+    box-shadow: inset 0 0 0 1px var(--teal);
+  }
+  .header__nav a:hover::after {
+    opacity: 1;
+    transform: none;
+  }
+  .header__nav a:hover {
+    translate: 6px 0;
+  }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .header__nav a {
+    transform: none;
+  }
+  .header__nav .roll__b {
+    display: none;
+  }
+  .header__nav a:active .roll__a,
+  .header__nav a:hover .roll__a,
+  .header__nav a:focus-visible .roll__a {
+    opacity: 1;
+    transform: none;
+    color: var(--teal);
+  }
+  .header__nav a:active::before,
+  .header__nav a:hover::before,
+  .header__nav a:focus-visible::before {
+    transition: none;
+  }
+}
+
+/* ---------- AI feature backdrop: calm ----------
+   Three soft glows drift very slowly behind the panel, and a faint dot grid is revealed only inside a soft
+   spotlight that follows the cursor (it rests at upper right until the mouse moves over the panel). */
+.feature__aurora {
+  position: absolute;
+  z-index: -1; /* behind the dots and content */
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.feature__aurora i {
+  position: absolute;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.32;
+}
+.feature__aurora i:nth-child(1) {
+  background: #0f7a96;
+  left: -12%;
+  top: -35%;
+}
+.feature__aurora i:nth-child(2) {
+  background: #2a8f86;
+  right: -14%;
+  bottom: -50%;
+  opacity: 0.26;
+}
+.feature__aurora i:nth-child(3) {
+  background: #8fc6c0;
+  left: 38%;
+  top: 20%;
+  width: 34%;
+  opacity: 0.12;
+}
+.feature::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(240px circle at var(--gx, 72%) var(--gy, 30%), #000 0%, transparent 70%);
+  mask-image: radial-gradient(240px circle at var(--gx, 72%) var(--gy, 30%), #000 0%, transparent 70%);
+  opacity: 0.55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .feature__aurora i:nth-child(1) {
+    animation: aurora-a 38s ease-in-out infinite alternate;
+  }
+  .feature__aurora i:nth-child(2) {
+    animation: aurora-b 46s ease-in-out infinite alternate;
+  }
+  .feature__aurora i:nth-child(3) {
+    animation: aurora-c 30s ease-in-out infinite alternate;
+  }
+}
+@keyframes aurora-a {
+  to {
+    translate: 14% 22%;
+  }
+}
+@keyframes aurora-b {
+  to {
+    translate: -18% -16%;
+  }
+}
+@keyframes aurora-c {
+  to {
+    translate: -22% 14%;
+  }
+}
+
+/* ---------- text animation ----------
+   Hero: each slide's headline resolves word by word (rising and sharpening out of a blur) and its paragraphs
+   fade up after it, every time the slide becomes active. */
+.hw {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__slide.is-active .hw {
+    animation: word-in 0.9s var(--spring) calc(0.45s + var(--w) * 80ms) backwards;
+  }
+  .hero__slide.is-active .hero__body p {
+    animation: fade-up 0.9s ease calc(0.95s + var(--p, 0) * 140ms) backwards;
+  }
+  .hero__slide.is-active .hero__body p:nth-child(2) {
+    --p: 1;
+  }
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.5em);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Intro lines under section headings rise softly as they scroll into view (progressive enhancement, no JS) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lede {
+      animation: lede-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes lede-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- more text animation ---------- */
+
+/* Challenge captions slide up from behind a mask as each card scrolls into view (no JS) */
+.problem p .mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em; /* room for descenders */
+  margin-bottom: -0.14em;
+}
+.problem p .rise {
+  display: block;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .problem p .rise {
+      animation: caption-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 25% entry 85%;
+    }
+  }
+}
+@keyframes caption-rise {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Review quotes write in word by word when a card first appears in one of the visible slots */
+.qw {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reviews.is-seen .review-slot[data-j="0"] .qw,
+  .reviews.is-seen .review-slot[data-j="1"] .qw,
+  .reviews.is-seen .review-slot[data-j="2"] .qw {
+    animation: quote-word 0.7s ease calc(0.3s + var(--w) * 24ms) backwards;
+  }
+}
+@keyframes quote-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+
+.work__card h3 {
+  align-self: flex-start;
+  width: fit-content;
+  padding-bottom: 6px;
+}
+
+/* Contact form: the label sits where the placeholder used to, and floats up onto the border when the field is focused or filled */
+.field {
+  position: relative;
+}
+.field__label {
+  position: absolute;
+  left: 12px;
+  top: 24px;
+  translate: 0 -50%;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #fff;
+  font-size: calc(13px * var(--ts));
+  color: #55707a;
+  pointer-events: none;
+  transform-origin: left center;
+  transition: top 0.5s var(--spring), transform 0.5s var(--spring), color 0.3s ease;
+}
+.field:focus-within .field__label,
+.field:has(input:not(:placeholder-shown)) .field__label,
+.field:has(textarea:not(:placeholder-shown)) .field__label {
+  top: 0;
+  transform: scale(0.8);
+  color: var(--teal);
+}
+@media (prefers-reduced-motion: reduce) {
+  .field__label {
+    transition: none;
+  }
+}
+
+/* Footer address writes itself letter by letter (see LetterReveal.tsx) */
+.lr__l {
+  display: inline-block;
+  transition: opacity 0.5s ease calc(var(--l) * 28ms), filter 0.5s ease calc(var(--l) * 28ms),
+    transform 0.8s var(--spring) calc(var(--l) * 28ms);
+}
+.lr.is-armed:not(.is-in) .lr__l {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(0.6em);
+}
+
+/* ---------- back to top ----------
+   Appears after scrolling; a ring fills with scroll progress. On hover a fill rises from the bottom and the arrow
+   slides up and out while a new one slides in from below (the same gesture as the hero arrows). */
+.totop {
+  position: fixed;
+  right: clamp(16px, 2.5vw, 28px);
+  bottom: clamp(16px, 2.5vw, 28px);
+  z-index: 55;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  color: #fff;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 18px;
+  scale: 0.7;
+  transition: opacity 0.3s ease, translate 0.6s var(--spring), scale 0.6s var(--spring), visibility 0s linear 0.3s;
+}
+.totop.is-visible {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  scale: 1;
+  transition: opacity 0.3s ease, translate 0.7s var(--spring), scale 0.7s var(--spring), visibility 0s;
+}
+.totop__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  rotate: -90deg; /* start the progress at the top */
+  pointer-events: none;
+}
+.totop__track,
+.totop__progress {
+  fill: none;
+  stroke-width: 2.5;
+}
+.totop__track {
+  stroke: rgba(15, 122, 150, 0.22);
+}
+.totop__progress {
+  stroke: var(--teal);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.15s linear;
+}
+.totop__disc {
+  position: absolute;
+  inset: 6px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 8px 22px rgba(0, 61, 80, 0.32);
+  transition: color 0.3s ease;
+}
+.totop__disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--teal);
+  clip-path: circle(0 at 50% 100%);
+  transition: clip-path 0.5s var(--roll-ease);
+}
+.totop__arrow {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+}
+.totop__a,
+.totop__b {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: transform 0.6s var(--spring);
+}
+.totop__b {
+  transform: translateY(125%);
+}
+.totop:focus-visible .totop__disc::before {
+  clip-path: circle(150% at 50% 100%);
+}
+.totop:focus-visible .totop__a {
+  transform: translateY(-125%);
+}
+.totop:focus-visible .totop__b {
+  transform: none;
+}
+@media (hover: hover) {
+  .totop:hover .totop__disc::before {
+    clip-path: circle(150% at 50% 100%);
+  }
+  .totop:hover .totop__a {
+    transform: translateY(-125%);
+  }
+  .totop:hover .totop__b {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .totop,
+  .totop.is-visible,
+  .totop__disc::before,
+  .totop__a,
+  .totop__b,
+  .totop__progress {
+    transition: none;
+  }
+  .totop__b {
+    display: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+

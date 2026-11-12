@@ -13,6 +13,7 @@ const readTime = (a: Article) =>
 export function ArticleHeader({ article }: { article: Article }) {
   const isNews = article.category === "News" && !article.tagLabel;
   const time = readTime(article);
+  const byline = article.author ?? "IntelliSOFT"; // every article carries a byline, so they all look alike
   return (
     <header className="arthead">
       <div className="arthead__inner">
@@ -25,17 +26,13 @@ export function ArticleHeader({ article }: { article: Article }) {
           <WordReveal text={article.title} />
         </h1>
         <div className="arthead__by">
-          {article.author && (
-            <>
-              <span className="artavatar" aria-hidden="true">
-                {initials(article.author)}
-              </span>
-              <p>
-                <strong>{article.author}</strong>
-                <span>{["IntelliSOFT", article.dateLabel].filter(Boolean).join(" · ")}</span>
-              </p>
-            </>
-          )}
+          <span className="artavatar" aria-hidden="true">
+            {initials(byline)}
+          </span>
+          <p>
+            <strong>{byline}</strong>
+            <span>{[article.author ? "IntelliSOFT" : null, article.dateLabel].filter(Boolean).join(" · ")}</span>
+          </p>
           <ShareButton title={article.title} />
         </div>
       </div>
@@ -75,6 +72,17 @@ function Block({ block }: { block: ArticleBlock }) {
               <p key={para.slice(0, 40)}>{para}</p>
             ))}
         </>
+      );
+    case "list":
+      return (
+        <ul className="artlist">
+          {(block.text ?? "")
+            .split("\n")
+            .filter(Boolean)
+            .map((item) => (
+              <li key={item.slice(0, 40)}>{item}</li>
+            ))}
+        </ul>
       );
     case "quote":
       return (

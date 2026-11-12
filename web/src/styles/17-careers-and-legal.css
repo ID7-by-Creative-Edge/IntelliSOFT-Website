@@ -1,0 +1,421 @@
+/* Careers and legal pages. Imported in order from globals.css: later files override earlier ones. */
+/* ---------- Careers page (/careers) ---------- */
+.carpage {
+  --mist: #edf5f6;
+  --muted: #5f7076;
+  --sand: #f4efe8;
+  --carw: calc(1304px * var(--lg));
+  --carpad: clamp(20px, 5vw, 72px);
+}
+.carhero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.8fr);
+  gap: clamp(28px, 5vw, 96px);
+  align-items: center;
+  padding-top: clamp(8px, 2vw, 40px);
+}
+.carhero .aud__intro {
+  max-width: 46ch;
+}
+.carpanel {
+  padding: clamp(18px, 1.8vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.carpanel__icon {
+  display: block;
+  margin-bottom: clamp(12px, 1.2vw, 22px);
+  opacity: 0.85;
+}
+.carpanel h2 {
+  margin: 0;
+  font-size: calc(clamp(20px, 1.8vw, 34px) * var(--ts));
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.carpanel p {
+  margin: clamp(12px, 1.2vw, 22px) 0 0;
+  font-size: calc(clamp(12px, 0.85vw, 16px) * var(--ts));
+  line-height: 1.55;
+  opacity: 0.9;
+}
+.carpanel .carpanel__note {
+  font-size: calc(clamp(10px, 0.7vw, 13px) * var(--ts));
+  opacity: 0.75;
+}
+
+.car {
+  padding: clamp(36px, 4.4vw, 84px) var(--carpad);
+}
+.car__inner {
+  max-width: var(--carw);
+  margin: 0 auto;
+}
+.car__eyebrow {
+  margin: 0 0 clamp(10px, 1vw, 18px);
+  font-size: calc(10px * var(--ts) * var(--lg));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--eyebrow-color);
+}
+.car__title {
+  margin: 0;
+  font-size: calc(clamp(30px, 2.9vw, 54px) * var(--ts));
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.car__title--md {
+  font-size: calc(clamp(28px, 2.5vw, 46px) * var(--ts));
+}
+.car__line {
+  display: block;
+}
+.car__lede,
+.car__text {
+  margin: clamp(10px, 1vw, 18px) 0 0;
+  max-width: 58ch;
+}
+.car__lede {
+  max-width: 44ch;
+}
+.car__lede,
+.car__text {
+  font-size: calc(13px * var(--ts) * var(--lg));
+  line-height: 1.6;
+  color: var(--muted);
+}
+.car__fine {
+  margin: clamp(12px, 1.2vw, 20px) 0 0;
+  font-size: calc(9.5px * var(--ts) * var(--lg));
+  color: #7d929a;
+}
+
+.car__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1vw, 18px);
+  margin: clamp(22px, 2.2vw, 40px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.car__card {
+  padding: clamp(18px, 1.7vw, 30px);
+  border-radius: 14px;
+  background: var(--mist);
+  transition: translate 0.5s var(--spring), box-shadow 0.4s ease;
+}
+@media (hover: hover) {
+  .car__card:hover {
+    translate: 0 -4px;
+    box-shadow: 0 18px 36px -24px rgba(0, 97, 125, 0.35);
+  }
+}
+.car__cicon {
+  display: block;
+  margin-bottom: clamp(12px, 1.2vw, 20px);
+  color: var(--teal);
+}
+.car__card h3 {
+  margin: 0 0 10px;
+  font-size: calc(clamp(18px, 1.5vw, 28px) * var(--ts));
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.car__card p {
+  margin: 0;
+  font-size: calc(11.5px * var(--ts) * var(--lg));
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.car__split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(24px, 4vw, 80px);
+  align-items: start;
+}
+.car__media {
+  position: relative;
+  aspect-ratio: 1.75 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.car__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px 60px;
+}
+.car__text--right {
+  max-width: 62ch;
+  margin-top: 0;
+  color: var(--ink);
+}
+.car__slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1vw, 18px);
+  margin: clamp(18px, 1.8vw, 32px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.car__slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(180px, 15vw, 290px);
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--sand);
+  color: #6b6358;
+  overflow: hidden;
+}
+.car__slot--photo {
+  padding: 0;
+}
+.car__slotlabel {
+  font-size: calc(8.5px * var(--ts) * var(--lg));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.car__slotmain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: calc(12px * var(--ts) * var(--lg));
+  text-align: center;
+}
+.car__slotnote {
+  font-size: calc(8.5px * var(--ts) * var(--lg));
+  opacity: 0.75;
+}
+
+/* open roles */
+.car--panel {
+  padding: 0 12px clamp(24px, 3vw, 48px);
+}
+.car__panel {
+  padding: clamp(32px, 3.4vw, 64px) calc(var(--carpad) - 12px);
+  border-radius: var(--radius);
+  background: var(--cta-bg);
+}
+.car__split--roles {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+/* a smaller headline here, so "See where you could fit." stays on one line */
+.car__split--roles .car__title {
+  font-size: calc(clamp(26px, 2.3vw, 42px) * var(--ts));
+}
+.car__form {
+  padding: clamp(18px, 1.8vw, 32px);
+  border-radius: 14px;
+  background: #fff;
+}
+.car__form h3 {
+  margin: 0;
+  font-size: calc(clamp(16px, 1.3vw, 24px) * var(--ts));
+  font-weight: 500;
+  color: var(--ink);
+}
+.car__formtext {
+  margin: 8px 0 0;
+  font-size: calc(12px * var(--ts) * var(--lg));
+  color: var(--muted);
+}
+.car__form .form {
+  margin-top: 20px;
+}
+.car__portal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .carhero__grid,
+  .car__split,
+  .car__split--roles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .car__cards,
+  .car__slots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .car__row {
+    flex-direction: column;
+  }
+}
+
+
+
+/* ---------- Legal pages (Terms of Use, ...) ---------- */
+.legalpage {
+  --muted: #5f7076;
+}
+.legal__band {
+  height: clamp(84px, 7vw, 120px);
+  margin: 12px 12px 0;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, #0a6f92 0%, var(--brand) 46%, #004c64 100%);
+}
+.legal {
+  max-width: calc(1080px * var(--lg));
+  margin: 0 auto;
+  padding: clamp(36px, 4.4vw, 84px) var(--gutter) clamp(56px, 7vw, 120px);
+}
+.legal__eyebrow {
+  margin: 0 0 clamp(14px, 1.4vw, 24px);
+  font-size: calc(10.5px * var(--ts) * var(--lg));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--eyebrow-color);
+}
+.legal__title {
+  margin: 0;
+  font-size: calc(clamp(36px, 3.8vw, 70px) * var(--ts));
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.legal__intro {
+  margin: clamp(14px, 1.4vw, 24px) 0 0;
+  max-width: 38em;
+  font-size: calc(clamp(14px, 1.1vw, 20px) * var(--ts));
+  line-height: 1.55;
+  color: var(--muted);
+}
+.legal__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.29fr) minmax(0, 0.71fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: start;
+  margin-top: clamp(32px, 4vw, 72px);
+}
+
+/* "On this page" */
+.legal__side {
+  position: sticky;
+  top: 120px;
+}
+.legal__sidelabel {
+  margin: 0 0 14px;
+  font-size: calc(10px * var(--ts) * var(--lg));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.legal__toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.legal__toc a {
+  display: flex;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: calc(12px * var(--ts) * var(--lg));
+  text-decoration: none;
+  color: var(--ink);
+  transition: color 0.3s ease, translate 0.4s var(--spring);
+}
+.legal__toc a span {
+  flex: none;
+  width: 1.7em;
+  font-size: 0.9em;
+  color: var(--teal);
+}
+.legal__toc a[aria-current="true"] {
+  font-weight: 600;
+  color: var(--brand);
+}
+@media (hover: hover) {
+  .legal__toc a:hover {
+    translate: 3px 0;
+    color: var(--brand);
+  }
+}
+.legal__toc a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.legal__questions {
+  display: grid;
+  gap: 4px;
+  margin: clamp(16px, 1.6vw, 28px) 0 0;
+  padding-top: clamp(14px, 1.4vw, 24px);
+  border-top: 1px solid #dbe8ea;
+  font-size: calc(11px * var(--ts) * var(--lg));
+}
+.legal__questions strong {
+  color: var(--ink);
+}
+.legal__questions a {
+  color: var(--teal);
+  text-decoration: none;
+}
+.legal__questions a:hover {
+  color: var(--brand);
+}
+
+/* the sections */
+.legal__section {
+  padding: 0 0 clamp(20px, 2vw, 34px);
+  margin: 0 0 clamp(20px, 2vw, 34px);
+  border-bottom: 1px solid #e3ecee;
+}
+.legal__section:last-child {
+  margin-bottom: 0;
+}
+.legal__section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 clamp(10px, 1vw, 18px);
+  font-size: calc(clamp(19px, 1.65vw, 30px) * var(--ts));
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.legal__section h2 span {
+  flex: none;
+  font-size: calc(11px * var(--ts) * var(--lg));
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--teal);
+}
+.legal__section p {
+  margin: 0 0 12px;
+  font-size: calc(13.5px * var(--ts) * var(--lg));
+  line-height: 1.65;
+  color: var(--ink);
+}
+.legal__section p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .legal__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .legal__side {
+    position: static;
+  }
+}
+

@@ -41,6 +41,7 @@ const PATHS: Record<SolutionIconName, React.ReactNode> = {
       <path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5Z" />
     </>
   ),
+  pulse: <path d="M3 12.5h4l2.5-6 4 11 2.5-5h5" />,
   hospital: (
     <>
       <rect x="5" y="3.5" width="14" height="17" rx="1.8" />

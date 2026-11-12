@@ -5,7 +5,7 @@ import { fallbackSolutionsPage } from "./solutions.ts";
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
 
 /**
- * The five layers on /solutions. Each has a category page at /solutions/<slug> (the slug is the layer's anchor on
+ * The six layers on /solutions. Each has a category page at /solutions/<slug> (the slug is the layer's anchor on
  * /solutions) and a photo that its solution pages share. A category page lists its solutions; the projects are shown
  * on the solution pages.
  */
@@ -14,6 +14,7 @@ const LAYERS = {
   facility: { slug: "facility-systems", name: "Facility systems", image: photo("clinic-computer", "A clinician using an electronic medical record on a computer") },
   exchange: { slug: "health-information-exchange", name: "Health information exchange", image: photo("dashboard-laptop", "A laptop showing a health information dashboard") },
   national: { slug: "national-systems", name: "National health systems", image: photo("working-records", "Two colleagues reviewing records together") },
+  surveillance: { slug: "surveillance", name: "Disease surveillance", image: photo("dashboard-laptop", "A laptop showing a health information dashboard") },
   policy: { slug: "policy-advisory", name: "Policy, advisory and capacity building", image: photo("working-meeting", "Three colleagues around a table with a laptop and printed documents") },
 } as const;
 type Layer = keyof typeof LAYERS;
@@ -296,6 +297,34 @@ export const catalogSolutionPages: SolutionPage[] = [
     projects: ["igad-cross-border-framework"],
   }),
 
+  // ---- disease surveillance (disease-surveillance, pharmacovigilance-systems and clinical-trial-registries are still filed under national)
+  page({
+    slug: "contact-tracing",
+    title: "Digital contact tracing",
+    layer: "surveillance",
+    heading: "Trace contacts quickly, wherever the case is found",
+    intro: "Digital contact tracing that lets teams list, follow up and monitor contacts of confirmed cases, in one place.",
+    deliver: [
+      ["Contact listing", "Record contacts of a case and follow each one up."],
+      ["Mobile follow-up", "Tracers record daily checks on a phone, including offline."],
+      ["Shared view", "Response teams see who has been reached and who has not."],
+    ],
+    projects: ["commtact-goal-global-digital-contact-tracing"],
+  }),
+  page({
+    slug: "amr-hai-surveillance",
+    title: "AMR and hospital-acquired infection surveillance",
+    layer: "surveillance",
+    heading: "Track resistant and hospital-acquired infections",
+    intro: "Digital tools for recording and analysing antimicrobial resistance and hospital-acquired infections, so facilities and ministries can see patterns.",
+    deliver: [
+      ["Case and lab capture", "Structured records of infections and test results."],
+      ["Shared definitions", "Standard case definitions so facilities report the same way."],
+      ["Analysis", "Dashboards that show trends across facilities."],
+    ],
+    projects: ["antimicrobial-resistance-and-hospital-acquired"],
+  }),
+
   // ---- national health systems
   page({
     slug: "immunization-registries",
@@ -310,6 +339,7 @@ export const catalogSolutionPages: SolutionPage[] = [
     ],
     projects: ["chanjoke"],
   }),
+  // Will move to the Disease Surveillance layer (layer: "surveillance").
   page({
     slug: "disease-surveillance",
     title: "Disease surveillance",
@@ -336,6 +366,7 @@ export const catalogSolutionPages: SolutionPage[] = [
     ],
     projects: ["nacare-ke"],
   }),
+  // Will move to the Disease Surveillance layer (layer: "surveillance").
   page({
     slug: "pharmacovigilance-systems",
     title: "Pharmacovigilance systems",
@@ -360,6 +391,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Training", "Training for the people who enter, check and use the data."],
     ],
   }),
+  // Will move to the Disease Surveillance layer (layer: "surveillance").
   page({
     slug: "clinical-trial-registries",
     title: "National clinical trial registries",
@@ -502,8 +534,8 @@ export function solutionLinks(layerSlug: string) {
   });
 }
 
-/** The category pages for the four layers other than community health (whose page is written by hand in solution-pages.ts). */
-export const categorySolutionPages: SolutionPage[] = (["facility", "exchange", "national", "policy"] as const).map((key) => {
+/** The category pages for the five layers other than community health (whose page is written by hand in solution-pages.ts). */
+export const categorySolutionPages: SolutionPage[] = (["facility", "exchange", "national", "surveillance", "policy"] as const).map((key) => {
   const { slug, name, image } = LAYERS[key];
   const layer = fallbackSolutionsPage.layers.find((l) => l.slug === slug);
   if (!layer) throw new Error(`solution-catalog: no layer "${slug}"`);

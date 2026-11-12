@@ -1,0 +1,161 @@
+/* Team page. Imported in order from globals.css: later files override earlier ones. */
+/* ---------- Team page (/team) ---------- */
+.teampage {
+  --mist: #edf5f6;
+  --muted: #5f7076;
+  --tmw: calc(1304px * var(--lg));
+  --tmpad: clamp(20px, 5vw, 72px);
+}
+.teamhero {
+  padding: clamp(104px, 8.5vw, 150px) 0 clamp(32px, 3.4vw, 60px);
+}
+.teamhero .whero__eyebrow {
+  margin-bottom: clamp(10px, 1vw, 18px);
+  font-size: calc(11px * var(--ts) * var(--lg));
+}
+.teamhero__title {
+  font-size: clamp(34px, 3.8vw, 68px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.tm {
+  padding: clamp(36px, 4.4vw, 84px) var(--tmpad);
+}
+.tm--mist {
+  background: var(--mist);
+}
+.tm__inner {
+  max-width: var(--tmw);
+  margin: 0 auto;
+}
+.tm__eyebrow {
+  margin: 0 0 clamp(10px, 1vw, 16px);
+  font-size: calc(11px * var(--ts) * var(--lg));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--eyebrow-color, var(--coral));
+}
+.tm__eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+  vertical-align: 0.08em;
+}
+.tm__title {
+  margin: 0;
+  font-size: calc(clamp(26px, 2.5vw, 46px) * var(--ts));
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.tm__intro {
+  margin: clamp(8px, 0.8vw, 14px) 0 0;
+  font-size: calc(13.5px * var(--ts) * var(--lg));
+  color: var(--muted);
+}
+.tm__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(20px, 2.2vw, 40px) clamp(10px, 1vw, 18px);
+  margin: clamp(22px, 2.4vw, 44px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tm__grid--large {
+  /* four or five leaders share the row; a sixth wraps */
+  grid-template-columns: repeat(auto-fit, minmax(max(190px, 18%), 1fr));
+  gap: clamp(10px, 1vw, 18px);
+}
+.tm__photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  background: #111;
+  overflow: hidden;
+}
+.tm__grid--large .tm__photo {
+  aspect-ratio: 1 / 1.04;
+}
+.tm__photo img {
+  object-fit: cover;
+  object-position: center 18%;
+}
+.tm__photo.is-initials {
+  display: grid;
+  place-items: center;
+  background: #dbe9ef;
+  color: var(--teal);
+  font-size: calc(clamp(24px, 2.2vw, 40px) * var(--ts));
+  font-weight: 400;
+}
+.tm__member h3 {
+  margin: clamp(10px, 1vw, 16px) 0 0;
+  font-size: calc(clamp(13.5px, 1.05vw, 19px) * var(--ts));
+  font-weight: 600;
+  color: var(--ink);
+}
+.tm__member p {
+  margin: 4px 0 0;
+  font-size: calc(11px * var(--ts) * var(--lg));
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* "Want to work with us?" */
+
+@media (max-width: 1000px) {
+  .tm__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tm__grid--large {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .tm__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* about: the recognition cards' coral bar sits inside the card, not on its edge */
+.abt__award {
+  padding-top: clamp(34px, 2.8vw, 46px);
+}
+.abt__award::before {
+  top: clamp(14px, 1.2vw, 20px);
+  left: clamp(14px, 1.2vw, 22px);
+  width: 24px;
+  height: 3px;
+  border-radius: 3px;
+}
+
+/* the space between the last section of a page and the footer: short and the same everywhere (the footer brings
+   a small gap of its own; pages that end on white content add a little padding so the text does not touch it) */
+.footer {
+  margin-top: clamp(16px, 2vw, 28px);
+}
+.cpage__more {
+  padding-bottom: clamp(24px, 3vw, 48px);
+}
+.legal {
+  padding-bottom: clamp(32px, 4vw, 64px);
+}
+.solfind {
+  padding-bottom: clamp(32px, 4vw, 64px);
+}
+.section.contact {
+  padding-bottom: clamp(32px, 4vw, 64px);
+}
+.apw--last {
+  margin-bottom: 0;
+}
+
+

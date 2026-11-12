@@ -106,7 +106,7 @@ export function RippleGrid({ pulse }: { pulse: number }) {
           ctx.fill();
         }
       },
-    });
+    }, { maxFps: 30 });
     return () => {
       stop();
       pointer.stop();

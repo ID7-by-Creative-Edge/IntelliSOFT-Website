@@ -1,0 +1,627 @@
+/* Contact page. Imported in order from globals.css: later files override earlier ones. */
+/* ---------- contact page ----------
+   Same language as the homepage: a rounded hero panel with a calm drifting backdrop (soft glows, a dot grid revealed
+   under the cursor, slow contour lines), word-by-word title, floating-label form, and the rolling/filling buttons. */
+.btn--brand {
+  background: #05607e;
+  color: #fff;
+  border-radius: 6px;
+  --fill: var(--navy);
+}
+
+.chero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 12px;
+  border-radius: var(--radius);
+  min-height: clamp(400px, 36vw, 620px);
+  display: grid;
+  place-items: center;
+  padding: clamp(112px, 12vw, 150px) var(--gutter) clamp(56px, 7vw, 90px);
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(160deg, #0a6f92 0%, var(--brand) 46%, #004c64 100%);
+}
+.chero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--gx, 70%) var(--gy, 38%), #000 0%, transparent 70%);
+  mask-image: radial-gradient(260px circle at var(--gx, 70%) var(--gy, 38%), #000 0%, transparent 70%);
+  opacity: 0.5;
+}
+/* The pattern from the design is white lines at 1-5% opacity, so it is layered three times to read on the teal.
+   It is slightly oversized so it can drift without showing an edge. */
+.chero__pattern {
+  position: absolute;
+  z-index: -1;
+  inset: -3%;
+  pointer-events: none;
+  background-image: url("/patterns/contact-hero.png"), url("/patterns/contact-hero.png"), url("/patterns/contact-hero.png");
+  background-size: cover;
+  background-position: center;
+}@media (prefers-reduced-motion: no-preference) {
+  .chero__pattern {
+    animation: pattern-drift 40s ease-in-out infinite alternate;
+  }
+  .chero__lede {
+    animation: fade-up 0.9s ease 0.7s backwards;
+  }
+}
+@keyframes pattern-drift {
+  to {
+    translate: -1.6% 1%;
+    scale: 1.02;
+  }
+}
+.chero__title {
+  font-size: calc(clamp(44px, 5.6vw, 80px) * var(--ts));
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.chero__lede {
+  margin: 20px auto 0;
+  max-width: 28em;
+  font-size: calc(15px * var(--ts));
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.cpage {
+  position: relative;
+  overflow-x: clip;
+}
+/* the thin arc peeking in from the right edge, as in the design */
+.cpage::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -430px;
+  top: calc(clamp(400px, 36vw, 620px) + 40px);
+  width: 560px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #dbe8ea;
+  pointer-events: none;
+}
+.cpage__grid {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  gap: clamp(32px, 7vw, 120px);
+  align-items: start;
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+.cpage__form .form {
+  margin-top: 0;
+  gap: 26px;
+}
+.cpage__form .form__row {
+  gap: 20px;
+}
+.cpage__form .form__submit {
+  padding: 14px;
+}
+.cpage__form .contact__sent {
+  margin-top: 0;
+}
+
+/* office details: cards with an icon, a small label and the value */
+.cpage__h {
+  margin: 0 0 18px;
+  font-size: calc(26px * var(--ts));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--teal);
+}
+.cdetails {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.cdetails__card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1px solid #d3e4e6;
+  border-radius: 12px;
+  background: #f5fafb;
+}
+.cdetails__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e1f0f2;
+  color: var(--teal);
+}
+.cdetails__label {
+  display: block;
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  color: var(--teal);
+}
+.cdetails__value {
+  display: block;
+  margin-top: 2px;
+  font-size: calc(14px * var(--ts));
+  color: var(--ink);
+}
+.cdetails a {
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+@media (hover: hover) {
+  .cdetails a:hover {
+    color: var(--coral-deep);
+  }
+}
+
+/* the form card */
+.cpage__form {
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid #dbe8ea;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 50px -28px rgba(0, 97, 125, 0.25);
+}
+.cpage__formintro {
+  margin: -8px 0 28px;
+  font-size: calc(13.5px * var(--ts));
+  color: var(--ink);
+}
+.field--static {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field--static .field__label {
+  position: static;
+  translate: none;
+  transform: none;
+  padding: 0;
+  background: none;
+  font-size: calc(12.5px * var(--ts));
+  font-weight: 600;
+  color: var(--ink);
+  pointer-events: auto;
+}
+.field--static:focus-within .field__label,
+.field--static:has(input:not(:placeholder-shown)) .field__label,
+.field--static:has(textarea:not(:placeholder-shown)) .field__label {
+  transform: none;
+  color: var(--ink);
+}
+.form--full .field input,
+.form--full .field textarea,
+.form--full .field select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--teal);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: calc(13px * var(--ts));
+  color: var(--ink);
+}
+.form--full .field select {
+  appearance: none;
+  padding-right: 38px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='m1 1.5 5 5 5-5' stroke='%230f7a96' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+.form--full .field select:invalid {
+  color: #7d929a;
+}
+.form--full .field textarea {
+  min-height: 150px;
+}
+.form--full .field input::placeholder,
+.form--full .field textarea::placeholder {
+  color: #7d929a;
+}
+.form--full .field input:focus-visible,
+.form--full .field textarea:focus-visible,
+.form--full .field select:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.form--full .field [aria-invalid="true"] {
+  border-color: #b3261e;
+}
+.form--full .form__submit {
+  width: auto;
+  justify-self: center;
+  margin-top: 8px;
+  padding: 12px 28px;
+  font-size: calc(13px * var(--ts));
+}
+.form--full .form__foot {
+  margin-top: 4px;
+}
+
+/* RFP + FAQ under the form */
+.cpage__more {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  padding-top: clamp(24px, 4vw, 56px);
+  padding-bottom: clamp(56px, 8vw, 110px);
+}
+.crfp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  max-width: 1124px;
+  margin: 0 auto clamp(48px, 6vw, 80px);
+  padding: clamp(24px, 2.6vw, 30px);
+  border: 1px solid #d3e4e6;
+  border-radius: 22px;
+  background: #f5fafb;
+}
+.crfp__badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #e1f0f2;
+  font-size: calc(11px * var(--ts));
+  font-weight: 600;
+  color: var(--teal);
+}
+.crfp__title {
+  margin: 14px 0 12px;
+  font-size: calc(32px * var(--ts));
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--teal);
+}
+.crfp__intro {
+  margin: 0 0 18px;
+  font-size: calc(14.5px * var(--ts));
+  color: var(--ink);
+}
+.crfp__list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.crfp__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: calc(13px * var(--ts));
+  color: var(--ink);
+}
+.crfp__list svg {
+  flex: none;
+  color: var(--teal);
+}
+.crfp__note {
+  margin: 0;
+  font-size: calc(12.5px * var(--ts));
+  font-weight: 600;
+  color: var(--teal);
+}
+.crfp__card {
+  padding: 22px 24px;
+  border: 1px solid #d3e4e6;
+  border-radius: 16px;
+  background: #fff;
+}
+.crfp__card h3 {
+  margin: 0 0 14px;
+  font-size: calc(18px * var(--ts));
+  font-weight: 600;
+  color: var(--teal);
+}
+.crfp__card p {
+  margin: 0;
+  font-size: calc(12.5px * var(--ts));
+  color: var(--ink);
+}
+.crfp__mail {
+  display: block;
+  margin: 12px 0 14px;
+  font-size: calc(20px * var(--ts));
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+}
+.cfaq__title {
+  margin: 0 0 22px;
+  font-size: calc(40px * var(--ts));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--teal);
+}
+.cfaq__list {
+  display: grid;
+  gap: 12px;
+}
+.cfaq__list details {
+  border: 1px solid #dbe8ea;
+  border-radius: 16px;
+  background: #fff;
+}
+.cfaq__list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  list-style: none;
+  cursor: pointer;
+  font-size: calc(14px * var(--ts));
+  font-weight: 500;
+  color: var(--ink);
+}
+.cfaq__list summary::-webkit-details-marker {
+  display: none;
+}
+.cfaq__list summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+  border-radius: 16px;
+}
+.cfaq__list details p {
+  margin: 0;
+  padding: 0 20px 18px;
+  font-size: calc(12.5px * var(--ts));
+  color: var(--ink);
+}
+.cfaq__icon {
+  position: relative;
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.cfaq__icon::before,
+.cfaq__icon::after {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  height: 1.6px;
+  background: var(--teal);
+  border-radius: 2px;
+  transition: rotate 0.35s var(--spring);
+}
+.cfaq__icon::after {
+  rotate: 90deg;
+}
+.cfaq__list details[open] .cfaq__icon::after {
+  rotate: 0deg;
+}
+
+/* map: quiet drawing until the visitor loads the real one */
+.cmap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.45 / 1;
+  min-height: 230px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #dfeceb;
+}
+.cmap__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.cmap__idle {
+  position: absolute;
+  inset: 0;
+}
+.cmap__streets {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+}
+.cmap__pin {
+  position: absolute;
+  left: 52%;
+  top: 40%;
+  translate: -50% -100%;
+  display: block;
+  line-height: 0;
+  filter: drop-shadow(0 6px 6px rgba(5, 58, 71, 0.25));
+}
+.cmap__pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 22px;
+  height: 8px;
+  translate: -50% 0;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  opacity: 0;
+}
+.cmap__actions {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cmap__actions .btn {
+  padding: 9px 18px;
+  font-size: calc(12.5px * var(--ts));
+}
+.cmap__open {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--teal-link);
+  font-size: calc(12px * var(--ts));
+  font-weight: 500;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .cmap__open:hover {
+    background: #fff;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cmap__pin {
+    animation: pin-drop 0.9s var(--spring) 0.2s backwards;
+  }
+  .cmap__pin::after {
+    animation: pin-pulse 2.6s ease-out 1s infinite;
+  }
+}
+@keyframes pin-drop {
+  from {
+    opacity: 0;
+    translate: -50% calc(-100% - 36px);
+  }
+}
+@keyframes pin-pulse {
+  0% {
+    opacity: 0.7;
+    scale: 0.4;
+  }
+  100% {
+    opacity: 0;
+    scale: 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .cpage__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .cmap {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+  .cpage::after {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .crfp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .cpage__form .form__row {
+    gap: 20px;
+  }
+  .cfaq__title {
+    font-size: calc(30px * var(--ts));
+  }
+}
+
+/* Narrow desktops (901-1100px): keep the header on one line instead of wrapping "Our Work" / "AI in Health" */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .header__nav a {
+    white-space: nowrap;
+    padding: 9px 11px;
+  }
+  .header__ctas {
+    gap: 6px;
+  }
+  .header__ctas .btn {
+    padding-inline: 16px;
+  }
+}
+/* The white strip that rises into the bottom edge of the hero (inset from both sides, so the panel's rounded
+   corners stay visible at each end), as in the design. */
+.chero::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: clamp(16px, 2.65vw, 52px);
+  right: clamp(16px, 2.65vw, 52px);
+  bottom: 0;
+  height: 12px;
+  background: #fff;
+  pointer-events: none;
+}
+/* Desktop nav: the label is an inline-block, so the line box reserved descender space under it and the hover
+   pill looked bottom-heavy (9px above the text, ~14px below). Aligning it to the top makes the link exactly
+   padding + one line, so the pill is centred on the text. */
+@media (min-width: 901px) {
+  .header__nav .roll {
+    vertical-align: top;
+  }
+}
+/* Partner logos: all sit in the same row height and keep their own proportions */
+.marquee__track img {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 170px);
+  max-height: 52px;
+  object-fit: contain;
+}
+/* Mobile: in "Who we work with" the image comes first, then the four cards */
+@media (max-width: 900px) {
+  .audience .collage {
+    order: -1;
+  }
+}
+/* The progress dots sit on the lighter strip of the photo below the band, so they get a soft dark edge to stay visible */
+.solutions .dots--progress button {
+  box-shadow: 0 0 0 1px rgba(0, 60, 78, 0.22), 0 1px 5px rgba(0, 60, 78, 0.4);
+}
+/* Phones: the strip starts clear of the panel's rounded corners and gets softly rounded top corners, so it reads as a
+   tab rising from the page instead of a hard rectangle cutting into the curve. */
+@media (max-width: 700px) {
+  .chero::after {
+    left: 34px;
+    right: 34px;
+    height: 14px;
+    border-radius: 14px 14px 0 0;
+  }
+}
+/* Type balance. Challenge captions were the largest body text on the page (up to 24px, light weight), so they are
+   brought down next to the section intros and made a regular weight. */
+.problem p {
+  font-size: calc(clamp(15px, 1.3vw, 17px) * var(--ts));
+  font-weight: 400;
+}
+
+/* "Where we come in": the same size, but easier to read. The cards keep their light glass; the text gets a slightly
+   firmer weight and a soft shadow, and the band behind the cards is a little deeper so white text has more contrast.
+   Cards further from the centre are drawn smaller, which thins their text, so their summaries are a notch heavier. */
+.solutions__viewport::before {
+  background: rgba(0, 72, 94, 0.6);
+}
+.solution h3 {
+  text-shadow: 0 1px 4px rgba(0, 40, 55, 0.3);
+}
+.solution__body > p {
+  font-weight: 450;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+  text-shadow: 0 1px 3px rgba(0, 40, 55, 0.35);
+}
+.solution:not(.is-active) .solution__sum {
+  font-weight: 500;
+}

@@ -30,6 +30,7 @@ export const fallbackTeamPage: TeamPage = {
         person("Esther Njoroge", "Head of Corporate Services", "esther-njoroge"),
         person("Kenneth Ochieng'", "Head of DISAH", "kenneth-ochieng"),
         person("Kiragu Ngunya", "Head of Project Management Office", "kiragu-ngunya"),
+        noPhoto("Dr. Dorah Rioba", "Senior Technical Lead, Business Development, Research & Program Implementation"),
       ],
     },
     {
@@ -63,7 +64,9 @@ export const fallbackTeamPage: TeamPage = {
         person("Mathew Wahome", "Associate ERP Software Developer", "mathew-wahome"),
         person("Willie Kimani", "Cyber Security Associate", "willie-kimani"),
         noPhoto("Peter Oiko", "Data Engineer"),
-        noPhoto("Austin Munene", "Quality Assurance Engineer"),
+        person("Austin Munene", "Quality Assurance Engineer", "austin-munene"),
+        person("Wilson Mutua", "Quality Assurance Engineer", "wilson-mutua"),
+        person("Terry Mochire", "Health AI Technical Delivery Lead", "terry-mochire"),
       ],
     },
     {
@@ -74,7 +77,7 @@ export const fallbackTeamPage: TeamPage = {
       members: [
         person("Mercy Kamau", "Business Analyst", "mercy-kamau"),
         person("Jean Kasudi", "Business Analyst", "jean-kasudi"),
-        noPhoto("Melissa Akinyi", "Business Analyst"),
+        person("Mellissa Akinyi", "Business Analyst", "mellissa-akinyi"),
       ],
     },
     {
@@ -84,7 +87,6 @@ export const fallbackTeamPage: TeamPage = {
       tone: "white",
       members: [
         person("Natalie Wanjiru", "Technical Project Manager", "natalie-wanjiru"),
-        person("Terry Mochire", "Health AI Technical Delivery Lead", "terry-mochire"),
         person("Chelsea Kariuki", "Associate Technical Project Manager", "chelsea-kariuki"),
         person("Bonface Nzomo", "Associate Technical Project Manager", "bonface-nzomo"),
       ],

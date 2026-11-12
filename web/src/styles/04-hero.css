@@ -1,0 +1,199 @@
+/* Home hero. Imported in order from globals.css: later files override earlier ones. */
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  margin: 12px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: clamp(520px, 62vw, 680px);
+  background: var(--charcoal);
+  color: #fff;
+}
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.9s ease, visibility 0.9s;
+}
+.hero__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+.hero__img {
+  object-fit: cover;
+}
+/* text leaves quickly and arrives after the image has crossfaded, so titles never overlap */
+.hero__content {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.hero__slide.is-active .hero__content {
+  opacity: 1;
+  transition: opacity 0.5s ease 0.45s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__slide.is-active .hero__img {
+    animation: kenburns 9s ease-out both;
+  }
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  /* stronger scrim behind the text so body copy always meets contrast */
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.1) 55%, rgba(0, 0, 0, 0.5) 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.55), transparent 55%);
+}
+.hero__content {
+  position: absolute;
+  inset: auto clamp(20px, 3vw, 36px) clamp(64px, 8vw, 84px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.hero__title {
+  font-size: calc(clamp(36px, 5.2vw, 62px) * var(--ts));
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  max-width: 11em;
+}
+.hero__body {
+  max-width: 370px;
+  font-size: calc(13.5px * var(--ts));
+  line-height: 1.55;
+  display: grid;
+  gap: 18px;
+  flex: none;
+}
+.hero__arrows {
+  position: absolute;
+  left: clamp(20px, 3vw, 36px);
+  bottom: 24px;
+  display: flex;
+  gap: 12px;
+}
+/* Slots keep each button's resting footprint at 36px, so a button can widen outward on hover (the left one
+   grows left, the right one grows right) without pushing its neighbour. */
+.hero__arrows {
+  --size: 36px;
+  --grow: min(24px, clamp(20px, 3vw, 36px)); /* never wider than the hero's left margin */
+}
+.hero__arrow-slot {
+  display: flex;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+}
+.hero__arrow-slot--prev {
+  justify-content: flex-end;
+}
+.hero__arrows button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  color: #fff;
+  transition: width 0.5s var(--spring), border-color 0.3s ease, color 0.3s ease;
+}
+/* a light fill grows from the bottom as it widens, like the site's buttons */
+.hero__arrows button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: #f4f8f8;
+  clip-path: circle(0 at 50% 100%);
+  transition: clip-path 0.5s var(--roll-ease);
+}
+.hero__arrow {
+  display: block;
+  transition: transform 0.5s var(--spring);
+}
+.hero__arrows button:focus-visible {
+  width: calc(var(--size) + var(--grow));
+  color: var(--ink);
+}
+.hero__arrows button:focus-visible::before {
+  clip-path: circle(150% at 50% 100%);
+}
+.hero__arrows button:focus-visible .hero__arrow--left {
+  transform: translateX(calc(var(--grow) / -2));
+}
+.hero__arrows button:focus-visible .hero__arrow--right {
+  transform: translateX(calc(var(--grow) / 2));
+}
+@media (hover: hover) {
+  .hero__arrows button:hover {
+    width: calc(var(--size) + var(--grow));
+    border-color: #f4f8f8;
+    color: var(--ink);
+  }
+  .hero__arrows button:hover::before {
+    clip-path: circle(150% at 50% 100%);
+  }
+  /* the arrow travels to the far end of the widened button, in the direction it points */
+  .hero__arrows button:hover .hero__arrow--left {
+    transform: translateX(calc(var(--grow) / -2));
+  }
+  .hero__arrows button:hover .hero__arrow--right {
+    transform: translateX(calc(var(--grow) / 2));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* no widening or travelling arrow: just the colour change */
+  .hero__arrows button,
+  .hero__arrows button::before,
+  .hero__arrow {
+    transition: none;
+  }
+  .hero__arrows button:hover,
+  .hero__arrows button:focus-visible {
+    width: var(--size);
+  }
+  .hero__arrows button:hover .hero__arrow,
+  .hero__arrows button:focus-visible .hero__arrow {
+    transform: none;
+  }
+}
+.dots--hero {
+  position: absolute;
+  right: clamp(20px, 3vw, 36px);
+  bottom: 28px;
+}
+@media (max-width: 900px) {
+  .hero__content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    bottom: 76px;
+  }
+  .hero__body {
+    max-width: 46ch;
+    font-size: calc(13px * var(--ts));
+  }
+  .hero__shade {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.78) 10%, rgba(0, 0, 0, 0.2) 80%);
+  }
+}
+

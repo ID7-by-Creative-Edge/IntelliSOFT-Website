@@ -1,0 +1,367 @@
+/* Brand accent colour (coral). Imported in order from globals.css: later files override earlier ones. */
+/* ---------- brand accent: coral (brand guidelines), used the way the reference site uses its one accent ----------
+   Coral is for calls to action, key stats and small highlights, never for backgrounds or body text (aim: 60% teal,
+   30% mint and grey, 10% accent). Four moves, repeated on every page so it reads as a system:
+   1. the filled button is coral, with its arrow in a small white circle;
+   2. every section label (eyebrow) starts with a small coral dot;
+   3. key stats get a coral meter that fills as the number counts up;
+   4. thin coral lines mark the current or hovered row in lists. */
+:root {
+  --coral: #e8663f;
+  --coral-deep: #cf4d26; /* hover: a deeper coral */
+  --coral-tint: #fbd9cc;
+}
+
+/* 1. buttons: every filled button is coral; outline buttons stay teal as the quieter choice */
+.btn--dark,
+.btn--light,
+.btn--navy,
+.btn--primary,
+.btn--brand,
+.btn--white {
+  background: var(--coral);
+  color: #fff;
+  --fill: var(--coral-deep);
+  --hover-text: #fff;
+}
+.btn--dark .arrow-r,
+.btn--light .arrow-r,
+.btn--navy .arrow-r,
+.btn--primary .arrow-r,
+.btn--brand .arrow-r,
+.btn--white .arrow-r {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin: -4px -10px -4px 2px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--coral);
+  transition: translate 0.5s var(--spring), color 0.35s ease 0.1s;
+}
+@media (hover: hover) {
+  .btn--dark:hover .arrow-r,
+  .btn--light:hover .arrow-r,
+  .btn--navy:hover .arrow-r,
+  .btn--primary:hover .arrow-r,
+  .btn--brand:hover .arrow-r,
+  .btn--white:hover .arrow-r {
+    color: var(--coral-deep);
+  }
+}
+
+/* 2. section labels: a small coral dot */
+.eyebrow::before,
+.whero__eyebrow::before,
+.solhero__eyebrow::before,
+.abt__eyebrow::before,
+.car__eyebrow::before,
+.legal__eyebrow::before,
+.wmap__eyebrow::before,
+.rcase__eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+  vertical-align: 0.08em;
+}
+
+/* 3. key stats: the numbers stay dark teal; a thin meter under each fills in coral as the number counts up */
+.stat__value::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 16px auto 4px;
+  border-radius: 4px;
+  background: linear-gradient(var(--coral), var(--coral)) no-repeat left center / 100% 100%, #e4eef0;
+  transition: background-size 2.6s cubic-bezier(0.165, 0.84, 0.44, 1) calc(var(--i, 0) * 350ms);
+}
+.stats__grid.is-armed:not(.is-in) .stat__value::after {
+  background-size: 0 100%, 100% 100%;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat__value::after {
+    transition: none;
+  }
+}
+
+/* 4. thin coral lines in lists: the hovered "what we do" row, the section being read in a legal page */
+.sollayer__list li {
+  transition: border-color 0.35s ease;
+}
+@media (hover: hover) {
+  .sollayer__list li:hover {
+    border-bottom-color: var(--coral);
+  }
+}
+.legal__toc a[aria-current="true"] span {
+  color: var(--coral);
+}
+.legal__toc a[aria-current="true"] {
+  box-shadow: -14px 0 0 -12px var(--coral);
+}
+
+/* "Who we work with": the cards keep their teal; on hover the card turns white and its arrow button turns coral */
+.audience__go::before {
+  background: var(--coral);
+}
+@media (hover: hover) {
+  .audience__card:hover .audience__go {
+    border-color: var(--coral);
+  }
+}
+
+/* every other button also carries the accent, in its resting or its hover state */
+.btn--outline {
+  --fill: var(--coral);
+  --hover-text: #fff;
+}
+@media (hover: hover) {
+  .btn--outline:hover {
+    border-color: var(--coral);
+  }
+}
+.totop__disc {
+  background: var(--coral);
+}
+.totop__disc::before {
+  background: var(--coral-deep);
+}
+.totop__progress {
+  stroke: var(--coral);
+}
+.totop__track {
+  stroke: rgba(232, 102, 63, 0.22);
+}
+@media (max-width: 900px) {
+  .header__toggle {
+    background: var(--coral);
+  }
+}
+.hero__arrows button::before {
+  background: var(--coral);
+}
+.hero__arrows button:focus-visible {
+  color: #fff;
+}
+@media (hover: hover) {
+  .hero__arrows button:hover {
+    border-color: var(--coral);
+    color: #fff;
+  }
+}
+.gal__btn:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+.play {
+  color: var(--coral);
+}
+
+/* maps: the active location (the selected dot, its card's pin) is coral */
+.wmap__dot.is-active,
+.wmap__dot:hover {
+  --dot: var(--coral);
+  --dot-core: #fff1ea;
+}
+.wmap__pin {
+  background: var(--coral);
+}
+
+/* hover and active states never fall back to teal: the work cards' button, link cards, filter chips and dots stay in the accent */
+.work__card:hover .work__cta,
+.work__card:focus-within .work__cta {
+  background: var(--coral);
+}
+@media (hover: hover) {
+  .pcard__link:hover,
+  .nf__links a:hover {
+    border-color: var(--coral);
+  }
+}
+.chip.is-active {
+  background: var(--coral);
+}
+.chip:hover {
+  background: var(--coral-tint);
+}
+.chip.is-active:hover {
+  background: var(--coral-deep);
+}
+.gal__dots button.is-active {
+  background: var(--coral);
+}
+
+/* "Our Work": the button is always visible. White on the teal card; when the card is hovered it turns coral. */
+.work__card .work__cta {
+  opacity: 1;
+  transform: none;
+  background: #fff;
+  color: var(--brand);
+  --hover-text: #fff;
+  transition: opacity 0.3s, transform 0.3s, background-color 0.3s ease, color 0.3s ease;
+}
+.work__card .work__cta .arrow-r {
+  background: var(--coral);
+  color: #fff;
+  transition: translate 0.5s var(--spring), background-color 0.3s ease, color 0.3s ease;
+}
+.work__card:hover .work__cta,
+.work__card:focus-within .work__cta {
+  background: var(--coral);
+  color: #fff;
+}
+.work__card:hover .work__cta .arrow-r,
+.work__card:focus-within .work__cta .arrow-r {
+  background: #fff;
+  color: var(--coral);
+}
+
+/* link rows at the bottom of cards ("Explore this work", "View the project", ...): visible in teal at rest,
+   and they turn coral when the card or the link is hovered. */
+.pcard__go,
+.rcase__go,
+.solfeat__link,
+.solcard__link {
+  transition: color 0.3s ease;
+}
+@media (hover: hover) {
+  .pcard__link:hover .pcard__go,
+  .rcase:hover .rcase__go,
+  .solfeat:hover .solfeat__link,
+  .solcard:hover .solcard__link {
+    color: var(--coral);
+  }
+  .alink:hover {
+    color: var(--coral-tint);
+  }
+}
+.rcase__go:focus-visible,
+.solfeat__link:focus-visible,
+.solcard__link:focus-visible {
+  color: var(--coral);
+}
+.solution__go {
+  background: var(--coral);
+}
+
+/* arrows that mean "go here" use the accent; decorative symbols (icons, ticks, plus and minus, the flow arrows) do not */
+.arrow-r {
+  color: var(--coral);
+}
+.aflow .arrow-r {
+  color: inherit;
+}
+@media (hover: hover) {
+  .btn--outline:hover .arrow-r {
+    color: #fff;
+  }
+}
+.sollayer__list svg {
+  color: var(--coral);
+}
+
+/* real portraits: tall photos, framed from the top so faces are not cropped */
+.abt__portrait--photo img {
+  object-fit: cover;
+  object-position: center top;
+}
+.abt__leader .abt__portrait--photo {
+  aspect-ratio: 3 / 4;
+}
+
+/* about: "Our team" is centred; three large portraits and a centred button */
+.abt--team > .abt__inner > .abt__eyebrow,
+.abt--team .abt__title--team {
+  text-align: center;
+}
+.abt--team .abt__title--team {
+  max-width: none;
+  margin-inline: auto;
+}
+.abt__leaders {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.abt__leader .abt__portrait--photo {
+  aspect-ratio: 1.2 / 1;
+}
+.abt__leader .abt__portrait--photo img {
+  object-position: center 22%;
+}
+.abt__disc {
+  justify-content: center;
+}
+
+/* about: recognition cards get a short coral bar on top */
+.abt__title--awards {
+  max-width: 14em;
+  font-size: calc(clamp(26px, 2.4vw, 44px) * var(--ts));
+}
+.abt__award {
+  position: relative;
+  padding-top: clamp(22px, 1.8vw, 30px);
+}
+.abt__award::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: clamp(14px, 1.2vw, 22px);
+  width: 22px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--coral);
+}
+.abt__award p {
+  margin-top: 10px;
+}
+
+/* about: partner logos */
+.abt__logos {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(8px, 0.8vw, 14px);
+  margin: clamp(20px, 2vw, 36px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.abt__logos li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.9 / 1;
+  padding: clamp(12px, 1.2vw, 22px);
+  border: 1px solid #e6eff1;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.3s ease, translate 0.4s var(--spring);
+}
+@media (hover: hover) {
+  .abt__logos li:hover {
+    border-color: var(--coral);
+    translate: 0 -2px;
+  }
+}
+.abt__logos img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(34px, 3.4vw, 60px);
+  object-fit: contain;
+}
+@media (max-width: 1000px) {
+  .abt__logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .abt__logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+

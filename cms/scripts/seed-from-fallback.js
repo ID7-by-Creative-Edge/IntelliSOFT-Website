@@ -36,12 +36,14 @@ async function main() {
     }
     if (uploaded.has(media.url)) return uploaded.get(media.url);
     const file = path.join(dir, media.url);
-    // already in the media library (from an earlier run)? reuse it instead of uploading a duplicate
+    // already in the media library (from an earlier run)? reuse it instead of uploading a duplicate,
+    // unless the picture on disk has changed since (Strapi stores the size in KB), then replace it
     const existing = await app.db.query('plugin::upload.file').findOne({ where: { name: path.basename(file) } });
-    if (existing) {
+    if (existing && Math.abs(existing.size - fs.statSync(file).size / 1024) < 0.5) {
       uploaded.set(media.url, existing.id);
       return existing.id;
     }
+    if (existing) await app.plugin('upload').service('upload').remove(existing);
     const [saved] = await app.plugin('upload').service('upload').upload({
       data: { fileInfo: { name: path.basename(file), alternativeText: media.alternativeText || '' } },
       files: { filepath: file, originalFilename: path.basename(file), mimetype: MIME[ext], size: fs.statSync(file).size },

@@ -1,0 +1,322 @@
+/* Header, mobile menu and the menu link flip. Imported in order from globals.css: later files override earlier ones. */
+/* ---------- header ---------- */
+.header {
+  position: fixed;
+  z-index: 50;
+  top: 16px;
+  left: 0;
+  right: 0;
+  padding: 0 clamp(16px, 3vw, 28px);
+  pointer-events: none;
+}
+.header__bar {
+  pointer-events: auto;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-radius: 999px;
+  padding: 8px 12px 8px 24px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.3s, padding 0.3s;
+}
+.header--scrolled .header__bar {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  padding-block: 6px;
+}
+.header__brand {
+  display: block;
+  line-height: 0;
+  flex: none;
+}
+.header__brand img {
+  height: 46px; /* the logo includes its tagline, so it needs a little more height to stay legible */
+  width: auto;
+}
+.header__panel {
+  display: contents;
+}
+.header__nav {
+  display: flex;
+  gap: clamp(20px, 3vw, 40px);
+  font-size: calc(14px * var(--ts));
+}
+.header__nav a {
+  text-decoration: none;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+}
+/* Desktop nav hover: one pill slides between links (with a slight spring), the hovered link turns
+   white, and the page behind the header blurs. Mobile keeps the plain drawer. */
+.header__pill {
+  display: none;
+}
+.header__veil {
+  display: none;
+}
+@media (min-width: 901px) {
+  .header__nav {
+    position: relative;
+    gap: 2px;
+  }
+  .header__nav a {
+    position: relative;
+    z-index: 1;
+    padding: 9px 18px;
+    border-bottom: 0;
+    border-radius: 999px;
+    /* a tiny delay so the text turns white as the pill arrives, not while it is still on its way */
+    transition: color 0.15s ease 0.02s;
+  }
+  .header__nav a.is-hot {
+    color: #fff;
+  }
+  /* The pill is driven by a JS spring (see HeaderShell.tsx): it rests "parked" below and to the left of
+     the first link, small and invisible, and springs to whichever link is hovered. Position, width,
+     scale and opacity are all set inline, so there is deliberately no CSS transition here. */
+  .header__pill {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0;
+    transform-origin: 50% 50%;
+    background: var(--teal);
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .header__veil {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* above the page, below the header bar (the header is its own stacking layer) */
+    background: rgba(11, 58, 69, 0.16);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .header--veil .header__veil {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header__veil {
+    backdrop-filter: none;
+  }
+}
+.header__ctas {
+  display: flex;
+  gap: 10px;
+}
+.header__toggle {
+  display: none;
+}
+
+/* ---------- mobile menu ----------
+   The panel grows out of the toggle button (scale from its position, with a spring), the links rise in one
+   after another, and the page behind blurs. Links are numbered (CSS counters) and an arrow slides in on press. */
+@media (max-width: 900px) {
+  .header__bar {
+    padding: 8px 10px 8px 18px;
+  }
+  .header__toggle {
+    display: grid;
+    place-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--brand);
+    cursor: pointer;
+    transition: transform 0.6s var(--spring), background 0.35s ease;
+  }
+  .header__toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform 0.5s var(--spring);
+  }
+  .header--open .header__toggle {
+    background: var(--teal);
+    transform: rotate(90deg);
+  }
+  .header--open .header__toggle span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .header--open .header__toggle span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  /* blurred backdrop; tapping it closes the menu */
+  .header__veil {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(11, 58, 69, 0.38);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+  }
+  .header--open .header__veil {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* the panel: closed = tiny and invisible at the toggle's position */
+  .header__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: fixed;
+    inset: 84px 16px auto;
+    padding: 18px 24px 24px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    /* the toggle's centre: 16px in from the panel's right edge and 54px above its top (the panel is
+       positioned relative to the header bar, which has a backdrop-filter) */
+    transform-origin: calc(100% - 16px) -54px;
+    transform: scale(0.2);
+    transition: transform 0.45s var(--roll-ease), opacity 0.25s ease, visibility 0s linear 0.45s;
+  }
+  .header--open .header__panel {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    transition: transform 0.7s var(--spring), opacity 0.3s ease, visibility 0s;
+  }
+  .header__panel > * {
+    position: relative;
+    z-index: 1;
+  }
+  /* brand motif: outlined circles in the corner, slowly pulsing while open */
+  .header__panel::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    right: -70px;
+    bottom: -70px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(15, 122, 150, 0.2);
+    outline: 1px solid rgba(15, 122, 150, 0.1);
+    outline-offset: 34px;
+    pointer-events: none;
+  }
+  .header--open .header__panel::after {
+    animation: ring-pulse 6s ease-in-out infinite;
+  }
+
+  .header__nav {
+    flex-direction: column;
+    gap: 0;
+    font-size: calc(20px * var(--ts));
+    counter-reset: nav;
+  }
+  .header__nav a {
+    counter-increment: nav;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e3edee; /* thin separating lines between the menu links */
+    text-decoration: none;
+  }
+  .header__nav a::before {
+    content: counter(nav, decimal-leading-zero);
+    min-width: 22px;
+    font-size: calc(11px * var(--ts));
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+  }
+  .header__nav a::after {
+    content: "";
+    margin-left: auto;
+    width: 18px;
+    height: 18px;
+    background: var(--teal);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h12M10 4l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h12M10 4l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity 0.3s ease, transform 0.6s var(--spring);
+  }
+  .header__nav a:active {
+    translate: 6px 0;
+    color: var(--teal);
+  }
+  .header__nav a:active::after {
+    opacity: 1;
+    transform: none;
+  }
+  .header__ctas {
+    flex-direction: column;
+  }
+  .header__ctas .btn {
+    width: 100%;
+    padding: 14px;
+  }
+
+  /* links and buttons rise in one after another when the menu opens */
+  .header__nav a,
+  .header__ctas .btn {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.2s ease, transform 0.2s ease, translate 0.5s var(--spring), color 0.3s;
+  }
+  .header--open .header__nav a,
+  .header--open .header__ctas .btn {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.45s ease calc(0.14s + var(--k, 0) * 55ms), transform 0.7s var(--spring) calc(0.14s + var(--k, 0) * 55ms),
+      translate 0.5s var(--spring), color 0.3s;
+  }
+  .header__nav a:nth-child(2) { --k: 0; }
+  .header__nav a:nth-child(3) { --k: 1; }
+  .header__nav a:nth-child(4) { --k: 2; }
+  .header__nav a:nth-child(5) { --k: 3; }
+  .header__nav a:nth-child(6) { --k: 4; }
+  .header__nav a:nth-child(7) { --k: 5; }
+  .header__nav a:nth-child(8) { --k: 6; }
+  .header__ctas .btn:nth-child(1) { --k: 6; }
+  .header__ctas .btn:nth-child(2) { --k: 7; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .header__panel {
+    transform: none;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .header--open .header__panel {
+    transition: opacity 0.2s ease, visibility 0s;
+  }
+  .header__nav a,
+  .header__ctas .btn {
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+  .header--open .header__panel::after {
+    animation: none;
+  }
+}
+

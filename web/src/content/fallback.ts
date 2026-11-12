@@ -92,7 +92,8 @@ export const fallbackContent: SiteContent = {
     // official accounts (Instagram: none found for IntelliSOFT Consulting, so it is not listed)
     socialLinks: [
       { platform: "linkedin", url: "https://www.linkedin.com/company/intellisoft-consulting-ltd" },
-      { platform: "x", url: "https://x.com/intellisoftltd" },
+      { platform: "x", url: "https://x.com/IntelliSOFTLtd" },
+      { platform: "youtube", url: "https://www.youtube.com/@intellisoftconsultinglimit5450" },
       { platform: "facebook", url: "https://www.facebook.com/intelliSOFTConsulting/" },
     ],
   },

@@ -53,7 +53,7 @@ function Featured({ layer }: { layer: SolutionLayer }) {
   );
 }
 
-/** One of the five layers: its name on the left, what we do in the middle and a piece of featured work on the right. */
+/** One of the six layers: its name on the left, what we do in the middle and a piece of featured work on the right. */
 export function LayerSection({ layer, index, total, label }: { layer: SolutionLayer; index: number; total: number; label: string }) {
   const n = String(index + 1).padStart(2, "0");
   return (

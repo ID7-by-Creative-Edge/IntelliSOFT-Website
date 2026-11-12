@@ -1,0 +1,130 @@
+/* Colour and size variables, the page reset and shared helpers. Imported in order from globals.css: later files override earlier ones. */
+:root {
+  --ink: #0c3b47;
+  --teal: #0f7a96;
+  --teal-link: #0a7a96;
+  --mint: #8fc6c0;
+  --deep: #053a47;
+  --cta-bg: #f4efe8; /* the warm background every closing call to action uses */
+  --brand: #00617d; /* the brand teal used for the dark cards and panels */
+  --eyebrow-color:var(--coral);
+  --charcoal: #1c1c1c;
+  --green: #14493f;
+  --navy: #0e2a47;
+  --line: #b9d3d6;
+  --radius: 20px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --font: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 96px; /* room for the floating header when jumping to a place on the page */
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+img {
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+ul {
+  padding: 0;
+  list-style: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #1b9fc0;
+  outline-offset: 3px;
+}
+.sr-only,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  background: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+/* ---------- shared ---------- */
+.section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 88px) var(--gutter) 0;
+}
+.section--tight {
+  max-width: 1280px;
+}
+.section--flush {
+  padding-top: clamp(40px, 6vw, 72px);
+}
+/* A section set on the soft tint as a rounded panel (the same shape as the testimonials and closing call to action).
+   The content keeps its usual width: the side padding grows with the screen, and --soft-w is that width. */
+.section.section--soft {
+  --soft-w: 1180px;
+  max-width: none;
+  margin: clamp(32px, 4vw, 64px) 12px 0;
+  padding: clamp(40px, 5vw, 72px) max(var(--gutter), calc((100% - var(--soft-w)) / 2));
+  border-radius: var(--radius);
+  background: #f4f8f9;
+}
+.section.section--soft.section--wide {
+  --soft-w: 1744px;
+}
+.section.section--soft.section--tight {
+  --soft-w: 1280px;
+}
+
+.h2 {
+  font-size: calc(clamp(30px, 4vw, 42px) * var(--ts));
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.lede {
+  text-align: center;
+  font-size: calc(14px * var(--ts));
+  margin: 14px auto 0;
+  max-width: 62ch;
+}
+.lede--narrow {
+  max-width: 56ch;
+}
+.center {
+  text-align: center;
+  margin-top: 36px;
+}
+

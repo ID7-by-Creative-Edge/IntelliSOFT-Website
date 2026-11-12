@@ -14,12 +14,12 @@ export const fallbackSolutionsPage: SolutionsPage = {
   seo: {
     metaTitle: "Our Solutions | IntelliSOFT Consulting",
     metaDescription:
-      "One health system, five connected layers: community health, facility systems, health information exchange, national systems, and policy and advisory work across Africa.",
+      "One health system, six connected layers: community health, facility systems, health information exchange, national systems, disease surveillance, and policy and advisory work across Africa.",
   },
   eyebrow: "Solutions",
   heading: "One health system, every level connected.",
-  intro: "One health system, five connected layers. Start with where your challenge sits.",
-  layersLabel: "Five layers",
+  intro: "One health system, six connected layers. Start with where your challenge sits.",
+  layersLabel: "Six layers",
   layers: [
     {
       slug: "community-health",
@@ -36,7 +36,7 @@ export const fallbackSolutionsPage: SolutionsPage = {
         solution("Supervisor applications", "supervisor-applications"),
         solution("CHW registry systems", "chw-registry-systems"),
       ],
-      featuredTitle: "eCHIS V3.0\nLiving Goods NGSA",
+      featuredTitle: "eCHIS V3.0\nNext Generation Supervisor App (NGSA)",
       featuredCategory: "Community care & supervision",
       featuredCaption: CAPTION,
       featuredUrl: "/work",
@@ -91,10 +91,13 @@ export const fallbackSolutionsPage: SolutionsPage = {
       intro: "Bring clinical and programme information into a coordinated national view for reporting, monitoring and public-health decision-making.",
       whatWeDo: [
         solution("National immunization registries", "immunization-registries"),
+        // Will move to the Disease Surveillance layer.
         solution("Disease surveillance", "disease-surveillance"),
         solution("Cancer registries", "cancer-registries"),
+        // Will move to the Disease Surveillance layer.
         solution("Pharmacovigilance systems", "pharmacovigilance-systems"),
         solution("DHIS2 & aggregate reporting", "dhis2-reporting"),
+        // Will move to the Disease Surveillance layer.
         solution("National clinical trial registries", "clinical-trial-registries"),
         solution("SDG monitoring", "sdg-monitoring"),
       ],
@@ -103,6 +106,25 @@ export const fallbackSolutionsPage: SolutionsPage = {
       featuredCaption: CAPTION,
       featuredUrl: "/work/chanjoke",
       featuredImage: photo("working-records", "Two colleagues reviewing records together"),
+    },
+    {
+      slug: "surveillance",
+      name: "Disease Surveillance",
+      icon: "pulse",
+      heading: "Spot outbreaks early and respond with data.",
+      intro: "Tools for detecting outbreaks, reporting cases, tracing contacts and monitoring drug safety, so public-health teams can act while it still matters.",
+      whatWeDo: [
+        solution("Outbreak detection and case reporting", "disease-surveillance"),
+        solution("Digital contact tracing", "contact-tracing"),
+        solution("AMR and hospital-acquired infection surveillance", "amr-hai-surveillance"),
+        solution("Pharmacovigilance reporting", "pharmacovigilance-systems"),
+        solution("Clinical trial registries", "clinical-trial-registries"),
+      ],
+      featuredTitle: "NPHIIS\nCommtact GOAL\nPvERS",
+      featuredCategory: "Surveillance & response",
+      featuredCaption: CAPTION,
+      featuredUrl: "/work/nphiis",
+      featuredImage: photo("dashboard-laptop", "A laptop showing a health information dashboard"),
     },
     {
       slug: "policy-advisory",

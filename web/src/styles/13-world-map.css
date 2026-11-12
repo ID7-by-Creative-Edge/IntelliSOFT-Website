@@ -1,0 +1,320 @@
+/* Where We Work map. Imported in order from globals.css: later files override earlier ones. */
+/* ================= Where We Work (the world map) =================
+   The map is plain SVG; the dots and the card are HTML laid over it by percentage, so everything scales together.
+   Sizes follow the 1920px design (a 1400px frame, a 300px card, 34px dots). */
+.wmap__frame {
+  position: relative;
+  width: min(100%, 1400px);
+  margin: clamp(20px, 2.6vw, 48px) auto 0;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.wmap__stage {
+  position: relative;
+}
+.wmap__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wmap__region--north {
+  fill: #d7e8f3;
+}
+.wmap__region--latin {
+  fill: #f2e0d4;
+}
+.wmap__region--europe {
+  fill: #f3e2b6;
+}
+.wmap__region--africa {
+  fill: #e1e9cc;
+}
+.wmap__region--asia,
+.wmap__region--australia {
+  fill: #dce7e5;
+}
+.wmap__label {
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  fill: var(--ink);
+  pointer-events: none;
+}
+
+/* dots */
+.wmap__dots {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wmap__dots li {
+  position: absolute;
+  translate: -50% -50%;
+}
+.wmap__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  --dot: #0a5a73;
+  --dot-core: #8fd8ee;
+}
+.wmap__dot.is-hq {
+  --dot: #1fb5e6;
+  --dot-core: #e8f8fd;
+}
+.wmap__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--dot) 45%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dot) 8%, transparent);
+}
+.wmap__core {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--dot-core) 0 24%, var(--dot) 28%);
+  box-shadow: 0 0 0 2px #fff;
+  transition: scale 0.4s var(--spring);
+}
+.wmap__dot.is-active .wmap__core,
+.wmap__dot:hover .wmap__core {
+  scale: 1.2;
+}
+.wmap__dot:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wmap__ring {
+    animation: wmap-pulse 3s ease-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+}
+@keyframes wmap-pulse {
+  0% {
+    scale: 0.55;
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    scale: 1.25;
+    opacity: 0;
+  }
+}
+
+/* the card and the key sit over the map on wide screens */
+.wmap__info {
+  position: absolute;
+  inset: 0;
+  /* above the dots (their list items have a z-index of 1 or 2), so a dot never shows through the card */
+  z-index: 3;
+  pointer-events: none;
+}
+.wmap__card {
+  position: absolute;
+  left: calc(var(--x) * 1% + 22px);
+  top: max(12px, min(calc(var(--y) * 1% - 8px), calc(100% - 300px - 12px)));
+  width: 300px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--aud-dark, #03394a);
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(3, 57, 74, 0.28);
+  pointer-events: auto;
+  animation: wmap-in 0.45s var(--spring) both;
+}
+.wmap__card.is-left {
+  left: auto;
+  right: calc(100% - var(--x) * 1% + 22px);
+}
+@keyframes wmap-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+.wmap__eyebrow {
+  margin: 0 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: calc(10.5px * var(--ts) / 1.1);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #2bbbe8;
+}
+.wmap__place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: calc(14.5px * var(--ts) / 1.1);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.wmap__pin {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1fb5e6;
+}
+.wmap__text {
+  margin: 12px 0 0;
+  font-size: calc(12.5px * var(--ts) / 1.1);
+  line-height: 1.6;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.92);
+}
+.wmap__addr {
+  margin: 16px 0 0;
+  font-size: calc(11px * var(--ts) / 1.1);
+  line-height: 1.5;
+  white-space: pre-line;
+  color: rgba(255, 255, 255, 0.55);
+}
+.wmap__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: calc(12px * var(--ts) / 1.1);
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+.wmap__go:hover .arrow-r,
+.wmap__go:focus-visible .arrow-r {
+  translate: 4px 0;
+}
+.wmap__go:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.wmap__key {
+  position: absolute;
+  left: 2.1%;
+  bottom: 2.9%;
+  display: grid;
+  gap: 12px;
+  pointer-events: none;
+}
+.wmap__legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: calc(12.5px * var(--ts) / 1.1);
+  color: var(--ink);
+}
+.wmap__legend span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0a5a73;
+}
+.wmap__stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 14px 28px 14px 18px;
+  border: 1px solid var(--brand);
+  border-radius: 8px;
+  background: #fff;
+}
+.wmap__statv {
+  font-size: calc(clamp(40px, 3.6vw, 56px) * var(--ts) / 1.1);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--brand);
+}
+.wmap__statl {
+  display: grid;
+  gap: 2px;
+  font-size: calc(12px * var(--ts) / 1.1);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.wmap__statl b {
+  font-weight: 600;
+  color: var(--brand);
+}
+
+@media (max-width: 1100px) {
+  .wmap__card {
+    width: 250px;
+    padding: 16px;
+  }
+  .wmap__label {
+    font-size: 16px;
+  }
+  .wmap__dot {
+    width: 28px;
+    height: 28px;
+  }
+  .wmap__core {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* narrow screens: the map keeps its shape and the card, legend and number move underneath it */
+@media (max-width: 800px) {
+  .wmap__info {
+    position: static;
+    display: grid;
+    gap: 16px;
+    padding: 16px;
+    pointer-events: auto;
+  }
+  .wmap__card,
+  .wmap__card.is-left {
+    position: static;
+    width: auto;
+  }
+  .wmap__key {
+    position: static;
+    grid-auto-flow: row;
+    gap: 12px;
+  }
+  .wmap__label {
+    font-size: 28px;
+  }
+  .wmap__dot {
+    width: 22px;
+    height: 22px;
+  }
+  .wmap__core {
+    width: 10px;
+    height: 10px;
+    box-shadow: 0 0 0 1.5px #fff;
+  }
+}
+@media (max-width: 520px) {
+  .wmap__label {
+    display: none;
+  }
+}
+
+

@@ -26,7 +26,8 @@
         "shield",
         "bank",
         "globe",
-        "hospital"
+        "hospital",
+        "pulse"
       ],
       "default": "home",
       "required": true

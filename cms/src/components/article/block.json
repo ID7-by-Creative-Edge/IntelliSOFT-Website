@@ -13,6 +13,7 @@
         "heading",
         "subheading",
         "text",
+        "list",
         "quote",
         "stat",
         "image",

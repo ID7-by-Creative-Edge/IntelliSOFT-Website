@@ -48,7 +48,7 @@ export function NewsInsights({ eyebrow, heading, intro, cta, items }: Omit<NewsS
           {rest.map((item) => (
             <li key={item.title} className="reveal">
               <Link href={item.url} className="news__thumb" tabIndex={-1} aria-hidden="true">
-                {item.image && <SiteImage src={item.image.url} alt="" fill sizes="96px" />}
+                {item.image && <SiteImage src={item.image.url} alt="" fill sizes="264px" />}
               </Link>
               <div>
                 <Tag item={item} />

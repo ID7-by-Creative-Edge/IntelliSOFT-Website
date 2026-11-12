@@ -6,6 +6,124 @@ import type { Article } from "@/types/content";
  */
 export const siteArticles: Article[] = [
   {
+    "slug": "afya-nyumbani-echis3-open-health-stack",
+    "title": "Afya Nyumbani: Reimagining frontline healthcare with eCHIS3 and Open Health Stack",
+    "category": "Article",
+    "topic": "Community health",
+    "country": "Kenya",
+    "date": "2026-11-11",
+    "readMinutes": 5,
+    "excerpt": "eCHIS3 is not another app for community health promoters. It is one care engine, built on open standards, that works offline and links to Kenya's national health systems.",
+    "image": {
+      "url": "/images/news/echis3-afya-nyumbani.webp",
+      "alternativeText": "Add New Household screens from the eCHIS3 community health app"
+    },
+    "body": [
+      {
+        "type": "text",
+        "text": "In Kenya, the first person a mother often meets in her health journey is usually a Community Health Promoter walking to her door."
+      },
+      {
+        "type": "text",
+        "text": "Kenya calls this model of care Afya Nyumbani, health at home. It is built on the idea that primary healthcare starts at the household. Community Health Promoters (CHPs) serve as the first official point of contact within the country’s healthcare system and are considered the backbone and an essential pillar of primary healthcare. For many families across the country, a CHP is the first person to make the house visit, track a pregnancy, offer nutrition and breastfeeding advice and screen for health risks. Essentially, they connect people to the formal health system. They often work in areas with low network coverage, and carry the responsibility of remembering each household’s health history from memory alone or from paper-based forms and records."
+      },
+      {
+        "type": "text",
+        "text": "eCHIS V3.0 (eCHIS3) is Kenya’s next step in fixing that, but not by adding another app to the pile."
+      },
+      {
+        "type": "heading",
+        "text": "The problem with more apps"
+      },
+      {
+        "type": "text",
+        "text": "As far as digital health goes, there is an app for just about everything. In community settings every new health priority tends to get its own tool: maternal health apps, immunisation trackers, disease surveillance tools. Each one solves its own problem well, but a new challenge appears when none of them talk to each other. A CHP ends up with several logins, several data entry flows and several disconnected pictures of the same household."
+      },
+      {
+        "type": "text",
+        "text": "eCHIS3 takes a different approach. Rather than building another standalone application for the CHP’s toolkit, it is designed as a single unified care engine: one platform where different health programmes run as configurable content within the same system, instead of as separate apps that compete for a CHP’s attention. eCHIS3 is built natively on HL7 FHIR, the global data standard for health data exchange. It is also a working piece of what Kenya calls its Digital Health Superhighway, which is infrastructure designed to connect."
+      },
+      {
+        "type": "heading",
+        "text": "The building blocks"
+      },
+      {
+        "type": "text",
+        "text": "eCHIS3 is built using Open Health Stack (OHS), a suite of open-source, standards-based tools originally introduced by Google Health, now stewarded by the Linux Foundation as part of a growing global effort to make health app development faster and more interoperable. IntelliSOFT has used the same toolkit to develop other systems in Kenya and has seen the benefits first-hand: development time reduced by months, offline data capture, secure local storage and standards-compliant sync. Teams can start from a proven foundation and spend their time on other work, such as clinical logic that aligns with Kenya’s health priorities. The Android FHIR SDK anchors that foundation and keeps a CHP’s data secure on their device and usable without a connection, syncing once one becomes available. The CHP can focus on carrying out their work anywhere."
+      },
+      {
+        "type": "text",
+        "text": "eCHIS3 is also built around the WHO SMART Guidelines framework, specifically the Digital Adaptation Kits (DAKs) that translate international and national clinical protocols into structured, machine-readable formats. In practice, the guidance a CHP sees on their screen is built directly from the same clinical standards used to train health workers, as opposed to a generic checklist. This is embedded in the eCHIS3 care engine so that scheduling, risk screening and decision support can happen in real time and at the point of contact. A mother visited by a CHP in a remote village is meant to receive the same standard of care as a patient at a major urban facility."
+      },
+      {
+        "type": "text",
+        "text": "To meet CHPs where they are, eCHIS3 is built offline-first. Client registration, assessment and care protocols run fully offline and write securely to the CHP’s device first, then reconcile with the national FHIR server the moment a connection is available, so care isn’t paused or delayed."
+      },
+      {
+        "type": "heading",
+        "text": "The bigger vision behind eCHIS3"
+      },
+      {
+        "type": "text",
+        "text": "The platform is designed to link directly into Kenya’s national health infrastructure through the Kenya Health Interoperability Services Layer (KHISL), connecting community-level care to facility records, national registries and shared health records, so that a person’s health journey doesn’t start over every time they move between a CHP visit and a hospital bed. There is a deliberate separation between live operational data and analytics. The information that CHPs and clinicians rely on day to day stays secure and up to date, while a read-only data warehouse powers the dashboards that counties and national decision-makers use to understand what is happening across the system, without the two layers mixing."
+      },
+      {
+        "type": "text",
+        "text": "eCHIS3 is part of a broader coalition effort, Community Health Units for Universal Health Coverage (CHU4UHC), a partnership of over 26 organisations working alongside Kenya’s Ministry of Health to strengthen community health systems nationally. Digitisation is one of six strategic pillars in a much larger strategy that includes CHP training, supervision, supply chains and financing. Systems like eCHIS3 only work if the people using them are well supported, trained and paid, and if the government owns and sustains the platform and programme long after the project ends. The ambition behind eCHIS3 is a foundation that Kenya’s health system can carry forward, built on open standards so that the future of community health data is not beholden to vendors or grant cycles."
+      },
+      {
+        "type": "text",
+        "text": "IntelliSOFT Consulting Limited is a Health IT systems provider based in Kenya and an active contributor to the global Open Health Stack community."
+      }
+    ],
+    "dateLabel": "11 November 2026"
+  },
+  {
+    "slug": "grand-challenges-ai-grant",
+    "title": "IntelliSOFT receives Grand Challenges grant to revolutionise AI-powered health informatics",
+    "category": "News",
+    "topic": "AI in health",
+    "country": "Kenya",
+    "date": "2023-08-22",
+    "readMinutes": 3,
+    "excerpt": "IntelliSOFT is one of nearly 50 Grand Challenges winners, chosen from more than 1,300 proposals, to use AI to empower Kenyan youth on non-communicable diseases.",
+    "image": {
+      "url": "/images/news/grand-challenges-ai-grant.webp",
+      "alternativeText": "IntelliSOFT receives Grand Challenges grant to revolutionise AI-powered health informatics"
+    },
+    "body": [
+      {
+        "type": "text",
+        "text": "In an era driven by artificial intelligence (AI), the potential for transformative change is boundless. AI holds immense potential to address some of the world’s most complex challenges when harnessed equitably and responsibly. We are excited to announce that IntelliSOFT is one of nearly 50 Grand Challenges grant winners announced by the Bill & Melinda Gates Foundation to support low- and middle-income countries (LMICs) in harnessing AI’s power for good. The initiative is designed to foster innovation in tackling pressing global health and development challenges, and it strives to bridge the gap in accessing vital health information by using AI technology."
+      },
+      {
+        "type": "heading",
+        "text": "Empowering Kenyan youth for health and beyond"
+      },
+      {
+        "type": "text",
+        "text": "Dr. Nelly Nyaga, Health, Data Science, Research and Innovation Lead, will join a team of global health researchers in using Large Language Models (LLMs) to educate and empower Kenyan youth in health, particularly in preventing non-communicable diseases (NCDs) like cancer and diabetes. The project not only empowers youth but also contributes to building an evidence-based foundation for future AI applications that prioritise equitable access. Kenya, a dynamic country poised for innovation, offers fertile ground for launching such initiatives given its position as a leader in tech innovation."
+      },
+      {
+        "type": "text",
+        "text": "Supporting AI research in LMICs ensures AI technology that resonates with local contexts, including health, education and agriculture, and that uplifts the most vulnerable populations. Each of these grants is an opportunity to solve or mitigate a real challenge experienced by communities, researchers and governments in low- and middle-income countries."
+      },
+      {
+        "type": "text",
+        "text": "To receive funding, Grand Challenges winners submitted concepts outlining their bold idea in response to the Catalyzing Equitable Artificial Intelligence (AI) Use request for proposals. This project was selected from more than 1,300 proposals submitted from around the world. Through this grant, IntelliSOFT intends to drive equitable access to AI solutions that cater to the specific needs of LMICs, empowering communities and enhancing healthcare decision-making."
+      },
+      {
+        "type": "heading",
+        "text": "About Grand Challenges"
+      },
+      {
+        "type": "text",
+        "text": "Grand Challenges stem from the idea, more than a century old, that crowdsourcing a defined set of unsolved problems can spark innovation and accelerate progress. The Bill & Melinda Gates Foundation and its Grand Challenges funding partners use challenges, launched in 2003 as open requests for grant proposals, to focus attention and effort on solving pressing global health and development problems for those most in need. Together they have awarded over 3,600 grants, engaging a diverse pool of problem solvers in over 100 countries and fostering a global innovation ecosystem where it will have the most impact. To learn more, visit grandchallenges.org."
+      }
+    ],
+    "dateLabel": "22 August 2023"
+  },
+  {
     "slug": "redefining-transfusion-medicine",
     "title": "Redefining transfusion medicine: the case for Patient Blood Management",
     "category": "Article",
@@ -21,14 +139,6 @@ export const siteArticles: Article[] = [
     "body": [
       {
         "type": "text",
-        "text": "Redefining Transfusion Medicine: Why Patient Blood Management is the Future of Healthcare"
-      },
-      {
-        "type": "text",
-        "text": "By Abigael Gichana"
-      },
-      {
-        "type": "text",
         "text": "As the global healthcare community observes World Blood Donor Day 2026, the spotlight is shifting from the supply chain of donor blood to how it is managed clinically. Leading institutions are now championing Patient Blood Management (PBM)."
       },
       {
@@ -36,7 +146,7 @@ export const siteArticles: Article[] = [
         "text": "For the past four decades, global health initiatives spearheaded by the World Health Organization (WHO) have focused intensely on improving the safety of donor (allogeneic) blood components. The work has been significant and necessary but a crucial realization has emerged from that progress: focusing solely on product safety is not enough. The quality of clinical decision-making around transfusion matters just as much as the safety of the blood itself. This has sparked a paradigm shift away from default transfusions and toward what the medical community now calls optimal blood use. Today, modern medicine embraces a fundamental truth: Our own blood is still the best thing to have in our veins."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Patient Blood Management (PBM)"
       },
       {
@@ -48,7 +158,7 @@ export const siteArticles: Article[] = [
         "text": "Rather than waiting for a patient to deteriorate to the point where a transfusion becomes unavoidable, Patient Blood Management works upstream. PBM proactively diagnoses and treats the root causes of blood loss before a patient ever reaches a critical point by addressing (diagnosing and treating) anaemia and iron deficiency before surgery, controlling acute blood loss through advanced clinical techniques such as blood salvage, and managing coagulopathy with targeted therapies designed to stop bleeding at its source. The World Health Organization formally endorsed Patient Blood Management in 2010 through Resolution WHA63.12, calling on member states to promote its adoption as a standard of care."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Better Outcomes, Lower Costs"
       },
       {
@@ -60,7 +170,7 @@ export const siteArticles: Article[] = [
         "text": "For healthcare systems, PBM improves resource management, greatly reducing the demand for allogeneic blood components and easing national transfusion dependency, and dramatically lowers the direct and indirect costs associated with transfusion administration and prolonged hospital stays."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "The Right to Optimal Care"
       },
       {
@@ -80,7 +190,8 @@ export const siteArticles: Article[] = [
         "text": "Through advanced interoperable health information systems and flagship platforms like eHospital, IntelliSOFT empowers clinical teams with longitudinal patient data and standardized laboratory workflows. This digital infrastructure moves healthcare away from fragmented, episodic treatments and ensures that clinicians have the high-quality, actionable data needed to safely conserve and manage a patient’s own blood. Such digital infrastructure is what makes Patient Blood Management scalable."
       }
     ],
-    "author": "Abigael Gichana"
+    "author": "Abigael Gichana",
+    "dateLabel": "15 June 2026"
   },
   {
     "slug": "world-hemophilia-day-2026",
@@ -105,7 +216,7 @@ export const siteArticles: Article[] = [
         "text": "On World Hemophilia Day 2026, under the theme “Diagnosis: First step to care,” we are reminded that for many, life with Hemophilia begins not with treatment, but with years of uncertainty—unexplained bleeding, recurring pain, and countless hospital visits without answers. In under-resourced settings, this silence around diagnosis often drives families into cycles of frustration, financial strain, and even reliance on ineffective traditional remedies, deepening both emotional and economic burdens. Hemophilia, a condition where the blood lacks the ability to clot properly, can be managed with timely diagnosis through regular factor replacement therapy, proper nutrition, and injury prevention; yet without that crucial first step, much is lost—missed school days, limited opportunities, chronic joint damage, and preventable lifelong disability. Bridging the gap between symptoms and diagnosis is not just a medical necessity; it is the difference between a life defined by struggle and one sustained with dignity and care."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "About World Hemophilia Day"
       },
       {
@@ -121,7 +232,7 @@ export const siteArticles: Article[] = [
         "text": "For 2026, the global community is calling for strengthened screening systems, improved laboratory capacity, and greater awareness among healthcare providers and the public to close the diagnosis gap. The emphasis is on ensuring that every person with a bleeding disorder, regardless of geography, gender, or socioeconomic status, is identified early and linked to care, advancing the broader vision of “treatment for all.”"
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Digital Health and Data Enabling Diagnosis"
       },
       {
@@ -156,7 +267,7 @@ export const siteArticles: Article[] = [
         "text": "To move forward, a combined approach is needed: investment in digital health infrastructure, expansion of diagnostic and treatment centers, training of healthcare workers, and community-level education. These efforts combined can make diagnosis faster, care more accessible and management more effective, bringing the goal of equitable care closer to reality."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Bringing care closer"
       },
       {
@@ -172,7 +283,7 @@ export const siteArticles: Article[] = [
         "text": "For conditions like hemophilia, where early diagnosis can mean the difference between life and loss, digital health offers a powerful opportunity to “connect the dots.” It improves visibility of rare conditions, supports structured data collection, and strengthens clinical decision-making. Yet, gaps remain. Many health facilities are still not equipped to recognize or manage hemophilia, and access to diagnostic tools and specialized care is uneven. To truly change outcomes, digital innovation must be paired with investment in capacity, awareness, and equitable access to care. Only then can we ensure that no one else has to wait decades for a diagnosis that could—and should—have come much earlier."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "IntelliSOFT’s work at a glance"
       },
       {
@@ -192,14 +303,15 @@ export const siteArticles: Article[] = [
         "text": "IntelliSOFT designed, developed and implemented a blood donor management mHealth system with the goal of increasing Kenya’s blood donor pool and encouraging donor retention for subsequent repeat donations. The project aimed to support the government’s policy that every person in Kenya who requires blood has access to safe blood at any time. Later, IntelliSOFT also implemented and trained users of the Blood Safety Information System (BSIS), an electronic information management system developed by Jembi Health Systems as part of a larger Blood Safety Strengthening Programme (BSSP). The work aimed at improving the safety and availability of the blood and blood components available for use in resource-constrained settings in Africa and minimizing the risk to the health of patients receiving blood transfusions."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "About the Blood Safety Strengthening Programme (BSSP)"
       },
       {
         "type": "text",
         "text": "Availability of safe blood for transfusion is a critical aspect of Hemophilia care. This is exactly what the Blood Safety Strengthening Programme aimed to ensure. This multi-country, multi-year programme supported international efforts to improve accessibility and safety of blood in resource-constrained countries by electronically capturing and managing data about blood donors and donations from the point of donation to point of transfusion."
       }
-    ]
+    ],
+    "dateLabel": "17 April 2026"
   },
   {
     "slug": "designing-with-the-user",
@@ -228,8 +340,8 @@ export const siteArticles: Article[] = [
         "text": "Designing with the user at the core is more than just a phrase; it is a philosophy that drives innovation and enhances the overall user experience. By involving users in the design process, we can gain valuable insights into their characteristics, needs, and challenges. We empower users and develop digital tools that truly address their unique context, culture, behaviors, and expectations."
       },
       {
-        "type": "text",
-        "text": "Achieving User-Centered Design: A Case Study:"
+        "type": "heading",
+        "text": "Achieving User-Centered Design: A Case Study"
       },
       {
         "type": "text",
@@ -240,7 +352,8 @@ export const siteArticles: Article[] = [
         "text": "In order to ensure we develop a system that addresses the end users’ pain points, we adopted the Digital Adaptation Kit (DAK) developed by the World Health Organization WHO, and assimilated it into our processes. The DAK allows the team to focus on the users of the system and their interactions with the system and each other. Furthermore, it helps breakdown every segment of the system contextualization that pours into the system design and technical approach, with its main target being assimilating the digital tool into the daily business processes of the facilities. This has allowed us to view the system functions and operations from the end user lenses, hence avoiding scenarios where the system functionality does not accommodate the facilities/user workflow. We have witnessed great success as we focus more on the user processes rather than being quick to deliver the solution with minimal understanding of the problem."
       }
     ],
-    "author": "Mercy Wanjama"
+    "author": "Mercy Wanjama",
+    "dateLabel": "14 August 2023"
   },
   {
     "slug": "tanzania-health-informatics-association-launch",
@@ -261,7 +374,7 @@ export const siteArticles: Article[] = [
         "text": "The Tanzania Health Informatics Association (TAHIA) in collaboration with the Ministry of Health, President’s Office Regional Administration and Local Government, the Health Informatics in Africa (HELINA), and other partners came together to organize a Digital Health Convergence Workshop and TAHIA Launching Programme which took place on 31st July – 2nd August 2023 in Dar es Salaam. This event showcased the growing importance of health informatics and digital health systems in enhancing healthcare delivery, decision-making, and outcomes."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "What is health Informatics?"
       },
       {
@@ -273,7 +386,7 @@ export const siteArticles: Article[] = [
         "text": "The Health Informatics in Africa (HELINA) is the Pan African Health Informatics Association and the African regional body of the International Medical Informatics Association (IMIA). HELINA aims to promote education and research in health informatics, the implementation of ethical, modern, and evidence-based health informatics, and to enhance access to quality healthcare in Africa. Through the HELINA platform, healthcare professionals can engage in knowledge sharing, capacity building, and advocacy for the adoption of health informatics solutions throughout Africa."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Digitizing Health Data Systems and its Relation to Health Informatics"
       },
       {
@@ -285,7 +398,8 @@ export const siteArticles: Article[] = [
         "text": "The Digital Health Convergence Workshop and TAHIA Launching Programme underscored the immense potential of health informatics and digital health systems in transforming healthcare delivery in Tanzania and beyond. Health informatics supports data-driven decision-making, promotes evidence-based practices, and enhances patient outcomes. Furthermore, the digitization of health data systems enables the adoption of emerging technologies that support clinical decision-making and public health interventions. Health informatics bodies such as HELINA offer critical platforms for promoting knowledge exchange, advocacy, and capacity building around health informatics. With the accelerating pace of technological innovation, health informatics and digital health systems promise to revolutionize healthcare delivery and outcomes in Africa and beyond."
       }
     ],
-    "meta": "Event recap"
+    "meta": "Event recap",
+    "dateLabel": "14 August 2023"
   },
   {
     "slug": "workplace-communication-workshop",
@@ -314,7 +428,7 @@ export const siteArticles: Article[] = [
         "text": "At the beginning of this year, we held a communication workshop with the clear objective of enhancing communication skills among our team. The sessions, which ranged from internal communication to emotional intelligence and personal branding, were informative and interactive, providing us with useful tips on how to communicate effectively. As a company, we have experienced significant growth and change over the past few months. Our inaugural communication workshop provided the perfect opportunity for the team to bond and learn"
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Internal Communication at the Workplace"
       },
       {
@@ -333,7 +447,7 @@ export const siteArticles: Article[] = [
         "text": "During this session with Wakanyi Hoffman, we explored the various barriers to effective communication at our organization and how to best improve them. From the various exercises carried out within this session, we also learnt that empathy, respect and active listening all play a key role in effective communication and that choosing the right medium of communication is just as important as the information being relayed."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Emotional Intelligence as an Important Part of Communication"
       },
       {
@@ -353,7 +467,7 @@ export const siteArticles: Article[] = [
         "text": "The session covered the different components of emotional intelligence and how to develop them. When communicating, it’s important to consider the emotional state of the listener and adjust our language and tone accordingly. Steve emphasized the importance of recognizing and managing emotions in oneself and others, as well as the importance of building healthy relationships in the workplace. By doing so, we can avoid misunderstandings and build stronger relationships based on empathy and understanding. So, next time you’re communicating with someone, remember to not only choose your words carefully but also consider the emotional impact they may have."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Personal Branding 101"
       },
       {
@@ -365,7 +479,7 @@ export const siteArticles: Article[] = [
         "text": "In this session, Steve Richards took the team through curating a personal brand that allows you to show up as your authentic self. We discussed how individuals can showcase their strengths and unique abilities to develop a personal brand that distinguishes them from others. Learning to cultivate a personal brand that speaks to your beliefs, experiences and helps you connect with your audience. By developing a strong personal brand, you can differentiate yourself from others in your field, establish yourself as an expert, and build a network of connections."
       },
       {
-        "type": "text",
+        "type": "subheading",
         "text": "Personal Branding isn’t something you switch on or off"
       },
       {
@@ -376,7 +490,8 @@ export const siteArticles: Article[] = [
         "type": "text",
         "text": "By taking the time to cultivate a strong personal brand, you can enhance your professional reputation and open up new opportunities for career growth and success."
       }
-    ]
+    ],
+    "dateLabel": "26 June 2023"
   },
   {
     "slug": "transforming-healthcare-in-africa",
@@ -397,7 +512,7 @@ export const siteArticles: Article[] = [
         "text": "IntelliSOFT is a Kenyan software development company with over 12 years’ experience designing, developing, and implementing health information systems in Africa. As a smart technology development firm, we are committed to maintaining locally sustainable digital health solutions, particularly for Low to Middle Income Countries (LMICs). We are on a mission to improve and transform people’s lives, health, and well-being through the meaningful use of technology by developing world-class digital health innovations and through these solutions, healthcare providers in LMICs can improve the quality of patient care. Our experience spans a wide range of healthcare settings, including government facilities and community-based projects."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "What do we do?"
       },
       {
@@ -409,7 +524,7 @@ export const siteArticles: Article[] = [
         "text": "We collaborate with our clients to support the realization and optimization of their business performance and productivity. This is done through development, implementation and supporting meaningful use of information, communication and technology agnostic, web-optimized software particularly for low resourced environments."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Our Solutions"
       },
       {
@@ -421,7 +536,7 @@ export const siteArticles: Article[] = [
         "text": "Our team of experienced professionals is dedicated to ensuring that our digital health solutions are user-friendly, reliable, and effective and tailored to the unique needs of our clients, designed to support business performance and productivity. Through its innovative solutions, IntelliSOFT is driving the digital transformation of healthcare in Africa, and improving access to quality healthcare services for all."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Our Achievements"
       },
       {
@@ -440,7 +555,8 @@ export const siteArticles: Article[] = [
         "type": "text",
         "text": "Read more about our exciting projects here."
       }
-    ]
+    ],
+    "dateLabel": "26 June 2023"
   },
   {
     "slug": "meet-the-team",
@@ -457,7 +573,7 @@ export const siteArticles: Article[] = [
     },
     "body": [
       {
-        "type": "text",
+        "type": "heading",
         "text": "Steven Wanyee Macharia"
       },
       {
@@ -469,7 +585,7 @@ export const siteArticles: Article[] = [
         "text": "I think a lot about how I can use technology to change people’s lives."
       },
       {
-        "type": "text",
+        "type": "subheading",
         "text": "Empowering healthcare workers in Kenya with technology | Open Health Stack | Google Health"
       },
       {
@@ -481,7 +597,7 @@ export const siteArticles: Article[] = [
         "text": "In his free time, he likes to play with his kids, take long walks and exercise. Steve is also a former Kenya Harlequins rugby player."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Kenneth Ochieng"
       },
       {
@@ -508,7 +624,7 @@ export const siteArticles: Article[] = [
         }
       },
       {
-        "type": "text",
+        "type": "subheading",
         "text": "Chess & strategy"
       },
       {
@@ -516,7 +632,7 @@ export const siteArticles: Article[] = [
         "text": "“Yes, I am an ardent chess fan,” he says, “not the master per-se. I haven’t been to any tournaments lately. The last tournament I attended was when I was in college. I am hoping my youngest daughter can pick up from where I left from. She is already competing in national tournaments,” he happily responds."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Dr. Nelly Nyaga"
       },
       {
@@ -535,11 +651,11 @@ export const siteArticles: Article[] = [
         "text": "She is a published researcher whose contributions have been featured in international peer-reviewed journals. She is also a board-certified pharmacist and a medical physiologist and combines these skills to influence our company’s strategic thinking, technical writing, data analysis, change management and strategy development."
       },
       {
-        "type": "text",
+        "type": "subheading",
         "text": "As a woman in health tech, what drives her?"
       },
       {
-        "type": "text",
+        "type": "subheading",
         "text": "Hope"
       },
       {
@@ -551,14 +667,15 @@ export const siteArticles: Article[] = [
         "text": "While the health tech field is still very male-dominated, Nelly was introduced to tech by a male mentor who challenged her to learn Python for data analytics. Her first and current boss in health tech is a man who has also been extremely supportive and empowering so she has never really felt “out of place” and that has helped a lot. “I have been in rooms where I was the only female but the confidence in knowing that I am good at what I do and that I can learn what I do not know has helped in making me feel that I am exactly where I belong.”"
       },
       {
-        "type": "text",
+        "type": "subheading",
         "text": "How does she balance being female and not compromising on her feminine self?"
       },
       {
         "type": "text",
         "text": "For Nelly, this has been a tough balancing act with the increasing schools of thought contending that embracing femininity, particularly in matters of love, relationships, and marriage, inevitably weighs women down. She was exposed to this school of thought during her formative years, and its influence seeped into the early days of her career. Yet, as time has progressed, she has come to realize that these elements are not mutually exclusive. The realization that we can indeed have it all, albeit to varying degrees and at different points in our lives, has transformed her perspective. “Now, embracing every facet of my identity as a woman in tech striving for excellence in my career, in life, and in love has become my credo,” she says."
       }
-    ]
+    ],
+    "dateLabel": "26 June 2023"
   },
   {
     "slug": "world-blood-donor-day",
@@ -598,7 +715,8 @@ export const siteArticles: Article[] = [
         "type": "text",
         "text": "World Blood Donor Day is an important reminder of the need for safe blood for transfusion. We encourage everyone to donate blood regularly and help save lives. As we celebrate World Blood Donor Day, let us all take a moment to appreciate the selfless act of blood donation and to recognize the importance of ensuring that blood is safe and available for everyone who needs it. Whether you are a regular blood donor or considering donating blood for the first time, your contribution can make a significant difference in someone’s life. Remember, giving blood is a simple act of kindness that can help keep the world beating."
       }
-    ]
+    ],
+    "dateLabel": "12 June 2023"
   },
   {
     "slug": "global-goods-innovators-summit-2023",
@@ -656,7 +774,8 @@ export const siteArticles: Article[] = [
       }
     ],
     "meta": "Event recap",
-    "linkLabel": "Read the recap"
+    "linkLabel": "Read the recap",
+    "dateLabel": "12 June 2023"
   },
   {
     "slug": "world-brain-tumor-day",
@@ -681,7 +800,7 @@ export const siteArticles: Article[] = [
         "text": "According to the International Journal of Surgery: Global Health (2023), The management of neuro-oncological diseases in Africa is hindered by shortages of human and infrastructural resources. These resources, including neurosurgeons, medical oncologists, diagnostic tools, therapeutic facilities, cancer registries, radiation oncologists, and telemedicine, are crucial for patient care, therapy, postoperative intensive care, epidemiological research, and diagnosis, and their scarcity has a significant impact on other oncological diseases in the region. The African continent has an estimated one neurosurgeon per 3.3 million people, according to a 2018 study, and a review of 84 low- and middle-income countries revealed a significant deficit in radiation machines, radiation oncologists, medical physicists, and radiation therapy technologists. Additionally, the lack of radiation therapy in most low- and middle-income countries results in a considerable delay in the detection of brain tumors, with Ethiopia, Uganda, and Madagascar having the lowest access. These factors contribute to the under-diagnosis of pediatric brain tumors due to the lack of resources for diagnosis and treatment."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Understanding Brain Tumors"
       },
       {
@@ -693,7 +812,7 @@ export const siteArticles: Article[] = [
         "text": "Brain tumors can be treated with a variety of approaches, including surgery, radiation therapy, and chemotherapy. However, the prognosis for brain tumor patients can vary widely depending on the type and stage of the tumor, as well as the patient’s age and overall health. Some patients may experience long-term side effects or complications from treatment, while others may face a recurrence of the tumor."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Raising Awareness and Hope"
       },
       {
@@ -708,7 +827,8 @@ export const siteArticles: Article[] = [
         "type": "text",
         "text": "World Brain Tumor Day is an important reminder of the urgent need to raise awareness about brain tumors and support those who are affected by this disease. By coming together as a global community, we can advocate for better treatments and outcomes for brain tumor patients, and offer hope for a brighter future. Let us stand together in solidarity with brain tumor patients and their families, and work towards a world where brain tumors are a thing of the past."
       }
-    ]
+    ],
+    "dateLabel": "12 June 2023"
   },
   {
     "slug": "award-to-expand-community-health-solutions",
@@ -726,10 +846,6 @@ export const siteArticles: Article[] = [
     "body": [
       {
         "type": "text",
-        "text": "[qcld_hero id=2]"
-      },
-      {
-        "type": "text",
         "text": "IntelliSOFT among four Africa-based digital health entrepreneurs listed by PATH building tools to support community health workers. The organizations have been awarded funding to expand these tools for community health."
       },
       {
@@ -745,7 +861,7 @@ export const siteArticles: Article[] = [
         "text": "The funding will support African digital health entrepreneurs in building solutions using the Community Health Toolkit (CHT), a common open-source platform managed by Medic. The CHT is a scalable digital solution designed specifically for use by community health workers and will ensure they have the tools to improve the quality, speed, and access of equitable care to their communities. It will also provide developers an economically viable digital foundation for their applications."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "What does this funding mean for IntelliSOFT?"
       },
       {
@@ -764,7 +880,8 @@ export const siteArticles: Article[] = [
         "type": "text",
         "text": "Through the DHE project, we will further develop the Mama’s Hub materials and documentation to guide integration into eCHIS. We will also develop a pharmacovigilance module for CHT and prepare a scaling and sustainability plan for IntelliSOFT as a whole."
       }
-    ]
+    ],
+    "dateLabel": "25 January 2023"
   },
   {
     "slug": "digital-public-goods",
@@ -782,10 +899,6 @@ export const siteArticles: Article[] = [
     "body": [
       {
         "type": "text",
-        "text": "The Digital Public Goods Alliance Honors Two Applications Developed by IntelliSOFT"
-      },
-      {
-        "type": "text",
         "text": "IntelliSOFT Consulting Limited is committed to designing, developing and implementing locally sustainable digital health solutions, particularly for Low to Medium Income Countries (LMICs). Through these solutions, healthcare providers in LMICs can improve the quality of patient care."
       },
       {
@@ -793,12 +906,8 @@ export const siteArticles: Article[] = [
         "text": "The Digital Public Goods Alliance DPG Registry now includes two projects that we have developed; these are"
       },
       {
-        "type": "text",
-        "text": "• The Newborn Nutrition Reference Application, built on the Newborn Nutrition Digital Accelerator Kit (NNDAK) innovation that was developed and is owned by PATH and the Philips Foundation."
-      },
-      {
-        "type": "text",
-        "text": "• The Pharmacovigilance Electronic Reporting Tool (PvERS II), owned by the Pharmacy and Poisons Board of Kenya."
+        "type": "list",
+        "text": "The Newborn Nutrition Reference Application, built on the Newborn Nutrition Digital Accelerator Kit (NNDAK) innovation that was developed and is owned by PATH and the Philips Foundation.\nThe Pharmacovigilance Electronic Reporting Tool (PvERS II), owned by the Pharmacy and Poisons Board of Kenya."
       },
       {
         "type": "text",
@@ -817,7 +926,7 @@ export const siteArticles: Article[] = [
         "text": "The DPG standard is a set of specifications and guidelines designed to ensure a digital solution meets the criteria for being a “digital public good” and is highly relevant to achieving the United Nations 2030 Sustainable Development Goals (SDGs). We are pleased to announce that both of our projects met the necessary requirements to be recognized as digital public goods."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "About our projects"
       },
       {
@@ -837,7 +946,7 @@ export const siteArticles: Article[] = [
         "text": "For any inquiries on NNDAK and PvERS II, please reach out to Steven Wanyee (swanyee@intellisoftkenya.com) or Susan Gathu (sgathu@intellisoftkenya.com)"
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "About Digital Public Goods Alliance (DPGA)"
       },
       {
@@ -847,17 +956,10 @@ export const siteArticles: Article[] = [
       {
         "type": "text",
         "text": "For more information on the Digital Public Goods Alliance please reach out to hello@digitalpublicgoods.net."
-      },
-      {
-        "type": "text",
-        "text": "© 2021 All Rights Reserved."
-      },
-      {
-        "type": "text",
-        "text": "Facebook-f Twitter"
       }
     ],
-    "featuredRank": 3
+    "featuredRank": 3,
+    "dateLabel": "12 January 2023"
   },
   {
     "slug": "bringing-hiv-care-closer-to-you",
@@ -875,10 +977,6 @@ export const siteArticles: Article[] = [
     "body": [
       {
         "type": "text",
-        "text": "[qcld_hero id=7]"
-      },
-      {
-        "type": "text",
         "text": "Since 1988, December 1 has been designated as World AIDS Day, a day set aside to raise awareness of the AIDS pandemic brought on by the spread of HIV infection and to remember those who have lost their lives to the disease."
       },
       {
@@ -894,8 +992,8 @@ export const siteArticles: Article[] = [
         "text": "At IntelliSOFT, we recognize that the HIV/AIDS pandemic has had a profound impact on the world, particularly in sub-Saharan Africa. The World Health Organization estimates that 38.4 million people have HIV as of 2021. With this year’s theme encouraging equal access to essential HIV treatment, we are committed to doing our part in ending this pandemic. We have partnered with various organizations on initiatives that aim to make HIV care and treatment accessible to everyone."
       },
       {
-        "type": "text",
-        "text": "• Kenya Electronic Medical Records System (KenyaEMR)"
+        "type": "subheading",
+        "text": "Kenya Electronic Medical Records System (KenyaEMR)"
       },
       {
         "type": "text",
@@ -906,30 +1004,31 @@ export const siteArticles: Article[] = [
         "text": "The aim of the project was to improve the monitoring of HIV and TB patients receiving care, tracking medicine inventories, national reports and care and monitoring of HIV patients’ maternal healthcare."
       },
       {
-        "type": "text",
-        "text": "• Juba Teaching and Referral Hospital in South Sudan"
+        "type": "subheading",
+        "text": "Juba Teaching and Referral Hospital in South Sudan"
       },
       {
         "type": "text",
         "text": "2019 saw strong collaboration between IntelliSOFT and IntraHealth International as they designed, created, and implemented a localized Electronic Medical Records (EMR) System. This partnership with South Sudan EMR (SSEMR) assisted in coordinating and managing the healthcare requirements of HIV-positive patients in South Sudan. The Electronic Medical Record (EMR) of choice was eHospital, powered by Bahmni (an Open-source Hospital System), and it was modified to allow better HIV client management, viral load tracking, and appointment management."
       },
       {
-        "type": "text",
-        "text": "• Uganda Electronic Medical Records System (UgandaEMR)"
+        "type": "subheading",
+        "text": "Uganda Electronic Medical Records System (UgandaEMR)"
       },
       {
         "type": "text",
         "text": "IntelliSOFT Consulting was contracted in 2017 by University of California San Francisco (UCSF) through Makerere University of Public Health to develop and enhance UgandaEMR, a national Electronic Medical Records system to capture and report HIV and HIV-related health programme data. Through timely and precise data gathering, the project aimed to improve monitoring and surveillance of HIV-related programs."
       },
       {
-        "type": "text",
-        "text": "• United States Centers for Disease Control and Prevention Technical Assistance Project (CDC TAP)"
+        "type": "subheading",
+        "text": "United States Centers for Disease Control and Prevention Technical Assistance Project (CDC TAP)"
       },
       {
         "type": "text",
         "text": "Through a CDC-funded project, the Center of Digital and Data Excellence (CoDE), IntelliSOFT is a part of a mechanism to improve the global health information system. CoDE aims to strengthen its work in HIV/AIDS through the creation of an OpenMRS HIV Reference Implementation (OHRI), the centralization of HIV/AIDS data to improve meaningful use of data, and the modernization of digital health solutions through the use of data and digital health standards, training, and capacity building. This project is a step towards creating a digital public that addresses basic concerns in health today and in the future. The creation of the essential frameworks for policy, governance, and standards is projected to have a positive impact on the development of e-Health initiatives, information systems, electronic health information exchanges (HIEs), and human resources for health."
       }
-    ]
+    ],
+    "dateLabel": "1 December 2022"
   },
   {
     "slug": "how-safe-is-your-personal-medical-data",
@@ -954,7 +1053,7 @@ export const siteArticles: Article[] = [
         "text": "It’s typical for new applications to request specific permissions when you first install them. These apps frequently want access to personal data like your contacts, location, or even phone camera. They could require this information to make the app function, but they might also share your personal information with other companies. Health apps, in particular, collect sensitive information such as medical history and other health records."
       },
       {
-        "type": "text",
+        "type": "subheading",
         "text": "So how do you know your health data is safe after agreeing to the terms and conditions?"
       },
       {
@@ -977,7 +1076,8 @@ export const siteArticles: Article[] = [
         "type": "text",
         "text": "Data privacy is a right, but it’s also an obligation. It is the responsibility of companies to fully respect the privacy of their customers and users, as well as comply with relevant laws. Data privacy also gives users more control over their data, and requires companies to be accountable and transparent about how they use that data."
       }
-    ]
+    ],
+    "dateLabel": "22 November 2022"
   },
   {
     "slug": "non-communicable-diseases-electronic-medical-system",
@@ -1025,7 +1125,8 @@ export const siteArticles: Article[] = [
         "type": "text",
         "text": "It will be much easier to reduce the burden of noncommunicable diseases if our health systems are strengthened and if we develop strategic measures for the prevention and control of these diseases in order to reduce their prevalence."
       }
-    ]
+    ],
+    "dateLabel": "14 November 2022"
   },
   {
     "slug": "world-pneumonia-day-2022",
@@ -1061,7 +1162,8 @@ export const siteArticles: Article[] = [
         "type": "text",
         "text": "Afya Guide is driven by neural network technology, which allows computers to process data in a way that mimics the human brain, learning from vast amounts of data and making decisions in a human-like manner. The nodes in the neural network have been trained on data from medical studies and evidence covering thousands of diagnoses. By identifying the underlying relationships in the input data, the model can accurately relate the symptoms of an Afya Guide user to the correct diagnosis. For illnesses like pneumonia, such a tool is highly valuable as it allows users to get timely and adequate medical care thus preventing death."
       }
-    ]
+    ],
+    "dateLabel": "14 November 2022"
   },
   {
     "slug": "exercise-key-to-beating-chronic-illness",
@@ -1113,7 +1215,8 @@ export const siteArticles: Article[] = [
         "type": "text",
         "text": "In Kenya, the National Strategy for the Prevention and Control of NCDs for 2015–2020 promotes physical activity as one of the interventions to prevent and control NCDs. The strategy is supported by a National Action Plan on NCDs for 2015–2020, which includes a focus on physical activity and sport. The strategy aims to increase physical activity among adults, children and adolescents. To realize this goal, stakeholders in both the public and private sector need to work together to accelerate efforts to curb physical inactivity."
       }
-    ]
+    ],
+    "dateLabel": "13 November 2022"
   },
   {
     "slug": "future-hospital-in-africa-is-digital",
@@ -1142,7 +1245,7 @@ export const siteArticles: Article[] = [
         "text": "eHospital comprises three integrated subsystems; medical records system, a laboratory system, and an enterprise resource planning (ERP) system. It is a single entity that supports managing the patient journey from registration through consultation and raising orders, including laboratory, imaging, and prescriptions. Additionally, the ERP has billing, accounting, and warehousing capabilities."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "How it works"
       },
       {
@@ -1150,7 +1253,7 @@ export const siteArticles: Article[] = [
         "text": "eHospital is a fully integrated system through which healthcare providers can get real-time patient information and facility management the business support they need. It transforms health delivery by allowing care providers access to quality data and information. The system provides the foundation for a longitudinal health record, tracking information such as consultation notes, diagnoses, lab orders, drug history, and more. In addition, eHospital is designed to capture all patient touch points from patient registration through care delivery to billing. This level of transparency and accessibility enables efficient data-driven decision-making."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Our Vision"
       },
       {
@@ -1158,18 +1261,11 @@ export const siteArticles: Article[] = [
         "text": "At IntelliSOFT, we envision a near future where eHospital will become the central health system that positively impacts care delivery through access to and using quality health data across Africa. So far, we have successfully trialed and implemented eHospital at three health facilities in Kenya, namely:"
       },
       {
-        "type": "text",
-        "text": "• St. Joseph’s Health Centre– This community health center was founded in 1993 and managed by the Sisters of St. Joseph of Tarbes. When IntelliSOFT was invited to digitize the database, almost all the facility’s processes were paper-based, causing inefficiencies in care delivery. IntelliSOFT Consulting partnered with St. Joseph’s to define, develop and deploy the inaugural implementation of eHospital. More information on the entire case study can be found here."
-      },
-      {
-        "type": "text",
-        "text": "• Cure International Hospital- AIC-CURE International Hospital in Kijabe, Kenya, was founded in 1998 in collaboration with the African Inland Church of Kenya. It was the first Cure International Hospital in Kenya. Cure Kenya also conducts mobile clinics in remote areas where patients are booked for appointment reviews and surgeries at the main hospital. Read more about the entire case study here."
-      },
-      {
-        "type": "text",
-        "text": "• Juba Teaching and Referral Hospital in South Sudan – In 2019, IntelliSOFT worked closely with IntraHealth International to design, develop and deploy a localized Electronic Medical Records (EMR) System. This collaboration with South Sudan EMR (SSEMR) helped to support the coordination and management of HIV-positive patients’ healthcare needs in South Sudan. eHospital, powered by Bahmni (an Open-source Hospital System), was the Electronic Medical Record (EMR) of choice and was adapted to support improved HIV client management, viral load tracking, and appointment management. Read more about the entire case study here."
+        "type": "list",
+        "text": "St. Joseph’s Health Centre– This community health center was founded in 1993 and managed by the Sisters of St. Joseph of Tarbes. When IntelliSOFT was invited to digitize the database, almost all the facility’s processes were paper-based, causing inefficiencies in care delivery. IntelliSOFT Consulting partnered with St. Joseph’s to define, develop and deploy the inaugural implementation of eHospital. More information on the entire case study can be found here.\nCure International Hospital- AIC-CURE International Hospital in Kijabe, Kenya, was founded in 1998 in collaboration with the African Inland Church of Kenya. It was the first Cure International Hospital in Kenya. Cure Kenya also conducts mobile clinics in remote areas where patients are booked for appointment reviews and surgeries at the main hospital. Read more about the entire case study here.\nJuba Teaching and Referral Hospital in South Sudan – In 2019, IntelliSOFT worked closely with IntraHealth International to design, develop and deploy a localized Electronic Medical Records (EMR) System. This collaboration with South Sudan EMR (SSEMR) helped to support the coordination and management of HIV-positive patients’ healthcare needs in South Sudan. eHospital, powered by Bahmni (an Open-source Hospital System), was the Electronic Medical Record (EMR) of choice and was adapted to support improved HIV client management, viral load tracking, and appointment management. Read more about the entire case study here."
       }
-    ]
+    ],
+    "dateLabel": "10 November 2022"
   },
   {
     "slug": "world-blindness-awareness-month",
@@ -1198,7 +1294,7 @@ export const siteArticles: Article[] = [
         "text": "Technological advances continue to be leveraged in many spheres to improve health and the general quality of life. For visually impared persons, these could include assistive technologies and other solutions that are built to serve their needs as well. We must also consider how technology can help those with visual impairments, whether they are partial or total. Technology that ensures inclusivity of people suffering from blindness and other vision impairments will empower people suffering from blindness and low vision with the ability to independently navigate their environment, interact with others, and participate in all aspects of life. The first step towards inclusive technology is to remove the obstacles that make it difficult for people with disabilities to use devices. This includes making sure that our mobile apps are compatible with screen readers, which provide alternative text, and/or convert text on a computer screen into speech or braille."
       },
       {
-        "type": "text",
+        "type": "heading",
         "text": "Promoting Inclusion"
       },
       {
@@ -1220,12 +1316,9 @@ export const siteArticles: Article[] = [
       {
         "type": "text",
         "text": "The UWADI-KE initiative places great emphasis on accessibility and digital inclusion for PWDs, and aims to offer a platform for conversation and co-creation. UWADI-KE encourages the practical application of the digital principles, with particular emphasis on the first principle: Design with the user .This is intended to provide improved project development and implementation information for tools and systems that include PWDs, ultimately promoting inclusion."
-      },
-      {
-        "type": "text",
-        "text": "#blindnessawareness"
       }
-    ]
+    ],
+    "dateLabel": "31 October 2022"
   },
   {
     "slug": "world-polio-day-2022",
@@ -1281,6 +1374,7 @@ export const siteArticles: Article[] = [
         "type": "text",
         "text": "Adopting immunization registries can refine the quality and reliability of vaccination data, as well as data accessibility and use at all levels of the health system within country governments while also reducing the time spent on data analysis and reporting. They can also help countries to better understand the status of their immunization programs, including identifying gaps and bottlenecks in service delivery, monitoring coverage levels over time, and evaluating program performance against targets. They can also provide a platform for collecting data on vaccination campaigns and other forms of supplementary immunization activities that are not routinely reported through routine systems. Immunization registries are a powerful tool that can be used to improve vaccine delivery and increase immunization coverage and aid in the eradication of polio."
       }
-    ]
+    ],
+    "dateLabel": "24 October 2022"
   }
 ];

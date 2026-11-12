@@ -12,7 +12,8 @@
         "linkedin",
         "x",
         "facebook",
-        "instagram"
+        "instagram",
+        "youtube"
       ],
       "required": true
     },

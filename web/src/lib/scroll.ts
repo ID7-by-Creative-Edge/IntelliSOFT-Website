@@ -20,6 +20,13 @@ export function jumpToTop() {
   else window.scrollTo(0, 0);
 }
 
+/** Jump so `el` sits just under the header (used when a list changes page and gets shorter). */
+export function jumpToElement(el: HTMLElement, headerOffset = 110) {
+  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
+  if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+  else window.scrollTo(0, top);
+}
+
 /** Glide to the top (the Back to top button). */
 export function glideToTop() {
   if (lenis) lenis.scrollTo(0, { duration: 1.4 });

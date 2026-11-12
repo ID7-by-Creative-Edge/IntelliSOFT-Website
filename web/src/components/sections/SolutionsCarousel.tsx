@@ -182,7 +182,6 @@ export function SolutionsCarousel({ heading, intro, items }: Omit<SolutionsSecti
     let locked = false;
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
       if (locked) return;
       acc += e.deltaX;
       if (Math.abs(acc) > WHEEL_THRESHOLD) {
@@ -197,7 +196,7 @@ export function SolutionsCarousel({ heading, intro, items }: Omit<SolutionsSecti
     vp.addEventListener("pointermove", onMove);
     vp.addEventListener("pointerup", end);
     vp.addEventListener("pointercancel", end);
-    vp.addEventListener("wheel", onWheel, { passive: false });
+    vp.addEventListener("wheel", onWheel, { passive: true });
     return () => {
       rootEl?.removeEventListener("pointermove", onRootMove);
       rootEl?.removeEventListener("pointerleave", onRootLeave);
