@@ -465,46 +465,6 @@
   .cmap {
     min-height: calc(230px * var(--lg));
   }
-
-  /* ----- the "Where we work" map card and key ----- */
-  .wmap__frame {
-    width: min(100%, calc(1400px * var(--lg)));
-  }
-  .wmap__card {
-    width: calc(300px * var(--lg));
-    padding: calc(20px * var(--lg));
-    top: max(12px, min(calc(var(--y) * 1% - 8px), calc(100% - 300px * var(--lg) - 12px)));
-  }
-  .wmap__eyebrow {
-    font-size: calc(10.5px * var(--ts) / 1.1 * var(--lg));
-  }
-  .wmap__place {
-    font-size: calc(14.5px * var(--ts) / 1.1 * var(--lg));
-  }
-  .wmap__text {
-    font-size: calc(12.5px * var(--ts) / 1.1 * var(--lg));
-  }
-  .wmap__addr,
-  .wmap__go {
-    font-size: calc(11px * var(--ts) / 1.1 * var(--lg));
-  }
-  .wmap__legend {
-    font-size: calc(12.5px * var(--ts) / 1.1 * var(--lg));
-  }
-  .wmap__statv {
-    font-size: calc(clamp(40px, 3.6vw, 56px) * var(--ts) / 1.1 * var(--lg));
-  }
-  .wmap__statl {
-    font-size: calc(12px * var(--ts) / 1.1 * var(--lg));
-  }
-  .wmap__dot {
-    width: calc(34px * var(--lg));
-    height: calc(34px * var(--lg));
-  }
-  .wmap__core {
-    width: calc(16px * var(--lg));
-    height: calc(16px * var(--lg));
-  }
 }
 
 

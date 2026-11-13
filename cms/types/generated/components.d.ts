@@ -839,7 +839,7 @@ export interface SharedSocialLink extends Struct.ComponentSchema {
   };
   attributes: {
     platform: Schema.Attribute.Enumeration<
-      ['linkedin', 'x', 'facebook', 'instagram']
+      ['linkedin', 'x', 'facebook', 'instagram', 'youtube']
     > &
       Schema.Attribute.Required;
     url: Schema.Attribute.String & Schema.Attribute.Required;
@@ -966,6 +966,7 @@ export interface SolutionsLayer extends Struct.ComponentSchema {
         'bank',
         'globe',
         'hospital',
+        'pulse',
       ]
     > &
       Schema.Attribute.Required &

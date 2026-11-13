@@ -474,10 +474,9 @@
 .audience__card::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -1px; /* a pixel past the card edge (the card clips it), so the teal behind never shows as a hairline when the lift lands on a half pixel */
   z-index: -1;
   background: #fff;
-  border-radius: inherit;
   clip-path: circle(0 at 50% 100%);
   transition: clip-path 0.55s var(--roll-ease);
 }

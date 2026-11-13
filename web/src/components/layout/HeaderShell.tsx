@@ -5,6 +5,8 @@ import { lockScroll } from "@/lib/scroll";
 import { createSpring } from "@/lib/spring";
 
 const DESKTOP = "(min-width: 901px)";
+/** How long the page crossfade can run (see PageTransition); the pill stays on the clicked link at least this long. */
+const TRANSITION_MS = 700;
 type PillKey = "x" | "y" | "w" | "s" | "o";
 type PillPose = Record<PillKey, number>;
 
@@ -23,6 +25,7 @@ export function HeaderShell({ brand, nav, ctas }: { brand: ReactNode; nav: React
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [veil, setVeil] = useState(false);
+  const navigating = useRef(false);
   const navRef = useRef<HTMLElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
   const pill = useRef<{
@@ -89,11 +92,23 @@ export function HeaderShell({ brand, nav, ctas }: { brand: ReactNode; nav: React
     };
   }, []);
 
+  // The page crossfade puts an overlay over the header, so the browser reports the pointer as having left the nav and the
+  // pill would park itself (bottom left) while the old page is still on screen. After a click it stays on the clicked link
+  // until the crossfade is done, then follows the pointer again.
+  const holdWhileNavigating = () => {
+    navigating.current = true;
+    window.setTimeout(() => {
+      navigating.current = false;
+      const navEl = navRef.current;
+      if (navEl && !navEl.matches(":hover") && !navEl.contains(document.activeElement)) highlight(null);
+    }, TRANSITION_MS);
+  };
+
   /** Send the pill to link `a`, or back to its parked pose when `a` is null. */
   const highlight = (a: Element | null) => {
     const navEl = navRef.current;
     const p = pill.current;
-    if (!navEl || !p) return;
+    if (!navEl || !p || (navigating.current && !a)) return;
     navEl.querySelectorAll("a.is-hot").forEach((x) => x.classList.remove("is-hot"));
     const link = a && window.matchMedia(DESKTOP).matches ? (a as HTMLElement) : null;
     p.link = link;
@@ -119,6 +134,9 @@ export function HeaderShell({ brand, nav, ctas }: { brand: ReactNode; nav: React
             onPointerLeave={() => highlight(null)}
             onFocus={(e) => highlight(topLink(e.target as Element))}
             onBlur={() => highlight(null)}
+            onClick={(e) => {
+              if ((e.target as Element).closest("a")) holdWhileNavigating();
+            }}
           >
             <span className="header__pill" ref={pillRef} aria-hidden="true" />
             {nav}

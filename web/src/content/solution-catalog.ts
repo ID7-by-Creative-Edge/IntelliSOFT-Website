@@ -313,7 +313,7 @@ export const catalogSolutionPages: SolutionPage[] = [
   }),
   page({
     slug: "amr-hai-surveillance",
-    title: "AMR and hospital-acquired infection surveillance",
+    title: "AMR and HAI surveillance",
     layer: "surveillance",
     heading: "Track resistant and hospital-acquired infections",
     intro: "Digital tools for recording and analysing antimicrobial resistance and hospital-acquired infections, so facilities and ministries can see patterns.",

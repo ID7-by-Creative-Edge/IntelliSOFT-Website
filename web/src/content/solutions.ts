@@ -14,7 +14,7 @@ export const fallbackSolutionsPage: SolutionsPage = {
   seo: {
     metaTitle: "Our Solutions | IntelliSOFT Consulting",
     metaDescription:
-      "One health system, six connected layers: community health, facility systems, health information exchange, national systems, disease surveillance, and policy and advisory work across Africa.",
+      "One health system, six connected layers: community, facility, information exchange, national, disease surveillance, and policy work across Africa.",
   },
   eyebrow: "Solutions",
   heading: "One health system, every level connected.",
@@ -35,7 +35,7 @@ export const fallbackSolutionsPage: SolutionsPage = {
         solution("Offline-first mobile tools", "offline-first-mobile-tools"),
         solution("Supervisor applications", "supervisor-applications"),
         solution("CHW registry systems", "chw-registry-systems"),
-      ],
+      ],
       featuredTitle: "eCHIS V3.0\nNext Generation Supervisor App (NGSA)",
       featuredCategory: "Community care & supervision",
       featuredCaption: CAPTION,
@@ -56,7 +56,7 @@ export const fallbackSolutionsPage: SolutionsPage = {
         solution("Pharmacy management", "pharmacy-management"),
         solution("Billing", "billing"),
         solution("Offline EMR for low-connectivity environments", "offline-emr"),
-      ],
+      ],
       featuredTitle: "Botswana National EMR\nSouth Sudan EMR",
       featuredCategory: "Electronic medical records",
       featuredCaption: CAPTION,
@@ -76,7 +76,7 @@ export const fallbackSolutionsPage: SolutionsPage = {
         solution("OpenHIM deployments", "openhim-deployments"),
         solution("Digital Health Passports", "digital-health-passports"),
         solution("Cross-border data exchange", "cross-border-data-exchange"),
-      ],
+      ],
       featuredTitle: "Kisumu HIE Safe Mama Tech\nKenya Digital Health Superhighway",
       featuredCategory: "Connected health information",
       featuredUrl: "/work",
@@ -85,7 +85,7 @@ export const fallbackSolutionsPage: SolutionsPage = {
     },
     {
       slug: "national-systems",
-      name: "National Health Systems",
+      name: "National Health Systems",
       icon: "trend",
       heading: "When a country needs to see the full picture.",
       intro: "Bring clinical and programme information into a coordinated national view for reporting, monitoring and public-health decision-making.",
@@ -100,7 +100,7 @@ export const fallbackSolutionsPage: SolutionsPage = {
         // Will move to the Disease Surveillance layer.
         solution("National clinical trial registries", "clinical-trial-registries"),
         solution("SDG monitoring", "sdg-monitoring"),
-      ],
+      ],
       featuredTitle: "OpenCHANJO\nNaCaRe-KE\nNPHIIS",
       featuredCategory: "National registries & surveillance",
       featuredCaption: CAPTION,
@@ -128,7 +128,7 @@ export const fallbackSolutionsPage: SolutionsPage = {
     },
     {
       slug: "policy-advisory",
-      name: "Policy, Advisory & Capacity Building",
+      name: "Policy, Advisory & Capacity Building",
       icon: "shield",
       heading: "The rules that govern how systems are built, governed, and sustained.",
       intro: "Make the technical work sustainable through policy, shared standards, institutional capability and realistic ownership frameworks.",
@@ -141,7 +141,7 @@ export const fallbackSolutionsPage: SolutionsPage = {
         solution("DHPNS training", "dhpns-training"),
         solution("Total Cost of Ownership frameworks", "total-cost-of-ownership"),
         solution("AfCFTA pharma initiative", "afcfta-pharma-initiative"),
-      ],
+      ],
       featuredTitle: "WHO Cybersecurity Guidelines\nIGAD Cross-Border Framework",
       featuredCategory: "Policy & institutional capability",
       featuredUrl: "/work",

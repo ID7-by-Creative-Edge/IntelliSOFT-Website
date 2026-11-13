@@ -58,7 +58,6 @@
 .abt__eyebrow::before,
 .car__eyebrow::before,
 .legal__eyebrow::before,
-.wmap__eyebrow::before,
 .rcase__eyebrow::before {
   content: "";
   display: inline-block;
@@ -162,16 +161,6 @@
 }
 .play {
   color: var(--coral);
-}
-
-/* maps: the active location (the selected dot, its card's pin) is coral */
-.wmap__dot.is-active,
-.wmap__dot:hover {
-  --dot: var(--coral);
-  --dot-core: #fff1ea;
-}
-.wmap__pin {
-  background: var(--coral);
 }
 
 /* hover and active states never fall back to teal: the work cards' button, link cards, filter chips and dots stay in the accent */
