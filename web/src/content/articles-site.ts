@@ -750,7 +750,7 @@ export const siteArticles: Article[] = [
       },
       {
         "type": "text",
-        "text": "Learn more on how to improve safety protocols:https://www.path.org/articles/to-keep-health-data-secure-start-with-the-basics/"
+        "text": "Learn more on how to improve safety protocols: https://www.path.org/articles/to-keep-health-data-secure-start-with-the-basics/"
       },
       {
         "type": "text",

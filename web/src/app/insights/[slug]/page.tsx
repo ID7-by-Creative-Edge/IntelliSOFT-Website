@@ -31,6 +31,7 @@ export default async function ArticleRoute({ params }: Params) {
   const [{ settings }, page, articles] = await Promise.all([getSiteContent(), getInsightsPage(), getArticles()]);
   const article = articles.find((a) => a.slug === slug);
   if (!article || !hasPage(article)) notFound();
+  const toc = tocItems(article.body);
 
   return (
     <>
@@ -40,8 +41,8 @@ export default async function ArticleRoute({ params }: Params) {
         <ArticleHeader article={article} />
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Insights", href: "/insights" }, { label: article.title }]} />
         <ArticleHero article={article} />
-        <div className="artbody">
-          <ArticleToc items={tocItems(article.body)} />
+        <div className={toc.length ? "artbody" : "artbody artbody--solo"}>
+          <ArticleToc items={toc} />
           <ArticleBody article={article} />
         </div>
         <KeepReading articles={related(articles, article)} />

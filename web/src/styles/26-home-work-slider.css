@@ -161,6 +161,7 @@
 }
 .casevideo {
   position: relative;
+  isolation: isolate; /* keeps the thumbnail (z-index -1) above this box's own background */
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 24px;
@@ -199,6 +200,57 @@
 .casevideo__play:focus-visible .play {
   transform: scale(1.08);
   background: var(--coral-deep);
+}
+.casevideo__poster {
+  object-fit: cover;
+}
+.casevideo__play::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 36, 46, 0.45); /* keeps the white title readable over any thumbnail */
+}
+.casevideo__play > * {
+  position: relative; /* above the dim layer */
+}
+.casevideo__play > .casevideo__poster {
+  position: absolute;
+  z-index: -1;
+}
+.casemedia__side {
+  display: grid;
+  gap: clamp(16px, 1.6vw, 24px);
+}
+.casedesc h3 {
+  margin: 0 0 12px;
+  font-size: calc(clamp(18px, 1.5vw, 26px) * var(--ts));
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.casedesc p {
+  margin: 0;
+  font-size: calc(15px * var(--ts) * var(--lg));
+  line-height: 1.65;
+  white-space: pre-line;
+  color: var(--muted);
+}
+.casearticles__thumb {
+  position: relative;
+  flex: none;
+  width: 104px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #0d2a33;
+}
+.casearticles__thumb img {
+  object-fit: cover;
+}
+.casearticles__text {
+  flex: 1;
+  min-width: 0;
 }
 .casearticles {
   display: grid;

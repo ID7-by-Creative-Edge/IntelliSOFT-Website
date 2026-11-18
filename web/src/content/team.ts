@@ -30,7 +30,7 @@ export const fallbackTeamPage: TeamPage = {
         person("Esther Njoroge", "Head of Corporate Services", "esther-njoroge"),
         person("Kenneth Ochieng'", "Head of DISAH", "kenneth-ochieng"),
         person("Kiragu Ngunya", "Head of Project Management Office", "kiragu-ngunya"),
-        noPhoto("Dr. Dorah Rioba", "Senior Technical Lead, Business Development, Research & Program Implementation"),
+        person("Dr. Dorah Rioba", "Business Development, Contracts and Grants Manager", "dorah-rioba"),
       ],
     },
     {
@@ -89,6 +89,8 @@ export const fallbackTeamPage: TeamPage = {
         person("Natalie Wanjiru", "Technical Project Manager", "natalie-wanjiru"),
         person("Chelsea Kariuki", "Associate Technical Project Manager", "chelsea-kariuki"),
         person("Bonface Nzomo", "Associate Technical Project Manager", "bonface-nzomo"),
+        noPhoto("Eric Maira", "Senior Technical Project Manager, eCHIS"),
+        noPhoto("Caleb Njaramba", "Senior Technical Project Manager"),
       ],
     },
   ],

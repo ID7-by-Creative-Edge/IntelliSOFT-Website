@@ -1,5 +1,6 @@
 import type { ContactPage, NewsItem, SiteContent } from "@/types/content";
 import { fallbackArticles } from "./articles.ts";
+import { recognitions } from "./recognitions.ts";
 
 /** Temporary placeholder art (SVG) for images the client has not supplied yet. */
 const img = (name: string, alt = "") => ({ url: `/placeholders/${name}.svg`, alternativeText: alt });
@@ -54,7 +55,7 @@ export const fallbackContent: SiteContent = {
     logo: { url: "/images/intellisoft-logo.webp", alternativeText: "IntelliSOFT Consulting", width: 640, height: 394 },
     headerCtas: [
       { label: "Talk to Us", url: "/contact", variant: "outline", trackingId: "header_talk" },
-      { label: "Schedule a Demo", url: "/contact", variant: "dark", trackingId: "header_demo" },
+      { label: "Schedule a Demo", url: "/book-a-demo", variant: "dark", trackingId: "header_demo" },
     ],
     // "/#..." (not "#...") so these links also work from other pages such as /contact
     navigation: [
@@ -142,7 +143,7 @@ export const fallbackContent: SiteContent = {
         statValue: "10+",
         statLabel: "African Countries",
         statCaption: "15+ Years",
-        // Placeholder list: the dots follow the design; confirm the real countries with the client (country codes are ISO alpha-2).
+        // Countries a project on /work is set in or names (see globe-reserve.ts for the rest of the doc's country table). ISO alpha-2 codes.
         locations: [
           {
             name: "Nairobi, Kenya",
@@ -154,18 +155,18 @@ export const fallbackContent: SiteContent = {
             linkLabel: "See our work",
             linkUrl: "/work",
           },
-          { name: "Ghana", code: "GH" },
           { name: "Nigeria", code: "NG" },
           { name: "Ethiopia", code: "ET" },
           { name: "South Sudan", code: "SS", eyebrow: "Active project country", linkLabel: "Read the case study", linkUrl: "/work/south-sudan-emr" },
           { name: "Uganda", code: "UG" },
-          { name: "Tanzania", code: "TZ" },
-          { name: "Zambia", code: "ZM" },
-          { name: "Malawi", code: "MW" },
           { name: "Botswana", code: "BW", eyebrow: "Active project country", linkLabel: "Read the case study", linkUrl: "/work/botswana-emr" },
           { name: "Haiti", code: "HT" },
-          { name: "India", code: "IN" },
-          { name: "Indonesia", code: "ID" },
+          { name: "Mozambique", code: "MZ" },
+          { name: "Liberia", code: "LR" },
+          { name: "Rwanda", code: "RW" },
+          { name: "Zimbabwe", code: "ZW" },
+          { name: "Sierra Leone", code: "SL" },
+          { name: "Niger", code: "NE" },
         ],
       },
       {
@@ -267,14 +268,15 @@ export const fallbackContent: SiteContent = {
         icon: "ai",
         cta: { label: "Explore Our AI Work", url: "/ai-in-health", variant: "light", trackingId: "ai_explore" },
         poster: photo("clinic-desk", "A clinic consultation room with a laptop on the desk"),
-        videoUrl: "https://www.youtube.com/watch?v=rHWFDxl27d0", // placeholder: the only video on intellisoftkenya.com (community health volunteers); swap for the AI video when it exists
+        videoUrl: "https://youtu.be/vU99AcqG8b8", // the AI in Health video
         moreSlides: [
           {
             heading: "Open Health Stack",
-            body: "Google's Open Health Stack is an open-source toolkit for FHIR-based health apps that work offline. We build on it: Mama's Hub, OpenCHANJO, NNDAK, NPHIIS and the OHS Player.",
+            body: "Open Health Stack is Google's open-source toolkit for FHIR-based health apps that work offline. We build on it for five projects: Mama's Hub, OpenCHANJO, the Newborn Nutrition Digital Adaptation Kit (NNDAK), NPHIIS and the OHS Player.",
             icon: "records",
             cta: { label: "See Our Work", url: "/work", variant: "light", trackingId: "feature_ohs" },
             poster: photo("working-meeting", "Three colleagues around a table with a laptop and printed documents"),
+            videoUrl: "https://youtu.be/rHWFDxl27d0", // Google for Health: Open Health Stack in Kenya
           },
           {
             heading: "Disease surveillance",
@@ -301,13 +303,7 @@ export const fallbackContent: SiteContent = {
         __component: "sections.recognition",
         eyebrow: "Recognition",
         heading: "Recognised for open, standards-based work",
-        items: [
-          { title: "Compendium on Real World Impact of AI in Health 2026", detail: "Our cervical cancer AI platform is a featured use case" },
-          { title: "Principles for Digital Development", detail: "Gold-Level Endorser" },
-          { title: "DPG Registry, 2023", detail: "PvERS II and NNDAK listed as Digital Public Goods" },
-          { title: "Digital Health Ecosystem project, 2023", detail: "1 of 4 organisations funded by PATH and Medic" },
-          { title: "Open Health Stack Software Foundation", detail: "Supported the intent to launch, July 2026" },
-        ],
+        items: recognitions.map((r) => ({ title: r.name, detail: r.year })),
       },
       {
         __component: "sections.news",

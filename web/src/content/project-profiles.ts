@@ -10,8 +10,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Africa on FHIR",
     "summary": "A continental initiative co-led by HELINA and the Africa Digital Health Network (ADHN), in partnership with HL7 International and collaborators including WHO, Google Health, Jembi and…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya, Rwanda, Botswana · Capacity building",
-    "category": "Capacity building",
+    "eyebrow": "Kenya, Rwanda, Botswana · Capacity Building and Training",
+    "category": "Capacity Building and Training",
     "country": "Multi-country",
     "order": 20,
     "cardText": "A continental initiative co-led by HELINA and the Africa Digital Health Network (ADHN), in partnership with HL7 International and collaborators including WHO, Google Health, Jembi and…",
@@ -19,7 +19,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Africa on FHIR.",
     "filterCountry": "Multi-country",
     "filterSolution": "Policy & advisory",
-    "filterArea": "Capacity building",
+    "filterArea": "Capacity Building and Training",
     "facts": [
       {
         "label": "Country",
@@ -27,7 +27,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Capacity building"
+        "value": "Capacity Building and Training"
       },
       {
         "label": "Partners",
@@ -79,8 +79,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Digital Health Planning National Systems (DHPNS)",
     "summary": "A course designed to empower Ministry of Health officials and national digital health stakeholders with the knowledge and skills to steer national digital health initiatives, built on…",
     "ctaLabel": "View the Project",
-    "eyebrow": "multi-country course · Capacity building",
-    "category": "Capacity building",
+    "eyebrow": "multi-country course · Capacity Building and Training",
+    "category": "Capacity Building and Training",
     "country": "Multi-country",
     "order": 21,
     "cardText": "A course designed to empower Ministry of Health officials and national digital health stakeholders with the knowledge and skills to steer national digital health initiatives, built on…",
@@ -88,7 +88,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Digital Health Planning National Systems (DHPNS).",
     "filterCountry": "Multi-country",
     "filterSolution": "Policy & advisory",
-    "filterArea": "Capacity building",
+    "filterArea": "Capacity Building and Training",
     "facts": [
       {
         "label": "Country",
@@ -96,7 +96,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Capacity building"
+        "value": "Capacity Building and Training"
       },
       {
         "label": "Partners",
@@ -156,8 +156,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Practical Application of WHO SMART Guidelines (US-CDC Technical Assistance Platform)",
     "summary": "As part of the US-CDC Technical Assistance Platform project, IntelliSOFT led the proof of concept for implementing WHO’s HIV SMART Guidelines, making life-saving health recommendations…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Capacity building",
-    "category": "Capacity building",
+    "eyebrow": "Kenya · Capacity Building and Training",
+    "category": "Capacity Building and Training",
     "country": "Kenya",
     "order": 22,
     "cardText": "As part of the US-CDC Technical Assistance Platform project, IntelliSOFT led the proof of concept for implementing WHO’s HIV SMART Guidelines, making life-saving health recommendations…",
@@ -165,7 +165,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Practical Application of WHO SMART Guidelines (US-CDC Technical Assistance Platform).",
     "filterCountry": "Kenya",
     "filterSolution": "Policy & advisory",
-    "filterArea": "Capacity building",
+    "filterArea": "Capacity Building and Training",
     "facts": [
       {
         "label": "Country",
@@ -173,7 +173,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Capacity building"
+        "value": "Capacity Building and Training"
       },
       {
         "label": "Partners",
@@ -230,8 +230,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Uwezo wa Dijiti Kenya (UWADI-KE)",
     "summary": "A consortium established by IntelliSOFT to achieve digital and data transformation through responsible, ethical investment in digital capacity across development sectors with a particular…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Health system strengthening",
-    "category": "Health system strengthening",
+    "eyebrow": "Kenya · Capacity Building and Training",
+    "category": "Capacity Building and Training",
     "country": "Kenya",
     "order": 23,
     "cardText": "A consortium established by IntelliSOFT to achieve digital and data transformation through responsible, ethical investment in digital capacity across development sectors with a particular…",
@@ -239,7 +239,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Uwezo wa Dijiti Kenya (UWADI-KE).",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "Health system strengthening",
+    "filterArea": "Capacity Building and Training",
     "facts": [
       {
         "label": "Country",
@@ -247,7 +247,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Health system strengthening"
+        "value": "Capacity Building and Training"
       },
       {
         "label": "Partners",
@@ -304,8 +304,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Strengthening Research Regulation and Management in Kenya (KEMRI/ NACOSTI/PPB)",
     "summary": "A capacity-building project strengthening the technical capacity of research-for-health regulatory bodies in Kenya and selected high-volume accredited Institutional Research Ethics…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Guidelines and toolkits",
-    "category": "Guidelines and toolkits",
+    "eyebrow": "Kenya · Capacity Building and Training",
+    "category": "Capacity Building and Training",
     "country": "Kenya",
     "order": 24,
     "cardText": "A capacity-building project strengthening the technical capacity of research-for-health regulatory bodies in Kenya and selected high-volume accredited Institutional Research Ethics…",
@@ -313,7 +313,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Strengthening Research Regulation and Management in Kenya (KEMRI/ NACOSTI/PPB).",
     "filterCountry": "Kenya",
     "filterSolution": "Policy & advisory",
-    "filterArea": "Guidelines and toolkits",
+    "filterArea": "Capacity Building and Training",
     "facts": [
       {
         "label": "Country",
@@ -321,7 +321,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Guidelines and toolkits"
+        "value": "Capacity Building and Training"
       },
       {
         "label": "Partners",
@@ -366,8 +366,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "OpenMRS Global Goods Rapid Project",
     "summary": "IntelliSOFT contributed to the OpenMRS Global Goods Rapid Project, focused on enhancing cybersecurity posture and data protection, and fostering a sustainable translator network for OpenMRS…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Community-wide OpenMRS contribution · Guidelines and toolkits",
-    "category": "Guidelines and toolkits",
+    "eyebrow": "Community-wide OpenMRS contribution · Guidelines, Policies and Toolkits",
+    "category": "Guidelines, Policies and Toolkits",
     "country": "Multi-country",
     "order": 25,
     "cardText": "IntelliSOFT contributed to the OpenMRS Global Goods Rapid Project, focused on enhancing cybersecurity posture and data protection, and fostering a sustainable translator network for OpenMRS…",
@@ -375,7 +375,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: OpenMRS Global Goods Rapid Project.",
     "filterCountry": "Multi-country",
     "filterSolution": "Policy & advisory",
-    "filterArea": "Guidelines and toolkits",
+    "filterArea": "Guidelines, Policies and Toolkits",
     "facts": [
       {
         "label": "Country",
@@ -383,7 +383,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Guidelines and toolkits"
+        "value": "Guidelines, Policies and Toolkits"
       },
       {
         "label": "Partners",
@@ -427,8 +427,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Technical Assistance Platform (TAP) SMART Guidelines",
     "summary": "IntelliSOFT was part of a PATH-led consortium contributing health information systems (HIS) strengthening expertise to TAP, under the PEPFAR-funded award GH-20-2036 for interoperable health…",
     "ctaLabel": "View the Project",
-    "eyebrow": "multi-country TAP community · Guidelines and toolkits",
-    "category": "Guidelines and toolkits",
+    "eyebrow": "multi-country TAP community · Guidelines, Policies and Toolkits",
+    "category": "Guidelines, Policies and Toolkits",
     "country": "Multi-country",
     "order": 26,
     "cardText": "IntelliSOFT was part of a PATH-led consortium contributing health information systems (HIS) strengthening expertise to TAP, under the PEPFAR-funded award GH-20-2036 for interoperable health…",
@@ -436,7 +436,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Technical Assistance Platform (TAP) SMART Guidelines.",
     "filterCountry": "Multi-country",
     "filterSolution": "Policy & advisory",
-    "filterArea": "Guidelines and toolkits",
+    "filterArea": "Guidelines, Policies and Toolkits",
     "facts": [
       {
         "label": "Country",
@@ -444,7 +444,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Guidelines and toolkits"
+        "value": "Guidelines, Policies and Toolkits"
       },
       {
         "label": "Partners",
@@ -492,8 +492,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "The Karen Hospital Data Protection and Compliance Roadmap",
     "summary": "The Karen Hospital contracted IntelliSOFT to assess its current state of data protection compliance and then develop and implement the necessary data protection and cybersecurity frameworks…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Guidelines and toolkits",
-    "category": "Guidelines and toolkits",
+    "eyebrow": "Kenya · Guidelines, Policies and Toolkits",
+    "category": "Guidelines, Policies and Toolkits",
     "country": "Kenya",
     "order": 27,
     "cardText": "The Karen Hospital contracted IntelliSOFT to assess its current state of data protection compliance and then develop and implement the necessary data protection and cybersecurity frameworks…",
@@ -501,7 +501,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: The Karen Hospital Data Protection and Compliance Roadmap.",
     "filterCountry": "Kenya",
     "filterSolution": "Policy & advisory",
-    "filterArea": "Guidelines and toolkits",
+    "filterArea": "Guidelines, Policies and Toolkits",
     "facts": [
       {
         "label": "Country",
@@ -509,7 +509,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Guidelines and toolkits"
+        "value": "Guidelines, Policies and Toolkits"
       },
       {
         "label": "Partners",
@@ -558,8 +558,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "AfCFTA-anchored Pharma Initiative",
     "summary": "IntelliSOFT Consulting Limited was contracted by the UN Economic Commission for Africa (UNECA), through CHS Advisory, to design and develop an information-sharing dashboard for the AfCFTA…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Guidelines and toolkits",
-    "category": "Guidelines and toolkits",
+    "eyebrow": "Kenya · Guidelines, Policies and Toolkits",
+    "category": "Guidelines, Policies and Toolkits",
     "country": "Kenya",
     "order": 28,
     "cardText": "IntelliSOFT Consulting Limited was contracted by the UN Economic Commission for Africa (UNECA), through CHS Advisory, to design and develop an information-sharing dashboard for the AfCFTA…",
@@ -567,7 +567,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: AfCFTA-anchored Pharma Initiative.",
     "filterCountry": "Kenya",
     "filterSolution": "Policy & advisory",
-    "filterArea": "Guidelines and toolkits",
+    "filterArea": "Guidelines, Policies and Toolkits",
     "facts": [
       {
         "label": "Country",
@@ -575,7 +575,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Guidelines and toolkits"
+        "value": "Guidelines, Policies and Toolkits"
       },
       {
         "label": "Partners",
@@ -624,8 +624,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Technical Assistance Platform (TAP): Uganda HIE, Data Protection, Privacy and Confidentiality Guidelines",
     "summary": "Co-development with the Uganda Ministry of Health and subsequent validation of the Uganda Health Information Exchange and Interoperability (HIE) Guidelines, the Uganda Health Data…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Uganda · Guidelines and toolkits",
-    "category": "Guidelines and toolkits",
+    "eyebrow": "Uganda · Guidelines, Policies and Toolkits",
+    "category": "Guidelines, Policies and Toolkits",
     "country": "Uganda",
     "order": 29,
     "cardText": "Co-development with the Uganda Ministry of Health and subsequent validation of the Uganda Health Information Exchange and Interoperability (HIE) Guidelines, the Uganda Health Data…",
@@ -633,7 +633,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Technical Assistance Platform (TAP): Uganda HIE, Data Protection, Privacy and Confidentiality Guidelines.",
     "filterCountry": "Uganda",
     "filterSolution": "Policy & advisory",
-    "filterArea": "Guidelines and toolkits",
+    "filterArea": "Guidelines, Policies and Toolkits",
     "facts": [
       {
         "label": "Country",
@@ -641,7 +641,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Guidelines and toolkits"
+        "value": "Guidelines, Policies and Toolkits"
       },
       {
         "label": "Partners",
@@ -694,8 +694,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "SMART Applications: DHA Certification and FHIR Alignment",
     "summary": "SMART Applications International Ltd.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · AI in health",
-    "category": "AI in health",
+    "eyebrow": "Kenya · Guidelines, Policies and Toolkits",
+    "category": "Guidelines, Policies and Toolkits",
     "country": "Kenya",
     "order": 30,
     "cardText": "SMART Applications International Ltd.",
@@ -703,7 +703,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: SMART Applications: DHA Certification and FHIR Alignment.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "AI in health",
+    "filterArea": "Guidelines, Policies and Toolkits",
     "facts": [
       {
         "label": "Country",
@@ -711,7 +711,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "AI in health"
+        "value": "Guidelines, Policies and Toolkits"
       },
       {
         "label": "Technologies",
@@ -767,8 +767,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "AI for Cervical Cancer: Surveillance and Decision Support",
     "summary": "Funded by the Science for Africa Foundation, IntelliSOFT leveraged artificial intelligence to improve cervical cancer care by integrating data from published journals and, in future, cancer…",
     "ctaLabel": "View the Project",
-    "eyebrow": "N/A · AI in health",
-    "category": "AI in health",
+    "eyebrow": "N/A · Data, AI and Advanced Analytics",
+    "category": "Data, AI and Advanced Analytics",
     "country": "Multi-country",
     "order": 31,
     "cardText": "Funded by the Science for Africa Foundation, IntelliSOFT leveraged artificial intelligence to improve cervical cancer care by integrating data from published journals and, in future, cancer…",
@@ -776,7 +776,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: AI for Cervical Cancer: Surveillance and Decision Support.",
     "filterCountry": "Multi-country",
     "filterSolution": "National health systems",
-    "filterArea": "AI in health",
+    "filterArea": "Data, AI and Advanced Analytics",
     "facts": [
       {
         "label": "Country",
@@ -784,7 +784,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "AI in health"
+        "value": "Data, AI and Advanced Analytics"
       },
       {
         "label": "Partners",
@@ -836,15 +836,15 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "AI-Powered CDSS & Cervical Cancer Population Registry",
     "summary": "In Kitui and Kwale counties, cervical cancer screening coverage stands at just 25% and 14% respectively.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · AI in health",
-    "category": "AI in health",
+    "eyebrow": "Kenya · Data, AI and Advanced Analytics",
+    "category": "Data, AI and Advanced Analytics",
     "country": "Kenya",
     "order": 32,
     "cardText": "In Kitui and Kwale counties, cervical cancer screening coverage stands at just 25% and 14% respectively.",
     "region": "Kenya",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "AI in health",
+    "filterArea": "Data, AI and Advanced Analytics",
     "facts": [
       {
         "label": "Country",
@@ -852,7 +852,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "AI in health"
+        "value": "Data, AI and Advanced Analytics"
       },
       {
         "label": "Partners",
@@ -894,15 +894,29 @@ export const profileCaseStudies: CaseStudy[] = [
     "cover": {
       "url": "/images/work/cmmb-cervical-cancer.webp",
       "alternativeText": "The cervical cancer screening dashboard built with CMMB"
-    }
+    },
+    "gallery": [
+      {
+        "url": "/images/work/cmmb-screen-1.webp",
+        "alternativeText": "Three screens of the cervical cancer app: a client profile with encounters, a paused visit and an active encounter",
+        "width": 1600,
+        "height": 1125
+      },
+      {
+        "url": "/images/work/cmmb-screen-2.webp",
+        "alternativeText": "Three screens of the cervical cancer app: a client profile, the review of screening findings and a referral sent",
+        "width": 1600,
+        "height": 1125
+      }
+    ]
   },
   {
     "slug": "llm-powered-patient-summaries-st-joseph-health",
     "title": "LLM-Powered Patient Summaries: St. Joseph Health Centre",
     "summary": "IntelliSOFT has integrated an AI-powered module into the OpenMRS platform at St.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · AI in health",
-    "category": "AI in health",
+    "eyebrow": "Kenya · Data, AI and Advanced Analytics",
+    "category": "Data, AI and Advanced Analytics",
     "country": "Kenya",
     "order": 33,
     "cardText": "IntelliSOFT has integrated an AI-powered module into the OpenMRS platform at St.",
@@ -910,7 +924,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: LLM-Powered Patient Summaries: St. Joseph Health Centre.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "AI in health",
+    "filterArea": "Data, AI and Advanced Analytics",
     "facts": [
       {
         "label": "Country",
@@ -918,7 +932,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "AI in health"
+        "value": "Data, AI and Advanced Analytics"
       },
       {
         "label": "Partners",
@@ -971,8 +985,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Afya Guide",
     "summary": "IntelliSOFT adapted and contextualized the Structured Medical Assessment System (SMASS) COVID Guide tool for the Kenyan landscape, building Afya Guide on neural networks and deep-learning…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · AI in health",
-    "category": "AI in health",
+    "eyebrow": "Kenya · Data, AI and Advanced Analytics",
+    "category": "Data, AI and Advanced Analytics",
     "country": "Kenya",
     "order": 34,
     "cardText": "IntelliSOFT adapted and contextualized the Structured Medical Assessment System (SMASS) COVID Guide tool for the Kenyan landscape, building Afya Guide on neural networks and deep-learning…",
@@ -980,7 +994,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Afya Guide.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "AI in health",
+    "filterArea": "Data, AI and Advanced Analytics",
     "facts": [
       {
         "label": "Country",
@@ -988,7 +1002,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "AI in health"
+        "value": "Data, AI and Advanced Analytics"
       },
       {
         "label": "Partners",
@@ -1049,15 +1063,15 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Contraceptive Innovation Business Intelligence Hub",
     "summary": "Choosing where to invest in contraceptive innovation is one of the hardest decisions in global reproductive health.",
     "ctaLabel": "View the Project",
-    "eyebrow": "N/A · Interoperability",
-    "category": "Interoperability",
+    "eyebrow": "N/A · Data, AI and Advanced Analytics",
+    "category": "Data, AI and Advanced Analytics",
     "country": "Multi-country",
     "order": 35,
     "cardText": "Choosing where to invest in contraceptive innovation is one of the hardest decisions in global reproductive health.",
     "region": "N/A",
     "filterCountry": "Multi-country",
     "filterSolution": "Health information exchange",
-    "filterArea": "Interoperability",
+    "filterArea": "Data, AI and Advanced Analytics",
     "facts": [
       {
         "label": "Country",
@@ -1065,7 +1079,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Interoperability"
+        "value": "Data, AI and Advanced Analytics"
       },
       {
         "label": "Partners",
@@ -1106,15 +1120,42 @@ export const profileCaseStudies: CaseStudy[] = [
     "cover": {
       "url": "/images/work/contraceptive-innovation-hub.webp",
       "alternativeText": "The Contraceptive Innovation Business Intelligence Hub dashboard"
-    }
+    },
+    "gallery": [
+      {
+        "url": "/images/work/cib-1.webp",
+        "alternativeText": "Contraceptive Innovation Business Intelligence Hub screen 1",
+        "width": 1600,
+        "height": 1109
+      },
+      {
+        "url": "/images/work/cib-2.webp",
+        "alternativeText": "Contraceptive Innovation Business Intelligence Hub screen 2",
+        "width": 1600,
+        "height": 1109
+      },
+      {
+        "url": "/images/work/cib-3.webp",
+        "alternativeText": "Contraceptive Innovation Business Intelligence Hub screen 3",
+        "width": 1600,
+        "height": 1109
+      },
+      {
+        "url": "/images/work/cib-4.webp",
+        "alternativeText": "Contraceptive Innovation Business Intelligence Hub screen 4",
+        "width": 1600,
+        "height": 1109
+      }
+    ],
+    "galleryCaption": "Screens from the Contraceptive Innovation Business Intelligence Hub."
   },
   {
     "slug": "openhie-specification-technical-contribution",
     "title": "OpenHIE Specification Technical Contribution",
     "summary": "IntelliSOFT actively contributed to the OpenHIE specification by providing technical input and reviewing draft guidance on Health Information Exchange architecture, supporting the…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Global contribution; implementations in Kenya, Mozambique · Interoperability",
-    "category": "Interoperability",
+    "eyebrow": "Global contribution; implementations in Kenya, Mozambique · Digital Public Infrastructure (DPI) for Health",
+    "category": "Digital Public Infrastructure (DPI) for Health",
     "country": "Multi-country",
     "order": 36,
     "cardText": "IntelliSOFT actively contributed to the OpenHIE specification by providing technical input and reviewing draft guidance on Health Information Exchange architecture, supporting the…",
@@ -1122,7 +1163,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: OpenHIE Specification Technical Contribution.",
     "filterCountry": "Multi-country",
     "filterSolution": "Health information exchange",
-    "filterArea": "Interoperability",
+    "filterArea": "Digital Public Infrastructure (DPI) for Health",
     "facts": [
       {
         "label": "Country",
@@ -1130,7 +1171,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Interoperability"
+        "value": "Digital Public Infrastructure (DPI) for Health"
       },
       {
         "label": "Partners",
@@ -1174,8 +1215,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "OHS Player",
     "summary": "As ministries of health and global partners invest in Digital Public Infrastructure, they face the challenge of fragmented systems and repeated, high-effort customization of foundational…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Global open-source contribution · Disease surveillance",
-    "category": "Disease surveillance",
+    "eyebrow": "Global open-source contribution · Digital Public Infrastructure (DPI) for Health",
+    "category": "Digital Public Infrastructure (DPI) for Health",
     "country": "Multi-country",
     "order": 37,
     "cardText": "As ministries of health and global partners invest in Digital Public Infrastructure, they face the challenge of fragmented systems and repeated, high-effort customization of foundational…",
@@ -1183,7 +1224,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: OHS Player.",
     "filterCountry": "Multi-country",
     "filterSolution": "Disease surveillance",
-    "filterArea": "Disease surveillance",
+    "filterArea": "Digital Public Infrastructure (DPI) for Health",
     "facts": [
       {
         "label": "Country",
@@ -1191,7 +1232,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Disease surveillance"
+        "value": "Digital Public Infrastructure (DPI) for Health"
       },
       {
         "label": "Partners",
@@ -1243,8 +1284,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Commtact GOAL: Global Digital Contact Tracing",
     "summary": "Governments in low-resource settings frequently lack the preparedness infrastructure to deploy contact tracing at the critical early stage of an outbreak.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Sierra Leone, Niger, Colombia · Disease surveillance",
-    "category": "Disease surveillance",
+    "eyebrow": "Sierra Leone, Niger, Colombia · Disease Surveillance, Health Safety and Compliance",
+    "category": "Disease Surveillance, Health Safety and Compliance",
     "country": "Multi-country",
     "order": 38,
     "cardText": "Governments in low-resource settings frequently lack the preparedness infrastructure to deploy contact tracing at the critical early stage of an outbreak.",
@@ -1252,7 +1293,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Commtact GOAL: Global Digital Contact Tracing.",
     "filterCountry": "Multi-country",
     "filterSolution": "Disease surveillance",
-    "filterArea": "Disease surveillance",
+    "filterArea": "Disease Surveillance, Health Safety and Compliance",
     "facts": [
       {
         "label": "Country",
@@ -1260,7 +1301,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Disease surveillance"
+        "value": "Disease Surveillance, Health Safety and Compliance"
       },
       {
         "label": "Partners",
@@ -1308,8 +1349,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Antimicrobial Resistance (AMR) and Hospital Acquired Infections (HAI) Surveillance Systems",
     "summary": "IntelliSOFT was contracted by FIND to develop digital tools for Antimicrobial Resistance (AMR) and Hospital Acquired Infections (HAI) surveillance.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Health system strengthening",
-    "category": "Health system strengthening",
+    "eyebrow": "Kenya · Disease Surveillance, Health Safety and Compliance",
+    "category": "Disease Surveillance, Health Safety and Compliance",
     "country": "Kenya",
     "order": 39,
     "cardText": "IntelliSOFT was contracted by FIND to develop digital tools for Antimicrobial Resistance (AMR) and Hospital Acquired Infections (HAI) surveillance.",
@@ -1317,7 +1358,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Antimicrobial Resistance (AMR) and Hospital Acquired Infections (HAI) Surveillance Systems.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "Health system strengthening",
+    "filterArea": "Disease Surveillance, Health Safety and Compliance",
     "facts": [
       {
         "label": "Country",
@@ -1325,7 +1366,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Health system strengthening"
+        "value": "Disease Surveillance, Health Safety and Compliance"
       }
     ],
     "sidebarHeading": "Connecting health information?",
@@ -1357,8 +1398,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Pharmacovigilance Electronic Reporting System (PvERS)",
     "summary": "Limited pharmacovigilance capacity in Kenya, amplified by inadequate data on drug utilization and reporting of medicine-related harm, reflects a broader challenge across Africa.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Disease surveillance",
-    "category": "Disease surveillance",
+    "eyebrow": "Kenya · Disease Surveillance, Health Safety and Compliance",
+    "category": "Disease Surveillance, Health Safety and Compliance",
     "country": "Kenya",
     "order": 40,
     "cardText": "Limited pharmacovigilance capacity in Kenya, amplified by inadequate data on drug utilization and reporting of medicine-related harm, reflects a broader challenge across Africa.",
@@ -1366,7 +1407,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Pharmacovigilance Electronic Reporting System (PvERS).",
     "filterCountry": "Kenya",
     "filterSolution": "Disease surveillance",
-    "filterArea": "Disease surveillance",
+    "filterArea": "Disease Surveillance, Health Safety and Compliance",
     "facts": [
       {
         "label": "Country",
@@ -1374,7 +1415,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Disease surveillance"
+        "value": "Disease Surveillance, Health Safety and Compliance"
       },
       {
         "label": "Technologies",
@@ -1422,8 +1463,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "PPB CTR (Clinical Trials Registry Functional Upgrades)",
     "summary": "This engagement focused specifically on implementing agreed functional enhancements to the Pharmacy and Poisons Board’s existing Clinical Trials Registry (CTR) system (targeted upgrades…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Disease surveillance",
-    "category": "Disease surveillance",
+    "eyebrow": "Kenya · Disease Surveillance, Health Safety and Compliance",
+    "category": "Disease Surveillance, Health Safety and Compliance",
     "country": "Kenya",
     "order": 41,
     "cardText": "This engagement focused specifically on implementing agreed functional enhancements to the Pharmacy and Poisons Board’s existing Clinical Trials Registry (CTR) system (targeted upgrades…",
@@ -1431,7 +1472,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: PPB CTR (Clinical Trials Registry Functional Upgrades).",
     "filterCountry": "Kenya",
     "filterSolution": "Disease surveillance",
-    "filterArea": "Disease surveillance",
+    "filterArea": "Disease Surveillance, Health Safety and Compliance",
     "facts": [
       {
         "label": "Country",
@@ -1439,7 +1480,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Disease surveillance"
+        "value": "Disease Surveillance, Health Safety and Compliance"
       },
       {
         "label": "Technologies",
@@ -1487,8 +1528,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "MCAZ ADR E-Reporting and E-Clinical Trials Registry System",
     "summary": "IntelliSOFT was contracted to develop and provide quality assurance for an Electronic Patient Tracking System and Point of Care System used by the Medicines Control Authority of Zimbabwe…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Maternal and child health",
-    "category": "Maternal and child health",
+    "eyebrow": "Kenya · Disease Surveillance, Health Safety and Compliance",
+    "category": "Disease Surveillance, Health Safety and Compliance",
     "country": "Kenya",
     "order": 42,
     "cardText": "IntelliSOFT was contracted to develop and provide quality assurance for an Electronic Patient Tracking System and Point of Care System used by the Medicines Control Authority of Zimbabwe…",
@@ -1496,7 +1537,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: MCAZ ADR E-Reporting and E-Clinical Trials Registry System.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "Maternal and child health",
+    "filterArea": "Disease Surveillance, Health Safety and Compliance",
     "facts": [
       {
         "label": "Country",
@@ -1504,7 +1545,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Maternal and child health"
+        "value": "Disease Surveillance, Health Safety and Compliance"
       },
       {
         "label": "Partners",
@@ -1553,8 +1594,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "MamaToto",
     "summary": "During pregnancy, maintaining complete medical records is crucial for the health of both mother and baby, but incomplete records during this period pose a significant challenge to effective…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Maternal and child health",
-    "category": "Maternal and child health",
+    "eyebrow": "Kenya · Disease and Program-Specific Digital Solutions — RMNCH",
+    "category": "Disease and Program-Specific Digital Solutions — RMNCH",
     "country": "Kenya",
     "order": 43,
     "cardText": "During pregnancy, maintaining complete medical records is crucial for the health of both mother and baby, but incomplete records during this period pose a significant challenge to effective…",
@@ -1562,7 +1603,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: MamaToto.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "Maternal and child health",
+    "filterArea": "Disease and Program-Specific Digital Solutions — RMNCH",
     "facts": [
       {
         "label": "Country",
@@ -1570,7 +1611,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Maternal and child health"
+        "value": "Disease and Program-Specific Digital Solutions — RMNCH"
       },
       {
         "label": "Our role",
@@ -1614,8 +1655,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Newborn Nutrition Digital Adaptation Kit (NNDAK) Reference Application",
     "summary": "Human breast milk is a biological necessity for newborn survival, especially for preterm, sick, or underweight infants, yet nearly 40% of low-birth-weight neonates in LMICs face elevated…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Maternal and child health",
-    "category": "Maternal and child health",
+    "eyebrow": "Kenya · Disease and Program-Specific Digital Solutions — RMNCH",
+    "category": "Disease and Program-Specific Digital Solutions — RMNCH",
     "country": "Kenya",
     "order": 44,
     "cardText": "Human breast milk is a biological necessity for newborn survival, especially for preterm, sick, or underweight infants, yet nearly 40% of low-birth-weight neonates in LMICs face elevated…",
@@ -1623,7 +1664,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Newborn Nutrition Digital Adaptation Kit (NNDAK) Reference Application.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "Maternal and child health",
+    "filterArea": "Disease and Program-Specific Digital Solutions — RMNCH",
     "facts": [
       {
         "label": "Country",
@@ -1631,7 +1672,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Maternal and child health"
+        "value": "Disease and Program-Specific Digital Solutions — RMNCH"
       },
       {
         "label": "Our role",
@@ -1668,15 +1709,17 @@ export const profileCaseStudies: CaseStudy[] = [
         "body": "Assists mothers, babies, and care staff by improving feeding and health outcomes for up to 5% of low-birthweight infants born each year. Underwent usability testing against real clinical workflows at Pumwani Maternity Hospital, one of Africa’s largest public maternity facilities; configured for piloting with an estimated 150 healthcare workers supporting approximately 36,000 newborns annually; anticipated to scale to a global network of 700 human milk banks."
       }
     ],
-    "regionCode": "KE"
+    "regionCode": "KE",
+    "videoUrl": "https://youtu.be/_P-ND37Li8Q",
+    "videoTitle": "NNDAK demo"
   },
   {
     "slug": "afyaai",
     "title": "AfyaAI",
     "summary": "In Kenya, NCDs contribute to 27% of total deaths and over 50% of hospital admissions; major behavioral risk factors such as tobacco use, unhealthy diet, insufficient physical activity and…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Non-communicable diseases",
-    "category": "Non-communicable diseases",
+    "eyebrow": "Kenya · Disease and Program-Specific Digital Solutions — NCDs",
+    "category": "Disease and Program-Specific Digital Solutions — NCDs",
     "country": "Kenya",
     "order": 45,
     "cardText": "In Kenya, NCDs contribute to 27% of total deaths and over 50% of hospital admissions; major behavioral risk factors such as tobacco use, unhealthy diet, insufficient physical activity and…",
@@ -1684,7 +1727,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: AfyaAI.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "Non-communicable diseases",
+    "filterArea": "Disease and Program-Specific Digital Solutions — NCDs",
     "facts": [
       {
         "label": "Country",
@@ -1692,7 +1735,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Non-communicable diseases"
+        "value": "Disease and Program-Specific Digital Solutions — NCDs"
       },
       {
         "label": "Technologies",
@@ -1735,6 +1778,9 @@ export const profileCaseStudies: CaseStudy[] = [
     ],
     "regionCode": "KE",
     "videoUrl": "https://youtu.be/f2ptdueeP-o",
+    "articleLinks": [
+      { "title": "AI against NCD risk factors: the LLM project", "url": "https://youtu.be/vU99AcqG8b8", "source": "YouTube" }
+    ],
     "videoTitle": "AfyaAI demo"
   },
   {
@@ -1742,8 +1788,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Nairobi County NCD Quality Management System (NCD-QM-EMS)",
     "summary": "Managing non-communicable diseases like diabetes and hypertension requires a comprehensive, efficient system; the lack of one led to inconsistencies in care provision.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya  Sub-category: Cancer Prevention, Care, Treatment · Non-communicable diseases",
-    "category": "Non-communicable diseases",
+    "eyebrow": "Kenya  Sub-category: Cancer Prevention, Care, Treatment · Disease and Program-Specific Digital Solutions — NCDs",
+    "category": "Disease and Program-Specific Digital Solutions — NCDs",
     "country": "Multi-country",
     "order": 46,
     "cardText": "Managing non-communicable diseases like diabetes and hypertension requires a comprehensive, efficient system; the lack of one led to inconsistencies in care provision.",
@@ -1751,7 +1797,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Nairobi County NCD Quality Management System (NCD-QM-EMS).",
     "filterCountry": "Multi-country",
     "filterSolution": "National health systems",
-    "filterArea": "Non-communicable diseases",
+    "filterArea": "Disease and Program-Specific Digital Solutions — NCDs",
     "facts": [
       {
         "label": "Country",
@@ -1759,7 +1805,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Non-communicable diseases"
+        "value": "Disease and Program-Specific Digital Solutions — NCDs"
       },
       {
         "label": "Our role",
@@ -1804,8 +1850,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Digitization of National Guidelines for Establishment of Cancer Centers",
     "summary": "IntelliSOFT was contracted to design and develop a digital platform providing healthcare facilities and professionals with the guidelines and references needed to establish cancer…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Cancer",
-    "category": "Cancer",
+    "eyebrow": "Kenya · Disease and Program-Specific Digital Solutions — Cancer",
+    "category": "Disease and Program-Specific Digital Solutions — Cancer",
     "country": "Kenya",
     "order": 47,
     "cardText": "IntelliSOFT was contracted to design and develop a digital platform providing healthcare facilities and professionals with the guidelines and references needed to establish cancer…",
@@ -1813,7 +1859,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Digitization of National Guidelines for Establishment of Cancer Centers.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "Cancer",
+    "filterArea": "Disease and Program-Specific Digital Solutions — Cancer",
     "facts": [
       {
         "label": "Country",
@@ -1821,7 +1867,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Cancer"
+        "value": "Disease and Program-Specific Digital Solutions — Cancer"
       },
       {
         "label": "Our role",
@@ -1865,8 +1911,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Determining the Total Cost of Ownership (TCO) of Digital Health Interventions",
     "summary": "When implementing a new digital health intervention, decision-makers face crucial considerations around cost, sustainability, return on investment, and total cost of ownership.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Cancer",
-    "category": "Cancer",
+    "eyebrow": "Kenya · Disease and Program-Specific Digital Solutions — Cancer",
+    "category": "Disease and Program-Specific Digital Solutions — Cancer",
     "country": "Kenya",
     "order": 48,
     "cardText": "When implementing a new digital health intervention, decision-makers face crucial considerations around cost, sustainability, return on investment, and total cost of ownership.",
@@ -1874,7 +1920,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Determining the Total Cost of Ownership (TCO) of Digital Health Interventions.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "Cancer",
+    "filterArea": "Disease and Program-Specific Digital Solutions — Cancer",
     "facts": [
       {
         "label": "Country",
@@ -1882,7 +1928,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Cancer"
+        "value": "Disease and Program-Specific Digital Solutions — Cancer"
       },
       {
         "label": "Technologies",
@@ -1930,8 +1976,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Oncology Module Kenya EMR",
     "summary": "The National Cancer Control Program (NCCP) aims to strengthen the monitoring and evaluation capacity of the cancer control continuum through the Oncology Module.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya Sub-category: Malaria · Cancer",
-    "category": "Cancer",
+    "eyebrow": "Kenya Sub-category: Malaria · Disease and Program-Specific Digital Solutions — Cancer",
+    "category": "Disease and Program-Specific Digital Solutions — Cancer",
     "country": "Multi-country",
     "order": 49,
     "cardText": "The National Cancer Control Program (NCCP) aims to strengthen the monitoring and evaluation capacity of the cancer control continuum through the Oncology Module.",
@@ -1939,7 +1985,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Oncology Module Kenya EMR.",
     "filterCountry": "Multi-country",
     "filterSolution": "National health systems",
-    "filterArea": "Cancer",
+    "filterArea": "Disease and Program-Specific Digital Solutions — Cancer",
     "facts": [
       {
         "label": "Country",
@@ -1947,7 +1993,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Cancer"
+        "value": "Disease and Program-Specific Digital Solutions — Cancer"
       },
       {
         "label": "Partners",
@@ -1991,8 +2037,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "President’s Malaria Initiative (PMI) Kinga Malaria",
     "summary": "In 2022 alone, over 3.42 million malaria cases were confirmed in Kenya, making it a leading cause of death among 5-to-9-year-olds.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya Sub-category: Immunization · Malaria",
-    "category": "Malaria",
+    "eyebrow": "Kenya Sub-category: Immunization · Disease and Program-Specific Digital Solutions — Malaria",
+    "category": "Disease and Program-Specific Digital Solutions — Malaria",
     "country": "Multi-country",
     "order": 50,
     "cardText": "In 2022 alone, over 3.42 million malaria cases were confirmed in Kenya, making it a leading cause of death among 5-to-9-year-olds.",
@@ -2000,7 +2046,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: President’s Malaria Initiative (PMI) Kinga Malaria.",
     "filterCountry": "Multi-country",
     "filterSolution": "National health systems",
-    "filterArea": "Malaria",
+    "filterArea": "Disease and Program-Specific Digital Solutions — Malaria",
     "facts": [
       {
         "label": "Country",
@@ -2008,7 +2054,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Malaria"
+        "value": "Disease and Program-Specific Digital Solutions — Malaria"
       },
       {
         "label": "Our role",
@@ -2059,8 +2105,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Immunization Registry Digital Adaptation Kit & Computable Content (IR-DAK)",
     "summary": "IntelliSOFT was part of a consortium contributing to the development of a Digital Adaptation Kit in line with WHO SMART Guidelines, simplifying the development and documentation process for…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Africa · Immunisation",
-    "category": "Immunisation",
+    "eyebrow": "Africa · Disease and Program-Specific Digital Solutions — Immunization",
+    "category": "Disease and Program-Specific Digital Solutions — Immunization",
     "country": "Multi-country",
     "order": 51,
     "cardText": "IntelliSOFT was part of a consortium contributing to the development of a Digital Adaptation Kit in line with WHO SMART Guidelines, simplifying the development and documentation process for…",
@@ -2068,7 +2114,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Immunization Registry Digital Adaptation Kit & Computable Content (IR-DAK).",
     "filterCountry": "Multi-country",
     "filterSolution": "National health systems",
-    "filterArea": "Immunisation",
+    "filterArea": "Disease and Program-Specific Digital Solutions — Immunization",
     "facts": [
       {
         "label": "Country",
@@ -2076,7 +2122,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Immunisation"
+        "value": "Disease and Program-Specific Digital Solutions — Immunization"
       },
       {
         "label": "Our role",
@@ -2111,8 +2157,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "WHO SMART Guidelines for Immunization: Nigeria",
     "summary": "In response to the need for an Electronic Immunization Registry (EIR) system in Nigeria to strengthen its national immunization program, IntelliSOFT provided technical expertise and…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Nigeria · Community health",
-    "category": "Community health",
+    "eyebrow": "Nigeria · Disease and Program-Specific Digital Solutions — Immunization",
+    "category": "Disease and Program-Specific Digital Solutions — Immunization",
     "country": "Nigeria",
     "order": 52,
     "cardText": "In response to the need for an Electronic Immunization Registry (EIR) system in Nigeria to strengthen its national immunization program, IntelliSOFT provided technical expertise and…",
@@ -2120,7 +2166,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: WHO SMART Guidelines for Immunization: Nigeria.",
     "filterCountry": "Nigeria",
     "filterSolution": "Community health",
-    "filterArea": "Community health",
+    "filterArea": "Disease and Program-Specific Digital Solutions — Immunization",
     "facts": [
       {
         "label": "Country",
@@ -2128,7 +2174,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Community health"
+        "value": "Disease and Program-Specific Digital Solutions — Immunization"
       },
       {
         "label": "Technologies",
@@ -2176,8 +2222,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Digital Health Ecosystem Project",
     "summary": "IntelliSOFT was funded by PATH, in partnership with Medic, to expand digital health solutions for community health, building on the Medic-stewarded Community Health Toolkit (CHT).",
     "ctaLabel": "View the Project",
-    "eyebrow": "N/A · Community health",
-    "category": "Community health",
+    "eyebrow": "N/A · Community Health and Frontline Workforce Solutions",
+    "category": "Community Health and Frontline Workforce Solutions",
     "country": "Multi-country",
     "order": 53,
     "cardText": "IntelliSOFT was funded by PATH, in partnership with Medic, to expand digital health solutions for community health, building on the Medic-stewarded Community Health Toolkit (CHT).",
@@ -2185,7 +2231,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Digital Health Ecosystem Project.",
     "filterCountry": "Multi-country",
     "filterSolution": "Community health",
-    "filterArea": "Community health",
+    "filterArea": "Community Health and Frontline Workforce Solutions",
     "facts": [
       {
         "label": "Country",
@@ -2193,7 +2239,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Community health"
+        "value": "Community Health and Frontline Workforce Solutions"
       },
       {
         "label": "Technologies",
@@ -2233,23 +2279,47 @@ export const profileCaseStudies: CaseStudy[] = [
         "heading": "The impact",
         "body": "Changed the way digital tools for community health are built and deployed through a global network; supported local digital health organizations to build scalable and sustainable business models; ensured digital health solutions are effectively integrated into community health systems."
       }
-    ]
+    ],
+    "videoUrl": "https://youtu.be/g6RCY8Hpwco",
+    "videoTitle": "Community Health Toolkit demo"
   },
   {
     "slug": "st-joseph-ehospital-implementation-and-ict",
+    "isCaseStudy": true,
     "title": "St. Joseph eHospital Implementation & ICT Infrastructure Upgrade",
-    "summary": "IntelliSOFT partnered with St.",
+    "summary": "IntelliSOFT Consulting partnered with St. Joseph's to define, develop and deploy eHospital, an open-source EMR and Hospital Information System.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Community health",
-    "category": "Community health",
+    "eyebrow": "Kenya · Community Health and Frontline Workforce Solutions",
+    "category": "Community Health and Frontline Workforce Solutions",
     "country": "Kenya",
     "order": 54,
-    "cardText": "IntelliSOFT partnered with St.",
+    "cardText": "IntelliSOFT Consulting partnered with St. Joseph's to define, develop and deploy eHospital, an open-source EMR and Hospital Information System.",
     "region": "Kenya",
-    "photoNote": "Project screenshot to come: St. Joseph eHospital Implementation & ICT Infrastructure Upgrade.",
+    "cover": {
+      "url": "/images/work/st-joseph-ehospital-in-use.webp",
+      "alternativeText": "A Sister at St. Joseph's Health Centre using eHospital at a computer",
+      "width": 900,
+      "height": 1200
+    },
+    "coverCaption": "St. Joseph's Health Centre, Nairobi",
+    "gallery": [
+      {
+        "url": "/images/work/st-joseph-ehospital-in-use.webp",
+        "alternativeText": "A Sister at St. Joseph's Health Centre using eHospital at a computer",
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "url": "/images/work/st-joseph-phase-1-scope.webp",
+        "alternativeText": "St. Joseph's eHospital Phase 1 scope: registration, check-in, consultation fee, queue, dashboard and observation forms in eHospital; proof of payment and patient ID card on paper; lab and pharmacy orders in both",
+        "width": 630,
+        "height": 148
+      }
+    ],
+    "galleryCaption": "From the St. Joseph's case study.",
     "filterCountry": "Kenya",
     "filterSolution": "Community health",
-    "filterArea": "Community health",
+    "filterArea": "Community Health and Frontline Workforce Solutions",
     "facts": [
       {
         "label": "Country",
@@ -2257,7 +2327,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Community health"
+        "value": "Community Health and Frontline Workforce Solutions"
       },
       {
         "label": "Technologies",
@@ -2276,18 +2346,71 @@ export const profileCaseStudies: CaseStudy[] = [
         "anchor": "overview",
         "navLabel": "Project overview",
         "eyebrow": "Project overview",
-        "heading": "About the project",
-        "body": "IntelliSOFT partnered with St. Joseph’s Hospital to implement eHospital, a local adaptation of the Bahmni solution, marking the first known implementation of an open-source hospital-wide system in public health facilities in Kenya. Key Focus: Customization and optimization of eHospital for St. Joseph’s needs; deployment of eHospital and installation of a Local Area Network (servers, desktop computers, mobile devices including tablets, and network devices); training health workers to meaningfully use eHospital; long-term support and maintenance.",
-        "lead": true,
+        "heading": "St. Joseph's Health Centre and IntelliSOFT Consulting",
+        "body": "St. Joseph's Health Centre was founded in 1993 and managed by the Sisters of St Joseph of Tarbes, serving a catchment area of almost 32,000 in Nairobi, Dagoretti North constituency, Ngando village, Kenya. St. Joseph's was founded as a small dispensary in a small room in the church with a focus on providing health services and has since expanded to offer additional services focusing on HIV/AIDS, Infant and Child Health, maternal, OPD, and Dental services.\n\nSince the founding of the facility, the staff have been using paper records and manual processes to manage the facility. This entails a complex and vast storage system of patient records, often requiring a significant amount of time for constant management and retrieval. Many staff spend hours creating reports and duplicating capturing patient information across forms and registers. Furthermore, information is singular and siloed - physical records have to be walked from provider to provider, only able to be viewed by a single staff at a time.\n\nBy late 2017, St. Joseph's was ready to embark on a journey towards digital health. IntelliSOFT Consulting partnered with St. Joseph's to define, develop and deploy eHospital, an open-source EMR and Hospital Information System.",
         "ruleBelow": true
       },
       {
+        "__component": "story.bullet-list",
+        "anchor": "emr-of-choice",
+        "navLabel": "The EMR of choice",
+        "eyebrow": "The EMR of choice",
+        "heading": "eHospital, the EMR of Choice",
+        "intro": "eHospital, powered by Bahmni, was the EMR of choice for several reasons:",
+        "items": [
+          { "text": "It fully complies with Kenya's Ministry of Health minimum requirements based on relevant standards and guidelines." },
+          { "text": "It is free and open-source (FOSS) listed on the globally recognized public goods." },
+          { "text": "It is built for use in low-resource settings, and" },
+          { "text": "It is appropriate for users with basic computer skills." }
+        ],
+        "footnote": "FOSS: Free Open Source Software."
+      },
+      {
         "__component": "story.text-block",
-        "anchor": "role",
-        "navLabel": "Our role",
-        "eyebrow": "Our role",
-        "heading": "What we did",
-        "body": "Full implementation — customization, ICT infrastructure deployment, training, and ongoing support."
+        "anchor": "paper-to-electronic",
+        "navLabel": "From paper to electronic records",
+        "eyebrow": "The system",
+        "heading": "From Paper Processes to Electronic Patient Records",
+        "body": "IntelliSOFT has deep expertise in implementing eHospital and through this, understood that it would greatly add value to the staff at St. Joseph's, allowing them to more cost-effectively and efficiently deliver high quality of care.\n\nTo begin with, the St. Joseph's staff were asked to describe their intended values and goals of using an electronic data system. They shared a vision of having continuous access to patient information which can be shared across departments. This vision reduces administrative efforts and would allow a shift to focus on care delivery. The collective staff vision served as the foundation of IntelliSOFT's approach.\n\nSt. Joseph is a fully paper-based facility, therefore the IntelliSOFT team spent time interviewing health workers, and observing the delivery of healthcare services in order to understand current processes and more specifically, challenges.\n\nAn assessment to evaluate the readiness of St. Joseph to implement and use a complex hospital-wide electronic data system was performed. This assessment focused on evaluating the resources available for the long-term sustainability of the system (presence of ICT infrastructure and continuous power supply) and the staff's attitude towards the use of a new system. The assessment identified the facility as moderately prepared.\n\nIntelliSOFT put in practice Agile methodologies including scrum, iterations, and lean. A Minimum Viable Product (MVP) was identified and included Registration, OPD and Pharmacy. The two teams worked collaboratively, conducting showcases which drove iterations of forms and workflows. IntelliSOFT used methods of Service Design to design a workflow to integrate eHospital with the existing paper workflows. Phase 1 included a combination of information capture both on paper and in eHospital.\n\nOnce the first release was ready, IntelliSOFT conducted training sessions for the users, focused on topic (e.g. troubleshooting) and department (e.g. registration). All users went through computer basics, typing games and basic troubleshooting. Lastly, live workflow training was conducted to demonstrate where eHospital will replace paper-based capture of information."
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "long-term-usability",
+        "navLabel": "Long-term usability",
+        "eyebrow": "Long-term usability",
+        "heading": "Designing for long-term usability",
+        "body": "Being the first implementation of eHospital in Kenya, the IntelliSOFT team spent time to understand forms, registers and reports used by the facility as well as those required by the Ministry of Health. The workflows were developed in a reusable way and will serve as the foundation for future implementations in the country.\n\nThe facility had a basic network infrastructure, with 6 desktops and a few accessing the internet. IntelliSOFT worked closely with a local vendor to set up multiple data points in each room and utilized long-lasting materials. By doing this, the facility is set up to scale and sustain the network in the long-term.\n\nMany of the staff at St. Joseph's had little experience using computers. The IntelliSOFT team devised a thorough training plan beginning with computer basics and typing games. Once the staff became comfortable, we moved on to eHospital training which was organized by the department.\n\nSt. Joseph's did not have a dedicated IT staff therefore IntelliSOFT observed and identified a eHospital champion who showed deep interest and skill in eHospital. This champion was given comprehensive training on the administrative, networking and troubleshooting aspects of eHospital. This is a key role to ensure the long-term success and sustainability of eHospital."
+      },
+      {
+        "__component": "story.bullet-list",
+        "anchor": "tech-stack",
+        "navLabel": "Tech stack",
+        "eyebrow": "Tech stack",
+        "heading": "Tech Stack",
+        "intro": "Different technologies were used for different phases of development as summarised below:",
+        "items": [
+          { "text": "Development: Java, Java Spring, Angular JS, Node js, Shell, Python, Hibernate, Groovy, Ansible, Ruby" },
+          { "text": "Development Environment: Maven, JDK 8, Grunt, Python 2.7, Vagrant, VirtualBox, IntelliJ, Github, Visual Studio Code." },
+          { "text": "Testing: Mockito, JUnit, Karma" }
+        ]
+      },
+      {
+        "__component": "story.pull-quote",
+        "heading": "The system has reduced my amount of paperwork and allows for patient record retrieval. The system is a positive addition to the hospital and will be of great help moving forward",
+        "text": "Sr. Jane Francis"
+      },
+      {
+        "__component": "story.pull-quote",
+        "heading": "The system allows me to view the patient queue and access past patient records which helps with diagnosis for patients who lose their books. I am happy we are now turning into a digital hospital",
+        "text": "Dr. Edwin"
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "going-forward",
+        "navLabel": "Going forward",
+        "eyebrow": "Going forward",
+        "heading": "Going Forward",
+        "body": "In order to ensure long-term usability and success of the system, one of the staff at St. Joseph's has been recognized and trained as a eHospital champion. The eHospital champion provides training to users, communicates feedback and support to the IntelliSOFT team, and ensures the system is continually providing value to the staff and facility. Future phases will include additional departments including Maternal and Child Health (MCH) and In-patient (IPD). The long-term goal is to electronically capture patient data and remove the burden of paper-based processes."
       },
       {
         "__component": "story.text-block",
@@ -2305,8 +2428,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "AfyaMoja",
     "summary": "IntelliSOFT collaborated with Safaricom, GSMA, Carepay and Savannah Informatics Limited to develop a mobile-based Digital Health Passport enabling patients to share real-time medical…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Health system strengthening",
-    "category": "Health system strengthening",
+    "eyebrow": "Kenya · Community Health and Frontline Workforce Solutions",
+    "category": "Community Health and Frontline Workforce Solutions",
     "country": "Kenya",
     "order": 55,
     "cardText": "IntelliSOFT collaborated with Safaricom, GSMA, Carepay and Savannah Informatics Limited to develop a mobile-based Digital Health Passport enabling patients to share real-time medical…",
@@ -2314,7 +2437,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: AfyaMoja.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "Health system strengthening",
+    "filterArea": "Community Health and Frontline Workforce Solutions",
     "facts": [
       {
         "label": "Country",
@@ -2322,7 +2445,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Health system strengthening"
+        "value": "Community Health and Frontline Workforce Solutions"
       }
     ],
     "sidebarHeading": "Connecting health information?",
@@ -2372,8 +2495,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "PSI-FHIR Implementation for Remote Stewardship of Health Providers (MPHD Uganda)",
     "summary": "IntelliSOFT, working with PSI MOMENTUM Private Healthcare Delivery (MPHD), partnered with the Uganda Ministry of Health to facilitate the exchange of stewardship information — support…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Uganda · Health system strengthening",
-    "category": "Health system strengthening",
+    "eyebrow": "Uganda · Community Health and Frontline Workforce Solutions",
+    "category": "Community Health and Frontline Workforce Solutions",
     "country": "Uganda",
     "order": 56,
     "cardText": "IntelliSOFT, working with PSI MOMENTUM Private Healthcare Delivery (MPHD), partnered with the Uganda Ministry of Health to facilitate the exchange of stewardship information — support…",
@@ -2381,7 +2504,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: PSI-FHIR Implementation for Remote Stewardship of Health Providers (MPHD Uganda).",
     "filterCountry": "Uganda",
     "filterSolution": "Facility systems",
-    "filterArea": "Health system strengthening",
+    "filterArea": "Community Health and Frontline Workforce Solutions",
     "facts": [
       {
         "label": "Country",
@@ -2389,7 +2512,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Health system strengthening"
+        "value": "Community Health and Frontline Workforce Solutions"
       },
       {
         "label": "Partners",
@@ -2450,15 +2573,15 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Liberia Electronic Medical Record System",
     "summary": "Liberia’s health system continues its recovery following the 2014–2016 Ebola epidemic.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Liberia · Electronic medical records",
-    "category": "Electronic medical records",
+    "eyebrow": "Liberia · Health System Strengthening",
+    "category": "Health System Strengthening",
     "country": "Liberia",
     "order": 57,
     "cardText": "Liberia’s health system continues its recovery following the 2014–2016 Ebola epidemic.",
     "region": "Liberia",
     "filterCountry": "Liberia",
     "filterSolution": "Facility systems",
-    "filterArea": "Electronic medical records",
+    "filterArea": "Health System Strengthening",
     "facts": [
       {
         "label": "Country",
@@ -2466,7 +2589,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Electronic medical records"
+        "value": "Health System Strengthening"
       },
       {
         "label": "Partners",
@@ -2524,15 +2647,41 @@ export const profileCaseStudies: CaseStudy[] = [
     "cover": {
       "url": "/images/work/liberia-emr.webp",
       "alternativeText": "The Liberia EMR service queues screen"
-    }
+    },
+    "gallery": [
+      {
+        "url": "/images/work/liberia-emr-remote-search.webp",
+        "alternativeText": "The Liberia EMR remote patient search screen",
+        "width": 1600,
+        "height": 1109
+      },
+      {
+        "url": "/images/work/liberia-emr-partograph.webp",
+        "alternativeText": "The Liberia EMR digital partograph with a labour progress alert",
+        "width": 1600,
+        "height": 1109
+      },
+      {
+        "url": "/images/work/liberia-emr-billing.webp",
+        "alternativeText": "The Liberia EMR billing screen",
+        "width": 1600,
+        "height": 1109
+      },
+      {
+        "url": "/images/work/liberia-emr-immunization.webp",
+        "alternativeText": "The Liberia EMR immunization screen",
+        "width": 1600,
+        "height": 1109
+      }
+    ]
   },
   {
     "slug": "mozambique-health-information-exchange",
     "title": "Mozambique Health Information Exchange (HIE)",
     "summary": "This project connects SIS-RME, Mozambique’s national electronic medical record system, with OpenLDR, the national laboratory data repository, enabling lab results to flow automatically from…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Mozambique · Interoperability",
-    "category": "Interoperability",
+    "eyebrow": "Mozambique · Health System Strengthening",
+    "category": "Health System Strengthening",
     "country": "Mozambique",
     "order": 58,
     "cardText": "This project connects SIS-RME, Mozambique’s national electronic medical record system, with OpenLDR, the national laboratory data repository, enabling lab results to flow automatically from…",
@@ -2540,7 +2689,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Mozambique Health Information Exchange (HIE).",
     "filterCountry": "Mozambique",
     "filterSolution": "Health information exchange",
-    "filterArea": "Interoperability",
+    "filterArea": "Health System Strengthening",
     "facts": [
       {
         "label": "Country",
@@ -2548,7 +2697,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Interoperability"
+        "value": "Health System Strengthening"
       },
       {
         "label": "Partners",
@@ -2609,8 +2758,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Local Health System Sustainability (LHSS): Strengthening Cross-Border Health",
     "summary": "According to WHO and the World Bank, at least half of the world’s population lacks access to essential health services an issue especially prevalent among mobile populations, where the…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Health system strengthening",
-    "category": "Health system strengthening",
+    "eyebrow": "Kenya · Health System Strengthening",
+    "category": "Health System Strengthening",
     "country": "Kenya",
     "order": 59,
     "cardText": "According to WHO and the World Bank, at least half of the world’s population lacks access to essential health services an issue especially prevalent among mobile populations, where the…",
@@ -2618,7 +2767,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Local Health System Sustainability (LHSS): Strengthening Cross-Border Health.",
     "filterCountry": "Kenya",
     "filterSolution": "Facility systems",
-    "filterArea": "Health system strengthening",
+    "filterArea": "Health System Strengthening",
     "facts": [
       {
         "label": "Country",
@@ -2626,7 +2775,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Health system strengthening"
+        "value": "Health System Strengthening"
       },
       {
         "label": "Our role",
@@ -2662,8 +2811,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Pharmaceutical Strengthening Systems Insight (PSS Insight V2)",
     "summary": "Establishing robust pharmaceutical systems is essential for delivering high-quality healthcare, especially for the most vulnerable populations.",
     "ctaLabel": "View the Project",
-    "eyebrow": "multi-country benchmarking tool *This video outlines the process for an international administrator to create, publish a new template, view indicator definitions, access reference sheets within the PSS Insight web application · Health system strengthening",
-    "category": "Health system strengthening",
+    "eyebrow": "multi-country benchmarking tool *This video outlines the process for an international administrator to create, publish a new template, view indicator definitions, access reference sheets within the PSS Insight web application · Health System Strengthening",
+    "category": "Health System Strengthening",
     "country": "Multi-country",
     "order": 60,
     "cardText": "Establishing robust pharmaceutical systems is essential for delivering high-quality healthcare, especially for the most vulnerable populations.",
@@ -2671,7 +2820,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Pharmaceutical Strengthening Systems Insight (PSS Insight V2).",
     "filterCountry": "Multi-country",
     "filterSolution": "Facility systems",
-    "filterArea": "Health system strengthening",
+    "filterArea": "Health System Strengthening",
     "facts": [
       {
         "label": "Country",
@@ -2679,7 +2828,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Health system strengthening"
+        "value": "Health System Strengthening"
       },
       {
         "label": "Partners",
@@ -2727,8 +2876,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Helium Health",
     "summary": "IntelliSOFT was subcontracted to customize and configure eHospital to support Helium Health in conducting daily operations at various health facilities in Lagos State, Nigeria.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Nigeria · Electronic medical records",
-    "category": "Electronic medical records",
+    "eyebrow": "Nigeria · Health System Strengthening",
+    "category": "Health System Strengthening",
     "country": "Nigeria",
     "order": 61,
     "cardText": "IntelliSOFT was subcontracted to customize and configure eHospital to support Helium Health in conducting daily operations at various health facilities in Lagos State, Nigeria.",
@@ -2736,7 +2885,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Helium Health.",
     "filterCountry": "Nigeria",
     "filterSolution": "Facility systems",
-    "filterArea": "Electronic medical records",
+    "filterArea": "Health System Strengthening",
     "facts": [
       {
         "label": "Country",
@@ -2744,7 +2893,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Electronic medical records"
+        "value": "Health System Strengthening"
       },
       {
         "label": "Partners",
@@ -2797,8 +2946,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Bahir Dar Specialty Eye Center (BDSEC) Project",
     "summary": "IntelliSOFT implemented eHospital, its flagship Bahmni-based product, as a comprehensive Hospital Management Information System for the Bahir Dar Specialty Eye Center, covering patient…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Ethiopia · Electronic medical records",
-    "category": "Electronic medical records",
+    "eyebrow": "Ethiopia · Health System Strengthening",
+    "category": "Health System Strengthening",
     "country": "Ethiopia",
     "order": 62,
     "cardText": "IntelliSOFT implemented eHospital, its flagship Bahmni-based product, as a comprehensive Hospital Management Information System for the Bahir Dar Specialty Eye Center, covering patient…",
@@ -2806,7 +2955,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Bahir Dar Specialty Eye Center (BDSEC) Project.",
     "filterCountry": "Ethiopia",
     "filterSolution": "Facility systems",
-    "filterArea": "Electronic medical records",
+    "filterArea": "Health System Strengthening",
     "facts": [
       {
         "label": "Country",
@@ -2814,7 +2963,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Electronic medical records"
+        "value": "Health System Strengthening"
       },
       {
         "label": "Partners",
@@ -2863,8 +3012,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "KenyaEMR+ Training and Deployment",
     "summary": "IntelliSOFT supported the national deployment of KenyaEMR+, an electronic hospital record management system, in Kenya.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Health system strengthening",
-    "category": "Health system strengthening",
+    "eyebrow": "Kenya · Health System Strengthening",
+    "category": "Health System Strengthening",
     "country": "Kenya",
     "order": 63,
     "cardText": "IntelliSOFT supported the national deployment of KenyaEMR+, an electronic hospital record management system, in Kenya.",
@@ -2872,7 +3021,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: KenyaEMR+ Training and Deployment.",
     "filterCountry": "Kenya",
     "filterSolution": "National health systems",
-    "filterArea": "Health system strengthening",
+    "filterArea": "Health System Strengthening",
     "facts": [
       {
         "label": "Country",
@@ -2880,7 +3029,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Health system strengthening"
+        "value": "Health System Strengthening"
       },
       {
         "label": "Technologies",
@@ -2920,8 +3069,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "eHospital–M-TIBA Integration",
     "summary": "IntelliSOFT configured and customized its flagship hospital management information system, eHospital, to enhance queue management, data use and reporting, feedback and user management, and…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Kenya · Electronic medical records",
-    "category": "Electronic medical records",
+    "eyebrow": "Kenya · Health System Strengthening",
+    "category": "Health System Strengthening",
     "country": "Kenya",
     "order": 64,
     "cardText": "IntelliSOFT configured and customized its flagship hospital management information system, eHospital, to enhance queue management, data use and reporting, feedback and user management, and…",
@@ -2929,7 +3078,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: eHospital–M-TIBA Integration.",
     "filterCountry": "Kenya",
     "filterSolution": "Facility systems",
-    "filterArea": "Electronic medical records",
+    "filterArea": "Health System Strengthening",
     "facts": [
       {
         "label": "Country",
@@ -2937,7 +3086,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Electronic medical records"
+        "value": "Health System Strengthening"
       },
       {
         "label": "Our role",
@@ -2981,8 +3130,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "OpenMRS and Bahmni-Powered Electronic Patient Tracking System (EPTS) and Point of Care System: Mozambique",
     "summary": "IntelliSOFT was contracted to develop and provide quality assurance for an Electronic Patient Tracking System and Point of Care System in Mozambique.",
     "ctaLabel": "View the Project",
-    "eyebrow": "Mozambique · Health system strengthening",
-    "category": "Health system strengthening",
+    "eyebrow": "Mozambique · Health System Strengthening",
+    "category": "Health System Strengthening",
     "country": "Mozambique",
     "order": 65,
     "cardText": "IntelliSOFT was contracted to develop and provide quality assurance for an Electronic Patient Tracking System and Point of Care System in Mozambique.",
@@ -2990,7 +3139,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: OpenMRS and Bahmni-Powered Electronic Patient Tracking System (EPTS) and Point of Care System: Mozambique.",
     "filterCountry": "Mozambique",
     "filterSolution": "National health systems",
-    "filterArea": "Health system strengthening",
+    "filterArea": "Health System Strengthening",
     "facts": [
       {
         "label": "Country",
@@ -2998,7 +3147,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Health system strengthening"
+        "value": "Health System Strengthening"
       },
       {
         "label": "Technologies",
@@ -3038,8 +3187,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Open Data Kit-X (ODK-X) Enhancement",
     "summary": "In response to a call from the Global Goods Innovators community to improve, advance or enhance broader global-good tools, IntelliSOFT re-engineered (design and software development) Open…",
     "ctaLabel": "View the Project",
-    "eyebrow": "open-source global-good tool, no specific implementation country · Health system strengthening",
-    "category": "Health system strengthening",
+    "eyebrow": "open-source global-good tool, no specific implementation country · Health System Strengthening",
+    "category": "Health System Strengthening",
     "country": "Multi-country",
     "order": 66,
     "cardText": "In response to a call from the Global Goods Innovators community to improve, advance or enhance broader global-good tools, IntelliSOFT re-engineered (design and software development) Open…",
@@ -3047,7 +3196,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Open Data Kit-X (ODK-X) Enhancement.",
     "filterCountry": "Multi-country",
     "filterSolution": "Facility systems",
-    "filterArea": "Health system strengthening",
+    "filterArea": "Health System Strengthening",
     "facts": [
       {
         "label": "Country",
@@ -3055,7 +3204,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Health system strengthening"
+        "value": "Health System Strengthening"
       },
       {
         "label": "Partners",
@@ -3107,8 +3256,8 @@ export const profileCaseStudies: CaseStudy[] = [
     "title": "Sustainable Development Goals (SDGs) Monitoring and Reporting System for Africa",
     "summary": "IntelliSOFT developed a digital solution to track and report on the 17 Sustainable Development Goals (SDGs) and Agenda 2063 in Africa, consisting of three subsystems: a National MRS, a…",
     "ctaLabel": "View the Project",
-    "eyebrow": "Pan-African · Health system strengthening",
-    "category": "Health system strengthening",
+    "eyebrow": "Pan-African · Health System Strengthening",
+    "category": "Health System Strengthening",
     "country": "Multi-country",
     "order": 67,
     "cardText": "IntelliSOFT developed a digital solution to track and report on the 17 Sustainable Development Goals (SDGs) and Agenda 2063 in Africa, consisting of three subsystems: a National MRS, a…",
@@ -3116,7 +3265,7 @@ export const profileCaseStudies: CaseStudy[] = [
     "photoNote": "Project screenshot to come: Sustainable Development Goals (SDGs) Monitoring and Reporting System for Africa.",
     "filterCountry": "Multi-country",
     "filterSolution": "Facility systems",
-    "filterArea": "Health system strengthening",
+    "filterArea": "Health System Strengthening",
     "facts": [
       {
         "label": "Country",
@@ -3124,7 +3273,7 @@ export const profileCaseStudies: CaseStudy[] = [
       },
       {
         "label": "Focus",
-        "value": "Health system strengthening"
+        "value": "Health System Strengthening"
       },
       {
         "label": "Partners",
@@ -3178,5 +3327,730 @@ export const profileCaseStudies: CaseStudy[] = [
       }
     ],
     "filterPartner": "N/A"
+  },
+  {
+    "slug": "digital-facility-inspection-tool",
+    "title": "Digital Facility Inspection Tool",
+    "summary": "The National Cancer Institute of Kenya (NCI-K) inspects cancer facilities against a set of criteria before they are approved and accredited. IntelliSOFT digitized NCI-K's paper-based…",
+    "ctaLabel": "View the Project",
+    "eyebrow": "Kenya · Disease and Program-Specific Digital Solutions — Cancer",
+    "category": "Disease and Program-Specific Digital Solutions — Cancer",
+    "country": "Kenya",
+    "order": 68,
+    "cardText": "The National Cancer Institute of Kenya (NCI-K) inspects cancer facilities against a set of criteria before they are approved and accredited. IntelliSOFT digitized NCI-K's paper-based…",
+    "region": "Kenya",
+    "photoNote": "Project screenshot to come: Digital Facility Inspection Tool.",
+    "filterCountry": "Kenya",
+    "filterSolution": "Facility systems",
+    "filterArea": "Disease and Program-Specific Digital Solutions — Cancer",
+    "facts": [
+      {
+        "label": "Country",
+        "value": "Kenya"
+      },
+      {
+        "label": "Focus",
+        "value": "Disease and Program-Specific Digital Solutions — Cancer"
+      },
+      {
+        "label": "Partners",
+        "value": "National Cancer Institute of Kenya (NCI-K)"
+      },
+      {
+        "label": "Technologies",
+        "value": "ODK-X (Survey, Tables, Services). Open-source."
+      },
+      {
+        "label": "Our role",
+        "value": "Development of the digital tool."
+      },
+      {
+        "label": "Services delivered",
+        "value": "Digitization of the inspection checklist; automated scoring and reporting"
+      }
+    ],
+    "sidebarHeading": "Connecting health information?",
+    "sidebarText": "Let's talk about your system and its context.",
+    "story": [
+      {
+        "__component": "story.text-block",
+        "anchor": "overview",
+        "navLabel": "Project overview",
+        "eyebrow": "Project overview",
+        "heading": "About the project",
+        "body": "The National Cancer Institute of Kenya (NCI-K) inspects cancer facilities against a set of criteria before they are approved and accredited. IntelliSOFT digitized NCI-K's paper-based scoring checklist into an Android tool built with ODK-X Survey, Tables and Services. It supports inspection data collection, automated scoring, report generation and secure data storage, and can only be accessed by authorized personnel.",
+        "lead": true,
+        "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "role",
+        "navLabel": "Our role",
+        "eyebrow": "Our role",
+        "heading": "What we did",
+        "body": "Development of the digital tool."
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "impact",
+        "navLabel": "Impact",
+        "eyebrow": "Impact",
+        "heading": "The impact",
+        "body": "More transparent, efficient and quality-assured cancer facility accreditation."
+      }
+    ],
+    "filterPartner": "National Cancer Institute of Kenya (NCI-K)",
+    "regionCode": "KE"
+  },
+  {
+    "slug": "electronic-kenya-quality-model-for-health-ekqmh",
+    "title": "Electronic Kenya Quality Model for Health (eKQMH) e-tool",
+    "summary": "In collaboration with the University of Nairobi, IntelliSOFT developed the Kenya Quality Model for Health eTool, a mobile and web application that supports continuous quality improvement…",
+    "ctaLabel": "View the Project",
+    "eyebrow": "Kenya · Health System Strengthening",
+    "category": "Health System Strengthening",
+    "country": "Kenya",
+    "order": 69,
+    "cardText": "In collaboration with the University of Nairobi, IntelliSOFT developed the Kenya Quality Model for Health eTool, a mobile and web application that supports continuous quality improvement…",
+    "region": "Kenya",
+    "photoNote": "Project screenshot to come: Electronic Kenya Quality Model for Health (eKQMH) e-tool.",
+    "filterCountry": "Kenya",
+    "filterSolution": "Facility systems",
+    "filterArea": "Health System Strengthening",
+    "facts": [
+      {
+        "label": "Country",
+        "value": "Kenya"
+      },
+      {
+        "label": "Focus",
+        "value": "Health System Strengthening"
+      },
+      {
+        "label": "Partners",
+        "value": "University of Nairobi"
+      },
+      {
+        "label": "Technologies",
+        "value": "DHIS2"
+      },
+      {
+        "label": "Status and period",
+        "value": "Completed. December 2017 to November 2018."
+      },
+      {
+        "label": "Our role",
+        "value": "Development of the mobile and web tool."
+      },
+      {
+        "label": "Services delivered",
+        "value": "Mobile and web application development"
+      }
+    ],
+    "sidebarHeading": "Connecting health information?",
+    "sidebarText": "Let's talk about your system and its context.",
+    "story": [
+      {
+        "__component": "story.text-block",
+        "anchor": "overview",
+        "navLabel": "Project overview",
+        "eyebrow": "Project overview",
+        "heading": "About the project",
+        "body": "In collaboration with the University of Nairobi, IntelliSOFT developed the Kenya Quality Model for Health eTool, a mobile and web application that supports continuous quality improvement in health facilities.",
+        "lead": true,
+        "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "role",
+        "navLabel": "Our role",
+        "eyebrow": "Our role",
+        "heading": "What we did",
+        "body": "Development of the mobile and web tool."
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "impact",
+        "navLabel": "Impact",
+        "eyebrow": "Impact",
+        "heading": "The impact",
+        "body": "Facilities using the tool can identify areas for improvement in service delivery and the infrastructure they need."
+      }
+    ],
+    "filterPartner": "University of Nairobi",
+    "regionCode": "KE"
+  },
+  {
+    "slug": "nextgen-ehospital",
+    "title": "Nextgen eHospital",
+    "summary": "IntelliSOFT customised eHospital, its Bahmni-powered hospital information system, for Nextgen Clinic in Nairobi. It has separate interfaces for gym, academy and clinical users, and…",
+    "ctaLabel": "View the Project",
+    "eyebrow": "Kenya · Health System Strengthening",
+    "category": "Health System Strengthening",
+    "country": "Kenya",
+    "order": 70,
+    "cardText": "IntelliSOFT customised eHospital, its Bahmni-powered hospital information system, for Nextgen Clinic in Nairobi. It has separate interfaces for gym, academy and clinical users, and…",
+    "region": "Kenya",
+    "photoNote": "Project screenshot to come: Nextgen eHospital.",
+    "filterCountry": "Kenya",
+    "filterSolution": "Facility systems",
+    "filterArea": "Health System Strengthening",
+    "facts": [
+      {
+        "label": "Country",
+        "value": "Kenya"
+      },
+      {
+        "label": "Focus",
+        "value": "Health System Strengthening"
+      },
+      {
+        "label": "Partners",
+        "value": "Nextgen Clinic"
+      },
+      {
+        "label": "Technologies",
+        "value": "eHospital (Bahmni). HL7 FHIR, JSON, CIEL, ICD-10, ATNA. Open-source."
+      },
+      {
+        "label": "Our role",
+        "value": "Lead organisation and implementer."
+      },
+      {
+        "label": "Services delivered",
+        "value": "eHospital customization; patient- and provider-facing apps; telemedicine, prescription tracking and peer groups for patients"
+      }
+    ],
+    "sidebarHeading": "Connecting health information?",
+    "sidebarText": "Let's talk about your system and its context.",
+    "story": [
+      {
+        "__component": "story.text-block",
+        "anchor": "overview",
+        "navLabel": "Project overview",
+        "eyebrow": "Project overview",
+        "heading": "About the project",
+        "body": "IntelliSOFT customised eHospital, its Bahmni-powered hospital information system, for Nextgen Clinic in Nairobi. It has separate interfaces for gym, academy and clinical users, and both a provider-facing and a patient-facing app. It manages patient information, visits and treatments, tracks student sports activity (attendance, assessments, coaching plans and schedules), and supports gym management (enrolling subscribers, sharing training material, enrolling for sessions and programmes).",
+        "lead": true,
+        "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "role",
+        "navLabel": "Our role",
+        "eyebrow": "Our role",
+        "heading": "What we did",
+        "body": "Lead organisation and implementer."
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "impact",
+        "navLabel": "Impact",
+        "eyebrow": "Impact",
+        "heading": "The impact",
+        "body": "Addresses lack of access to information and low patient engagement in adolescent and youth health, diabetes, hypertension, nutrition and metabolic conditions, wellness, mental health and physical activity."
+      }
+    ],
+    "filterPartner": "Nextgen Clinic",
+    "regionCode": "KE"
+  },
+  {
+    "slug": "ugandaemr",
+    "title": "UgandaEMR",
+    "summary": "In 2017, the University of California San Francisco (UCSF), through Makerere University, contracted IntelliSOFT to develop and enhance UgandaEMR, a national electronic medical records…",
+    "ctaLabel": "View the Project",
+    "eyebrow": "Uganda · Health System Strengthening",
+    "category": "Health System Strengthening",
+    "country": "Uganda",
+    "order": 71,
+    "cardText": "In 2017, the University of California San Francisco (UCSF), through Makerere University, contracted IntelliSOFT to develop and enhance UgandaEMR, a national electronic medical records…",
+    "region": "Uganda",
+    "photoNote": "Project screenshot to come: UgandaEMR.",
+    "filterCountry": "Uganda",
+    "filterSolution": "National health systems",
+    "filterArea": "Health System Strengthening",
+    "facts": [
+      {
+        "label": "Country",
+        "value": "Uganda"
+      },
+      {
+        "label": "Focus",
+        "value": "Health System Strengthening"
+      },
+      {
+        "label": "Partners",
+        "value": "University of California San Francisco (UCSF), through Makerere University School of Public Health"
+      },
+      {
+        "label": "Our role",
+        "value": "Development and enhancement of UgandaEMR."
+      },
+      {
+        "label": "Services delivered",
+        "value": "EMR development and enhancement"
+      }
+    ],
+    "sidebarHeading": "Connecting health information?",
+    "sidebarText": "Let's talk about your system and its context.",
+    "story": [
+      {
+        "__component": "story.text-block",
+        "anchor": "overview",
+        "navLabel": "Project overview",
+        "eyebrow": "Project overview",
+        "heading": "About the project",
+        "body": "In 2017, the University of California San Francisco (UCSF), through Makerere University, contracted IntelliSOFT to develop and enhance UgandaEMR, a national electronic medical records system that captures and reports HIV and HIV-related programme data.",
+        "lead": true,
+        "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "role",
+        "navLabel": "Our role",
+        "eyebrow": "Our role",
+        "heading": "What we did",
+        "body": "Development and enhancement of UgandaEMR."
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "impact",
+        "navLabel": "Impact",
+        "eyebrow": "Impact",
+        "heading": "The impact",
+        "body": "Aimed to improve monitoring and surveillance of HIV-related programmes through timely and precise data gathering."
+      }
+    ],
+    "filterPartner": "University of California San Francisco (UCSF), through Makerere University School of Public Health",
+    "regionCode": "UG"
+  },
+  {
+    "slug": "i-tech-haiti-isanteplus",
+    "title": "I-TECH Haiti iSantéPlus",
+    "summary": "IntelliSOFT supported the US CDC-funded health information system in Haiti, iSantéPlus, which is built on OpenMRS. The work produced PEPFAR and Haiti Ministry of Health reports for…",
+    "ctaLabel": "View the Project",
+    "eyebrow": "Haiti · Health System Strengthening",
+    "category": "Health System Strengthening",
+    "country": "Haiti",
+    "order": 72,
+    "cardText": "IntelliSOFT supported the US CDC-funded health information system in Haiti, iSantéPlus, which is built on OpenMRS. The work produced PEPFAR and Haiti Ministry of Health reports for…",
+    "region": "Haiti",
+    "photoNote": "Project screenshot to come: I-TECH Haiti iSantéPlus.",
+    "filterCountry": "Haiti",
+    "filterSolution": "Facility systems",
+    "filterArea": "Health System Strengthening",
+    "facts": [
+      {
+        "label": "Country",
+        "value": "Haiti"
+      },
+      {
+        "label": "Focus",
+        "value": "Health System Strengthening"
+      },
+      {
+        "label": "Partners",
+        "value": "I-TECH Haiti (client); US CDC (funder)"
+      },
+      {
+        "label": "Technologies",
+        "value": "OpenMRS (iSantéPlus v1.0)"
+      },
+      {
+        "label": "Source code",
+        "value": "github.com/IsantePlus"
+      },
+      {
+        "label": "Our role",
+        "value": "Reporting for PEPFAR and the Haiti Ministry of Health in iSantéPlus v1.0."
+      },
+      {
+        "label": "Services delivered",
+        "value": "Report development"
+      }
+    ],
+    "sidebarHeading": "Connecting health information?",
+    "sidebarText": "Let's talk about your system and its context.",
+    "story": [
+      {
+        "__component": "story.text-block",
+        "anchor": "overview",
+        "navLabel": "Project overview",
+        "eyebrow": "Project overview",
+        "heading": "About the project",
+        "body": "IntelliSOFT supported the US CDC-funded health information system in Haiti, iSantéPlus, which is built on OpenMRS. The work produced PEPFAR and Haiti Ministry of Health reports for iSantéPlus version 1.0, which was used in more than 100 clinics.",
+        "lead": true,
+        "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "role",
+        "navLabel": "Our role",
+        "eyebrow": "Our role",
+        "heading": "What we did",
+        "body": "Reporting for PEPFAR and the Haiti Ministry of Health in iSantéPlus v1.0."
+      }
+    ],
+    "filterPartner": "I-TECH Haiti (client); US CDC (funder)"
+  },
+  {
+    "slug": "bethany-kids-kijabe-hospital",
+    "title": "Bethany Kids Kijabe Hospital",
+    "summary": "Bethany Kids contracted IntelliSOFT to upgrade an existing database to run on the OpenMRS platform, to improve patient data capture and reporting.",
+    "ctaLabel": "View the Project",
+    "eyebrow": "Kenya · Health System Strengthening",
+    "category": "Health System Strengthening",
+    "country": "Kenya",
+    "order": 73,
+    "cardText": "Bethany Kids contracted IntelliSOFT to upgrade an existing database to run on the OpenMRS platform, to improve patient data capture and reporting.",
+    "region": "Kenya",
+    "photoNote": "Project screenshot to come: Bethany Kids Kijabe Hospital.",
+    "filterCountry": "Kenya",
+    "filterSolution": "Facility systems",
+    "filterArea": "Health System Strengthening",
+    "facts": [
+      {
+        "label": "Country",
+        "value": "Kenya"
+      },
+      {
+        "label": "Focus",
+        "value": "Health System Strengthening"
+      },
+      {
+        "label": "Partners",
+        "value": "Bethany Kids"
+      },
+      {
+        "label": "Technologies",
+        "value": "OpenMRS"
+      },
+      {
+        "label": "Our role",
+        "value": "Upgrade of the database to OpenMRS."
+      },
+      {
+        "label": "Services delivered",
+        "value": "Database migration and system upgrade"
+      }
+    ],
+    "sidebarHeading": "Connecting health information?",
+    "sidebarText": "Let's talk about your system and its context.",
+    "story": [
+      {
+        "__component": "story.text-block",
+        "anchor": "overview",
+        "navLabel": "Project overview",
+        "eyebrow": "Project overview",
+        "heading": "About the project",
+        "body": "Bethany Kids contracted IntelliSOFT to upgrade an existing database to run on the OpenMRS platform, to improve patient data capture and reporting.",
+        "lead": true,
+        "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "role",
+        "navLabel": "Our role",
+        "eyebrow": "Our role",
+        "heading": "What we did",
+        "body": "Upgrade of the database to OpenMRS."
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "impact",
+        "navLabel": "Impact",
+        "eyebrow": "Impact",
+        "heading": "The impact",
+        "body": "Better mechanisms for capturing data and better reporting functionality."
+      }
+    ],
+    "filterPartner": "Bethany Kids",
+    "regionCode": "KE"
+  },
+  {
+    "slug": "bahmni-snomed",
+    "title": "Bahmni-SNOMED",
+    "summary": "IntelliSOFT worked with OpenMRS, Beehyv, Thoughtworks and SNOMED to integrate SNOMED CT with Bahmni, to reduce barriers to using SNOMED CT and to create an implementation showcase of…",
+    "ctaLabel": "View the Project",
+    "eyebrow": "International · Digital Public Infrastructure (DPI) for Health",
+    "category": "Digital Public Infrastructure (DPI) for Health",
+    "country": "Multi-country",
+    "order": 74,
+    "cardText": "IntelliSOFT worked with OpenMRS, Beehyv, Thoughtworks and SNOMED to integrate SNOMED CT with Bahmni, to reduce barriers to using SNOMED CT and to create an implementation showcase of…",
+    "region": "International",
+    "photoNote": "Project screenshot to come: Bahmni-SNOMED.",
+    "filterCountry": "Multi-country",
+    "filterSolution": "Health information exchange",
+    "filterArea": "Digital Public Infrastructure (DPI) for Health",
+    "facts": [
+      {
+        "label": "Country",
+        "value": "International. No country-specific deployment."
+      },
+      {
+        "label": "Focus",
+        "value": "Digital Public Infrastructure (DPI) for Health"
+      },
+      {
+        "label": "Partners",
+        "value": "OpenMRS (investment partner and lead). Implementing partners: IntelliSOFT, Beehyv, Thoughtworks, SNOMED."
+      },
+      {
+        "label": "Technologies",
+        "value": "Bahmni, OpenMRS, SNOMED CT, FHIR terminology service. Open-source."
+      },
+      {
+        "label": "Our role",
+        "value": "Implementation partner"
+      },
+      {
+        "label": "Services delivered",
+        "value": "Terminology integration, analytics enhancement"
+      }
+    ],
+    "sidebarHeading": "Connecting health information?",
+    "sidebarText": "Let's talk about your system and its context.",
+    "story": [
+      {
+        "__component": "story.text-block",
+        "anchor": "overview",
+        "navLabel": "Project overview",
+        "eyebrow": "Project overview",
+        "heading": "About the project",
+        "body": "IntelliSOFT worked with OpenMRS, Beehyv, Thoughtworks and SNOMED to integrate SNOMED CT with Bahmni, to reduce barriers to using SNOMED CT and to create an implementation showcase of good practice for data capture and use.",
+        "lead": true,
+        "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "scope",
+        "navLabel": "Scope",
+        "eyebrow": "Scope",
+        "heading": "Scope",
+        "body": "Creating SNOMED terms in the local OpenMRS concept dictionary; extending Bahmni-mart for analysis using SNOMED coding; importing SNOMED package updates; setting up a SNOMED CT FHIR terminology service for online use and a local terminology server for offline use; building every SNOMED integration as an on-demand add-on."
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "role",
+        "navLabel": "Our role",
+        "eyebrow": "Our role",
+        "heading": "What we did",
+        "body": "Implementation partner"
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "impact",
+        "navLabel": "Impact",
+        "eyebrow": "Impact",
+        "heading": "The impact",
+        "body": "Users can search and record diagnoses and conditions by classification and hierarchy, sync lab value sets in advance, and run reports based on SNOMED codes. The project included one clinical decision support use case in the Bahmni interface."
+      }
+    ],
+    "filterPartner": "OpenMRS"
+  },
+  {
+    "slug": "bahmni-support-for-indicator-level-reporting",
+    "title": "Bahmni Support for Indicator Level Reporting",
+    "summary": "IntelliSOFT developed an approach to patient-level monitoring through a health information exchange that onboards multiple digital health systems using HL7 FHIR-based interfaces and…",
+    "ctaLabel": "View the Project",
+    "eyebrow": "N/A · Digital Public Infrastructure (DPI) for Health",
+    "category": "Digital Public Infrastructure (DPI) for Health",
+    "country": "Multi-country",
+    "order": 75,
+    "cardText": "IntelliSOFT developed an approach to patient-level monitoring through a health information exchange that onboards multiple digital health systems using HL7 FHIR-based interfaces and…",
+    "region": "N/A",
+    "photoNote": "Project screenshot to come: Bahmni Support for Indicator Level Reporting.",
+    "filterCountry": "Multi-country",
+    "filterSolution": "Health information exchange",
+    "filterArea": "Digital Public Infrastructure (DPI) for Health",
+    "facts": [
+      {
+        "label": "Country",
+        "value": "N/A"
+      },
+      {
+        "label": "Focus",
+        "value": "Digital Public Infrastructure (DPI) for Health"
+      },
+      {
+        "label": "Technologies",
+        "value": "Bahmni, HL7 FHIR, FHIR terminology service"
+      },
+      {
+        "label": "Our role",
+        "value": "Development of the approach and the exchange."
+      },
+      {
+        "label": "Services delivered",
+        "value": "Health information exchange design; terminology service integration"
+      }
+    ],
+    "sidebarHeading": "Connecting health information?",
+    "sidebarText": "Let's talk about your system and its context.",
+    "story": [
+      {
+        "__component": "story.text-block",
+        "anchor": "overview",
+        "navLabel": "Project overview",
+        "eyebrow": "Project overview",
+        "heading": "About the project",
+        "body": "IntelliSOFT developed an approach to patient-level monitoring through a health information exchange that onboards multiple digital health systems using HL7 FHIR-based interfaces and an FHIR-based terminology services layer.",
+        "lead": true,
+        "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "role",
+        "navLabel": "Our role",
+        "eyebrow": "Our role",
+        "heading": "What we did",
+        "body": "Development of the approach and the exchange."
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "impact",
+        "navLabel": "Impact",
+        "eyebrow": "Impact",
+        "heading": "The impact",
+        "body": "Strengthened case management, patient-level reporting and data sharing."
+      }
+    ],
+    "videoUrl": "https://youtu.be/005DTIdXFp8",
+    "videoTitle": "Related video"
+  },
+  {
+    "slug": "kenya-digital-health-policy-and-legal-frameworks",
+    "title": "Kenya Digital Health Policy and Legal Frameworks",
+    "summary": "For Kenya's Ministry of Health, IntelliSOFT, through its CEO, co-authored the Kenya Digital Health Bill (2023), the eHealth Bill and the National Health Data Governance Framework (2023).…",
+    "ctaLabel": "View the Project",
+    "eyebrow": "Kenya · Guidelines, Policies and Toolkits",
+    "category": "Guidelines, Policies and Toolkits",
+    "country": "Kenya",
+    "order": 76,
+    "cardText": "For Kenya's Ministry of Health, IntelliSOFT, through its CEO, co-authored the Kenya Digital Health Bill (2023), the eHealth Bill and the National Health Data Governance Framework (2023).…",
+    "region": "Kenya",
+    "photoNote": "Project screenshot to come: Kenya Digital Health Policy and Legal Frameworks.",
+    "filterCountry": "Kenya",
+    "filterSolution": "Policy & advisory",
+    "filterArea": "Guidelines, Policies and Toolkits",
+    "facts": [
+      {
+        "label": "Country",
+        "value": "Kenya"
+      },
+      {
+        "label": "Focus",
+        "value": "Guidelines, Policies and Toolkits"
+      },
+      {
+        "label": "Partners",
+        "value": "Ministry of Health, Kenya; Pharmacy and Poisons Board"
+      },
+      {
+        "label": "Our role",
+        "value": "Co-authoring policy and legal documents; advising on standards and policy."
+      },
+      {
+        "label": "Services delivered",
+        "value": "Policy and legislative drafting; advisory"
+      }
+    ],
+    "sidebarHeading": "Connecting health information?",
+    "sidebarText": "Let's talk about your system and its context.",
+    "story": [
+      {
+        "__component": "story.text-block",
+        "anchor": "overview",
+        "navLabel": "Project overview",
+        "eyebrow": "Project overview",
+        "heading": "About the project",
+        "body": "For Kenya's Ministry of Health, IntelliSOFT, through its CEO, co-authored the Kenya Digital Health Bill (2023), the eHealth Bill and the National Health Data Governance Framework (2023). IntelliSOFT also continues to advise the Pharmacy and Poisons Board on standards, policies and digital systems for pharmacovigilance and product traceability.",
+        "lead": true,
+        "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "role",
+        "navLabel": "Our role",
+        "eyebrow": "Our role",
+        "heading": "What we did",
+        "body": "Co-authoring policy and legal documents; advising on standards and policy."
+      }
+    ],
+    "filterPartner": "Ministry of Health, Kenya",
+    "regionCode": "KE"
+  },
+  {
+    "slug": "covid-19-digital-square-openhie-data-exchange",
+    "title": "COVID-19: Digital Square – OpenHIE Data Exchange",
+    "summary": "A collaboration between Jembi Health Systems and IntelliSOFT to adapt and use the open-source interoperability layer OpenHIM to exchange COVID-19 case-management data and lab results…",
+    "ctaLabel": "View the Project",
+    "eyebrow": "N/A · Digital Public Infrastructure (DPI) for Health",
+    "category": "Digital Public Infrastructure (DPI) for Health",
+    "country": "Multi-country",
+    "order": 77,
+    "cardText": "A collaboration between Jembi Health Systems and IntelliSOFT to adapt and use the open-source interoperability layer OpenHIM to exchange COVID-19 case-management data and lab results…",
+    "region": "N/A",
+    "photoNote": "Project screenshot to come: COVID-19: Digital Square – OpenHIE Data Exchange.",
+    "filterCountry": "Multi-country",
+    "filterSolution": "Health information exchange",
+    "filterArea": "Digital Public Infrastructure (DPI) for Health",
+    "facts": [
+      {
+        "label": "Country",
+        "value": "N/A"
+      },
+      {
+        "label": "Focus",
+        "value": "Digital Public Infrastructure (DPI) for Health"
+      },
+      {
+        "label": "Partners",
+        "value": "Jembi Health Systems"
+      },
+      {
+        "label": "Technologies",
+        "value": "OpenHIM, OpenHIE"
+      },
+      {
+        "label": "Our role",
+        "value": "Adapting and applying OpenHIM in the exchange."
+      },
+      {
+        "label": "Services delivered",
+        "value": "Interoperability layer adaptation"
+      }
+    ],
+    "sidebarHeading": "Connecting health information?",
+    "sidebarText": "Let's talk about your system and its context.",
+    "story": [
+      {
+        "__component": "story.text-block",
+        "anchor": "overview",
+        "navLabel": "Project overview",
+        "eyebrow": "Project overview",
+        "heading": "About the project",
+        "body": "A collaboration between Jembi Health Systems and IntelliSOFT to adapt and use the open-source interoperability layer OpenHIM to exchange COVID-19 case-management data and lab results within a health information exchange built on the OpenHIE framework.",
+        "lead": true,
+        "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "role",
+        "navLabel": "Our role",
+        "eyebrow": "Our role",
+        "heading": "What we did",
+        "body": "Adapting and applying OpenHIM in the exchange."
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "impact",
+        "navLabel": "Impact",
+        "eyebrow": "Impact",
+        "heading": "The impact",
+        "body": "Promoted open-source software and standards to support countries' digital health ecosystems in their COVID-19 response."
+      }
+    ],
+    "filterPartner": "Jembi Health Systems"
   }
 ];

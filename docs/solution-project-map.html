@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solutions and projects map</title>
+<style>
+  :root {
+    --ink: #0c3b47; --brand: #00617d; --muted: #5f7076; --mist: #edf5f6; --line: #d5e2e5;
+    --coral: #e8663f; --coral-deep: #cf4d26; --coral-tint: #fbd9cc; --bg: #fff; --card: #fff;
+    --keep: #00617d; --add: #e8663f; --doubt: #8a979c; --radius: 20px;
+    --c-community: #3a9d7f; --c-facility: #00617d; --c-exchange: #7a6bb8; --c-national: #c08a2e; --c-surveillance: #b5476b; --c-policy: #4b6a78;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink: #e6f1f3; --brand: #5cc3dd; --muted: #9db2b8; --mist: #12262c; --line: #26414a; --bg: #0b1a1f; --card: #10242a; --keep: #5cc3dd; --coral-tint: #4a2a1e; --doubt: #90a2a8; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  header.top { margin: 12px; padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 56px); border-radius: var(--radius); background: var(--mist); }
+  .eyebrow { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--coral); }
+  h1 { margin: 0 0 10px; max-width: 18em; font-size: clamp(28px, 3.4vw, 52px); font-weight: 400; line-height: 1.1; letter-spacing: -.03em; }
+  .lede { max-width: 60ch; margin: 0; color: var(--muted); }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .stats li { padding: 10px 16px; border-radius: 999px; background: var(--card); font-size: 13px; color: var(--muted); }
+  .stats b { color: var(--ink); font-weight: 600; }
+  main { padding: 8px clamp(14px, 3vw, 40px) 64px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; margin: 18px 0; }
+  .tabs, .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; }
+  .pill { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13px; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .pill:hover { background: var(--mist); }
+  .pill[aria-pressed="true"] { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); }
+  .legend i { display: inline-block; width: 26px; height: 0; margin-right: 8px; vertical-align: middle; border-top: 3px solid; }
+  .legend .keep i { border-color: var(--keep); } .legend .add i { border-color: var(--add); } .legend .doubt i { border-color: var(--doubt); border-top-style: dashed; }
+  .legend .tag { display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: #d9a400; vertical-align: middle; }
+  .hint { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+
+  /* graph */
+  .graph { position: relative; display: grid; grid-template-columns: minmax(250px, 1fr) minmax(120px, 22%) minmax(250px, 1fr); }
+  .graph svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .col { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; }
+  .col--l { grid-column: 1; } .col--r { grid-column: 3; }
+  .layer { margin: 14px 0 2px; padding-left: 2px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .layer:first-child { margin-top: 0; }
+  .node { position: relative; display: block; width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); text-align: left; font-size: 13px; line-height: 1.3; cursor: pointer; transition: opacity .2s, border-color .2s, background .2s, box-shadow .2s; }
+  .node small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+  .node--sol { border-left: 5px solid var(--lc); }
+  .node--proj .dot { position: absolute; top: 8px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: #d9a400; }
+  .node:hover { border-color: var(--brand); }
+  .node.is-on { border-color: var(--coral); background: var(--coral-tint); box-shadow: 0 6px 20px rgba(232, 102, 63, .18); }
+  .node.is-linked { border-color: var(--coral); }
+  .dim .node:not(.is-on):not(.is-linked) { opacity: .35; }
+  .edge { fill: none; stroke-width: 1.6; opacity: .55; transition: opacity .2s, stroke-width .2s; }
+  .edge--keep { stroke: var(--keep); } .edge--add { stroke: var(--add); } .edge--doubt { stroke: var(--doubt); stroke-dasharray: 5 4; }
+  .dim .edge { opacity: .06; }
+  .dim .edge.is-on { opacity: 1; stroke-width: 2.6; }
+  .detail { position: sticky; bottom: 12px; z-index: 5; display: none; margin-top: 18px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 10px 34px rgba(12, 59, 71, .16); }
+  .detail.is-open { display: block; }
+  .detail h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+  .detail ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; }
+  .badge { display: inline-block; margin-right: 8px; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; color: #fff; }
+  .badge--keep { background: var(--keep); } .badge--add { background: var(--add); } .badge--doubt { background: var(--doubt); }
+  .note { color: var(--muted); }
+
+  /* lists */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { padding: 18px 20px; border: 1px solid var(--line); border-top: 5px solid var(--lc, var(--line)); border-radius: 16px; background: var(--card); }
+  .card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  .card .sub { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+  .card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; }
+  .section-h { margin: 28px 0 12px; font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+  .unplaced { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .unplaced li { padding: 10px 14px; border: 1px dashed var(--line); border-radius: 12px; font-size: 13px; }
+  .unplaced small { display: block; color: var(--muted); }
+  [hidden] { display: none !important; }
+  @media (max-width: 900px) { .tab-graph, [data-view="graph"] { display: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <p class="eyebrow">For review · nothing applied to the site</p>
+  <h1>Which projects sit under which solutions</h1>
+  <p class="lede">The proposed map between <span id="n-sol"></span> solution pages and <span id="n-proj"></span> projects. Click a solution or a project to see its links. A link is proposed only where the project's own text shows that work.</p>
+  <ul class="stats" id="stats"></ul>
+</header>
+<main>
+  <div class="bar">
+    <div class="tabs" role="group" aria-label="View">
+      <button class="pill tab-graph" type="button" data-tab="graph" aria-pressed="true">Map</button>
+      <button class="pill" type="button" data-tab="solution" aria-pressed="false">By solution</button>
+      <button class="pill" type="button" data-tab="project" aria-pressed="false">By project</button>
+    </div>
+    <div class="filters" role="group" aria-label="Show links">
+      <button class="pill" type="button" data-filter="all" aria-pressed="true">All links</button>
+      <button class="pill" type="button" data-filter="keep" aria-pressed="false">Today's links</button>
+      <button class="pill" type="button" data-filter="add" aria-pressed="false">Proposed additions</button>
+      <button class="pill" type="button" data-filter="doubt" aria-pressed="false">Doubtful</button>
+    </div>
+  </div>
+  <div class="legend">
+    <span class="keep"><i></i>Linked today, stays</span>
+    <span class="add"><i></i>Proposed addition</span>
+    <span class="doubt"><i></i>Linked today, doubtful</span>
+    <span><span class="tag"></span>The /work "Solution Type" tag differs from where the project would sit</span>
+  </div>
+
+  <section data-view="graph">
+    <p class="hint">Solutions on the left, projects on the right. Click one to isolate its links; click it again, or the background, to clear.</p>
+    <div class="graph" id="graph">
+      <svg id="edges" aria-hidden="true"></svg>
+      <div class="col col--l" id="sols"></div>
+      <div class="col col--r" id="projs"></div>
+    </div>
+  </section>
+  <section data-view="solution" hidden><div class="cards" id="by-solution"></div></section>
+  <section data-view="project" hidden><div class="cards" id="by-project"></div></section>
+
+  <div class="detail" id="detail" aria-live="polite"></div>
+
+  <h2 class="section-h" id="unplaced-h"></h2>
+  <p class="hint">No existing solution page covers their work. They stay on /work either way.</p>
+  <ul class="unplaced" id="unplaced"></ul>
+</main>
+<script>
+const DATA = {"layers":[{"key":"community","name":"Community health"},{"key":"facility","name":"Facility systems"},{"key":"exchange","name":"Health information exchange"},{"key":"national","name":"National health systems"},{"key":"surveillance","name":"Disease surveillance"},{"key":"policy","name":"Policy & advisory"}],"solutions":[{"slug":"community-health-information-systems","layer":"community","title":"Community Health Information Systems"},{"slug":"cht-integrations","layer":"community","title":"Community Health Toolkit integrations"},{"slug":"mhealth-tools-for-chws","layer":"community","title":"mHealth tools for CHWs"},{"slug":"offline-first-mobile-tools","layer":"community","title":"Offline-first mobile tools"},{"slug":"supervisor-applications","layer":"community","title":"Supervisor applications"},{"slug":"chw-registry-systems","layer":"community","title":"CHW registry systems"},{"slug":"ehospital","layer":"facility","title":"eHospital"},{"slug":"openmrs-deployments","layer":"facility","title":"OpenMRS deployments"},{"slug":"lab-systems-openelis","layer":"facility","title":"Lab systems (OpenELIS)"},{"slug":"pharmacy-management","layer":"facility","title":"Pharmacy management"},{"slug":"billing","layer":"facility","title":"Billing"},{"slug":"offline-emr","layer":"facility","title":"Offline EMR for low-connectivity environments"},{"slug":"hie-design-and-implementation","layer":"exchange","title":"HIE design and implementation"},{"slug":"shared-health-records","layer":"exchange","title":"Shared Health Records"},{"slug":"fhir-interoperability","layer":"exchange","title":"FHIR interoperability"},{"slug":"openhim-deployments","layer":"exchange","title":"OpenHIM deployments"},{"slug":"digital-health-passports","layer":"exchange","title":"Digital Health Passports"},{"slug":"cross-border-data-exchange","layer":"exchange","title":"Cross-border data exchange"},{"slug":"immunization-registries","layer":"national","title":"National immunization registries"},{"slug":"disease-surveillance","layer":"surveillance","title":"Disease surveillance"},{"slug":"cancer-registries","layer":"national","title":"Cancer registries"},{"slug":"pharmacovigilance-systems","layer":"surveillance","title":"Pharmacovigilance systems"},{"slug":"dhis2-reporting","layer":"national","title":"DHIS2 & aggregate reporting"},{"slug":"clinical-trial-registries","layer":"surveillance","title":"National clinical trial registries"},{"slug":"sdg-monitoring","layer":"national","title":"SDG monitoring"},{"slug":"contact-tracing","layer":"surveillance","title":"Digital contact tracing"},{"slug":"amr-hai-surveillance","layer":"surveillance","title":"AMR and HAI surveillance"},{"slug":"who-cybersecurity-guidelines","layer":"policy","title":"WHO cybersecurity guidelines"},{"slug":"igad-data-governance","layer":"policy","title":"Cross-border data governance (IGAD)"},{"slug":"fhir-smart-capacity-building","layer":"policy","title":"FHIR and SMART Guidelines capacity building"},{"slug":"policy-domestication","layer":"policy","title":"Digital health policy domestication"},{"slug":"africa-on-fhir","layer":"policy","title":"Africa on FHIR"},{"slug":"dhpns-training","layer":"policy","title":"DHPNS training"},{"slug":"total-cost-of-ownership","layer":"policy","title":"Total Cost of Ownership frameworks"},{"slug":"afcfta-pharma-initiative","layer":"policy","title":"AfCFTA pharma initiative"}],"projects":[{"slug":"chanjoke","title":"Strengthening Immunisation Information in Kenya","tagged":"National health systems","focus":"Disease and Program-Specific Digital Solutions — Immunization","country":"Kenya","placed":true,"mismatch":false},{"slug":"botswana-emr","title":"Supporting National EMR Implementation in Botswana","tagged":"Facility systems","focus":"Health System Strengthening","country":"Botswana","placed":false,"mismatch":false},{"slug":"registry-assessment","title":"Registry Assessment Project","tagged":"National health systems","focus":"Community Health and Frontline Workforce Solutions","country":"Six African countries","placed":true,"mismatch":true},{"slug":"south-sudan-emr","title":"The South Sudan EMR","tagged":"Facility systems","focus":"Health System Strengthening","country":"South Sudan","placed":true,"mismatch":false},{"slug":"echis-v3","title":"eCHIS V3.0","tagged":"Community health","focus":"Digital Public Infrastructure (DPI) for Health","country":"Kenya","placed":true,"mismatch":false},{"slug":"living-goods-ngsa","title":"Next Generation Supervisor App (NGSA)","tagged":"Community health","focus":"Community Health and Frontline Workforce Solutions","country":"Kenya","placed":true,"mismatch":false},{"slug":"kisumu-hie-safe-mama-tech","title":"Kisumu HIE Safe Mama Tech","tagged":"Health information exchange","focus":"Disease and Program-Specific Digital Solutions — RMNCH","country":"Kenya","placed":true,"mismatch":false},{"slug":"kenya-digital-health-superhighway","title":"Kenya Digital Health Superhighway","tagged":"Health information exchange","focus":"Digital Public Infrastructure (DPI) for Health","country":"Kenya","placed":true,"mismatch":false},{"slug":"nacare-ke","title":"NaCaRe-KE","tagged":"National health systems","focus":"Disease and Program-Specific Digital Solutions — Cancer","country":"Kenya","placed":true,"mismatch":false},{"slug":"nphiis","title":"NPHIIS","tagged":"Disease surveillance","focus":"Disease Surveillance, Health Safety and Compliance","country":"Kenya","placed":true,"mismatch":false},{"slug":"who-cybersecurity-guidelines","title":"WHO Cybersecurity Guidelines","tagged":"Policy & advisory","focus":"Guidelines, Policies and Toolkits","country":"Multi-country","placed":true,"mismatch":false},{"slug":"igad-cross-border-framework","title":"IGAD Cross-Border Framework","tagged":"Policy & advisory","focus":"Guidelines, Policies and Toolkits","country":"Multi-country","placed":true,"mismatch":false},{"slug":"mamas-hub","title":"Mama's Hub","tagged":"Community health","focus":"Disease and Program-Specific Digital Solutions — RMNCH","country":"Kenya","placed":true,"mismatch":false},{"slug":"africa-on-fhir","title":"Africa on FHIR","tagged":"Policy & advisory","focus":"Capacity Building and Training","country":"Multi-country","placed":true,"mismatch":false},{"slug":"digital-health-planning-national-systems","title":"Digital Health Planning National Systems (DHPNS)","tagged":"Policy & advisory","focus":"Capacity Building and Training","country":"Multi-country","placed":true,"mismatch":false},{"slug":"practical-application-of-who-smart-guidelines","title":"Practical Application of WHO SMART Guidelines (US-CDC Technical Assistance Platform)","tagged":"Policy & advisory","focus":"Capacity Building and Training","country":"Kenya","placed":true,"mismatch":false},{"slug":"uwezo-wa-dijiti-kenya","title":"Uwezo wa Dijiti Kenya (UWADI-KE)","tagged":"National health systems","focus":"Capacity Building and Training","country":"Kenya","placed":false,"mismatch":false},{"slug":"strengthening-research-regulation-and-management","title":"Strengthening Research Regulation and Management in Kenya (KEMRI/ NACOSTI/PPB)","tagged":"Policy & advisory","focus":"Capacity Building and Training","country":"Kenya","placed":false,"mismatch":false},{"slug":"openmrs-global-goods-rapid-project","title":"OpenMRS Global Goods Rapid Project","tagged":"Policy & advisory","focus":"Guidelines, Policies and Toolkits","country":"Multi-country","placed":true,"mismatch":false},{"slug":"technical-assistance-platform-smart-guidelines","title":"Technical Assistance Platform (TAP) SMART Guidelines","tagged":"Policy & advisory","focus":"Guidelines, Policies and Toolkits","country":"Multi-country","placed":true,"mismatch":false},{"slug":"the-karen-hospital-data-protection-and","title":"The Karen Hospital Data Protection and Compliance Roadmap","tagged":"Policy & advisory","focus":"Guidelines, Policies and Toolkits","country":"Kenya","placed":true,"mismatch":false},{"slug":"afcfta-anchored-pharma-initiative","title":"AfCFTA-anchored Pharma Initiative","tagged":"Policy & advisory","focus":"Guidelines, Policies and Toolkits","country":"Kenya","placed":true,"mismatch":false},{"slug":"technical-assistance-platform-uganda-hie-data","title":"Technical Assistance Platform (TAP): Uganda HIE, Data Protection, Privacy and Confidentiality Guidelines","tagged":"Policy & advisory","focus":"Guidelines, Policies and Toolkits","country":"Uganda","placed":true,"mismatch":false},{"slug":"smart-applications-dha-certification-and-fhir","title":"SMART Applications: DHA Certification and FHIR Alignment","tagged":"National health systems","focus":"Guidelines, Policies and Toolkits","country":"Kenya","placed":true,"mismatch":true},{"slug":"ai-for-cervical-cancer-surveillance-and-decision","title":"AI for Cervical Cancer: Surveillance and Decision Support","tagged":"National health systems","focus":"Data, AI and Advanced Analytics","country":"Multi-country","placed":true,"mismatch":false},{"slug":"ai-powered-cdss-and-cervical-cancer-population","title":"AI-Powered CDSS & Cervical Cancer Population Registry","tagged":"National health systems","focus":"Data, AI and Advanced Analytics","country":"Kenya","placed":true,"mismatch":false},{"slug":"llm-powered-patient-summaries-st-joseph-health","title":"LLM-Powered Patient Summaries: St. Joseph Health Centre","tagged":"National health systems","focus":"Data, AI and Advanced Analytics","country":"Kenya","placed":true,"mismatch":true},{"slug":"afya-guide","title":"Afya Guide","tagged":"National health systems","focus":"Data, AI and Advanced Analytics","country":"Kenya","placed":false,"mismatch":false},{"slug":"contraceptive-innovation-business-intelligence","title":"Contraceptive Innovation Business Intelligence Hub","tagged":"Health information exchange","focus":"Data, AI and Advanced Analytics","country":"Multi-country","placed":false,"mismatch":false},{"slug":"openhie-specification-technical-contribution","title":"OpenHIE Specification Technical Contribution","tagged":"Health information exchange","focus":"Digital Public Infrastructure (DPI) for Health","country":"Multi-country","placed":true,"mismatch":false},{"slug":"ohs-player","title":"OHS Player","tagged":"Disease surveillance","focus":"Digital Public Infrastructure (DPI) for Health","country":"Multi-country","placed":false,"mismatch":false},{"slug":"commtact-goal-global-digital-contact-tracing","title":"Commtact GOAL: Global Digital Contact Tracing","tagged":"Disease surveillance","focus":"Disease Surveillance, Health Safety and Compliance","country":"Multi-country","placed":true,"mismatch":false},{"slug":"antimicrobial-resistance-and-hospital-acquired","title":"Antimicrobial Resistance (AMR) and Hospital Acquired Infections (HAI) Surveillance Systems","tagged":"National health systems","focus":"Disease Surveillance, Health Safety and Compliance","country":"Kenya","placed":true,"mismatch":true},{"slug":"pharmacovigilance-electronic-reporting-system","title":"Pharmacovigilance Electronic Reporting System (PvERS)","tagged":"Disease surveillance","focus":"Disease Surveillance, Health Safety and Compliance","country":"Kenya","placed":true,"mismatch":false},{"slug":"ppb-ctr","title":"PPB CTR (Clinical Trials Registry Functional Upgrades)","tagged":"Disease surveillance","focus":"Disease Surveillance, Health Safety and Compliance","country":"Kenya","placed":true,"mismatch":false},{"slug":"mcaz-adr-e-reporting-and-e-clinical-trials","title":"MCAZ ADR E-Reporting and E-Clinical Trials Registry System","tagged":"National health systems","focus":"Disease Surveillance, Health Safety and Compliance","country":"Kenya","placed":true,"mismatch":true},{"slug":"mamatoto","title":"MamaToto","tagged":"National health systems","focus":"Disease and Program-Specific Digital Solutions — RMNCH","country":"Kenya","placed":false,"mismatch":false},{"slug":"newborn-nutrition-digital-adaptation-kit","title":"Newborn Nutrition Digital Adaptation Kit (NNDAK) Reference Application","tagged":"National health systems","focus":"Disease and Program-Specific Digital Solutions — RMNCH","country":"Kenya","placed":false,"mismatch":false},{"slug":"afyaai","title":"AfyaAI","tagged":"National health systems","focus":"Disease and Program-Specific Digital Solutions — NCDs","country":"Kenya","placed":false,"mismatch":false},{"slug":"nairobi-county-ncd-quality-management-system","title":"Nairobi County NCD Quality Management System (NCD-QM-EMS)","tagged":"National health systems","focus":"Disease and Program-Specific Digital Solutions — NCDs","country":"Multi-country","placed":false,"mismatch":false},{"slug":"digitization-of-national-guidelines-for","title":"Digitization of National Guidelines for Establishment of Cancer Centers","tagged":"National health systems","focus":"Disease and Program-Specific Digital Solutions — Cancer","country":"Kenya","placed":false,"mismatch":false},{"slug":"determining-the-total-cost-of-ownership-of","title":"Determining the Total Cost of Ownership (TCO) of Digital Health Interventions","tagged":"National health systems","focus":"Disease and Program-Specific Digital Solutions — Cancer","country":"Kenya","placed":true,"mismatch":false},{"slug":"oncology-module-kenya-emr","title":"Oncology Module Kenya EMR","tagged":"National health systems","focus":"Disease and Program-Specific Digital Solutions — Cancer","country":"Multi-country","placed":true,"mismatch":false},{"slug":"presidents-malaria-initiative-kinga-malaria","title":"President’s Malaria Initiative (PMI) Kinga Malaria","tagged":"National health systems","focus":"Disease and Program-Specific Digital Solutions — Malaria","country":"Multi-country","placed":false,"mismatch":false},{"slug":"immunization-registry-digital-adaptation-kit-and","title":"Immunization Registry Digital Adaptation Kit & Computable Content (IR-DAK)","tagged":"National health systems","focus":"Disease and Program-Specific Digital Solutions — Immunization","country":"Multi-country","placed":true,"mismatch":false},{"slug":"who-smart-guidelines-for-immunization-nigeria","title":"WHO SMART Guidelines for Immunization: Nigeria","tagged":"Community health","focus":"Disease and Program-Specific Digital Solutions — Immunization","country":"Nigeria","placed":true,"mismatch":true},{"slug":"digital-health-ecosystem-project","title":"Digital Health Ecosystem Project","tagged":"Community health","focus":"Community Health and Frontline Workforce Solutions","country":"Multi-country","placed":true,"mismatch":false},{"slug":"st-joseph-ehospital-implementation-and-ict","title":"St. Joseph eHospital Implementation & ICT Infrastructure Upgrade","tagged":"Community health","focus":"Community Health and Frontline Workforce Solutions","country":"Kenya","placed":true,"mismatch":true},{"slug":"afyamoja","title":"AfyaMoja","tagged":"National health systems","focus":"Community Health and Frontline Workforce Solutions","country":"Kenya","placed":true,"mismatch":true},{"slug":"psi-fhir-implementation-for-remote-stewardship","title":"PSI-FHIR Implementation for Remote Stewardship of Health Providers (MPHD Uganda)","tagged":"Facility systems","focus":"Community Health and Frontline Workforce Solutions","country":"Uganda","placed":true,"mismatch":true},{"slug":"liberia-electronic-medical-record-system","title":"Liberia Electronic Medical Record System","tagged":"Facility systems","focus":"Health System Strengthening","country":"Liberia","placed":true,"mismatch":false},{"slug":"mozambique-health-information-exchange","title":"Mozambique Health Information Exchange (HIE)","tagged":"Health information exchange","focus":"Health System Strengthening","country":"Mozambique","placed":true,"mismatch":false},{"slug":"local-health-system-sustainability-strengthening","title":"Local Health System Sustainability (LHSS): Strengthening Cross-Border Health","tagged":"Facility systems","focus":"Health System Strengthening","country":"Kenya","placed":true,"mismatch":true},{"slug":"pharmaceutical-strengthening-systems-insight","title":"Pharmaceutical Strengthening Systems Insight (PSS Insight V2)","tagged":"Facility systems","focus":"Health System Strengthening","country":"Multi-country","placed":true,"mismatch":false},{"slug":"helium-health","title":"Helium Health","tagged":"Facility systems","focus":"Health System Strengthening","country":"Nigeria","placed":true,"mismatch":false},{"slug":"bahir-dar-specialty-eye-center-project","title":"Bahir Dar Specialty Eye Center (BDSEC) Project","tagged":"Facility systems","focus":"Health System Strengthening","country":"Ethiopia","placed":true,"mismatch":false},{"slug":"kenyaemr-training-and-deployment","title":"KenyaEMR+ Training and Deployment","tagged":"National health systems","focus":"Health System Strengthening","country":"Kenya","placed":false,"mismatch":false},{"slug":"ehospital-m-tiba-integration","title":"eHospital–M-TIBA Integration","tagged":"Facility systems","focus":"Health System Strengthening","country":"Kenya","placed":true,"mismatch":false},{"slug":"openmrs-and-bahmni-powered-electronic-patient","title":"OpenMRS and Bahmni-Powered Electronic Patient Tracking System (EPTS) and Point of Care System: Mozambique","tagged":"National health systems","focus":"Health System Strengthening","country":"Mozambique","placed":true,"mismatch":true},{"slug":"open-data-kit-x-enhancement","title":"Open Data Kit-X (ODK-X) Enhancement","tagged":"Facility systems","focus":"Health System Strengthening","country":"Multi-country","placed":false,"mismatch":false},{"slug":"sustainable-development-goals-monitoring-and","title":"Sustainable Development Goals (SDGs) Monitoring and Reporting System for Africa","tagged":"Facility systems","focus":"Health System Strengthening","country":"Multi-country","placed":true,"mismatch":true},{"slug":"digital-facility-inspection-tool","title":"Digital Facility Inspection Tool","tagged":"Facility systems","focus":"Disease and Program-Specific Digital Solutions — Cancer","country":"Kenya","placed":false,"mismatch":false},{"slug":"electronic-kenya-quality-model-for-health-ekqmh","title":"Electronic Kenya Quality Model for Health (eKQMH) e-tool","tagged":"Facility systems","focus":"Health System Strengthening","country":"Kenya","placed":true,"mismatch":true},{"slug":"nextgen-ehospital","title":"Nextgen eHospital","tagged":"Facility systems","focus":"Health System Strengthening","country":"Kenya","placed":true,"mismatch":false},{"slug":"ugandaemr","title":"UgandaEMR","tagged":"National health systems","focus":"Health System Strengthening","country":"Uganda","placed":false,"mismatch":false},{"slug":"i-tech-haiti-isanteplus","title":"I-TECH Haiti iSantéPlus","tagged":"Facility systems","focus":"Health System Strengthening","country":"Haiti","placed":true,"mismatch":false},{"slug":"bethany-kids-kijabe-hospital","title":"Bethany Kids Kijabe Hospital","tagged":"Facility systems","focus":"Health System Strengthening","country":"Kenya","placed":true,"mismatch":false},{"slug":"bahmni-snomed","title":"Bahmni-SNOMED","tagged":"Health information exchange","focus":"Digital Public Infrastructure (DPI) for Health","country":"Multi-country","placed":true,"mismatch":false},{"slug":"bahmni-support-for-indicator-level-reporting","title":"Bahmni Support for Indicator Level Reporting","tagged":"Health information exchange","focus":"Digital Public Infrastructure (DPI) for Health","country":"Multi-country","placed":true,"mismatch":false},{"slug":"kenya-digital-health-policy-and-legal-frameworks","title":"Kenya Digital Health Policy and Legal Frameworks","tagged":"Policy & advisory","focus":"Guidelines, Policies and Toolkits","country":"Kenya","placed":true,"mismatch":false},{"slug":"covid-19-digital-square-openhie-data-exchange","title":"COVID-19: Digital Square – OpenHIE Data Exchange","tagged":"Health information exchange","focus":"Digital Public Infrastructure (DPI) for Health","country":"Multi-country","placed":true,"mismatch":false}],"links":[{"solution":"community-health-information-systems","project":"echis-v3","status":"keep","note":null},{"solution":"community-health-information-systems","project":"living-goods-ngsa","status":"keep","note":null},{"solution":"community-health-information-systems","project":"registry-assessment","status":"keep","note":null},{"solution":"community-health-information-systems","project":"digital-health-ecosystem-project","status":"add","note":"expands CHT / eCHIS for community health"},{"solution":"cht-integrations","project":"echis-v3","status":"doubt","note":"doc says Open Health Stack, not CHT"},{"solution":"cht-integrations","project":"living-goods-ngsa","status":"doubt","note":"doc does not mention CHT"},{"solution":"cht-integrations","project":"digital-health-ecosystem-project","status":"add","note":"the only profile that names CHT"},{"solution":"mhealth-tools-for-chws","project":"echis-v3","status":"keep","note":null},{"solution":"mhealth-tools-for-chws","project":"living-goods-ngsa","status":"keep","note":null},{"solution":"mhealth-tools-for-chws","project":"mamas-hub","status":"keep","note":null},{"solution":"mhealth-tools-for-chws","project":"digital-health-ecosystem-project","status":"add","note":null},{"solution":"offline-first-mobile-tools","project":"echis-v3","status":"keep","note":null},{"solution":"offline-first-mobile-tools","project":"south-sudan-emr","status":"keep","note":null},{"solution":"offline-first-mobile-tools","project":"chanjoke","status":"add","note":"doc: offline use"},{"solution":"offline-first-mobile-tools","project":"ai-powered-cdss-and-cervical-cancer-population","status":"add","note":"doc: offline"},{"solution":"offline-first-mobile-tools","project":"liberia-electronic-medical-record-system","status":"add","note":"doc: offline"},{"solution":"supervisor-applications","project":"living-goods-ngsa","status":"keep","note":null},{"solution":"supervisor-applications","project":"psi-fhir-implementation-for-remote-stewardship","status":"add","note":"judgement: remote supervision of providers"},{"solution":"chw-registry-systems","project":"registry-assessment","status":"keep","note":null},{"solution":"chw-registry-systems","project":"echis-v3","status":"add","note":"judgement: CHW records in eCHIS"},{"solution":"ehospital","project":"south-sudan-emr","status":"keep","note":null},{"solution":"ehospital","project":"st-joseph-ehospital-implementation-and-ict","status":"add","note":"gives the unlinked St. Joseph card a case study"},{"solution":"ehospital","project":"bahir-dar-specialty-eye-center-project","status":"add","note":null},{"solution":"ehospital","project":"helium-health","status":"add","note":null},{"solution":"ehospital","project":"nextgen-ehospital","status":"add","note":null},{"solution":"ehospital","project":"ehospital-m-tiba-integration","status":"add","note":null},{"solution":"openmrs-deployments","project":"i-tech-haiti-isanteplus","status":"add","note":null},{"solution":"openmrs-deployments","project":"bethany-kids-kijabe-hospital","status":"add","note":null},{"solution":"openmrs-deployments","project":"openmrs-and-bahmni-powered-electronic-patient","status":"add","note":null},{"solution":"openmrs-deployments","project":"bahmni-snomed","status":"add","note":null},{"solution":"openmrs-deployments","project":"openmrs-global-goods-rapid-project","status":"add","note":null},{"solution":"openmrs-deployments","project":"llm-powered-patient-summaries-st-joseph-health","status":"add","note":null},{"solution":"lab-systems-openelis","project":"mozambique-health-information-exchange","status":"add","note":"lab results flow from EMR to national lab repository"},{"solution":"lab-systems-openelis","project":"liberia-electronic-medical-record-system","status":"add","note":"laboratory module"},{"solution":"pharmacy-management","project":"liberia-electronic-medical-record-system","status":"add","note":"pharmacy module"},{"solution":"pharmacy-management","project":"bahir-dar-specialty-eye-center-project","status":"add","note":"inventory"},{"solution":"pharmacy-management","project":"pharmaceutical-strengthening-systems-insight","status":"add","note":null},{"solution":"billing","project":"ehospital-m-tiba-integration","status":"add","note":"insurance API"},{"solution":"billing","project":"bahir-dar-specialty-eye-center-project","status":"add","note":null},{"solution":"billing","project":"liberia-electronic-medical-record-system","status":"add","note":null},{"solution":"offline-emr","project":"south-sudan-emr","status":"keep","note":null},{"solution":"offline-emr","project":"liberia-electronic-medical-record-system","status":"add","note":"doc: offline"},{"solution":"hie-design-and-implementation","project":"kisumu-hie-safe-mama-tech","status":"keep","note":null},{"solution":"hie-design-and-implementation","project":"kenya-digital-health-superhighway","status":"keep","note":null},{"solution":"hie-design-and-implementation","project":"mozambique-health-information-exchange","status":"add","note":null},{"solution":"hie-design-and-implementation","project":"bahmni-support-for-indicator-level-reporting","status":"add","note":null},{"solution":"hie-design-and-implementation","project":"covid-19-digital-square-openhie-data-exchange","status":"add","note":null},{"solution":"hie-design-and-implementation","project":"openhie-specification-technical-contribution","status":"add","note":null},{"solution":"shared-health-records","project":"kenya-digital-health-superhighway","status":"keep","note":null},{"solution":"shared-health-records","project":"kisumu-hie-safe-mama-tech","status":"keep","note":null},{"solution":"fhir-interoperability","project":"kenya-digital-health-superhighway","status":"keep","note":null},{"solution":"fhir-interoperability","project":"chanjoke","status":"keep","note":null},{"solution":"fhir-interoperability","project":"kisumu-hie-safe-mama-tech","status":"keep","note":null},{"solution":"fhir-interoperability","project":"mozambique-health-information-exchange","status":"add","note":null},{"solution":"fhir-interoperability","project":"psi-fhir-implementation-for-remote-stewardship","status":"add","note":null},{"solution":"fhir-interoperability","project":"smart-applications-dha-certification-and-fhir","status":"add","note":null},{"solution":"fhir-interoperability","project":"bahmni-snomed","status":"add","note":"FHIR terminology service"},{"solution":"openhim-deployments","project":"kisumu-hie-safe-mama-tech","status":"doubt","note":"doc says FHIR-based HIE; OpenHIM not named"},{"solution":"openhim-deployments","project":"mozambique-health-information-exchange","status":"add","note":null},{"solution":"openhim-deployments","project":"covid-19-digital-square-openhie-data-exchange","status":"add","note":null},{"solution":"openhim-deployments","project":"openhie-specification-technical-contribution","status":"add","note":null},{"solution":"digital-health-passports","project":"afyamoja","status":"add","note":"mobile Digital Health Passport"},{"solution":"digital-health-passports","project":"chanjoke","status":"add","note":"vaccination certificates"},{"solution":"cross-border-data-exchange","project":"igad-cross-border-framework","status":"keep","note":null},{"solution":"cross-border-data-exchange","project":"local-health-system-sustainability-strengthening","status":"add","note":"cross-border health"},{"solution":"immunization-registries","project":"chanjoke","status":"keep","note":null},{"solution":"immunization-registries","project":"who-smart-guidelines-for-immunization-nigeria","status":"add","note":"electronic immunization registry"},{"solution":"immunization-registries","project":"immunization-registry-digital-adaptation-kit-and","status":"add","note":null},{"solution":"disease-surveillance","project":"nphiis","status":"keep","note":null},{"solution":"disease-surveillance","project":"ai-for-cervical-cancer-surveillance-and-decision","status":"add","note":null},{"solution":"cancer-registries","project":"nacare-ke","status":"keep","note":null},{"solution":"cancer-registries","project":"ai-powered-cdss-and-cervical-cancer-population","status":"add","note":"cervical cancer population registry"},{"solution":"cancer-registries","project":"oncology-module-kenya-emr","status":"add","note":null},{"solution":"cancer-registries","project":"ai-for-cervical-cancer-surveillance-and-decision","status":"add","note":null},{"solution":"pharmacovigilance-systems","project":"pharmacovigilance-electronic-reporting-system","status":"add","note":null},{"solution":"pharmacovigilance-systems","project":"mcaz-adr-e-reporting-and-e-clinical-trials","status":"add","note":null},{"solution":"dhis2-reporting","project":"electronic-kenya-quality-model-for-health-ekqmh","status":"add","note":"DHIS2"},{"solution":"dhis2-reporting","project":"determining-the-total-cost-of-ownership-of","status":"add","note":"DHIS2"},{"solution":"dhis2-reporting","project":"liberia-electronic-medical-record-system","status":"add","note":"DHIS2-compliant reporting"},{"solution":"dhis2-reporting","project":"bahmni-support-for-indicator-level-reporting","status":"add","note":null},{"solution":"clinical-trial-registries","project":"ppb-ctr","status":"add","note":null},{"solution":"clinical-trial-registries","project":"mcaz-adr-e-reporting-and-e-clinical-trials","status":"add","note":null},{"solution":"sdg-monitoring","project":"sustainable-development-goals-monitoring-and","status":"add","note":null},{"solution":"contact-tracing","project":"commtact-goal-global-digital-contact-tracing","status":"keep","note":null},{"solution":"amr-hai-surveillance","project":"antimicrobial-resistance-and-hospital-acquired","status":"keep","note":null},{"solution":"who-cybersecurity-guidelines","project":"who-cybersecurity-guidelines","status":"keep","note":null},{"solution":"who-cybersecurity-guidelines","project":"openmrs-global-goods-rapid-project","status":"add","note":"cybersecurity and data protection"},{"solution":"who-cybersecurity-guidelines","project":"the-karen-hospital-data-protection-and","status":"add","note":null},{"solution":"igad-data-governance","project":"igad-cross-border-framework","status":"keep","note":null},{"solution":"igad-data-governance","project":"kenya-digital-health-policy-and-legal-frameworks","status":"add","note":"National Health Data Governance Framework"},{"solution":"igad-data-governance","project":"technical-assistance-platform-uganda-hie-data","status":"add","note":"data protection guidelines"},{"solution":"fhir-smart-capacity-building","project":"practical-application-of-who-smart-guidelines","status":"add","note":null},{"solution":"fhir-smart-capacity-building","project":"technical-assistance-platform-smart-guidelines","status":"add","note":null},{"solution":"policy-domestication","project":"kenya-digital-health-policy-and-legal-frameworks","status":"add","note":null},{"solution":"policy-domestication","project":"technical-assistance-platform-uganda-hie-data","status":"add","note":null},{"solution":"africa-on-fhir","project":"africa-on-fhir","status":"add","note":null},{"solution":"dhpns-training","project":"digital-health-planning-national-systems","status":"add","note":null},{"solution":"total-cost-of-ownership","project":"determining-the-total-cost-of-ownership-of","status":"add","note":null},{"solution":"afcfta-pharma-initiative","project":"afcfta-anchored-pharma-initiative","status":"add","note":null}]};
+const $ = (s) => document.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const solBySlug = Object.fromEntries(DATA.solutions.map((s) => [s.slug, s]));
+const projBySlug = Object.fromEntries(DATA.projects.map((p) => [p.slug, p]));
+const layerName = Object.fromEntries(DATA.layers.map((l) => [l.key, l.name]));
+const STATUS = { keep: "Keep", add: "Add", doubt: "Doubt" };
+let filter = "all", selected = null;
+
+const placed = DATA.projects.filter((p) => p.placed);
+const unplaced = DATA.projects.filter((p) => !p.placed);
+const count = (st) => DATA.links.filter((l) => l.status === st).length;
+$("#stats").innerHTML = [
+  [DATA.solutions.length, "solution pages"], [placed.length + " of " + DATA.projects.length, "projects placed"],
+  [count("keep") + count("doubt"), "links today"], [count("add"), "proposed additions"], [count("doubt"), "doubtful"], [DATA.projects.filter((p) => p.mismatch).length, "tag mismatches"],
+].map(([n, t]) => `<li><b>${n}</b> ${t}</li>`).join("");
+$("#n-sol").textContent = DATA.solutions.length;
+$("#n-proj").textContent = DATA.projects.length;
+$("#unplaced-h").textContent = `Projects with no solution page (${unplaced.length})`;
+$("#unplaced").innerHTML = unplaced.map((p) => `<li>${esc(p.title)}<small>Tagged ${esc(p.tagged)} · ${esc(p.focus)}</small></li>`).join("");
+
+// order projects by the first layer that uses them, then by the average position of their solutions, so lines run roughly parallel
+const solIndex = Object.fromEntries(DATA.solutions.map((s, i) => [s.slug, i]));
+const avg = (slug) => { const ls = DATA.links.filter((l) => l.project === slug); return ls.reduce((n, l) => n + solIndex[l.solution], 0) / ls.length; };
+placed.sort((a, b) => avg(a.slug) - avg(b.slug));
+
+function build() {
+  const sols = $("#sols"), projs = $("#projs");
+  let last = null;
+  for (const s of DATA.solutions) {
+    if (s.layer !== last) { sols.append(el("div", "layer", esc(layerName[s.layer]))); last = s.layer; }
+    const n = el("button", "node node--sol", esc(s.title));
+    n.type = "button"; n.dataset.kind = "sol"; n.dataset.slug = s.slug; n.style.setProperty("--lc", `var(--c-${s.layer})`);
+    sols.append(n);
+  }
+  projs.append(el("div", "layer", "Projects"));
+  for (const p of placed) {
+    const n = el("button", "node node--proj", esc(p.title) + `<small>${esc(p.country)}</small>` + (p.mismatch ? `<span class="dot" title="Tagged ${esc(p.tagged)} on /work"></span>` : ""));
+    n.type = "button"; n.dataset.kind = "proj"; n.dataset.slug = p.slug; projs.append(n);
+  }
+}
+
+function visibleLinks() { return DATA.links.filter((l) => filter === "all" || l.status === filter); }
+
+function drawEdges() {
+  const svg = $("#edges"), g = $("#graph").getBoundingClientRect();
+  svg.setAttribute("viewBox", `0 0 ${g.width} ${g.height}`);
+  svg.innerHTML = "";
+  const pos = (n, side) => { const r = n.getBoundingClientRect(); return [(side === "r" ? r.right : r.left) - g.left, r.top + r.height / 2 - g.top]; };
+  const nodes = {};
+  document.querySelectorAll(".node").forEach((n) => (nodes[n.dataset.kind + ":" + n.dataset.slug] = n));
+  for (const l of visibleLinks()) {
+    const a = nodes["sol:" + l.solution], b = nodes["proj:" + l.project];
+    if (!a || !b) continue;
+    const [x1, y1] = pos(a, "r"), [x2, y2] = pos(b, "l"), mx = (x1 + x2) / 2;
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`);
+    p.setAttribute("class", `edge edge--${l.status}`);
+    p.dataset.sol = l.solution; p.dataset.proj = l.project;
+    svg.append(p);
+  }
+  paintSelection();
+}
+
+function linksOf(kind, slug) { return DATA.links.filter((l) => (kind === "sol" ? l.solution : l.project) === slug); }
+
+function paintSelection() {
+  const graph = $("#graph");
+  document.querySelectorAll(".node").forEach((n) => n.classList.remove("is-on", "is-linked"));
+  document.querySelectorAll(".edge").forEach((e) => e.classList.remove("is-on"));
+  graph.classList.toggle("dim", !!selected);
+  if (!selected) return;
+  const ls = linksOf(selected.kind, selected.slug).filter((l) => filter === "all" || l.status === filter);
+  document.querySelector(`.node[data-kind="${selected.kind}"][data-slug="${selected.slug}"]`)?.classList.add("is-on");
+  for (const l of ls) {
+    const other = selected.kind === "sol" ? "proj:" + l.project : "sol:" + l.solution;
+    const [k, s] = other.split(":");
+    document.querySelector(`.node[data-kind="${k}"][data-slug="${s}"]`)?.classList.add("is-linked");
+  }
+  document.querySelectorAll(".edge").forEach((e) => {
+    if ((selected.kind === "sol" ? e.dataset.sol : e.dataset.proj) === selected.slug) e.classList.add("is-on");
+  });
+}
+
+function showDetail() {
+  const box = $("#detail");
+  if (!selected) { box.classList.remove("is-open"); return; }
+  const isSol = selected.kind === "sol", item = isSol ? solBySlug[selected.slug] : projBySlug[selected.slug];
+  const ls = linksOf(selected.kind, selected.slug);
+  const head = isSol ? `${esc(item.title)} <span class="note">· ${esc(layerName[item.layer])}</span>` : `${esc(item.title)} <span class="note">· ${esc(item.country)}</span>`;
+  const extra = !isSol && item.mismatch ? `<p class="note">The /work tag says "${esc(item.tagged)}", but this project would sit under other layers.</p>` : "";
+  box.innerHTML = `<h3>${head}</h3>${extra}<ul>${ls.map((l) => `<li><span class="badge badge--${l.status}">${STATUS[l.status]}</span>${esc(isSol ? projBySlug[l.project].title : solBySlug[l.solution].title)}${l.note ? ` <span class="note">(${esc(l.note)})</span>` : ""}</li>`).join("")}</ul>`;
+  box.classList.add("is-open");
+}
+
+function select(kind, slug) {
+  selected = selected && selected.kind === kind && selected.slug === slug ? null : { kind, slug };
+  paintSelection(); showDetail();
+}
+
+function buildLists() {
+  const bySol = $("#by-solution"), byProj = $("#by-project");
+  bySol.innerHTML = DATA.solutions.map((s) => {
+    const ls = linksOf("sol", s.slug);
+    return `<article class="card" style="--lc:var(--c-${s.layer})"><h3>${esc(s.title)}</h3><p class="sub">${esc(layerName[s.layer])}</p><ul>${ls.map((l) => `<li><span class="badge badge--${l.status}">${STATUS[l.status]}</span>${esc(projBySlug[l.project].title)}${l.note ? ` <span class="note">(${esc(l.note)})</span>` : ""}</li>`).join("")}</ul></article>`;
+  }).join("");
+  byProj.innerHTML = placed.map((p) => {
+    const ls = linksOf("proj", p.slug);
+    return `<article class="card"><h3>${esc(p.title)}</h3><p class="sub">${esc(p.country)} · tagged ${esc(p.tagged)}${p.mismatch ? " · tag differs" : ""}</p><ul>${ls.map((l) => `<li><span class="badge badge--${l.status}">${STATUS[l.status]}</span>${esc(solBySlug[l.solution].title)}${l.note ? ` <span class="note">(${esc(l.note)})</span>` : ""}</li>`).join("")}</ul></article>`;
+  }).join("");
+}
+
+function applyFilter() {
+  document.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+  drawEdges();
+  const keepLink = (st) => filter === "all" || st === filter;
+  document.querySelectorAll("#by-solution li, #by-project li").forEach((li) => (li.hidden = !keepLink(li.querySelector(".badge").className.match(/badge--(\w+)/)[1])));
+  document.querySelectorAll("#by-solution .card, #by-project .card").forEach((c) => (c.hidden = ![...c.querySelectorAll("li")].some((li) => !li.hidden)));
+  if (selected) showDetail();
+}
+
+function setTab(name) {
+  document.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tab === name)));
+  document.querySelectorAll("[data-view]").forEach((s) => (s.hidden = s.dataset.view !== name));
+  if (name === "graph") requestAnimationFrame(drawEdges);
+}
+
+build(); buildLists(); applyFilter();
+document.addEventListener("click", (e) => {
+  const n = e.target.closest(".node");
+  if (n) return select(n.dataset.kind, n.dataset.slug);
+  const t = e.target.closest("[data-tab]"); if (t) return setTab(t.dataset.tab);
+  const f = e.target.closest("[data-filter]"); if (f) { filter = f.dataset.filter; return applyFilter(); }
+  if (selected && !e.target.closest(".detail, .pill")) { selected = null; paintSelection(); showDetail(); }
+});
+addEventListener("resize", () => requestAnimationFrame(drawEdges));
+if (document.fonts) document.fonts.ready.then(drawEdges);
+if (innerWidth <= 900) setTab("solution");
+</script>
+</body>
+</html>

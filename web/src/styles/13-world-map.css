@@ -1,13 +1,14 @@
 /* Where We Work: the globe. Imported in order from globals.css: later files override earlier ones. */
 /* ================= Where We Work =================
    A dark brand panel: the card, country list and key on the left, the globe on the right. Colours are the brand's:
-   deep teal for the panel, mint for the land, coral for the arcs and the selected country. The globe reads its colours
+   deep teal for the panel, mint for the land, coral for the arcs and the selected country, gold for headquarters. The globe reads its colours
    from the --globe-* variables below, so changing them here changes the canvas too. */
 .wmap__frame {
   --globe-sea: #0b4d60;
   --globe-land: var(--mint);
   --globe-glow: var(--mint);
   --globe-arc: var(--coral);
+  --globe-hq: #f5b94a; /* headquarters: gold, so it never looks like the selected (coral) country */
   --wm-fg: #fff;
   --wm-fg-2: rgba(255, 255, 255, 0.82);
   --wm-fg-3: rgba(255, 255, 255, 0.58);
@@ -216,11 +217,15 @@
   --dot: var(--mint);
   --dot-core: #fff;
 }
-.globe__dot.is-hq,
 .globe__dot.is-active,
 .globe__dot:hover {
   --dot: var(--coral);
   --dot-core: #fff1ea;
+}
+/* after the rule above, so headquarters stays gold when it is hovered or selected */
+.globe__dot.is-hq {
+  --dot: var(--globe-hq);
+  --dot-core: #fff8e6;
 }
 .globe__ring {
   position: absolute;

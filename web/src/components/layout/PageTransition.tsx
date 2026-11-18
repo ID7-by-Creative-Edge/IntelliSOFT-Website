@@ -7,7 +7,7 @@ type StartViewTransition = (update: () => Promise<void>) => unknown;
 
 /**
  * A soft crossfade when you move to another page. It uses the browser's View Transitions API: the old page is held
- * on screen while the new one loads, then the new page fades and rises in over it (the header stays where it is).
+ * on screen while the new one loads, then the new page slides up over it as a rounded sheet while the old one recedes (the header stays where it is).
  * The look is in globals.css under "page transitions".
  *
  * Browsers without the API, visitors who ask for reduced motion, links that open a new tab, modified clicks, links to

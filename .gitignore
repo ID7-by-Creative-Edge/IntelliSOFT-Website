@@ -27,3 +27,6 @@ scripts/node_modules/
 
 # Zip copies of folders already in the repo
 docs/*.zip
+
+# Raw session transcripts saved by the PreCompact hook (hundreds of MB, may hold private text)
+**/transcript-backups/

@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import type { ProjectSolution } from "@/lib/project-solutions";
 import type { ContactDetail } from "@/types/content";
 
 export interface TocItem {
@@ -10,16 +12,18 @@ export interface TocItem {
 }
 
 /**
- * Left column of a case study: "Project at a glance", the "In this story" menu (the entry for the section you are
+ * Left column of a case study: "Project at a glance", the solutions the project belongs to, the "In this story" menu (the entry for the section you are
  * reading turns teal as you scroll), and a short call to action.
  */
 export function CaseAside({
   facts,
+  solutions,
   toc,
   ctaHeading,
   ctaText,
 }: {
   facts: ContactDetail[];
+  solutions: ProjectSolution[];
   toc: TocItem[];
   ctaHeading: string;
   ctaText?: string | null;
@@ -55,6 +59,19 @@ export function CaseAside({
             ))}
           </dl>
         </div>
+      )}
+
+      {solutions.length > 0 && (
+        <nav className="toc toc--links" aria-label="Solutions">
+          <h2 className="eyebrow">Solutions</h2>
+          <ul>
+            {solutions.map((s) => (
+              <li key={s.url}>
+                <Link href={s.url}>{s.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
 
       {toc.length > 1 && (

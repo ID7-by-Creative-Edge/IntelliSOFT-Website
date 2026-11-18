@@ -62,6 +62,9 @@
     "linkLabel": {
       "type": "string"
     },
+    "caseStudySlug": {
+      "type": "string"
+    },
     "image": {
       "type": "media",
       "multiple": false,

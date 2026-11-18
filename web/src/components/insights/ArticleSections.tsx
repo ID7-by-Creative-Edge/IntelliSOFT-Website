@@ -3,19 +3,19 @@ import { ShareButton } from "./ShareButton";
 import { Button } from "@/components/ui/Button";
 import SiteImage from "@/components/ui/SiteImage";
 import { WordReveal } from "@/components/ui/WordReveal";
-import { headingId, initials, tagText } from "@/lib/articles";
+import { headingId, initials, linkParts, tagText } from "@/lib/articles";
 import type { Article, ArticleBlock } from "@/types/content";
 
 const readTime = (a: Article) =>
   [a.readMinutes ? `${a.readMinutes} min read` : null, a.updated ? `Updated ${a.updated}` : null].filter(Boolean).join(" · ");
 
-/** Tags, headline and byline. The breadcrumb row follows it. */
+/** Tags, headline and byline in the pale panel every page opens with. The breadcrumb row follows it. */
 export function ArticleHeader({ article }: { article: Article }) {
   const isNews = article.category === "News" && !article.tagLabel;
   const time = readTime(article);
   const byline = article.author ?? "IntelliSOFT"; // every article carries a byline, so they all look alike
   return (
-    <header className="arthead">
+    <header className="solhero arthead">
       <div className="arthead__inner">
         <p className="news__meta arthead__tags">
           <span className={`news__tag${isNews ? " news__tag--news" : ""}`}>{tagText(article)}</span>
@@ -52,6 +52,23 @@ export function ArticleHero({ article }: { article: Article }) {
   );
 }
 
+/** Plain text in which any web address is a link that opens in a new tab. */
+function LinkedText({ text }: { text: string }) {
+  return (
+    <>
+      {linkParts(text).map((part, i) =>
+        part.href ? (
+          <a key={i} href={part.href} className="artlink" target="_blank" rel="noopener noreferrer">
+            {part.text}
+          </a>
+        ) : (
+          part.text
+        ),
+      )}
+    </>
+  );
+}
+
 function Block({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "heading":
@@ -69,7 +86,9 @@ function Block({ block }: { block: ArticleBlock }) {
             .split(/\n\s*\n/)
             .filter(Boolean)
             .map((para) => (
-              <p key={para.slice(0, 40)}>{para}</p>
+              <p key={para.slice(0, 40)}>
+                <LinkedText text={para} />
+              </p>
             ))}
         </>
       );
@@ -80,7 +99,9 @@ function Block({ block }: { block: ArticleBlock }) {
             .split("\n")
             .filter(Boolean)
             .map((item) => (
-              <li key={item.slice(0, 40)}>{item}</li>
+              <li key={item.slice(0, 40)}>
+                <LinkedText text={item} />
+              </li>
             ))}
         </ul>
       );

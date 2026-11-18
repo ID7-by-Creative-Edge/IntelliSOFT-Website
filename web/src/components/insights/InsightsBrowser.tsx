@@ -1,13 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ALL, distinct, filterArticles, type CategoryFilter, type SortOrder } from "@/lib/articles";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ALL, INSIGHTS_PAGE_SIZE, distinct, filterArticles, insightsQuery, parseInsightsView, type CategoryFilter, type SortOrder } from "@/lib/articles";
 import { Dropdown } from "@/components/ui/Dropdown";
 import { Roll } from "@/components/ui/Roll";
 import type { Article } from "@/types/content";
 import { ArticleCard } from "./ArticleCard";
-
-const PAGE_SIZE = 6;
 
 const CHIPS: { value: CategoryFilter; label: string }[] = [
   { value: "All", label: "All" },
@@ -16,14 +15,31 @@ const CHIPS: { value: CategoryFilter; label: string }[] = [
   { value: "Event", label: "Events" },
 ];
 
-/** The filter bar and the "All insights" grid: chips, search, topic and country menus, sort order and "Load more". */
+/**
+ * The filter bar and the "All insights" grid: chips, search, topic and country menus, sort order and "Load more".
+ * Whatever is chosen is written into the address (without adding history entries), and read back from it when the page
+ * is built, so Back from a story returns to the same list. The address is read here rather than on the server because
+ * Next.js may show a saved copy of the page on Back, and the address is what is right.
+ */
 export function InsightsBrowser({ articles, heading }: { articles: Article[]; heading: string }) {
-  const [category, setCategory] = useState<CategoryFilter>("All");
-  const [query, setQuery] = useState("");
-  const [topic, setTopic] = useState(ALL);
-  const [country, setCountry] = useState(ALL);
-  const [sort, setSort] = useState<SortOrder>("newest");
-  const [limit, setLimit] = useState(PAGE_SIZE);
+  const params = useSearchParams();
+  const [initial] = useState(() => parseInsightsView(Object.fromEntries(params)));
+  const [category, setCategory] = useState<CategoryFilter>(initial.category);
+  const [query, setQuery] = useState(initial.query);
+  const [topic, setTopic] = useState(initial.topic);
+  const [country, setCountry] = useState(initial.country);
+  const [sort, setSort] = useState<SortOrder>(initial.sort);
+  const [limit, setLimit] = useState(initial.limit);
+
+  // only the filters' own part of the address is ever compared or rewritten, so other parameters (a campaign tag) survive
+  const written = useRef(insightsQuery(initial));
+  useEffect(() => {
+    const next = insightsQuery({ category, query, topic, country, sort, limit });
+    if (next === written.current) return;
+    written.current = next;
+    // null state: that is what lets Next.js see the new address and keep it in this history entry
+    window.history.replaceState(null, "", `${window.location.pathname}${next}`);
+  }, [category, query, topic, country, sort, limit]);
 
   const topics = useMemo(() => distinct(articles, "topic"), [articles]);
   const countries = useMemo(() => distinct(articles, "country"), [articles]);
@@ -37,14 +53,14 @@ export function InsightsBrowser({ articles, heading }: { articles: Article[]; he
   // any change to the filters starts the list from the top again
   const onFilter = <T,>(set: (v: T) => void) => (v: T) => {
     set(v);
-    setLimit(PAGE_SIZE);
+    setLimit(INSIGHTS_PAGE_SIZE);
   };
   const reset = () => {
     setCategory("All");
     setQuery("");
     setTopic(ALL);
     setCountry(ALL);
-    setLimit(PAGE_SIZE);
+    setLimit(INSIGHTS_PAGE_SIZE);
   };
 
   return (
@@ -121,7 +137,7 @@ export function InsightsBrowser({ articles, heading }: { articles: Article[]; he
 
           <div className="insmore" aria-live="polite">
             {shown.length < results.length && (
-              <button type="button" className="btn btn--outline" onClick={() => setLimit((n) => n + PAGE_SIZE)}>
+              <button type="button" className="btn btn--outline" onClick={() => setLimit((n) => n + INSIGHTS_PAGE_SIZE)}>
                 <Roll>Load more insights</Roll>
               </button>
             )}

@@ -6,6 +6,37 @@ import { track } from "@/lib/analytics/track";
 import type { Media } from "@/types/content";
 
 const SWIPE = 40; // px of sideways drag before it counts as a swipe
+const WIDEST_FRAME = 1720 / 520; // the banner shape used for wide artwork and photos
+const MIXED_FRAME = 2.2; // photos of different shapes: a frame in the middle of the usual range, so none is squeezed into a thin strip
+const TALLEST_FRAME = 2; // screenshots are shown in a frame no taller than this
+
+/** The frame fits the pictures when they all share one shape (screenshots); mixed or unmeasured pictures use a middle shape. */
+function frameRatio(images: Media[]) {
+  const [first] = images;
+  const same = images.every((img) => img.width && img.height && img.width * first.height! === img.height * first.width!);
+  if (!same || !first.width || !first.height) return MIXED_FRAME;
+  return Math.min(WIDEST_FRAME, Math.max(TALLEST_FRAME, first.width / first.height));
+}
+
+/**
+ * One picture, never cropped. The frame is capped to the viewport's height (see .gal__view), so it can be wider than the
+ * picture: a blurred, enlarged copy of the picture fills the sides, and is hidden when the picture fits exactly.
+ */
+function SlidePicture({ img, priority }: { img: Media; priority: boolean }) {
+  return (
+    <>
+      <SiteImage src={img.url} alt="" fill sizes="30vw" draggable={false} className="gal__backdrop" aria-hidden="true" />
+      <SiteImage
+        src={img.url}
+        alt={img.alternativeText ?? ""}
+        fill
+        priority={priority}
+        sizes="(max-width: 1000px) 100vw, 1720px"
+        draggable={false}
+      />
+    </>
+  );
+}
 
 /**
  * The picture carousel at the top of a case study. Slides glide with the site's spring easing; arrows, dots, the keyboard
@@ -15,6 +46,7 @@ export function CaseGallery({ images, caption, slug }: { images: Media[]; captio
   const [i, setI] = useState(0);
   const start = useRef<number | null>(null);
   const many = images.length > 1;
+  const frame = frameRatio(images);
 
   const go = (next: number) => {
     const n = (next + images.length) % images.length;
@@ -27,6 +59,7 @@ export function CaseGallery({ images, caption, slug }: { images: Media[]; captio
       <div className="gal__frame">
         <div
           className="gal__view"
+          style={{ aspectRatio: frame }}
           onKeyDown={(e) => {
             if (!many) return;
             if (e.key === "ArrowRight") go(i + 1);
@@ -52,14 +85,7 @@ export function CaseGallery({ images, caption, slug }: { images: Media[]; captio
                 aria-label={`${k + 1} of ${images.length}`}
                 aria-hidden={k !== i}
               >
-                <SiteImage
-                  src={img.url}
-                  alt={img.alternativeText ?? ""}
-                  fill
-                  priority={k === 0}
-                  sizes="(max-width: 1000px) 100vw, 1720px"
-                  draggable={false}
-                />
+                <SlidePicture img={img} priority={k === 0} />
               </div>
             ))}
           </div>

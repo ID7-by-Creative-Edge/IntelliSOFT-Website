@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import SiteImage from "@/components/ui/SiteImage";
 import { track } from "@/lib/analytics/track";
 
 /**
- * A YouTube video embedded in the page. Nothing is requested from YouTube until the visitor presses play
- * (privacy-enhanced youtube-nocookie.com domain), so the page stays light.
+ * A YouTube video embedded in the page. The visitor's browser asks YouTube for nothing until they press play (the
+ * thumbnail is fetched and resized by our own server, and the player uses the privacy-enhanced youtube-nocookie.com domain).
  */
-export function CaseVideo({ id, title, slug }: { id: string; title: string; slug: string }) {
+export function CaseVideo({ id, title, slug, poster }: { id: string; title: string; slug: string; poster: string }) {
   const [playing, setPlaying] = useState(false);
   return (
     <div className="casevideo">
@@ -30,6 +31,7 @@ export function CaseVideo({ id, title, slug }: { id: string; title: string; slug
             setPlaying(true);
           }}
         >
+          <SiteImage src={poster} alt="" fill sizes="(max-width: 900px) 100vw, 60vw" className="casevideo__poster" />
           <span className="play" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24">
               <path d="M7 4.500v15l13-7.500z" fill="currentColor" />

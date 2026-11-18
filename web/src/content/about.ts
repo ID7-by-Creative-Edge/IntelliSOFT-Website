@@ -1,4 +1,5 @@
 import type { AboutPage, AboutPerson, Media } from "@/types/content";
+import { recognitions } from "./recognitions.ts";
 
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
 
@@ -9,6 +10,7 @@ const TEAM_PHOTOS: AboutPerson[] = [
   { name: "Brian Amolo", photo: photo("team/brian-amolo", "Brian Amolo") },
   { name: "Chelsea Kariuki", photo: photo("team/chelsea-kariuki", "Chelsea Kariuki") },
   { name: "Davidi Njau", photo: photo("team/davidi-njau", "Davidi Njau") },
+  { name: "Dr. Dorah Rioba", photo: photo("team/dorah-rioba", "Dr. Dorah Rioba") },
   { name: "Esther Njoroge", photo: photo("team/esther-njoroge", "Esther Njoroge") },
   { name: "Faith Wachira", photo: photo("team/faith-wachira", "Faith Wachira") },
   { name: "Flora Alindi", photo: photo("team/flora-alindi", "Flora Alindi") },
@@ -29,12 +31,14 @@ const TEAM_PHOTOS: AboutPerson[] = [
   { name: "Willie Kimani", photo: photo("team/willie-kimani", "Willie Kimani") },
 ];
 
-/** The people shown under "Leadership team" (names as in TEAM_PHOTOS) and their titles. The rest will be on a Team page. */
+/** The people shown under "Leadership team" (names as in TEAM_PHOTOS) and their titles, in the order shown (the same as on the Team page). */
 const LEADERS: Record<string, string> = {
   "Esther Njoroge": "Head of Corporate Services",
   "Kenneth Ochieng": "Head of DISAH",
   "Kiragu Ngunya": "Head of Project Management Office",
+  "Dr. Dorah Rioba": "Business Development, Contracts and Grants Manager",
 };
+const LEADER_ORDER = Object.keys(LEADERS);
 
 /**
  * The /about page, used until the "About Page" entry is published in Strapi.
@@ -96,7 +100,9 @@ export const fallbackAboutPage: AboutPage = {
   // founderSlotNote: "Real photograph to be supplied",
   leadershipHeading: "Leadership team",
   leadershipNote: "The people who lead our operations, delivery and projects, alongside our founder.",
-  leaders: TEAM_PHOTOS.filter((p) => p.name in LEADERS).map((p) => ({ ...p, title: LEADERS[p.name], name: p.name === "Kenneth Ochieng" ? "Kenneth Ochieng'" : p.name })),
+  leaders: TEAM_PHOTOS.filter((p) => p.name in LEADERS)
+    .sort((a, b) => LEADER_ORDER.indexOf(a.name) - LEADER_ORDER.indexOf(b.name))
+    .map((p) => ({ ...p, title: LEADERS[p.name], name: p.name === "Kenneth Ochieng" ? "Kenneth Ochieng'" : p.name })),
   disciplinesHeading: "Different disciplines. One purpose.",
   disciplinesText:
     "Engineering, interoperability, implementation, policy and lifecycle support all contribute to the work. It takes more than code to build a system that lasts.",
@@ -105,13 +111,7 @@ export const fallbackAboutPage: AboutPage = {
 
   awardsEyebrow: "Recognition",
   awardsHeading: "Recognised for open, standards-based work",
-  awards: [
-    { name: "Compendium on Real World Impact of AI in Health 2026", text: "Our cervical cancer AI platform is a featured use case" },
-    { name: "Principles for Digital Development", text: "Gold-Level Endorser" },
-    { name: "DPG Registry, 2023", text: "PvERS II and NNDAK listed as Digital Public Goods" },
-    { name: "Digital Health Ecosystem project, 2023", text: "1 of 4 organisations funded by PATH and Medic" },
-    { name: "Open Health Stack Software Foundation", text: "Supported the intent to launch, July 2026" },
-  ],
+  awards: recognitions,
 
   partnersEyebrow: "Partners and clients",
   partnersHeading: "Organisations we have worked with",

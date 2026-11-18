@@ -1,5 +1,5 @@
 import type { Media, SolutionPage } from "@/types/content";
-import { catalogSolutionPages, categorySolutionPages, solutionLinks } from "./solution-catalog.ts";
+import { catalogSolutionPages, categorySolutionPages, project, solutionLinks } from "./solution-catalog.ts";
 
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
 
@@ -78,8 +78,8 @@ export const fallbackSolutionPages: SolutionPage[] = [
     eyebrow: "eHospital · Hospital information system",
     heading: "One patient record for the whole hospital, online or offline",
     intro: "Registration, lab, pharmacy, billing and stock in one open-source system, running in Kenya, South Sudan, Ethiopia and Nigeria.",
-    cta: { label: "Schedule a Demo", url: "/contact", variant: "primary", trackingId: "solution_ehospital_demo" },
-    badges: [{ text: "Powered by Bahmni" }, { text: "Works offline and on 2G" }, { text: "Bahmni Coalition member" }],
+    cta: { label: "Schedule a Demo", url: "/book-a-demo", variant: "primary", trackingId: "solution_ehospital_demo" },
+    badges: [{ text: "Powered by Bahmni" }, { text: "OpenMRS 3.x modular architecture" }, { text: "Works offline and on 2G" }, { text: "Bahmni Coalition member" }],
     image: photo("hospital-tablet", "eHospital on a laptop and a tablet"),
     deliverEyebrow: "What's inside",
     deliverHeading: "Every department, one system",
@@ -136,12 +136,14 @@ export const fallbackSolutionPages: SolutionPage[] = [
         client: "Since 2016",
         title: "St. Joseph Health Centre, Nairobi",
         text: "Kenya's first eHospital site. A fully paper-based facility serving about 32,000 people moved to electronic records.",
+        url: "/work/st-joseph-ehospital-implementation-and-ict",
       },
       {
         tag: "Kenya",
         client: "Since 2018",
         title: "AIC-Cure International Hospital, Kijabe",
         text: "A paediatric orthopaedic teaching hospital replaced four systems and paper consultations with one record.",
+        url: "/work/cure-international-hospital-ehospital",
       },
       {
         tag: "South Sudan",
@@ -150,6 +152,7 @@ export const fallbackSolutionPages: SolutionPage[] = [
         text: "eHospital adapted as the South Sudan EMR to track HIV care, viral load and missed appointments, online or off.",
         url: "/work/south-sudan-emr",
       },
+      ...["bahir-dar-specialty-eye-center-project", "helium-health", "nextgen-ehospital", "ehospital-m-tiba-integration"].map(project),
     ],
     quotes: [
       {
@@ -182,8 +185,18 @@ export const fallbackSolutionPages: SolutionPage[] = [
         value:
           "Yes. At St. Joseph Health Centre, training started with computer basics and typing games before moving to eHospital, department by department.",
       },
+      {
+        label: "How is eHospital built?",
+        value:
+          "On OpenMRS 3.x, with a modular micro-frontend design. Each screen is its own module, so departments switch on or off without touching the rest. Frontend, backend and data layers are separate, and records stay in a standard form other systems can read.",
+      },
+      {
+        label: "Does eHospital use AI?",
+        value:
+          "Optionally, for patient summaries, with consent recorded at the start of the visit. Data is pulled over FHIR with personal identifiers removed, a clinician reviews the summary, and it reaches the patient by SMS.",
+      },
     ],
     closeHeading: "Bring your registers. We'll show you where each one lives in eHospital.",
-    closeCta: { label: "Schedule a Demo", url: "/contact", variant: "primary", trackingId: "solution_ehospital_close_demo" },
+    closeCta: { label: "Schedule a Demo", url: "/book-a-demo", variant: "primary", trackingId: "solution_ehospital_close_demo" },
   },
 ];

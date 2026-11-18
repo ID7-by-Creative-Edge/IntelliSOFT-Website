@@ -9,8 +9,11 @@ import { CaseGallery } from "@/components/work/CaseGallery";
 import { CaseHero } from "@/components/work/CaseHero";
 import { ClosingCta } from "@/components/work/ClosingCta";
 import { MoreWork } from "@/components/work/MoreWork";
+import { ProjectRecognition } from "@/components/work/ProjectRecognition";
 import { StoryBlocks } from "@/components/work/StoryBlocks";
-import { getCaseStudies, getCaseStudiesPage, getSiteContent } from "@/lib/strapi/client";
+import { recognitionsForProject } from "@/content/recognitions";
+import { solutionsForProject } from "@/lib/project-solutions";
+import { getAboutPage, getCaseStudies, getCaseStudiesPage, getSiteContent, getSolutionPages } from "@/lib/strapi/client";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { OrganizationSchema } from "@/lib/seo/schema";
 
@@ -36,7 +39,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function CaseStudyPage({ params }: Params) {
   const { slug } = await params;
-  const [{ settings }, page, studies] = await Promise.all([getSiteContent(), getCaseStudiesPage(), getCaseStudies()]);
+  const [{ settings }, page, studies, about, solutionPages] = await Promise.all([
+    getSiteContent(),
+    getCaseStudiesPage(),
+    getCaseStudies(),
+    getAboutPage(),
+    getSolutionPages(),
+  ]);
   const study = studies.find((c) => c.slug === slug);
   // projects that only appear in the /work list (no story yet) have no page of their own
   if (!study?.story?.length) notFound();
@@ -59,6 +68,7 @@ export default async function CaseStudyPage({ params }: Params) {
         <div className="slayout">
           <CaseAside
             facts={study.facts ?? []}
+            solutions={solutionsForProject(slug, solutionPages)}
             toc={toc}
             ctaHeading={study.sidebarHeading ?? "Connecting health information?"}
             ctaText={study.sidebarText ?? "Let's talk about your system and its context."}
@@ -67,6 +77,7 @@ export default async function CaseStudyPage({ params }: Params) {
         </div>
 
         <CaseMedia study={study} />
+        <ProjectRecognition items={recognitionsForProject(slug, about.awards ?? [])} />
         <MoreWork studies={others} />
         <ClosingCta eyebrow={page.ctaEyebrow} heading={page.ctaHeading} text={page.ctaText} cta={page.cta} location="case_closing" />
       </main>

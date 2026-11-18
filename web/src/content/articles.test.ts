@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fallbackArticles } from "./articles.ts";
+import { fallbackCaseStudies } from "./case-studies.ts";
 
 const withPage = fallbackArticles.filter((a) => a.body?.length);
 const paragraphs = (a: (typeof withPage)[number]) => (a.body ?? []).filter((b) => b.type === "text").map((b) => b.text ?? "");
@@ -28,5 +29,12 @@ describe("every article that has a page", () => {
   it("has unique slugs", () => {
     const slugs = fallbackArticles.map((a) => a.slug);
     assert.equal(new Set(slugs).size, slugs.length);
+  });
+});
+
+describe("news that points at a case study", () => {
+  it("names a case study that exists", () => {
+    const slugs = new Set(fallbackCaseStudies.map((c) => c.slug));
+    for (const a of fallbackArticles.filter((x) => x.caseStudySlug)) assert.ok(slugs.has(a.caseStudySlug!), `${a.slug} points at missing case study ${a.caseStudySlug}`);
   });
 });

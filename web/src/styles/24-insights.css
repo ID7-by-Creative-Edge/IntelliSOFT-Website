@@ -142,6 +142,7 @@
   min-width: 200px;
 }
 .inshead {
+  margin-bottom: clamp(20px, 2.4vw, 36px);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -316,11 +317,9 @@ a.inspub__card:hover {
 }
 
 /* single article */
-.arthead {
-  padding: clamp(112px, 9.8vw, 160px) var(--wpad) clamp(20px, 2.4vw, 40px);
-}
+/* the header sits in the same pale rounded panel as the other pages (.solhero); the breadcrumb strip follows it */
 .arthead__inner {
-  max-width: 1100px;
+  max-width: calc(1304px * var(--lg));
   margin: 0 auto;
 }
 .arthead__tags {
@@ -386,12 +385,12 @@ a.inspub__card:hover {
   border-color: var(--brand);
 }
 .arthero {
-  max-width: 1100px;
+  max-width: calc(1304px * var(--lg) + 2 * clamp(20px, 5vw, 72px)); /* the same edges as the breadcrumb strip */
   margin: 0 auto;
-  padding: 0 var(--wpad);
+  padding: 0 clamp(20px, 5vw, 72px);
 }
 .arthero__img {
-  aspect-ratio: 16 / 8;
+  aspect-ratio: 16 / 7;
   border-radius: var(--radius);
 }
 .arthero figcaption,
@@ -407,6 +406,19 @@ a.inspub__card:hover {
   justify-content: center;
   gap: clamp(28px, 5vw, 88px);
   padding: clamp(32px, 4vw, 72px) var(--wpad);
+}
+/* a story without headings has no contents list, so its text takes the one column */
+.artbody--solo {
+  grid-template-columns: minmax(0, 840px);
+}
+.artlink {
+  color: var(--coral);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+.artlink:hover {
+  color: var(--brand);
 }
 .arttoc {
   position: sticky;
@@ -441,7 +453,7 @@ a.inspub__card:hover {
   color: var(--brand);
 }
 .artbody__main {
-  font-size: calc(clamp(16px, 1.15vw, 19px) * var(--ts));
+  font-size: calc(clamp(15px, 1vw, 17.5px) * var(--ts));
   line-height: 1.7;
   color: #2d3d42;
 }
@@ -638,6 +650,7 @@ a.inspub__card:hover {
   margin: 0;
   padding: 6px;
   overflow-y: auto;
+  overscroll-behavior: contain; /* at the end of the list the wheel stops here and does not pass on to the page */
   border: 1px solid #dbe8ea;
   border-radius: 12px;
   background: #fff;

@@ -419,3 +419,14 @@
   }
 }
 
+
+/* the Cal.com booking page, embedded on /book-a-demo */
+.booking {
+  display: block;
+  width: 100%;
+  height: clamp(640px, 80vh, 820px);
+  margin-top: clamp(20px, 2vw, 36px);
+  border: 0;
+  border-radius: var(--radius);
+  background: #fff;
+}

@@ -132,7 +132,8 @@ export function Dropdown({
           <path d="m1 1.5 5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
-      <ul ref={list} id={listId} role="listbox" className="dd__list" hidden={!open} aria-label={ariaLabel}>
+      {/* data-lenis-prevent: the wheel scrolls this list, not the smooth-scrolled page behind it */}
+      <ul ref={list} id={listId} role="listbox" className="dd__list" hidden={!open} aria-label={ariaLabel} data-lenis-prevent>
         {options.map((o, i) => (
           <li
             key={o.value}

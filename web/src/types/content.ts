@@ -229,6 +229,8 @@ export interface CaseStudy {
   category?: string | null;
   country?: string | null;
   featured?: boolean | null;
+  /** A project the client has a full written case study for: it also shows under "Case studies" on /work. */
+  isCaseStudy?: boolean | null;
   order?: number | null;
   illustration?: IllustrationKind | null;
   cover?: Media | null;
@@ -537,7 +539,13 @@ export interface AboutPerson {
   slotNote?: string | null;
 }
 export interface AboutAward {
+  /** The short label in the list. */
   name: string;
+  /** The year, shown above the heading. */
+  year?: string | null;
+  /** The heading over the text when it differs from `name`. */
+  heading?: string | null;
+  /** The client's text; blank lines split paragraphs and [words](url) is a link. */
   text?: string | null;
   image?: Media | null;
   /** The wide card at the start of the row. */
@@ -761,6 +769,8 @@ export interface Article {
   tags?: { text: string }[] | null;
   /** Without a body the item shows in the list but has no page of its own. */
   body?: ArticleBlock[] | null;
+  /** For a news item about one of our projects that has no story page: the slug of its case study under /work. The card links there. */
+  caseStudySlug?: string | null;
 }
 
 export interface Publication {

@@ -23,16 +23,20 @@ const config: NextConfig = {
     // Next refuses to fetch images from private addresses unless told otherwise. The CMS is exactly that on a laptop
     // (localhost) and in Docker (http://cms:1337), so it is allowed, and only for the one CMS host in remotePatterns below.
     dangerouslyAllowLocalIP: Boolean(strapi && isInternalHost(strapi.hostname)),
-    remotePatterns: strapi
-      ? [
-          {
-            protocol: strapi.protocol.replace(":", "") as "http" | "https",
-            hostname: strapi.hostname,
-            port: strapi.port,
-            pathname: "/uploads/**",
-          },
-        ]
-      : [],
+    remotePatterns: [
+      // YouTube thumbnails: our server fetches and resizes them, so visitors never contact YouTube before pressing play
+      { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi_webp/**" },
+      ...(strapi
+        ? [
+            {
+              protocol: strapi.protocol.replace(":", "") as "http" | "https",
+              hostname: strapi.hostname,
+              port: strapi.port,
+              pathname: "/uploads/**",
+            },
+          ]
+        : []),
+    ],
   },
 };
 

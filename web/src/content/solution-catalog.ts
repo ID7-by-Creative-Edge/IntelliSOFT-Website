@@ -20,7 +20,7 @@ const LAYERS = {
 type Layer = keyof typeof LAYERS;
 
 /** A project card for a case study, so a solution page shows the work we have done in that area. It links to the story only when the project has one (the others have no page yet). */
-function project(slug: string): AiProject {
+export function project(slug: string): AiProject {
   const c = fallbackCaseStudies.find((s) => s.slug === slug);
   if (!c) throw new Error(`solution-catalog: no case study "${slug}"`);
   return { tag: c.category ?? "Project", client: c.region ?? c.country ?? "", title: c.title, text: c.cardText ?? c.summary, url: c.story?.length ? `/work/${c.slug}` : null };
@@ -87,7 +87,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Supervision tools", "Supervisors see the work being done and where help is needed."],
       ["Registries and master lists", "One reliable list of workers, households and facilities."],
     ],
-    projects: ["echis-v3", "living-goods-ngsa", "registry-assessment"],
+    projects: ["echis-v3", "living-goods-ngsa", "registry-assessment", "digital-health-ecosystem-project"],
   }),
   page({
     slug: "cht-integrations",
@@ -100,7 +100,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Links to national systems", "Connections to KHIS and DHIS2, and to standards-based records using HL7 FHIR."],
       ["Handover to your team", "Documentation and training so your own staff can maintain what we build."],
     ],
-    projects: ["echis-v3", "living-goods-ngsa"],
+    projects: ["echis-v3", "living-goods-ngsa", "digital-health-ecosystem-project"],
   }),
   page({
     slug: "mhealth-tools-for-chws",
@@ -113,7 +113,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Built for the field", "Designed for low-cost Android phones, short sessions and users who are not technical."],
       ["Reporting that works upward", "What a worker records reaches supervisors and national systems without a second entry."],
     ],
-    projects: ["echis-v3", "living-goods-ngsa", "mamas-hub"],
+    projects: ["echis-v3", "living-goods-ngsa", "mamas-hub", "digital-health-ecosystem-project"],
   }),
   page({
     slug: "offline-first-mobile-tools",
@@ -126,7 +126,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Reliable sync", "Data syncs when a connection returns, with conflicts handled so records stay correct."],
       ["Standards-based data", "Records stored in HL7 FHIR, so they can move into other systems later."],
     ],
-    projects: ["echis-v3", "south-sudan-emr"],
+    projects: ["echis-v3", "south-sudan-emr", "chanjoke", "ai-powered-cdss-and-cervical-cancer-population", "liberia-electronic-medical-record-system"],
   }),
   page({
     slug: "supervisor-applications",
@@ -167,6 +167,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Migration from paper and older systems", "Existing registers and records moved into one patient record."],
       ["Training and support", "Training by role, then support after go-live."],
     ],
+    projects: ["i-tech-haiti-isanteplus", "bethany-kids-kijabe-hospital", "openmrs-and-bahmni-powered-electronic-patient", "llm-powered-patient-summaries-st-joseph-health"],
   }),
   page({
     slug: "lab-systems-openelis",
@@ -191,6 +192,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Dispensing and stock", "Stock is deducted at dispensing and tracked across stores."],
       ["Reports", "Stock and consumption reports for managers and ministries."],
     ],
+    projects: ["liberia-electronic-medical-record-system"],
   }),
   page({
     slug: "billing",
@@ -203,6 +205,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Payment options", "Cash and insurance payments, and links to payment platforms such as M-TIBA."],
       ["Finance reports", "Revenue and outstanding balances by department."],
     ],
+    projects: ["ehospital-m-tiba-integration", "bahir-dar-specialty-eye-center-project", "liberia-electronic-medical-record-system"],
   }),
   page({
     slug: "offline-emr",
@@ -215,7 +218,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Sync when connected", "Data moves to a central system when a link is found, even a slow one."],
       ["Low-resource hardware", "Set up for the power and equipment that facilities actually have."],
     ],
-    projects: ["south-sudan-emr"],
+    projects: ["south-sudan-emr", "liberia-electronic-medical-record-system"],
   }),
 
   // ---- health information exchange
@@ -230,7 +233,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Implementation", "Exchange components built and deployed with your team."],
       ["Standards and governance", "Shared standards and data-sharing rules agreed early."],
     ],
-    projects: ["kisumu-hie-safe-mama-tech", "kenya-digital-health-superhighway"],
+    projects: ["kisumu-hie-safe-mama-tech", "kenya-digital-health-superhighway", "mozambique-health-information-exchange", "bahmni-support-for-indicator-level-reporting", "covid-19-digital-square-openhie-data-exchange", "openhie-specification-technical-contribution"],
   }),
   page({
     slug: "shared-health-records",
@@ -256,7 +259,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Integrations", "Connections between EMRs, registries and reporting systems."],
       ["Testing", "Checks that systems exchange data correctly before go-live."],
     ],
-    projects: ["kenya-digital-health-superhighway", "chanjoke", "kisumu-hie-safe-mama-tech"],
+    projects: ["kenya-digital-health-superhighway", "chanjoke", "kisumu-hie-safe-mama-tech", "mozambique-health-information-exchange", "psi-fhir-implementation-for-remote-stewardship", "smart-applications-dha-certification-and-fhir", "bahmni-snomed"],
   }),
   page({
     slug: "openhim-deployments",
@@ -269,7 +272,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Monitoring", "Visibility into what was exchanged and what failed."],
       ["Support", "Maintenance and handover to your own team."],
     ],
-    projects: ["kisumu-hie-safe-mama-tech"],
+    projects: ["kisumu-hie-safe-mama-tech", "mozambique-health-information-exchange", "covid-19-digital-square-openhie-data-exchange"],
   }),
   page({
     slug: "digital-health-passports",
@@ -282,6 +285,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Standards-based", "Built on open standards so other countries and systems can accept them."],
       ["Privacy by design", "Only what is needed is shown, with the person's consent."],
     ],
+    projects: ["afyamoja"],
   }),
   page({
     slug: "cross-border-data-exchange",
@@ -294,7 +298,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Governance", "Agreements and rules that protect data on both sides of the border."],
       ["Regional alignment", "Work with regional bodies so countries follow the same approach."],
     ],
-    projects: ["igad-cross-border-framework"],
+    projects: ["igad-cross-border-framework", "local-health-system-sustainability-strengthening"],
   }),
 
   // ---- disease surveillance (disease-surveillance, pharmacovigilance-systems and clinical-trial-registries are still filed under national)
@@ -337,7 +341,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Standards-based exchange", "FHIR and WHO SMART Guidelines for interoperability with other systems."],
       ["Programme reports", "Coverage and stock information for planning."],
     ],
-    projects: ["chanjoke"],
+    projects: ["chanjoke", "who-smart-guidelines-for-immunization-nigeria", "immunization-registry-digital-adaptation-kit-and"],
   }),
   // Will move to the Disease Surveillance layer (layer: "surveillance").
   page({
@@ -351,7 +355,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Fast deployment", "Built on Open Health Stack so a first version can be in use within days."],
       ["Dashboards", "A live view of cases for response teams."],
     ],
-    projects: ["nphiis"],
+    projects: ["nphiis", "ai-for-cervical-cancer-surveillance-and-decision"],
   }),
   page({
     slug: "cancer-registries",
@@ -364,7 +368,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Reporting", "Data for national cancer reports."],
       ["Governance", "Access rules and data protection."],
     ],
-    projects: ["nacare-ke"],
+    projects: ["nacare-ke", "ai-powered-cdss-and-cervical-cancer-population"],
   }),
   // Will move to the Disease Surveillance layer (layer: "surveillance").
   page({
@@ -378,6 +382,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Case review", "Workflows for regulators to review and classify reports."],
       ["Digital public good", "Our PvERS II application is recognised as a Digital Public Good."],
     ],
+    projects: ["pharmacovigilance-electronic-reporting-system", "mcaz-adr-e-reporting-and-e-clinical-trials"],
   }),
   page({
     slug: "dhis2-reporting",
@@ -390,6 +395,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Integration", "Data from EMRs and registries flows into DHIS2."],
       ["Training", "Training for the people who enter, check and use the data."],
     ],
+    projects: ["electronic-kenya-quality-model-for-health-ekqmh", "determining-the-total-cost-of-ownership-of", "liberia-electronic-medical-record-system"],
   }),
   // Will move to the Disease Surveillance layer (layer: "surveillance").
   page({
@@ -403,6 +409,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Standards alignment", "Records that follow international trial-registry practice."],
       ["Public access", "A searchable public list."],
     ],
+    projects: ["ppb-ctr", "mcaz-adr-e-reporting-and-e-clinical-trials"],
   }),
   page({
     slug: "sdg-monitoring",
@@ -415,6 +422,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Data from many sources", "Facility, programme and survey data brought together."],
       ["Dashboards", "Views for ministries, partners and the public."],
     ],
+    projects: ["sustainable-development-goals-monitoring-and"],
   }),
 
   // ---- policy, advisory and capacity building
@@ -429,7 +437,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Toolkits", "Checklists and templates teams can apply straight away."],
       ["Adoption support", "Help to apply the guidance in a national setting."],
     ],
-    projects: ["who-cybersecurity-guidelines"],
+    projects: ["who-cybersecurity-guidelines", "openmrs-global-goods-rapid-project", "the-karen-hospital-data-protection-and"],
   }),
   page({
     slug: "igad-data-governance",
@@ -442,7 +450,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Consultation", "Work with ministries and regional bodies to reach agreement."],
       ["Putting it into practice", "Guidance for applying the framework in national systems."],
     ],
-    projects: ["igad-cross-border-framework"],
+    projects: ["igad-cross-border-framework", "kenya-digital-health-policy-and-legal-frameworks", "technical-assistance-platform-uganda-hie-data"],
   }),
   page({
     slug: "fhir-smart-capacity-building",
@@ -455,6 +463,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Mentoring", "Support while your team builds its first implementations."],
       ["Materials", "Guides and examples your team can keep using."],
     ],
+    projects: ["practical-application-of-who-smart-guidelines", "technical-assistance-platform-smart-guidelines"],
   }),
   page({
     slug: "policy-domestication",
@@ -467,6 +476,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Drafting", "National policy and implementation plans, written with your teams."],
       ["Stakeholder engagement", "Workshops that bring ministries and partners to the same plan."],
     ],
+    projects: ["kenya-digital-health-policy-and-legal-frameworks", "technical-assistance-platform-uganda-hie-data"],
   }),
   page({
     slug: "africa-on-fhir",
@@ -479,6 +489,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Training", "Learning for developers and informaticians."],
       ["Shared resources", "Guides and examples that countries can reuse."],
     ],
+    projects: ["africa-on-fhir"],
   }),
   page({
     slug: "dhpns-training",
@@ -491,6 +502,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Practical exercises", "Work on your own context and systems."],
       ["Follow-up support", "Help after the training as teams put it into practice."],
     ],
+    projects: ["digital-health-planning-national-systems"],
   }),
   page({
     slug: "total-cost-of-ownership",
@@ -503,6 +515,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Ownership planning", "Who pays for what, and when, after the project ends."],
       ["Options compared", "Different approaches compared on the cost of running them."],
     ],
+    projects: ["determining-the-total-cost-of-ownership-of"],
   }),
   page({
     slug: "afcfta-pharma-initiative",
@@ -515,6 +528,7 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Digital platforms", "Systems that support regional pharmaceutical trade."],
       ["Advisory", "Support to institutions working on the initiative."],
     ],
+    projects: ["afcfta-anchored-pharma-initiative"],
   }),
 ];
 

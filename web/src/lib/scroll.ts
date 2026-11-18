@@ -20,10 +20,22 @@ export function jumpToTop() {
   else window.scrollTo(0, 0);
 }
 
-/** Jump so `el` sits just under the header (used when a list changes page and gets shorter). */
-export function jumpToElement(el: HTMLElement, headerOffset = 110) {
+/**
+ * After Back or Forward the browser puts the page where it was, without telling Lenis. Lenis would then glide from the
+ * position it remembers (the top) on the next wheel turn, so copy the browser's position into it. The restore can land
+ * a moment after the page renders, so this runs a few times.
+ */
+export function syncToBrowserScroll() {
+  const sync = () => lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
+  requestAnimationFrame(() => requestAnimationFrame(sync));
+  window.setTimeout(sync, 150);
+  window.setTimeout(sync, 500);
+}
+
+/** Glide so `el` sits just under the header (used when a list changes page and may get shorter). */
+export function glideToElement(el: HTMLElement, headerOffset = 110) {
   const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
-  if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+  if (lenis) lenis.scrollTo(top, { duration: 0.9, force: true });
   else window.scrollTo(0, top);
 }
 

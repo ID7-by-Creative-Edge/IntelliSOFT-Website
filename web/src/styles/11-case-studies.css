@@ -494,7 +494,11 @@
 .gal__view {
   position: relative;
   overflow: hidden;
+  width: 100%; /* without it, the height cap below would shrink the width to keep the ratio and leave the view left-aligned */
   aspect-ratio: 1720 / 520;
+  /* the whole slider (frame, padding and arrows) fits one screen: 220px covers the floating header and that chrome */
+  max-height: max(260px, calc(100vh - 220px));
+  max-height: max(260px, calc(100svh - 220px));
   border-radius: 16px;
   background: var(--mist);
   touch-action: pan-y;
@@ -506,12 +510,19 @@
 }
 .gal__slide {
   position: relative;
+  overflow: hidden; /* the blurred backdrop is scaled up and must not spill into the next slide */
   flex: 0 0 100%;
   height: 100%;
 }
 .gal__slide img {
-  object-fit: cover;
+  object-fit: contain;
   user-select: none;
+}
+/* the blurred copy is scaled up so the blur has no pale edge */
+.gal__slide img.gal__backdrop {
+  object-fit: cover;
+  scale: 1.25;
+  filter: blur(28px) brightness(0.9);
 }
 .gal__bar {
   display: flex;
@@ -631,6 +642,13 @@
 .toc a.is-active {
   color: var(--brand);
   font-weight: 500;
+}
+/* the solutions a project belongs to: links, so they read as links */
+.toc--links a {
+  color: var(--brand);
+}
+.toc--links a:hover {
+  color: var(--coral);
 }
 .acta {
   display: grid;
@@ -797,6 +815,9 @@
   padding: 6px 0 6px 28px;
   border-left: 3px solid var(--mint);
 }
+.squote + .ssec {
+  margin-top: clamp(36px, 3.6vw, 64px);
+}
 .squote__h {
   margin: 0;
   font-size: clamp(24px, 2.1vw, 40px);
@@ -809,6 +830,67 @@
   margin: 14px 0 0;
   font-size: calc(15px * var(--ts));
   color: var(--muted);
+}
+
+/* recognition strip on a project page: a brand teal panel, one card per recognition */
+.precog {
+  padding: clamp(24px, 3.4vw, 60px) clamp(16px, 4.5vw, 80px);
+  border-radius: clamp(24px, 2.2vw, 40px);
+  background: var(--brand);
+  color: #fff;
+}
+.precog .eyebrow {
+  color: var(--mint);
+}
+.precog__title {
+  margin: 0;
+  font-size: calc(clamp(24px, 2.4vw, 40px) * var(--ts));
+  font-weight: 500;
+  line-height: 1.15;
+  color: #fff;
+}
+.precog__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: clamp(10px, 1vw, 16px);
+  margin: clamp(18px, 1.8vw, 30px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.precog__item {
+  padding: clamp(18px, 1.8vw, 30px);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.09);
+}
+.precog__year {
+  margin: 0 0 6px;
+  font-size: calc(12px * var(--ts));
+  letter-spacing: 0.08em;
+  color: var(--mint);
+}
+.precog__item h3 {
+  margin: 0 0 12px;
+  font-size: calc(clamp(17px, 1.5vw, 22px) * var(--ts));
+  font-weight: 500;
+  line-height: 1.25;
+  color: #fff;
+}
+.precog__item p:not(.precog__year) {
+  margin: 0 0 12px;
+  font-size: calc(14px * var(--ts) * var(--lg));
+  line-height: 1.65;
+  color: #e3f0f2;
+}
+.precog__item p:last-child {
+  margin-bottom: 0;
+}
+.precog__item a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.precog__item a:hover {
+  color: var(--mint);
 }
 
 .more {
@@ -990,7 +1072,7 @@
     align-self: start;
   }
   .gal__view {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 10 !important; /* beats the inline ratio set from the pictures */
   }
 }
 @media (max-width: 700px) {

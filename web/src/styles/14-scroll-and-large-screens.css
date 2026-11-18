@@ -8,8 +8,8 @@
   pointer-events: auto;
 }
 
-/* The page change: the old page stays put underneath while the new one fades and rises in over it. The header pill keeps
-   its own layer, so it does not move. Only browsers with the View Transitions API do this (PageTransition.tsx).
+/* The page change: the new page slides up over the old one as a rounded sheet while the old page recedes (smaller and
+   dimmer). The header pill keeps its own layer, so it does not move. Only browsers with the View Transitions API do this (PageTransition.tsx).
    The name goes on the pill (.header__bar), NOT on .header: a view-transition-name turns an element into a "backdrop
    root", which stops blurs inside it from seeing the page behind. The full-page blur that appears when you hover a nav
    link (.header__veil) lives directly in .header, so .header must not carry the name. */
@@ -18,10 +18,12 @@
     view-transition-name: site-header;
   }
   ::view-transition-old(root) {
-    animation: none;
+    transform-origin: 50% 30%;
+    animation: vt-recede 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   ::view-transition-new(root) {
-    animation: vt-in 0.65s var(--spring) both;
+    border-radius: 24px 24px 0 0; /* a replaced element, so it clips the page to the rounded top edge */
+    animation: vt-sheet 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   ::view-transition-group(site-header),
   ::view-transition-old(site-header),
@@ -29,10 +31,15 @@
     animation: none;
   }
 }
-@keyframes vt-in {
+@keyframes vt-sheet {
   from {
-    opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(100%);
+  }
+}
+@keyframes vt-recede {
+  to {
+    transform: scale(0.94);
+    filter: brightness(0.8);
   }
 }
 @media (prefers-reduced-motion: reduce) {

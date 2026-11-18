@@ -17,7 +17,7 @@ export const fallbackAiHealthPage: AiHealthPage = {
   heading: "AI that clinicians can check",
   intro: "Decision support built on WHO guidelines, with a clinician making every call.",
   cta: { label: "Talk to Us about AI", url: "/contact", variant: "primary", trackingId: "ai_page_talk" },
-  videoUrl: "https://youtu.be/f2ptdueeP-o", // the AfyaAI demo on the IntelliSOFT YouTube channel
+  videoUrl: "https://youtu.be/vU99AcqG8b8", // the AI in Health video on the IntelliSOFT YouTube channel
   videoButtonLabel: "Watch the AfyaAI demo",
   poster: photo("clinic-computer", "A clinician reviewing a patient list on a computer screen"),
   posterCaption: "AfyaAI demo",

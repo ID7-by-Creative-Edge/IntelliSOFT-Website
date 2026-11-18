@@ -394,9 +394,10 @@ export const fallbackAudiencePages: AudiencePage[] = [
       heading: "Inside the Liberia EMR",
       text: "Service queues, patient search, billing and maternity records in one system.",
       items: [
-        { placeholder: "Screenshot to be supplied: the Liberia EMR service queues.", caption: "Service queues show who is waiting, and for what, across the clinic." },
-        { placeholder: "Screenshot to be supplied: patient search.", caption: "Find a patient registered at another facility." },
-        { placeholder: "Screenshot to be supplied: the digital partograph.", caption: "Track labour on a digital partograph." },
+        { image: { url: "/images/work/liberia-emr.webp", alternativeText: "The Liberia EMR service queues screen" }, caption: "Service queues show who is waiting, and for what, across the clinic." },
+        { image: { url: "/images/work/liberia-emr-remote-search.webp", alternativeText: "The Liberia EMR remote patient search screen" }, caption: "Find a patient registered at another facility." },
+        { image: { url: "/images/work/liberia-emr-partograph.webp", alternativeText: "The Liberia EMR digital partograph with a labour progress alert" }, caption: "Track labour on a digital partograph." },
+        { image: { url: "/images/work/liberia-emr-billing.webp", alternativeText: "The Liberia EMR billing screen" }, caption: "Bill, print receipts and handle refunds from the patient's record." },
       ],
     },
     logos: {

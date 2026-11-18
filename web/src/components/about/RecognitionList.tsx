@@ -1,0 +1,37 @@
+"use client";
+
+import { useState } from "react";
+import { paragraphsOf, withLinks } from "@/lib/inline-links";
+import type { AboutAward } from "@/types/content";
+
+/** Recognition: titles in a list, the open one shows the client's full text. On a phone the text opens under its title. */
+export function RecognitionList({ items }: { items: AboutAward[] }) {
+  const [open, setOpen] = useState(0);
+  return (
+    <ul className="abt__recog" style={{ "--n": items.length } as React.CSSProperties}>
+      {items.map((a, i) => {
+        const isOpen = i === open;
+        return (
+          <li key={a.name} className="abt__recogitem">
+            <button
+              type="button"
+              className="abt__recogtab"
+              aria-expanded={isOpen}
+              aria-controls={`recog-${i}`}
+              onClick={() => setOpen(i)}
+            >
+              {a.name}
+            </button>
+            <div id={`recog-${i}`} className="abt__recogpanel" hidden={!isOpen}>
+              {a.year && <p className="abt__recogyear">{a.year}</p>}
+              <h3>{a.heading ?? a.name}</h3>
+              {paragraphsOf(a.text).map((paragraph) => (
+                <p key={paragraph}>{withLinks(paragraph)}</p>
+              ))}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

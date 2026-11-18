@@ -39,11 +39,39 @@ function readPalette(el: HTMLElement): Palette {
   return palette;
 }
 
+const TILE_RADIUS = 0.36; // globe units (the globe's radius is 100): about 0.2 degrees, the size the hexagon fill used
+const TILE_LIFT = 0.002; // as a fraction of the radius: just above the sea, so the two never flicker against each other
+
+/**
+ * The land: one small hexagon at each pre-computed spot (see scripts/make-globe-data.mjs), drawn as a single batch. Each
+ * tile lies flat on the surface, lined up with east and north. Building the same land with the library's own hexagon layer
+ * took about a second on the first frame, which froze scrolling.
+ */
+function buildLand(THREE: typeof import("three"), globe: { getCoords: (lat: number, lng: number, alt: number) => { x: number; y: number; z: number } }, dots: number[], color: string) {
+  const count = dots.length / 2;
+  const tile = new THREE.CircleGeometry(TILE_RADIUS, 6);
+  const mesh = new THREE.InstancedMesh(tile, new THREE.MeshLambertMaterial({ color }), count);
+  const normal = new THREE.Vector3();
+  const east = new THREE.Vector3();
+  const north = new THREE.Vector3();
+  const up = new THREE.Vector3(0, 1, 0);
+  const placed = new THREE.Matrix4();
+  for (let i = 0; i < count; i++) {
+    const c = globe.getCoords(dots[2 * i]!, dots[2 * i + 1]!, TILE_LIFT);
+    normal.set(c.x, c.y, c.z).normalize();
+    east.crossVectors(up, normal).normalize();
+    north.crossVectors(normal, east);
+    placed.makeBasis(east, north, normal).setPosition(c.x, c.y, c.z);
+    mesh.setMatrixAt(i, placed);
+  }
+  return mesh;
+}
+
 /**
  * A 3D globe for the "Where We Work" section, in the style of Aceternity's GitHub Globe: dotted land, a soft glow and arcs
  * that run from headquarters to each project country. It turns to the selected country, can be dragged, and puts a real
- * button on every country (it selects on click or focus, not hover, because the globe turns under the pointer) (so the keyboard, screen readers and touch all work). three.js loads only when the section
- * scrolls into view, and drawing pauses whenever it is off screen.
+ * button on every country (it selects on click or focus, not hover, because the globe turns under the pointer) (so the keyboard, screen readers and touch all work). three.js loads when the browser is idle after
+ * the page loads (or when the section comes into view, if that is sooner), and drawing pauses whenever it is off screen.
  */
 export function Globe({
   points,
@@ -80,10 +108,10 @@ export function Globe({
     let cancelled = false;
 
     const start = async () => {
-      const [THREE, { default: ThreeGlobe }, { land }] = await Promise.all([
+      const [THREE, { default: ThreeGlobe }, { default: landDots }] = await Promise.all([
         import("three"),
         import("three-globe"),
-        import("@/content/globe-data.json"),
+        import("@/content/globe-land-dots.json"),
       ]);
       if (cancelled) return;
 
@@ -105,11 +133,6 @@ export function Globe({
         .showAtmosphere(true)
         .atmosphereColor(palette.glow)
         .atmosphereAltitude(0.25)
-        .hexPolygonsData([{ type: "Feature", properties: {}, geometry: land }])
-        .hexPolygonResolution(3)
-        .hexPolygonMargin(0.62)
-        .hexPolygonsTransitionDuration(0)
-        .hexPolygonColor(() => palette.land)
         .arcsData(points.filter((p) => p !== home).map((p) => ({ startLat: home.lat, startLng: home.lng, endLat: p.lat, endLng: p.lng })))
         .arcColor(() => palette.arc)
         .arcAltitudeAutoScale(0.25)
@@ -123,8 +146,10 @@ export function Globe({
       sea.emissiveIntensity = 0.55;
       sea.shininess = 0.6;
 
+      const land = buildLand(THREE, globe, landDots as number[], palette.land);
+
       const turn = new THREE.Group() as Group;
-      turn.add(globe);
+      turn.add(globe, land);
       const scene = new THREE.Scene();
       scene.add(turn, new THREE.AmbientLight(0xffffff, 1.2));
       const sun = new THREE.DirectionalLight(0xffffff, 1.4);
@@ -217,27 +242,33 @@ export function Globe({
         frame.removeEventListener("pointermove", move);
         frame.removeEventListener("pointerup", up);
         frame.removeEventListener("pointercancel", up);
+        land.geometry.dispose();
+        (land.material as import("three").Material).dispose();
         renderer.dispose();
         renderer.domElement.remove();
       };
     };
 
-    // load three.js only when the section is about to be seen
-    const loader = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        loader.disconnect();
-        start().catch((error) => {
-          console.error("Globe failed to start", error);
-          setFailed(true);
-        });
-      },
-      { rootMargin: "300px" },
-    );
-    loader.observe(frame);
+    // Load three.js and build the globe when the browser is idle after the page loads, so no work is left for the moment
+    // someone scrolls toward it. If they get to the section first, start then.
+    let started = false;
+    const begin = () => {
+      if (started || cancelled) return;
+      started = true;
+      nearby.disconnect();
+      start().catch((error) => {
+        console.error("Globe failed to start", error);
+        setFailed(true);
+      });
+    };
+    const nearby = new IntersectionObserver(([entry]) => entry.isIntersecting && begin());
+    nearby.observe(frame);
+    const idle = window.requestIdleCallback ? window.requestIdleCallback(begin, { timeout: 4000 }) : window.setTimeout(begin, 2000);
     return () => {
       cancelled = true;
-      loader.disconnect();
+      nearby.disconnect();
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
       stop();
     };
   }, [points]);

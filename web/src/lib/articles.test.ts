@@ -1,9 +1,16 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ALL, articleMeta, filterArticles, headingId, initials, pickFeatured, related, tocItems } from "./articles.ts";
+import { ALL, INSIGHTS_PAGE_SIZE, articleHref, articleMeta, filterArticles, headingId, initials, insightsQuery, linkParts, parseInsightsView, pickFeatured, related, tocItems } from "./articles.ts";
 import type { Article } from "../types/content";
 
-const make = (slug: string, over: Partial<Article> = {}): Article => ({ slug, title: slug, category: "Article", date: "2026-01-01", ...over });
+const make = (slug: string, over: Partial<Article> = {}): Article => ({
+  slug,
+  title: slug,
+  category: "Article",
+  date: "2026-01-01",
+  body: [{ type: "text", text: "x" }],
+  ...over,
+});
 const base = { category: "All", query: "", topic: ALL, country: ALL, sort: "newest" } as const;
 
 describe("filterArticles", () => {
@@ -46,6 +53,75 @@ describe("pickFeatured", () => {
     const many = Array.from({ length: 9 }, (_, i) => make(`n${i}`, { featuredRank: i + 1 }));
     assert.equal(pickFeatured(many).latest.length, 4);
     assert.deepEqual(pickFeatured([]), { lead: null, latest: [] });
+  });
+});
+
+describe("articleHref", () => {
+  it("opens the story's own page, else the case study it reports on, else nothing", () => {
+    assert.equal(articleHref(make("story")), "/insights/story");
+    assert.equal(articleHref(make("news", { body: null, caseStudySlug: "nphiis" })), "/work/nphiis");
+    assert.equal(articleHref(make("headline", { body: null })), null);
+    assert.equal(articleHref(make("both", { caseStudySlug: "nphiis" })), "/insights/both");
+  });
+});
+
+describe("pickFeatured with stories that have no page", () => {
+  it("never features a story that cannot be opened, even when ranked first", () => {
+    const { lead, latest } = pickFeatured([make("news", { featuredRank: 1, body: null }), make("story", { featuredRank: 2 })]);
+    assert.equal(lead?.slug, "story");
+    assert.deepEqual(latest, []);
+  });
+  it("falls back to the newest openable story when every ranked one has no page", () => {
+    const { lead } = pickFeatured([make("news", { featuredRank: 1, body: null }), make("old", { date: "2020-01-01" }), make("new")]);
+    assert.equal(lead?.slug, "new");
+  });
+});
+
+describe("the address of the /insights list", () => {
+  const plain = { category: "All", query: "", topic: ALL, country: ALL, sort: "newest", limit: INSIGHTS_PAGE_SIZE } as const;
+  it("keeps the plain page's address plain", () => {
+    assert.equal(insightsQuery(plain), "");
+    assert.deepEqual(parseInsightsView({}), plain);
+  });
+  it("round-trips every filter", () => {
+    const view = { category: "Event", query: "summit & more", topic: "Community", country: "Tanzania", sort: "oldest", limit: 12 } as const;
+    const params = Object.fromEntries(new URLSearchParams(insightsQuery(view)));
+    assert.deepEqual(parseInsightsView(params), view);
+  });
+  it("ignores values it does not recognise", () => {
+    const view = parseInsightsView({ type: "Podcast", sort: "random", show: "-4" });
+    assert.deepEqual(view, plain);
+    assert.equal(parseInsightsView({ show: "99999" }).limit, 200);
+    assert.equal(parseInsightsView({ type: ["Event", "News"] }).category, "Event");
+  });
+});
+
+describe("linkParts", () => {
+  it("leaves text without an address as one part", () => {
+    assert.deepEqual(linkParts("No links here."), [{ text: "No links here." }]);
+    assert.deepEqual(linkParts(""), []);
+  });
+
+  it("links an address, even straight after a colon", () => {
+    assert.deepEqual(linkParts("Learn more:https://example.org/a?b=1&c=2 today"), [
+      { text: "Learn more:" },
+      { text: "https://example.org/a?b=1&c=2", href: "https://example.org/a?b=1&c=2" },
+      { text: " today" },
+    ]);
+  });
+
+  it("keeps the full stop that ends a sentence outside the link", () => {
+    assert.deepEqual(linkParts("See https://example.org/page."), [
+      { text: "See " },
+      { text: "https://example.org/page", href: "https://example.org/page" },
+      { text: "." },
+    ]);
+  });
+
+  it("finds several addresses, and a bare address on its own", () => {
+    const parts = linkParts("http://a.org and https://b.org");
+    assert.deepEqual(parts.filter((p) => p.href).map((p) => p.href), ["http://a.org", "https://b.org"]);
+    assert.deepEqual(linkParts("https://a.org"), [{ text: "https://a.org", href: "https://a.org" }]);
   });
 });
 

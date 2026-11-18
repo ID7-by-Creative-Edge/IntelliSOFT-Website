@@ -13,11 +13,53 @@ export interface InsightFilters {
 }
 
 export const ALL = "All";
+export const INSIGHTS_PAGE_SIZE = 6;
+
+/** What the /insights list is showing: the filters plus how many cards are loaded. It lives in the address, so Back restores it. */
+export interface InsightsView extends InsightFilters {
+  limit: number;
+}
+
+type SearchParams = Record<string, string | string[] | undefined>;
+
+const CATEGORIES: CategoryFilter[] = [ALL, "News", "Article", "Event"];
+
+/** The list as the address describes it; anything missing or unrecognised falls back to the unfiltered list. */
+export function parseInsightsView(params: SearchParams): InsightsView {
+  const one = (key: string) => {
+    const value = params[key];
+    return (Array.isArray(value) ? value[0] : value) ?? "";
+  };
+  const type = one("type") as CategoryFilter;
+  const limit = Number.parseInt(one("show"), 10);
+  return {
+    category: CATEGORIES.includes(type) ? type : ALL,
+    query: one("q"),
+    topic: one("topic") || ALL,
+    country: one("country") || ALL,
+    sort: one("sort") === "oldest" ? "oldest" : "newest",
+    limit: Number.isFinite(limit) && limit > INSIGHTS_PAGE_SIZE ? Math.min(limit, 200) : INSIGHTS_PAGE_SIZE,
+  };
+}
+
+/** The address for a view: only what differs from the unfiltered list, so the plain page keeps its plain address. */
+export function insightsQuery(view: InsightsView) {
+  const params = new URLSearchParams();
+  if (view.category !== ALL) params.set("type", view.category);
+  if (view.query.trim()) params.set("q", view.query);
+  if (view.topic !== ALL) params.set("topic", view.topic);
+  if (view.country !== ALL) params.set("country", view.country);
+  if (view.sort !== "newest") params.set("sort", view.sort);
+  if (view.limit > INSIGHTS_PAGE_SIZE) params.set("show", String(view.limit));
+  const text = params.toString();
+  return text ? `?${text}` : "";
+}
 
 /** Only articles with a body get a page of their own. */
 export const hasPage = (a: Article) => !!a.body?.length;
 
-export const articleHref = (a: Article) => (hasPage(a) ? `/insights/${a.slug}` : null);
+/** Where a card leads: the story's own page, else the case study it reports on, else nowhere. */
+export const articleHref = (a: Article) => (hasPage(a) ? `/insights/${a.slug}` : a.caseStudySlug ? `/work/${a.caseStudySlug}` : null);
 
 /** The little tag on a card: the item's own label ("Recognition") or its category. */
 export const tagText = (a: Article) => a.tagLabel || a.category;
@@ -25,6 +67,26 @@ export const tagText = (a: Article) => a.tagLabel || a.category;
 /** "November 2022 · Mercy Wanjama · 4 min read · Event recap", with whatever is missing left out. */
 export function articleMeta(a: Article) {
   return [a.dateLabel, a.author, a.readMinutes ? `${a.readMinutes} min read` : null, a.meta].filter(Boolean).join(" · ");
+}
+
+export interface TextPart {
+  text: string;
+  /** Set when this part is a web address that should be a link. */
+  href?: string;
+}
+
+/** Splits a paragraph so that web addresses can be shown as links. Punctuation that ends a sentence stays outside the link. */
+export function linkParts(text: string): TextPart[] {
+  const parts: TextPart[] = [];
+  let last = 0;
+  for (const match of text.matchAll(/https?:\/\/\S+/g)) {
+    const url = match[0].replace(/[.,;:!?)\]]+$/, "");
+    if (match.index > last) parts.push({ text: text.slice(last, match.index) });
+    parts.push({ text: url, href: url });
+    last = match.index + url.length;
+  }
+  if (last < text.length) parts.push({ text: text.slice(last) });
+  return parts;
 }
 
 /** "1. Assess readiness" becomes "Assess readiness": the numbering is for the body, not the contents list. */
@@ -47,12 +109,14 @@ export function tocItems(body: ArticleBlock[] | null = []) {
 const byDate = (a: Article, b: Article) => b.date.localeCompare(a.date);
 
 /**
- * The featured block at the top of /insights: the large story and the "Latest" list. Items ranked in the CMS come
+ * The featured block at the top of /insights: the large story and the "Latest" list. Only stories with a page of
+ * their own can be featured, so the top of the page always has something to open. Items ranked in the CMS come
  * first, in rank order; if nothing is ranked the newest items fill it.
  */
 export function pickFeatured(articles: Article[], latestCount = 4) {
-  const ranked = articles.filter((a) => a.featuredRank).sort((a, b) => a.featuredRank! - b.featuredRank!);
-  const ordered = ranked.length ? ranked : [...articles].sort(byDate);
+  const openable = articles.filter(hasPage);
+  const ranked = openable.filter((a) => a.featuredRank).sort((a, b) => a.featuredRank! - b.featuredRank!);
+  const ordered = ranked.length ? ranked : [...openable].sort(byDate);
   const [lead, ...rest] = ordered;
   return { lead: lead ?? null, latest: rest.slice(0, latestCount) };
 }

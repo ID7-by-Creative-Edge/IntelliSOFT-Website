@@ -49,7 +49,8 @@ export function FooterWordmark({ text }: { text: string }) {
     const apply = () => {
       raf = 0;
       const box = el.getBoundingClientRect(); // the only layout read this frame
-      const near = px >= 0 && py >= box.top - 80 && py <= box.bottom + 40;
+      // only over the wordmark itself: a zone above it would catch the social icons and make the letters react to them
+      const near = px >= 0 && py >= box.top && py <= box.bottom + 40;
       letters.forEach((l, i) => {
         const k = near ? Math.exp(-(((px - centres[i]!) / 150) ** 2)) : 0;
         const next = k > 0.01 ? `0 ${(-k * box.height * 0.08).toFixed(1)}px` : "";

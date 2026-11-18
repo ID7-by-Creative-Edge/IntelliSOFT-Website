@@ -10,8 +10,14 @@
       "type": "string",
       "required": true
     },
-    "text": {
+    "year": {
       "type": "string"
+    },
+    "heading": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
     },
     "image": {
       "type": "media",

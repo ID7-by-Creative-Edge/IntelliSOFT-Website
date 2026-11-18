@@ -26,7 +26,8 @@ export const fallbackArticles: Article[] = [
     readMinutes: 3,
     excerpt:
       "The Linux Foundation announced a community-governed home for open-source digital health, with an AI Commons pillar co-developed with WHO. IntelliSOFT is a supporting organisation and a contributing implementer of the OHS Player.",
-    linkLabel: "Read the story",
+    linkLabel: "Read the case study",
+    caseStudySlug: "ohs-player",
   },
   {
     slug: "nphiis-mpox-response",
@@ -39,6 +40,8 @@ export const fallbackArticles: Article[] = [
     date: "2025-09-01",
     dateLabel: "September 2025",
     readMinutes: 2,
+    linkLabel: "Read the case study",
+    caseStudySlug: "nphiis",
   },
   {
     slug: "cervical-cancer-ai-compendium",
@@ -50,6 +53,8 @@ export const fallbackArticles: Article[] = [
     date: "2026-03-01",
     dateLabel: "2026",
     readMinutes: 2,
+    linkLabel: "Read the case study",
+    caseStudySlug: "ai-for-cervical-cancer-surveillance-and-decision",
   },
   {
     slug: "principles-for-digital-development-endorser",

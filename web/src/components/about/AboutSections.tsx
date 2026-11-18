@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { WordReveal } from "@/components/ui/WordReveal";
 import type { AboutPage, AboutPerson, Media, Partner } from "@/types/content";
 import { AboutIcon } from "./AboutIcon";
+import { RecognitionList } from "./RecognitionList";
 
 const lines = (text: string) => text.split("\n");
 const paragraphs = (text?: string | null) => (text ?? "").split(/\n\s*\n/).filter(Boolean);
@@ -176,7 +177,7 @@ export function Team({ page }: { page: AboutPage }) {
 }
 
 
-/** Recognition: a row of small cards, each with a short coral bar on top. */
+/** Recognition: the client's recognitions, one open at a time with its full text. */
 export function Awards({ page }: { page: AboutPage }) {
   if (!page.awards?.length) return null;
   return (
@@ -186,14 +187,7 @@ export function Awards({ page }: { page: AboutPage }) {
         <h2 id="awards-h" className="abt__title abt__title--awards">
           {page.awardsHeading}
         </h2>
-        <ul className="abt__awards">
-          {page.awards.map((a) => (
-            <li key={a.name} className="abt__award">
-              <h3>{a.name}</h3>
-              {a.text && <p>{a.text}</p>}
-            </li>
-          ))}
-        </ul>
+        <RecognitionList items={page.awards} />
       </div>
     </section>
   );

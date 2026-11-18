@@ -45,6 +45,10 @@
       "type": "boolean",
       "default": false
     },
+    "isCaseStudy": {
+      "type": "boolean",
+      "default": false
+    },
     "order": {
       "type": "integer",
       "default": 0

@@ -55,6 +55,36 @@
 .wx__reset:hover {
   color: var(--coral);
 }
+.wx__search {
+  position: relative;
+  margin-top: clamp(14px, 1.4vw, 24px);
+}
+.wx__searchicon {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  translate: 0 -50%;
+  color: var(--coral);
+  pointer-events: none;
+}
+.wx__searchinput {
+  width: 100%;
+  padding: 15px 22px 15px 52px;
+  border: 1px solid #d5e3e6;
+  border-radius: 99px;
+  background: #fff;
+  font: inherit;
+  font-size: calc(14.5px * var(--ts) * var(--lg));
+  color: var(--ink);
+  transition: border-color 0.3s ease;
+}
+.wx__searchinput::placeholder {
+  color: var(--muted);
+}
+.wx__searchinput:focus {
+  outline: none;
+  border-color: var(--coral);
+}
 .wx__filters {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -77,26 +107,6 @@
   padding-bottom: clamp(18px, 1.8vw, 30px);
   border-bottom: 1px solid #e6eff1;
 }
-.wx__chips {
-  display: flex;
-  gap: 10px;
-}
-.wx__chip {
-  padding: 8px 16px;
-  border: 1px solid var(--brand);
-  border-radius: 99px;
-  background: #fff;
-  font: inherit;
-  font-size: calc(12px * var(--ts) * var(--lg));
-  font-weight: 600;
-  color: var(--brand);
-  cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-.wx__chip.is-on {
-  background: var(--brand);
-  color: #fff;
-}
 .wx__status {
   margin: 0;
   font-size: calc(12.5px * var(--ts) * var(--lg));
@@ -113,6 +123,21 @@
 }
 .wcard {
   display: flex;
+}
+/* Cards rise in, left to right, when the list changes page or filter (the grid is 3 columns wide; on 2 or 1 it simply looks staggered) */
+@media (prefers-reduced-motion: no-preference) {
+  .wgrid > .wcard {
+    animation: wcard-in 0.7s var(--spring) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+  .wgrid > .wcard:nth-child(3n + 2) { --i: 1; }
+  .wgrid > .wcard:nth-child(3n + 3) { --i: 2; }
+}
+@keyframes wcard-in {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
 }
 .wcard__link {
   display: flex;
@@ -498,3 +523,6 @@
   color: var(--ink);
 }
 
+.wcard__art.has-photo img {
+  object-fit: cover;
+}
