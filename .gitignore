@@ -30,3 +30,6 @@ docs/*.zip
 
 # Raw session transcripts saved by the PreCompact hook (hundreds of MB, may hold private text)
 **/transcript-backups/
+
+# Office lock files
+~$*

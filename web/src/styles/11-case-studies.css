@@ -864,7 +864,8 @@
 }
 .precog__year {
   margin: 0 0 6px;
-  font-size: calc(12px * var(--ts));
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
   letter-spacing: 0.08em;
   color: var(--mint);
 }
@@ -885,12 +886,12 @@
   margin-bottom: 0;
 }
 .precog__item a {
-  color: #fff;
+  color: var(--coral-tint);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 .precog__item a:hover {
-  color: var(--mint);
+  color: #fff;
 }
 
 .more {

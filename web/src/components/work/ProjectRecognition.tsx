@@ -1,5 +1,6 @@
 import { WordReveal } from "@/components/ui/WordReveal";
-import { paragraphsOf, withLinks } from "@/lib/inline-links";
+import { withLinks } from "@/lib/inline-links";
+import { paragraphsOf } from "@/lib/paragraphs";
 import type { AboutAward } from "@/types/content";
 
 /** "Recognition": what this project was recognised for, in the client's own words (the same text as the About page). */

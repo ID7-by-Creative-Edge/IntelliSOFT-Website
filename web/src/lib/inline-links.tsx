@@ -15,6 +15,3 @@ export function withLinks(text: string): ReactNode[] {
     ) : null,
   );
 }
-
-/** A text split at blank lines into paragraphs. */
-export const paragraphsOf = (text?: string | null) => (text ?? "").split(/\n\s*\n/).filter(Boolean);

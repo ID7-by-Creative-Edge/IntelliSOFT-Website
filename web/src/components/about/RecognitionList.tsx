@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { paragraphsOf, withLinks } from "@/lib/inline-links";
+import { withLinks } from "@/lib/inline-links";
+import { paragraphsOf } from "@/lib/paragraphs";
 import type { AboutAward } from "@/types/content";
 
 /** Recognition: titles in a list, the open one shows the client's full text. On a phone the text opens under its title. */
@@ -21,6 +22,11 @@ export function RecognitionList({ items }: { items: AboutAward[] }) {
               onClick={() => setOpen(i)}
             >
               {a.name}
+              <span className="abt__recogicon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </span>
             </button>
             <div id={`recog-${i}`} className="abt__recogpanel" hidden={!isOpen}>
               {a.year && <p className="abt__recogyear">{a.year}</p>}

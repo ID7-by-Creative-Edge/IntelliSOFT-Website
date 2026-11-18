@@ -158,19 +158,149 @@ and the uploads:
 docker compose cp cms:/app/public/uploads ./backup-uploads
 ```
 
-## Putting it on the droplet
-The same files work on the server: install Docker there, copy the project (or `git clone` it), create `cms/.env` with
-**new** secrets and `.env` with `NEXT_PUBLIC_SITE_URL=https://your-domain`, then run steps 4 and 5. Before going live:
+## Deploying to the DigitalOcean droplet
 
-- Put a reverse proxy in front for HTTPS (Caddy is the simplest, it gets certificates automatically) and send your
-  domain to port 3200. Expose the CMS admin on its own address (for example `cms.your-domain`) or reach it through an
-  SSH tunnel; do not leave port 1337 open to the world unprotected.
-- In `docker-compose.yml`, change `"3200:3200"` to `"127.0.0.1:3200:3200"` (and the same for 1337) once the proxy is
-  in place, so the containers are only reachable through it.
-- Add the publish webhook in Strapi (Settings > Webhooks) pointing to `http://web:3200/api/revalidate` with the header
-  `x-revalidate-secret: <REVALIDATE_SECRET>`, so published changes appear at once. See `docs/MAINTENANCE.md`.
-- SQLite is fine for a site this size. If you later want PostgreSQL, set `DATABASE_CLIENT=postgres` and the
-  `DATABASE_*` values for the CMS.
+The same files run on the server. This is the full route from an empty droplet to a live site, then how to ship every
+later change. Nothing here is automatic: there is no CI pipeline, so a push to GitHub does not update the server until
+you run the update steps (D7) on it. Replace `your-domain` and `cms.your-domain` with the real addresses.
+
+```
+visitor ──HTTPS──> Caddy (80/443) ──> web  127.0.0.1:3200 ──> cms  127.0.0.1:1337 (private network)
+                                                                  │
+                                              volumes: cms-data (database), cms-uploads (images)
+```
+
+### D1. Prepare the droplet
+- Create an Ubuntu 24.04 LTS droplet with at least 2 vCPU and 4 GB of memory (the CMS build needs about 3 GB; add a
+  2 GB swap file if you pick a smaller one).
+- In DNS, point `your-domain` and `cms.your-domain` (A records) at the droplet's IP.
+- Log in as a non-root user with sudo and SSH keys. Then install Docker (official convenience script) and open only
+  the web ports:
+
+```
+curl -fsSL https://get.docker.com | sudo sh
+```
+```
+sudo usermod -aG docker $USER
+```
+```
+sudo ufw allow OpenSSH && sudo ufw allow 80 && sudo ufw allow 443 && sudo ufw enable
+```
+Log out and in again so the `docker` group applies, then check `docker compose version`.
+
+### D2. Get the code onto the server
+The repository is private, so give the droplet read access with a deploy key: `ssh-keygen -t ed25519` on the droplet,
+then add the public key in GitHub (repository Settings > Deploy keys, read-only).
+
+```
+git clone git@github.com:ID7-by-Creative-Edge/IntelliSOFT-Website.git intellisoft
+```
+```
+cd intellisoft
+```
+
+### D3. Create the two settings files (new secrets, never the local ones)
+```
+cp cms/.env.example cms/.env
+```
+```
+cp .env.example .env
+```
+Generate the CMS secrets with `node scripts/make-secrets.mjs` (run it on your laptop and paste the output over the six
+secret lines in `cms/.env` on the server, since the droplet has no Node), then edit `.env`:
+
+| Setting | Value on the server |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://your-domain` (baked in at build time) |
+| `REVALIDATE_SECRET` | a long random string; the Strapi webhook (D7) must send the same one |
+| `LEAD_TO_EMAIL`, `SMTP_*` | the contact form's mailbox and mail server |
+| `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_CALCOM_LINK` | optional; also baked in at build time |
+
+Keep both files out of git (they already are) and keep a copy of them in a password manager: losing `cms/.env`
+makes the database's logins and tokens unreadable.
+
+### D4. Keep the containers private, then start them
+In `docker-compose.yml` change the two port lines so only the proxy can reach them:
+
+```
+"127.0.0.1:3200:3200"
+```
+```
+"127.0.0.1:1337:1337"
+```
+Then build and start (the first build takes several minutes) and wait for both containers to say `healthy`:
+
+```
+docker compose up -d --build
+```
+```
+docker compose ps
+```
+
+### D5. HTTPS with Caddy
+Caddy gets and renews the certificates by itself.
+
+```
+sudo apt install -y caddy
+```
+Put this in `/etc/caddy/Caddyfile`, then run `sudo systemctl reload caddy`:
+
+```
+your-domain {
+    reverse_proxy 127.0.0.1:3200
+}
+
+cms.your-domain {
+    reverse_proxy 127.0.0.1:1337
+}
+```
+Open `https://cms.your-domain/admin`, register the first administrator, and use a strong password. Anyone who reaches
+the admin page can try to log in, so if the editors work from known networks, restrict `cms.your-domain` to them
+(or reach the admin through an SSH tunnel and drop the `cms.` block).
+
+### D6. Load the content, then connect publishing
+Do this once on a new server, and only then: the seed overwrites anything edited in the admin on those entries
+(step 10 above lists the commands, run them on the droplet; `node` is needed for the first one, so run
+`node scripts/make-seed-json.mjs` on your laptop and copy `seed/content.json` up with `scp`, or install Node 20 on the
+droplet). Afterwards:
+
+1. In Strapi go to Settings > Webhooks and add one for the publish, unpublish and entry events, pointing to
+   `http://web:3200/api/revalidate`, with the header `x-revalidate-secret: <REVALIDATE_SECRET>`, so published
+   changes appear at once.
+2. Optional: Settings > API Tokens > a Read-only token into `.env` as `STRAPI_API_TOKEN` (draft preview only), then
+   `docker compose up -d web`.
+3. Open `https://your-domain` and click through the home, About, a project and a solution page.
+
+### D7. Shipping a later change
+On the droplet, in the project folder:
+
+| What changed | Commands |
+|---|---|
+| Website code or styles | `git pull` then `docker compose up -d --build web` |
+| CMS schema (anything in `cms/src`) | `git pull` then `docker compose up -d --build cms`, wait for `healthy`, then `docker compose up -d web` |
+| Content in the fallback files (`web/src/content`) that must reach the CMS | the CMS change above if the schema moved, then the step 10 seed, then revalidate (below). Only for entries nobody has edited in the admin |
+| Settings in `.env` | `docker compose up -d` (a `NEXT_PUBLIC_*` value needs `--build web`) |
+
+After a seed, refresh the site's cache. Run it twice, the second time catches pages the first one rebuilt from stale
+data:
+
+```
+curl -X POST -H "x-revalidate-secret: <REVALIDATE_SECRET>" http://127.0.0.1:3200/api/revalidate
+```
+Before a risky change take a backup (D8); to roll back, `git checkout <previous commit>` and rebuild the same way.
+
+### D8. Backups
+Back up the database and the uploads (step 11 shows the commands) before every deployment and on a schedule (DigitalOcean
+weekly droplet backups cover the whole disk; a nightly `docker compose cp` into another location covers the data).
+Test a restore once: a backup that was never restored is a guess.
+
+### D9. Before you tell anyone it is live
+- `https://your-domain` and `https://cms.your-domain/admin` load with a valid certificate; ports 3200 and 1337 are not
+  reachable from outside (`curl http://<droplet-ip>:3200` fails).
+- Publishing a change in the admin shows on the site within seconds.
+- The contact form sends an email to `LEAD_TO_EMAIL`.
+- `cms/.env` and `.env` are saved in the password manager, and a backup has been taken.
+- SQLite is fine for a site this size. For PostgreSQL later, set `DATABASE_CLIENT=postgres` and the `DATABASE_*` values.
 
 ## Troubleshooting
 
