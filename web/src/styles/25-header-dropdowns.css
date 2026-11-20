@@ -32,7 +32,7 @@
   visibility: visible;
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   /* the arrow sits inside the link's right padding, so the hover pill covers both */
   .header__nav .navgroup > .navlink {
     display: block; /* a block, like the plain links, so every item sits on the same line */
@@ -96,7 +96,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   /* in the menu: the link on the left, an arrow button on the right, the list opens underneath */
   .navgroup {
     display: grid;
@@ -146,7 +146,7 @@
 .navgroup__btn {
   color: var(--coral);
 }
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   /* items turn coral-tinted on hover, with an arrow that slides in */
   .header__nav .navsub a {
     position: relative;
@@ -184,7 +184,7 @@
     background-image: none;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .header__nav .navsub a:active,
   .header__nav .navsub a:hover {
     color: var(--coral-deep);

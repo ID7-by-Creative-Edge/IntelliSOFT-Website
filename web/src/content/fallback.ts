@@ -47,7 +47,7 @@ export const fallbackContent: SiteContent = {
   settings: {
     siteName: "IntelliSOFT Consulting",
     tagline: "Health IT Systems for Africa",
-    address: "Nairobi, Kenya\nWorking in 20+ countries across Africa",
+    address: "Nairobi, Kenya\nWorking in 25+ countries",
     summary:
       "For over 15 years, IntelliSOFT, a Kenyan digital health company, has designed, developed, implemented and maintained digital health solutions that solve problems across Africa's health systems. In that time, IntelliSOFT has grown into a deeply trusted technical partner to governments, regional health bodies and global health partners.",
     copyright: "© 2026 IntelliSOFT Consulting Ltd - All rights reserved",
@@ -62,7 +62,6 @@ export const fallbackContent: SiteContent = {
       { label: "Solutions", url: "/solutions" },
       {
         label: "Who we work with",
-        url: "/#audiences",
         children: [
           { label: "Ministries of Health", url: "/who-we-work-with/ministries-of-health" },
           { label: "Development Partners", url: "/who-we-work-with/development-partners" },
@@ -112,17 +111,17 @@ export const fallbackContent: SiteContent = {
             heading: "Your Digital Healthcare Solutions Partner",
             body:
               "We design and implement digital health systems for ministries of health, development partners, healthcare providers, and research institutions.\n\nFrom community health programmes to national information systems, we help organisations collect, connect, and use the data their work depends on.",
-            image: photo("dashboard-laptop", "A laptop showing a health dashboard on a desk"),
+            image: photo("hero-doctor-consultation-lagos", "A doctor talking with a colleague at a desk in a medical office in Lagos"),
           },
           {
             heading: "Interoperable by design",
             body: "We build integrations and shared records on open standards such as HL7 FHIR, so information moves safely between systems.",
-            image: photo("clinic-computer", "A clinician at a computer showing a patient list, talking with a patient"),
+            image: photo("hero-interoperable-network", "A web of intersecting black lines forming a network, photographed from below"),
           },
           {
             heading: "Built for facility-level reality",
             body: "Our applications account for limited connectivity and frontline workflows, from community health workers to national reporting.",
-            image: photo("clinic-waiting-room", "Mothers and children waiting in a health clinic while health workers prepare to see them"),
+            image: photo("hero-facility-outreach-kaduna", "Two health workers in white coats attending to an older man at a community outreach clinic in Kaduna, Nigeria"),
           },
         ],
       },
@@ -131,8 +130,8 @@ export const fallbackContent: SiteContent = {
         heading: "Our Numbers",
         stats: [
           { value: 15, suffix: "+", label: "Years", caption: "Building health systems in Africa" },
-          { value: 10, suffix: "+", label: "Countries", caption: "From Kenya to Botswana to Haiti" },
-          { value: 30, suffix: "+", label: "Projects", caption: "Across governments, donors, and facilities" },
+          { value: 25, suffix: "+", label: "Countries", caption: "From Kenya to Botswana to Haiti" },
+          { value: 70, suffix: "+", label: "Projects", caption: "Across governments, donors, and facilities" },
           { value: 1, suffix: "", label: "Goal", caption: "Leaving no patient data behind" },
         ],
       },
@@ -140,10 +139,10 @@ export const fallbackContent: SiteContent = {
         __component: "sections.locations",
         heading: "Where We Work",
         legend: "Active project countries",
-        statValue: "10+",
-        statLabel: "African Countries",
+        statValue: "25+",
+        statLabel: "Countries",
         statCaption: "15+ Years",
-        // Countries a project on /work is set in or names (see globe-reserve.ts for the rest of the doc's country table). ISO alpha-2 codes.
+        // Every country in the Project Profiles doc's country table. ISO alpha-2 codes.
         locations: [
           {
             name: "Nairobi, Kenya",
@@ -167,6 +166,21 @@ export const fallbackContent: SiteContent = {
           { name: "Zimbabwe", code: "ZW" },
           { name: "Sierra Leone", code: "SL" },
           { name: "Niger", code: "NE" },
+          { name: "Tanzania", code: "TZ" },
+          { name: "Somalia", code: "SO" },
+          { name: "Djibouti", code: "DJ" },
+          { name: "Sudan", code: "SD" },
+          { name: "Eritrea", code: "ER" },
+          { name: "Madagascar", code: "MG" },
+          { name: "Comoros", code: "KM" },
+          { name: "Mauritius", code: "MU" },
+          { name: "Seychelles", code: "SC" },
+          { name: "Libya", code: "LY" },
+          { name: "Côte d'Ivoire", code: "CI" },
+          { name: "Benin", code: "BJ" },
+          { name: "Colombia", code: "CO" },
+          { name: "Nepal", code: "NP" },
+          { name: "Bangladesh", code: "BD" },
         ],
       },
       {
@@ -175,9 +189,9 @@ export const fallbackContent: SiteContent = {
         intro:
           "Better decisions start with connected information.\nInformation gaps affect how care is delivered, programmes are managed and resources are allocated.",
         cards: [
-          { caption: "A referral arrives without a patient's history.", image: photo("hospital-tablet", "A clinician in a busy hospital ward reviewing a patient's information on a tablet") },
-          { caption: "A programme team reconciles reports from separate systems.", image: photo("office-reports", "A programme manager at a desk surrounded by printed reports and charts") },
-          { caption: "A researcher needs reliable data held across multiple institutions.", image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records") },
+          { caption: "A referral arrives without a patient's history.", image: photo("challenge-nurse-tablet", "A nurse in scrubs and gloves reviewing a patient's information on a tablet") },
+          { caption: "A programme team reconciles reports from separate systems.", image: photo("challenge-medical-forms", "A doctor filling in paper medical forms at a table") },
+          { caption: "A researcher needs reliable data held across multiple institutions.", image: photo("challenge-doctor-nurse-folder", "A doctor and a nurse reviewing a folder of patient records in a hospital") },
         ],
       },
       {
@@ -189,39 +203,39 @@ export const fallbackContent: SiteContent = {
             title: "Digital Health Strategy",
             summary: "Guiding decisions about digital health investments, policy, data governance and architecture.",
             description: "Guiding decisions about investments and implementation. We support policy, data governance, enterprise architecture and implementation planning.",
-            image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records"),
+            image: photo("wwci-office-meeting", "Three colleagues in a meeting at a table with a laptop and documents"),
           },
           {
             title: "Hospital Information Systems",
             summary: "Connect clinical and administrative workflows through eHospital, our hospital information system powered by Bahmni. Bring patient records, laboratory processes, and facility operations into a coordinated system.",
             description: "Connect clinical and administrative workflows through eHospital, our hospital information system powered by Bahmni.",
-            image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records"),
+            image: photo("wwci-doctor-laptop", "A doctor in a white coat typing on a laptop"),
           },
           {
             title: "Community Health Systems",
             summary: "Equipping community health programmes with digital tools for data collection, referrals, and follow-up.",
             description: "Equipping community health programmes with digital tools for data collection, referrals, and follow-up. We develop applications that reflect frontline workflows and account for limited connectivity.",
             link: { label: "Explore eHospital", url: "/solutions/ehospital", trackingId: "solutions_ehospital" },
-            image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records"),
+            image: photo("wwci-community-outreach", "A nurse taking an older woman's blood pressure at a community health outreach in Kaduna, Nigeria"),
           },
           {
             title: "National Health Information Systems",
             summary: "Building the information infrastructure behind public health programmes. Our work includes electronic medical records, immunisation registries, disease surveillance, and national reporting systems.",
             description: "Building the information infrastructure behind public health programmes.",
-            image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records"),
+            image: photo("wwci-conference-room", "A man smiling at the camera in a conference room while colleagues meet behind him"),
           },
           {
             title: "Integrating Different Health Systems Together",
             summary: "Enabling information to move between health systems. We develop integrations, shared health records, and health information exchange infrastructure using standards such as HL7 FHIR.",
             description: "Enabling information to move between health systems using standards such as HL7 FHIR.",
-            image: photo("blood-pressure", "A health worker taking a patient's blood pressure beside a clipboard of records"),
+            image: photo("wwci-software-team", "Two software developers working together at a laptop in an African tech workspace"),
           },
         ],
       },
       {
         __component: "sections.audiences",
         heading: "Who We Work With",
-        collage: photo("clinic-computer", "A doctor at her desk with a patient list on the computer screen beside her"),
+        collage: photo("audience-collage-tech-team", "Two colleagues looking at code on a laptop and monitor in an African tech workspace, others working behind them"),
         items: [
           { icon: "hospital", title: "Ministries of Health and Public Agencies", url: "/who-we-work-with/ministries-of-health", description: "Developing coordinated digital health infrastructure that supports national priorities, connects institutions, and improves access to information for planning and oversight." },
           { icon: "globe", title: "Development Partners and Programme Teams", url: "/who-we-work-with/development-partners", description: "Translating programme objectives into practical digital systems. We bring technical expertise to implementation, integration, and reporting across diverse delivery settings." },
@@ -255,6 +269,17 @@ export const fallbackContent: SiteContent = {
           { name: "Kenya Health Informatics Association", logo: partnerLogo("khia", "Kenya Health Informatics Association", 323, 104) },
           { name: "Pharmacy and Poisons Board", logo: partnerLogo("pharmacy-and-poisons-board", "Pharmacy and Poisons Board, Kenya", 340, 91) },
           { name: "Savannah Informatics", logo: partnerLogo("savannah-informatics", "Savannah Informatics", 272, 104) },
+          // The names below are the ones the "Who we work with" pages list, so each page can pick its logos by name.
+          { name: "Ministry of Health & Wellness, Botswana", logo: partnerLogo("moh-botswana", "Ministry of Health & Wellness, Botswana", 134, 104) },
+          { name: "BITRI, Botswana", logo: partnerLogo("bitri", "Botswana Institute for Technology Research and Innovation (BITRI)", 183, 104) },
+          { name: "Ministry of Health, Liberia", logo: partnerLogo("moh-liberia", "Ministry of Health, Republic of Liberia", 101, 104) },
+          { name: "Ministry of Health, Mozambique", logo: partnerLogo("moh-mozambique", "Ministry of Health, Republic of Mozambique", 97, 104) },
+          { name: "Ministry of Health, Uganda", logo: partnerLogo("moh-uganda", "Ministry of Health, Uganda", 104, 104) },
+          { name: "Ministry of Health, Nigeria", logo: partnerLogo("moh-nigeria", "Federal Ministry of Health and Social Welfare, Nigeria", 340, 101) },
+          { name: "Science for Africa Foundation", logo: partnerLogo("science-for-africa", "Science for Africa Foundation", 278, 104) },
+          { name: "Gates Foundation", logo: partnerLogo("gates-foundation", "Gates Foundation", 340, 38) },
+          { name: "Center for Medical Mobilization Board (CMMB), Kenya", logo: partnerLogo("cmmb", "CMMB", 95, 104) },
+          { name: "Population Services International (PSI)", logo: partnerLogo("psi", "Population Services International (PSI)", 111, 104) },
         ],
       },
       {
@@ -283,7 +308,7 @@ export const fallbackContent: SiteContent = {
             body: "NPHIIS was built on Open Health Stack with an MVP in 5 business days. It was deployed in the September 2025 Mpox response with 216+ surveillance officers.",
             icon: "globe",
             cta: { label: "See Our Work", url: "/work", variant: "light", trackingId: "feature_nphiis" },
-            poster: photo("research-laptop", "Two colleagues at a table with a laptop and paperwork"),
+            poster: photo("work-disease-surveillance-outreach", "A doctor in a face mask addressing a seated group of women at a community health outreach"),
           },
         ],
       },
@@ -301,8 +326,7 @@ export const fallbackContent: SiteContent = {
       },
       {
         __component: "sections.recognition",
-        eyebrow: "Recognition",
-        heading: "Recognised for open, standards-based work",
+        heading: "Awards & Recognition",
         items: recognitions.map((r) => ({ title: r.name, detail: r.year })),
       },
       {

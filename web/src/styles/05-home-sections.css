@@ -128,6 +128,19 @@
 .solutions__bg img.is-active {
   opacity: 1;
 }
+/* the band is about 2.6:1 and the photos 3:2, so 42% of each is cut: frame each one on its faces, not the middle */
+.solutions__bg img[src*="wwci_office_meeting"],
+.solutions__bg img[src*="wwci-office-meeting"] {
+  object-position: 50% 30%;
+}
+.solutions__bg img[src*="wwci_conference_room"],
+.solutions__bg img[src*="wwci-conference-room"] {
+  object-position: 50% 35%;
+}
+.solutions__bg img[src*="wwci_software_team"],
+.solutions__bg img[src*="wwci-software-team"] {
+  object-position: 50% 12%;
+}
 .solutions__bg::after {
   content: "";
   position: absolute;

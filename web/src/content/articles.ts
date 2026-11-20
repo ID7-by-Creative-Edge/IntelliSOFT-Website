@@ -16,7 +16,7 @@ export const fallbackArticles: Article[] = [
   {
     slug: "open-health-stack-software-foundation",
     image: { url: "/images/news/open-digital-health-summit.webp", alternativeText: "A panel at the Open Digital Health Summit discussing interoperable health systems" },
-    featuredRank: 1,
+    featuredRank: 2,
     title: "IntelliSOFT backs the launch of the Open Health Stack Software Foundation",
     category: "News",
     topic: "Open source",
@@ -32,7 +32,7 @@ export const fallbackArticles: Article[] = [
   {
     slug: "nphiis-mpox-response",
     image: { url: "/images/work/nphiis.webp", alternativeText: "The NPHIIS app on two phones: the sign-in screen and the case list" },
-    featuredRank: 2,
+    featuredRank: 3,
     title: "NPHIIS goes live in Kenya's Mpox response, supporting 216+ surveillance officers",
     category: "News",
     topic: "Surveillance",
@@ -45,7 +45,7 @@ export const fallbackArticles: Article[] = [
   },
   {
     slug: "cervical-cancer-ai-compendium",
-    featuredRank: 4,
+    featuredRank: 5,
     title: "Our cervical cancer AI work features in a global compendium of real-world health AI",
     category: "News",
     topic: "AI in health",
@@ -59,7 +59,7 @@ export const fallbackArticles: Article[] = [
   {
     slug: "principles-for-digital-development-endorser",
     image: { url: "/images/news/principles-gold-endorser.webp", alternativeText: "The Principles for Digital Development Gold-Level Endorser badge" },
-    featuredRank: 5,
+    featuredRank: 6,
     title: "IntelliSOFT named a Gold-Level Endorser of the Principles for Digital Development",
     category: "News",
     tagLabel: "Recognition",

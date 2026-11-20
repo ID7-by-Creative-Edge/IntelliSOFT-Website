@@ -467,7 +467,7 @@ export interface ItemsShowcaseItem extends Struct.ComponentSchema {
   attributes: {
     caption: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images'>;
-    placeholder: Schema.Attribute.String;
+    title: Schema.Attribute.String;
   };
 }
 
@@ -792,7 +792,7 @@ export interface SharedNavLink extends Struct.ComponentSchema {
   attributes: {
     children: Schema.Attribute.Component<'shared.nav-sublink', true>;
     label: Schema.Attribute.String & Schema.Attribute.Required;
-    url: Schema.Attribute.String & Schema.Attribute.Required;
+    url: Schema.Attribute.String;
   };
 }
 

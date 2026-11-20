@@ -320,9 +320,6 @@ export async function getCareersPage(): Promise<CareersPage> {
       [
         "careers-page?populate[seo][populate]=shareImage",
         "populate[whyCards]=true",
-        "populate[workImage]=true",
-        "populate[lifeSlots][populate]=photo",
-        "populate[cta]=true",
       ].join("&"),
       draft,
     );

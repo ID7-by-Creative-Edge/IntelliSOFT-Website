@@ -20,7 +20,7 @@ export function ProjectCard({ study, location }: { study: CaseStudy; location: s
         </div>
         {study.eyebrow && <p className="pcard__eyebrow">{study.eyebrow}</p>}
         <h3 className="pcard__title">{study.title}</h3>
-        <p className="pcard__text">{study.summary}</p>
+        <p className="pcard__text">{study.cardText ?? study.summary}</p>
         <span className="pcard__go">
           Explore the project
           <ArrowRight />

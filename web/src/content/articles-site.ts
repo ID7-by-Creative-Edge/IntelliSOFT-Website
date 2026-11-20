@@ -13,6 +13,7 @@ export const siteArticles: Article[] = [
     "country": "Kenya",
     "date": "2026-11-11",
     "readMinutes": 5,
+    "featuredRank": 1,
     "excerpt": "eCHIS3 is not another app for community health promoters. It is one care engine, built on open standards, that works offline and links to Kenya's national health systems.",
     "image": {
       "url": "/images/news/echis3-afya-nyumbani.webp",
@@ -25,11 +26,11 @@ export const siteArticles: Article[] = [
       },
       {
         "type": "text",
-        "text": "Kenya calls this model of care Afya Nyumbani, health at home. It is built on the idea that primary healthcare starts at the household. Community Health Promoters (CHPs) serve as the first official point of contact within the country’s healthcare system and are considered the backbone and an essential pillar of primary healthcare. For many families across the country, a CHP is the first person to make the house visit, track a pregnancy, offer nutrition and breastfeeding advice and screen for health risks. Essentially, they connect people to the formal health system. They often work in areas with low network coverage, and carry the responsibility of remembering each household’s health history from memory alone or from paper-based forms and records."
+        "text": "Kenya calls this model of care Afya Nyumbani, health at home. It is built on the idea that primary healthcare starts at the household. Community Health Promoters (CHPs) serve as the first (official) point of contact within the country’s healthcare system and are considered the backbone and an essential pillar of primary healthcare. For many families across the country, a CHP is the first person to make the house visit, track a pregnancy, offer nutrition and breastfeeding advice, screen for health risks, among other things. Essentially, they connect people to the formal health system. However, it is also a job done, often, in areas with low network coverage. They bear the responsibility of remembering each household’s health history off their memory alone or using paper-based forms and records."
       },
       {
         "type": "text",
-        "text": "eCHIS V3.0 (eCHIS3) is Kenya’s next step in fixing that, but not by adding another app to the pile."
+        "text": "eCHIS V3.0 (eCHIS3) is Kenya’s next step in fixing that but not by adding another app to the pile."
       },
       {
         "type": "heading",
@@ -37,11 +38,11 @@ export const siteArticles: Article[] = [
       },
       {
         "type": "text",
-        "text": "As far as digital health goes, there is an app for just about everything. In community settings every new health priority tends to get its own tool: maternal health apps, immunisation trackers, disease surveillance tools. Each one solves its own problem well, but a new challenge appears when none of them talk to each other. A CHP ends up with several logins, several data entry flows and several disconnected pictures of the same household."
+        "text": "As far as digital health goes, there exists an app for just about everything. Digital health in community settings has a pattern where every new health priority gets its own tool. Maternal health apps, immunisation trackers, disease surveillance tools that all exist to solve unique health challenges. Each one solves its own problem well, but a new challenge is introduced when none of them talk to each other. A CHP ends up having several logins, data entry flows and several disconnected pictures of the same household."
       },
       {
         "type": "text",
-        "text": "eCHIS3 takes a different approach. Rather than building another standalone application for the CHP’s toolkit, it is designed as a single unified care engine: one platform where different health programmes run as configurable content within the same system, instead of as separate apps that compete for a CHP’s attention. eCHIS3 is built natively on HL7 FHIR, the global data standard for health data exchange. It is also a working piece of what Kenya calls its Digital Health Superhighway, which is infrastructure designed to connect."
+        "text": "eCHIS3 takes a different approach where rather than building another standalone application to be added to the CHP’s arsenal, it is designed as a single unified care engine. It becomes one platform where different health programmes run as configurable content within the same system instead of as separate apps that compete for a CHP’s attention. eCHIS3 is built natively on HL7 FHIR, the global data standard for health data exchange. It is also a working piece of what Kenya calls its Digital Health Superhighway, which is infrastructure designed to connect."
       },
       {
         "type": "heading",
@@ -49,15 +50,15 @@ export const siteArticles: Article[] = [
       },
       {
         "type": "text",
-        "text": "eCHIS3 is built using Open Health Stack (OHS), a suite of open-source, standards-based tools originally introduced by Google Health, now stewarded by the Linux Foundation as part of a growing global effort to make health app development faster and more interoperable. IntelliSOFT has used the same toolkit to develop other systems in Kenya and has seen the benefits first-hand: development time reduced by months, offline data capture, secure local storage and standards-compliant sync. Teams can start from a proven foundation and spend their time on other work, such as clinical logic that aligns with Kenya’s health priorities. The Android FHIR SDK anchors that foundation and keeps a CHP’s data secure on their device and usable without a connection, syncing once one becomes available. The CHP can focus on carrying out their work anywhere."
+        "text": "eCHIS3 is built using Open Health Stack (OHS), a suite of open-source, standards-based tools originally introduced by Google Health, now stewarded by the Linux Foundation as part of a growing global effort to make health app development faster and more interoperable. IntelliSOFT has used the same toolkit to develop other systems in Kenya, experiencing the perks of building with OHS. Some of them include reduced development time by months, offline data capture, secure local storage and standards-compliant sync. This ensures that teams can start from a proven foundation and focus their time on other development work such as clinical logic that aligns with Kenya’s health priorities. Android FHIR SDK anchors that foundation, and keeps a CHP’s data secure on their device and usable without a connection, syncing once one becomes available. The CHP can in turn focus on carrying out their work anywhere."
       },
       {
         "type": "text",
-        "text": "eCHIS3 is also built around the WHO SMART Guidelines framework, specifically the Digital Adaptation Kits (DAKs) that translate international and national clinical protocols into structured, machine-readable formats. In practice, the guidance a CHP sees on their screen is built directly from the same clinical standards used to train health workers, as opposed to a generic checklist. This is embedded in the eCHIS3 care engine so that scheduling, risk screening and decision support can happen in real time and at the point of contact. A mother visited by a CHP in a remote village is meant to receive the same standard of care as a patient at a major urban facility."
+        "text": "eCHIS3 is also built around the WHO SMART Guidelines framework, specifically the Digital Adaptation Kits (DAKs) that translate international and national clinical protocols into structured, machine-readable formats. In practice, this translates to the guidance the CHP sees on their screen being built directly from the same clinical standards used to train health workers as opposed to a generic checklist. This is embedded in the eCHIS3 care engine so that scheduling, risk screening and decision support can happen in real time and at the point of contact. A mother visited by a CHP in a remote village is meant to receive the same standard of care as a patient at a major urban facility."
       },
       {
         "type": "text",
-        "text": "To meet CHPs where they are, eCHIS3 is built offline-first. Client registration, assessment and care protocols run fully offline and write securely to the CHP’s device first, then reconcile with the national FHIR server the moment a connection is available, so care isn’t paused or delayed."
+        "text": "To meet the CHPs where they are at, eCHIS3 is built offline-first. Client registration, assessment and care protocol run fully offline and write securely to the CHP’s device first, then reconciling with the national FHIR server the moment a connection is available, thus ensuring care isn’t paused or delayed."
       },
       {
         "type": "heading",
@@ -65,11 +66,11 @@ export const siteArticles: Article[] = [
       },
       {
         "type": "text",
-        "text": "The platform is designed to link directly into Kenya’s national health infrastructure through the Kenya Health Interoperability Services Layer (KHISL), connecting community-level care to facility records, national registries and shared health records, so that a person’s health journey doesn’t start over every time they move between a CHP visit and a hospital bed. There is a deliberate separation between live operational data and analytics. The information that CHPs and clinicians rely on day to day stays secure and up to date, while a read-only data warehouse powers the dashboards that counties and national decision-makers use to understand what is happening across the system, without the two layers mixing."
+        "text": "The platform is designed to link directly into Kenya’s national health infrastructure through the Kenya Health Interoperability Services Layer (KHISL), connecting community-level care to facility records, national registries and shared health records so that a person’s health journey doesn’t start over every time they move between a CHP visit and a hospital or hospital bed. There is a distinct, deliberate separation between live operational data and analytics. The information that CHPs and clinicians rely on day-to-day stays secure and up-to-date while a read-only data warehouse powers the dashboards counties and national decision-makers use to understand what’s happening across the system without those two layers mixing up."
       },
       {
         "type": "text",
-        "text": "eCHIS3 is part of a broader coalition effort, Community Health Units for Universal Health Coverage (CHU4UHC), a partnership of over 26 organisations working alongside Kenya’s Ministry of Health to strengthen community health systems nationally. Digitisation is one of six strategic pillars in a much larger strategy that includes CHP training, supervision, supply chains and financing. Systems like eCHIS3 only work if the people using them are well supported, trained and paid, and if the government owns and sustains the platform and programme long after the project ends. The ambition behind eCHIS3 is a foundation that Kenya’s health system can carry forward, built on open standards so that the future of community health data is not beholden to vendors or grant cycles."
+        "text": "eCHIS3 is part of a broader coalition effort, Community Health Units for Universal Health Coverage (CHU4UHC), a partnership of over 26 organisations working alongside Kenya’s Ministry of Health to strengthen community health systems nationally. Digitisation is one piece of a much larger strategy (one of six strategic pillars) that includes CHP training, supervision, supply chains and financing. Systems like eCHIS3 only work effectively if those using them are well-supported, trained and paid, and if the government owns, supports and sustains the platform and programme even long after the project ends. The ambition behind eCHIS3 is the foundation that Kenya’s health system can carry forward; a foundation built on open standards so that the future of the community’s health data is not beholden to vendors or grant cycles."
       },
       {
         "type": "text",
@@ -958,7 +959,7 @@ export const siteArticles: Article[] = [
         "text": "For more information on the Digital Public Goods Alliance please reach out to hello@digitalpublicgoods.net."
       }
     ],
-    "featuredRank": 3,
+    "featuredRank": 4,
     "dateLabel": "12 January 2023"
   },
   {

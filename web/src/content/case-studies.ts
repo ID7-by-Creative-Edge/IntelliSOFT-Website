@@ -1,5 +1,5 @@
 import type { CaseStudiesPage, CaseStudy, Media } from "@/types/content";
-import { profileCaseStudies } from "./project-profiles.ts";
+import { curatedDocText, profileCaseStudies } from "./project-profiles.ts";
 
 /** Real photography (small, high-quality WebP: see web/scripts/optimize-images.mjs). */
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
@@ -17,10 +17,10 @@ const PLACEHOLDER = "Placeholder: replace with the client-approved description o
 
 /**
  * Used until the case studies are published in Strapi. Same shape as the CMS response.
- * OpenCHANJO is the full story from the design. The other three use what we know about them plus clearly marked
- * placeholder text for the client to replace.
+ * Their designed layout (images, diagrams, cards) lives here, but the client's wording from the Project Profiles doc
+ * is laid over each one (see `curatedDocText` below), so any text here that the doc also covers is not shown.
  */
-export const fallbackCaseStudies: CaseStudy[] = [
+const handBuiltCaseStudies: CaseStudy[] = [
   {
     slug: "chanjoke",
     articleLinks: [{ title: "OpenCHANJO portal", url: "https://portal.health.go.ke/", source: "Ministry of Health" }],
@@ -935,6 +935,11 @@ export const fallbackCaseStudies: CaseStudy[] = [
       },
     ],
   },
+];
+
+/** The hand-built case studies keep their photos and links; the title, summary and story are the doc's (see project-profiles.ts). */
+export const fallbackCaseStudies: CaseStudy[] = [
+  ...handBuiltCaseStudies.map((study) => ({ ...study, ...curatedDocText[study.slug] })),
   ...profileCaseStudies,
 ];
 
@@ -945,7 +950,7 @@ export const fallbackCaseStudiesPage: CaseStudiesPage = {
       "Digital health projects across Africa, from immunisation information and electronic medical records to registry assessment. See how IntelliSOFT connects information.",
   },
   eyebrow: "Case Studies",
-  heading: "50+ projects. 20+ countries.",
+  heading: "70+ projects. 25+ countries.",
   intro:
     "Since 2009, we have worked with institutions to develop and implement digital health solutions. These projects illustrate the range of challenges we help address.",
   listEyebrow: "From community to national level",
@@ -962,7 +967,7 @@ export const fallbackCaseStudiesPage: CaseStudiesPage = {
   ],
   filterLabel: "Find a comparable project",
   selectionNote: "Browse selected work below",
-  totalLabel: "50+",
+  totalLabel: "70+",
   ctaEyebrow: "Start a conversation",
   ctaHeading: "Have a similar challenge? Let's talk.",
   ctaText: "Share your brief, delivery context or RFP. We'll help frame the technical conversation and the project evidence you need.",

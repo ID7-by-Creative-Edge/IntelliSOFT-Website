@@ -28,7 +28,7 @@ export function RecognitionList({ items }: { items: AboutAward[] }) {
                 </svg>
               </span>
             </button>
-            <div id={`recog-${i}`} className="abt__recogpanel" hidden={!isOpen}>
+            <div id={`recog-${i}`} className="abt__recogpanel" data-open={isOpen}>
               {a.year && <p className="abt__recogyear">{a.year}</p>}
               <h3>{a.heading ?? a.name}</h3>
               {paragraphsOf(a.text).map((paragraph) => (

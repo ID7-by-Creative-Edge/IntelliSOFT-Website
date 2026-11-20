@@ -22,9 +22,17 @@
   max-width: 1180px;
   margin: 0 auto;
 }
+.recog__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
 .recog__title {
   max-width: 17em;
-  margin: clamp(10px, 1vw, 16px) 0 clamp(24px, 3vw, 40px);
+  margin: clamp(10px, 1vw, 16px) 0 0;
   font-size: calc(clamp(28px, 3.4vw, 44px) * var(--ts));
   font-weight: 400;
   line-height: 1.12;

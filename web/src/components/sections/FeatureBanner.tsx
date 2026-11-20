@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "@/components/ui/SiteImage";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -9,7 +10,7 @@ import { VideoModal } from "./VideoModal";
 
 function Slide({ heading, body, icon, cta, poster, videoUrl }: FeatureSlide, index: number, Title: "h2" | "h3") {
   return (
-    <>
+    <Fragment key={index}>
       <div className="feature__copy">
         <span className="feature__icon">
           <Icon name={icon} size={72} />
@@ -30,7 +31,7 @@ function Slide({ heading, body, icon, cta, poster, videoUrl }: FeatureSlide, ind
         <span className="feature__bracket feature__bracket--br" aria-hidden="true" />
         {videoUrl && <VideoModal videoId={`feature-${index + 1}`} src={videoUrl} title={heading} />}
       </div>
-    </>
+    </Fragment>
   );
 }
 

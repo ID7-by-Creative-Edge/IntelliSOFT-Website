@@ -372,9 +372,13 @@
   .contact .field textarea,
   .cpage__form .field input,
   .cpage__form .field textarea {
-    padding: calc(15px * var(--lg)) calc(16px * var(--lg));
+    padding: calc(15px * var(--lg)) calc(22px * var(--lg));
     font-size: calc(13px * var(--ts) * var(--lg));
-    border-radius: calc(6px * var(--lg));
+    border-radius: 999px;
+  }
+  .contact .field textarea,
+  .cpage__form .field textarea {
+    border-radius: var(--radius);
   }
   .contact .field__label,
   .cpage__form .field__label {

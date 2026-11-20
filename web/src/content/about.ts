@@ -57,7 +57,7 @@ export const fallbackAboutPage: AboutPage = {
     "We are a Kenyan-owned digital health company. Behind every system we build is a simple purpose: technology that makes a meaningful difference to people's lives.",
   heroCtaLabel: "Meet our people",
   heroCtaUrl: "#team",
-  heroImage: photo("research-laptop", "Two colleagues working together at a table with a laptop and notes"),
+  heroImage: photo("about-office-meeting", "Colleagues laughing and talking during a meeting in an office in Lagos"),
   heroCaption: "Illustrative health-system context — not IntelliSOFT personnel or project documentation.",
 
   storyEyebrow: "Our story / since 2008",
@@ -67,7 +67,7 @@ export const fallbackAboutPage: AboutPage = {
   storyText: [
     "IntelliSOFT was founded in early 2008 by Steven Wanyee Macharia, a Biomedical Informatics specialist. Our first project was a Clinical Trials Registry for KEMRI and the Pharmacy and Poisons Board. In 2012 we won our first contracts with I-TECH Kenya, the CDC Foundation and Management Sciences for Health.",
     "That single registry opened up a wider question: how can technology be made meaningful in health? The work grew beyond one system, while keeping the same concern for usefulness, context and the human lives behind the information.",
-    "Today we design, build, implement and support digital health systems from community care to national programmes, with 50+ projects delivered in 20+ countries, from Kenya and Botswana to Haiti and Indonesia.",
+    "Today we design, build, implement and support digital health systems from community care to national programmes, with 70+ projects delivered in 25+ countries, from Kenya and Botswana to Haiti and Indonesia.",
   ].join("\n\n"),
 
   missionLabel: "Our mission",
@@ -109,8 +109,8 @@ export const fallbackAboutPage: AboutPage = {
   disciplinesNote: "Draft team summary based on services; team details to be confirmed. No headcount stated.",
   disciplinesCta: { label: "Meet the whole team", url: "/team", variant: "primary", trackingId: "about_careers" },
 
-  awardsEyebrow: "Recognition",
-  awardsHeading: "Recognised for open, standards-based work",
+  awardsEyebrow: "",
+  awardsHeading: "Awards & Recognition",
   awards: recognitions,
 
   partnersEyebrow: "Partners and clients",

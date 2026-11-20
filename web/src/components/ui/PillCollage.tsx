@@ -13,9 +13,8 @@ const ANGLE = -37;
 const PILLS = [[257, 178, 476], [336, 357, 794], [589, 405, 428], [581, 647, 512], [294, 628, 302]] as const;
 const DOTS = [[733, 183], [87, 375], [325, 779]] as const;
 const DOT_R = 23.5;
-// The photo is the design's: clinic-computer.webp, as tall as the frame and shifted left so the sign, the man, the
-// monitor and the hand fall where the design has them.
-const PHOTO = { x: -390, y: 0, width: 1490, height: H };
+// The photo is as tall as the frame and shifted left so the two people at the laptop fall inside the pills.
+const PHOTO = { x: -640, y: 0, width: 1490, height: H };
 // How far (in drawing units) each shape drifts with the cursor: nearer shapes move more.
 const DEPTH = [28, 52, 40, 64, 20, 36, 24, 48];
 

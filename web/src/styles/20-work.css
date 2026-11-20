@@ -332,45 +332,148 @@
   }
 }
 
-/* "Who we work with" pages: product in use (a pair of pictures) and a grid of partner logos */
-.ashow {
+/* "Who we work with" pages: product in use (a gallery of screenshots) and a grid of partner logos */
+.pgal {
+  --reserve: 330px; /* the room the heading, the section padding and a little air take, so the whole section fits one screen */
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  gap: clamp(14px, 1.6vw, 28px);
+  grid-template-columns: minmax(0, calc((100svh - var(--reserve)) * var(--ratio))) clamp(220px, 21vw, 280px);
+  justify-content: center;
+  align-items: start;
+  gap: clamp(16px, 1.8vw, 28px);
   margin: clamp(20px, 2vw, 36px) 0 0;
-  padding: 0;
-  list-style: none;
 }
-.ashow__img {
+.pgal__stage {
   position: relative;
-  aspect-ratio: 1.75 / 1;
-  border: 1px solid #e6eff1;
+  /* each screenshot keeps its own shape; the widest sets the column, and none is taller than the screen allows */
+  width: min(100%, calc((100svh - var(--reserve)) * var(--current)));
+  aspect-ratio: var(--current);
+  justify-self: center;
+  overflow: hidden;
   border-radius: 16px;
   background: #fff;
-  overflow: hidden;
+  /* a soft teal lift, so a white screenshot does not get lost on the pale panel behind it */
+  box-shadow: 0 1px 2px rgba(0, 72, 94, 0.06), 0 12px 28px -8px rgba(0, 72, 94, 0.18), 0 32px 64px -24px rgba(0, 72, 94, 0.22);
 }
-.ashow__img img {
+.pgal__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(0, 72, 94, 0.16);
+  pointer-events: none;
+}
+.pgal__stage img {
+  object-fit: contain;
+}
+/* switching screenshots: the stage glides to the new shape while the old one fades out and the new one settles in */
+@media (prefers-reduced-motion: no-preference) {
+  .pgal__stage {
+    transition: width 0.5s var(--roll-ease), aspect-ratio 0.5s var(--roll-ease);
+  }
+  .pgal__stage img {
+    opacity: 0;
+    transform: scale(1.02);
+    transition: opacity 0.45s ease, transform 0.7s var(--roll-ease);
+  }
+  .pgal__stage img.is-current {
+    opacity: 1;
+    transform: none;
+  }
+  .pgal__capin {
+    display: block;
+    animation: pgal-cap 0.45s ease both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pgal__stage img:not(.is-current) {
+    opacity: 0;
+  }
+}
+@keyframes pgal-cap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.pgal__cap {
+  min-height: 7.5em;
+  margin: 0;
+  font-size: calc(13px * var(--ts));
+  color: #5f7076;
+}
+.pgal__cap strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.pgal__row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 3px;
+}
+.pgal__thumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #e1ebed;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+.pgal__thumb:hover {
+  background: #eef5f6;
+}
+.pgal__thumb[aria-current="true"] {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--coral);
+}
+.pgal__preview {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 84px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 9px;
+}
+.pgal__preview img {
   object-fit: cover;
   object-position: top left;
 }
-.ashow__img.is-empty {
+.pgal__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: calc(11.5px * var(--ts));
+  font-weight: 500;
+  line-height: 1.3;
+}
+.pgal__label em {
   display: grid;
   place-items: center;
-  padding: 20px;
-  border-color: transparent;
-  background: #e1f0ee;
-  text-align: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #e6f1f3;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--brand);
+  transition: background 0.25s ease, color 0.25s ease;
 }
-.ashow__img.is-empty p {
-  margin: 0;
-  max-width: 26em;
-  font-size: calc(12.5px * var(--ts));
-  color: var(--ink);
-}
-.ashow__cap {
-  margin: 10px 4px 0;
-  font-size: calc(11px * var(--ts));
-  color: #5f7076;
+.pgal__thumb[aria-current="true"] em {
+  background: var(--coral);
+  color: #fff;
 }
 .alogos {
   display: grid;
@@ -381,32 +484,56 @@
   list-style: none;
 }
 .alogos li {
+  position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 2.4 / 1;
-  padding: clamp(10px, 1vw, 18px);
+  overflow: hidden;
+  aspect-ratio: 1.7 / 1;
+  padding: clamp(14px, 1.6vw, 26px);
   border: 1px solid #e6eff1;
-  border-radius: 12px;
+  border-radius: 16px;
   background: #fff;
-  transition: border-color 0.3s ease, translate 0.4s var(--spring);
-}
-@media (hover: hover) {
-  .alogos li:hover {
-    border-color: var(--coral);
-    translate: 0 -2px;
-  }
 }
 .alogos img {
+  /* a set height, so a small round seal and a wide wordmark both fill the tile; the files are twice this size, so they stay sharp */
   width: auto;
-  height: auto;
+  height: clamp(48px, 5vw, 72px);
   max-width: 100%;
-  max-height: clamp(30px, 3vw, 54px);
   object-fit: contain;
 }
-@media (max-width: 900px) {
-  .ashow {
-    grid-template-columns: minmax(0, 1fr);
+/* the name and country, over the logo while it is hovered (the logo's alt text already says it to screen readers) */
+.alogos__cap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 14px;
+  text-align: center;
+  line-height: 1.3;
+  color: #fff;
+  background: var(--brand);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.4s var(--spring);
+  pointer-events: none;
+}
+.alogos__cap strong {
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 400;
+}
+.alogos__cap span {
+  font-size: clamp(12px, 0.95vw, 14px);
+  opacity: 0.85;
+}
+@media (hover: hover) {
+  .alogos li:hover .alogos__cap {
+    opacity: 1;
+    transform: none;
   }
+}
+@media (max-width: 900px) {
   .alogos {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -525,4 +652,29 @@
 
 .wcard__art.has-photo img {
   object-fit: cover;
+}
+/* phones and tablets: the screenshot at full width, then the caption and a swipeable row of thumbnails */
+@media (max-width: 900px) {
+  .pgal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pgal__cap {
+    min-height: 0;
+    margin-top: 4px;
+  }
+  .pgal__row {
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .pgal__thumb {
+    flex: 0 0 150px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .pgal__preview {
+    width: auto;
+  }
 }

@@ -13,10 +13,10 @@
         "images"
       ]
     },
-    "caption": {
+    "title": {
       "type": "string"
     },
-    "placeholder": {
+    "caption": {
       "type": "string"
     }
   }

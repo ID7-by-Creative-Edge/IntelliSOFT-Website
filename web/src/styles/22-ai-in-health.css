@@ -307,20 +307,6 @@
   }
 }
 
-/* three pictures (Hospitals): one tall one on the left, two stacked beside it */
-@media (min-width: 901px) {
-  .ashow:has(> li:nth-child(3)) {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    align-items: start;
-  }
-  .ashow:has(> li:nth-child(3)) > li:first-child {
-    grid-row: 1 / span 2;
-  }
-  .ashow:has(> li:nth-child(3)) > li:first-child .ashow__img {
-    aspect-ratio: 1.45 / 1;
-  }
-}
-
 /* the whole card is the link: the title's link stretches over the card, so the arrow and the text are clickable too */
 .audience__link::after {
   content: "";

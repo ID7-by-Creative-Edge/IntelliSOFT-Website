@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { fallbackCaseStudies } from "./case-studies.ts";
-import { reserveGlobeCountries } from "./globe-reserve.ts";
 
 const { places } = JSON.parse(readFileSync(new URL("./globe-data.json", import.meta.url), "utf8"));
 const landDots: number[] = JSON.parse(readFileSync(new URL("./globe-land-dots.json", import.meta.url), "utf8"));
@@ -20,20 +19,16 @@ describe("globe data", () => {
     assert.equal(new Set(codes).size, codes.length, "a country is listed twice");
   });
 
-  it("shows every country that has a project page on /work, and only countries a project names", () => {
+  it("shows every country that has a project page on /work", () => {
     const names = [...fallback.matchAll(/name: "([^"]+)",\s*code: "[A-Z]{2}"/g)].map((m) => m[1].replace("Nairobi, ", "")); // headquarters is "Nairobi, Kenya"
-    const projectText = JSON.stringify(fallbackCaseStudies);
     const withPages = new Set(fallbackCaseStudies.map((c) => c.filterCountry).filter((c) => c && c !== "Multi-country"));
     for (const country of withPages) assert.ok(names.includes(country as string), `${country} has a project page but is not on the globe`);
-    for (const name of names) assert.ok(projectText.includes(name), `${name} is on the globe but no project names it`);
   });
 
-  it("keeps the rest of the Project Profiles doc's country table in reserve, so nothing in the doc is lost", () => {
+  it("shows exactly the Project Profiles doc's country table", () => {
     const shown = [...fallback.matchAll(/code: "([A-Z]{2})"/g)].map((m) => m[1]);
-    const reserve = reserveGlobeCountries.map((c) => c.code);
-    const docTable = ["KE", "UG", "SS", "ET", "SO", "DJ", "SD", "RW", "TZ", "ER", "BW", "ZW", "MZ", "MG", "KM", "MU", "SC", "LR", "LY", "CI", "NG", "SL", "NE", "BJ", "CO", "HT"];
-    assert.deepEqual([...shown, ...reserve].sort(), [...docTable].sort());
-    for (const code of reserve) assert.ok(places[code], `no position for reserve country ${code}`);
+    const docTable = ["KE", "UG", "SS", "ET", "SO", "DJ", "SD", "RW", "TZ", "ER", "BW", "ZW", "MZ", "MG", "KM", "MU", "SC", "LR", "LY", "CI", "NG", "SL", "NE", "BJ", "CO", "HT", "NP", "BD"];
+    assert.deepEqual([...shown].sort(), [...docTable].sort());
   });
 
   it("keeps every position inside the valid latitude and longitude range", () => {

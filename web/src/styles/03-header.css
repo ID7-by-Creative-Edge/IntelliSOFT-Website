@@ -58,7 +58,7 @@
 .header__veil {
   display: none;
 }
-@media (min-width: 901px) {
+@media (min-width: 1201px) {
   .header__nav {
     position: relative;
     gap: 2px;
@@ -67,6 +67,7 @@
     position: relative;
     z-index: 1;
     padding: 9px 18px;
+    white-space: nowrap;
     border-bottom: 0;
     border-radius: 999px;
     /* a tiny delay so the text turns white as the pill arrives, not while it is still on its way */
@@ -102,10 +103,11 @@
     backdrop-filter: blur(10px);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.18s ease; /* leaves quickly: a pressed link must not keep the page blurred */
   }
   .header--veil .header__veil {
     opacity: 1;
+    transition-duration: 0.4s;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -124,7 +126,7 @@
 /* ---------- mobile menu ----------
    The panel grows out of the toggle button (scale from its position, with a spring), the links rise in one
    after another, and the page behind blurs. Links are numbered (CSS counters) and an arrow slides in on press. */
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .header__bar {
     padding: 8px 10px 8px 18px;
   }
@@ -302,7 +304,7 @@
   .header__ctas .btn:nth-child(1) { --k: 6; }
   .header__ctas .btn:nth-child(2) { --k: 7; }
 }
-@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 1200px) and (prefers-reduced-motion: reduce) {
   .header__panel {
     transform: none;
     transition: opacity 0.2s ease, visibility 0s linear 0.2s;

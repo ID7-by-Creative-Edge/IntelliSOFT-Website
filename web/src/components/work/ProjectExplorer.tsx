@@ -198,7 +198,7 @@ export function ProjectExplorer({
           </div>
         )}
 
-        <p className="wx__note">A selection from 50+ projects in 20+ countries. Ask us for a project brief with references and delivery scope.</p>
+        <p className="wx__note">A selection from 70+ projects in 25+ countries. Ask us for a project brief with references and delivery scope.</p>
 
         {pages > 1 && (
           <nav className="wx__pager" aria-label="Pages">

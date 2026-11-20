@@ -25,12 +25,13 @@ function frameRatio(images: Media[]) {
 function SlidePicture({ img, priority }: { img: Media; priority: boolean }) {
   return (
     <>
-      <SiteImage src={img.url} alt="" fill sizes="30vw" draggable={false} className="gal__backdrop" aria-hidden="true" />
+      <SiteImage src={img.url} alt="" fill sizes="30vw" loading="eager" draggable={false} className="gal__backdrop" aria-hidden="true" />
       <SiteImage
         src={img.url}
         alt={img.alternativeText ?? ""}
         fill
         priority={priority}
+        loading="eager"
         sizes="(max-width: 1000px) 100vw, 1720px"
         draggable={false}
       />

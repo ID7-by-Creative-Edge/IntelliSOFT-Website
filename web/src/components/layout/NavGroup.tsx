@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Roll } from "@/components/ui/Roll";
 
-const DESKTOP = "(min-width: 901px)";
+const DESKTOP = "(min-width: 1201px)";
 
 /**
- * A header link with a drop-down. `top` is the link itself (it still goes to its own page) and `children` the list of
- * pages under it. On desktop the list opens on hover and closes when the pointer or focus leaves; the small arrow button
+ * A header link with a drop-down. `top` is the link itself (it still goes to its own page; leave it out for a heading
+ * that is only a label, which opens its list when pressed) and `children` the list of pages under it. On desktop the list opens on hover and closes when the pointer or focus leaves; the small arrow button
  * opens it from the keyboard or a touch screen. In the mobile menu the same button expands it like an accordion.
  */
-export function NavGroup({ label, top, children }: { label: string; top: ReactNode; children: ReactNode }) {
+export function NavGroup({ label, top, children }: { label: string; top?: ReactNode; children: ReactNode }) {
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -24,6 +25,11 @@ export function NavGroup({ label, top, children }: { label: string; top: ReactNo
     return () => document.removeEventListener("pointerdown", away);
   }, [open]);
 
+  // The list closes the moment a page link is pressed, not when the pointer finally leaves it.
+  const closeOnLink = (e: React.MouseEvent) => {
+    if ((e.target as Element).closest(".navsub a")) setOpen(false);
+  };
+
   const hover = (e: React.PointerEvent, on: boolean) => {
     if (e.pointerType === "mouse" && window.matchMedia(DESKTOP).matches) setOpen(on);
   };
@@ -34,6 +40,7 @@ export function NavGroup({ label, top, children }: { label: string; top: ReactNo
       className={`navgroup${open ? " is-open" : ""}`}
       onPointerEnter={(e) => hover(e, true)}
       onPointerLeave={(e) => hover(e, false)}
+      onClick={closeOnLink}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
       }}
@@ -43,7 +50,26 @@ export function NavGroup({ label, top, children }: { label: string; top: ReactNo
         root.current?.querySelector<HTMLElement>(".navgroup__btn")?.focus();
       }}
     >
-      {top}
+      {top ?? (
+        <a
+          href="#"
+          className="navlink"
+          role="button"
+          aria-haspopup="true"
+          aria-expanded={open}
+          aria-controls={id}
+          data-track="nav"
+          data-track-location="header"
+          // desktop already opens on hover, so a click there keeps it open; in the mobile menu it toggles
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setOpen((v) => !v || window.matchMedia(DESKTOP).matches);
+          }}
+        >
+          <Roll>{label}</Roll>
+        </a>
+      )}
       <button
         type="button"
         className="navgroup__btn"

@@ -24,7 +24,7 @@ export function SiteHeader({ settings, current }: { settings: SiteSettings; curr
         </Link>
       }
       nav={settings.navigation.map((l) => {
-        const top = (
+        const top = l.url ? (
           <Link
             key={l.label}
             href={l.url}
@@ -35,7 +35,7 @@ export function SiteHeader({ settings, current }: { settings: SiteSettings; curr
           >
             <Roll>{l.label}</Roll>
           </Link>
-        );
+        ) : undefined;
         if (!l.children?.length) return top;
         return (
           <NavGroup key={l.label} label={l.label} top={top}>

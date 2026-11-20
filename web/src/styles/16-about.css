@@ -475,9 +475,18 @@
   padding: clamp(24px, 2.6vw, 44px);
   border-radius: 16px;
   background: #fff;
+  /* every panel sits in the same cell, so the card keeps the tallest panel's height and the text cross-fades
+     instead of the card jumping; visibility keeps closed panels out of the tab order and the reading order */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
 }
-.abt__recogpanel[hidden] {
-  display: none;
+.abt__recogpanel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.4s ease 0.12s, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, visibility 0s;
 }
 .abt__recogyear {
   margin: 0 0 6px;
@@ -561,8 +570,32 @@
   .abt__recog {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* on a phone the panel sits under its own title, so a closed one leaves the layout and the open one fades in */
   .abt__recogpanel {
     grid-column: 1;
     grid-row: auto;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  .abt__recogpanel[data-open="true"] {
+    display: block;
+    animation: recog-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@keyframes recog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abt__recogpanel,
+  .abt__recogpanel[data-open="true"] {
+    transition: none;
+    animation: none;
+    transform: none;
   }
 }

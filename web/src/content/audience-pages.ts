@@ -42,7 +42,7 @@ export const fallbackAudiencePages: AudiencePage[] = [
       ctaLabel: "Discuss your national priorities",
       secondaryLabel: "Explore our work",
       secondaryUrl: "/work",
-      image: photo("clinic-computer", "A clinician at a computer showing a patient list, talking with a patient"),
+      image: photo("audience-ministries", "Officials in a meeting around a table in a government office in Kaduna, Nigeria"),
       imageCaption: CAPTION,
     },
     challenge: {
@@ -168,7 +168,7 @@ export const fallbackAudiencePages: AudiencePage[] = [
       ctaLabel: "Discuss your programme",
       secondaryLabel: "Explore our work",
       secondaryUrl: "/work",
-      image: photo("working-meeting", "Three colleagues around a table with a laptop and printed documents"),
+      image: photo("audience-partners", "A programme team meeting around a table in an office in Lagos"),
       imageCaption: CAPTION,
     },
     challenge: {
@@ -261,8 +261,10 @@ export const fallbackAudiencePages: AudiencePage[] = [
       heading: "Contraceptive Innovation Business Intelligence Hub",
       text: "One place to see the contraceptive innovation pipeline, from target persons to product families.",
       items: [
-        { placeholder: "Screenshot to be supplied: the Hub landing page.", caption: "The Hub landing page, which explains the platform and how to start exploring." },
-        { placeholder: "Screenshot to be supplied: the pipeline dashboard.", caption: "The pipeline dashboard, showing innovations by product family and stage." },
+        { image: { url: "/images/work/hub-innovation-framework.webp", alternativeText: "The Hub's innovation to impact structure, a five-level framework", width: 1600, height: 902 }, title: "The innovation framework", caption: "A five-level structure that links user preferences, market realities and the contraceptive innovation pipeline." },
+        { image: { url: "/images/work/hub-filters-explorer.webp", alternativeText: "The Hub's explorer with a summary of the filters selected", width: 1600, height: 902 }, title: "The filters explorer", caption: "Filter innovations by target user, product form, level of innovation and product attributes." },
+        { image: { url: "/images/work/hub-ai-open-query.webp", alternativeText: "The Hub's AI open query with a question typed in plain language", width: 1600, height: 902 }, title: "The AI open query", caption: "Ask a question in plain language and get a list of matching products." },
+        { image: { url: "/images/work/hub-analytics-pipeline.webp", alternativeText: "The Hub's data analytics table of products by pipeline stage", width: 1600, height: 902 }, title: "The data analytics pipeline", caption: "See how many products sit at each pipeline stage, by product form." },
       ],
     },
     logos: {
@@ -302,7 +304,7 @@ export const fallbackAudiencePages: AudiencePage[] = [
       heading: "Digital Health systems for hospitals and clinics",
       intro: "",
       ctaLabel: "Talk about your facility",
-      image: photo("clinic-computer", "A clinician at a computer showing a patient list, talking with a patient"),
+      image: photo("audience-hospitals", "A mother registering her newborn at a clinic in Eswatini, filling in a form"),
       imageCaption: CAPTION,
     },
     challenge: {
@@ -394,10 +396,10 @@ export const fallbackAudiencePages: AudiencePage[] = [
       heading: "Inside the Liberia EMR",
       text: "Service queues, patient search, billing and maternity records in one system.",
       items: [
-        { image: { url: "/images/work/liberia-emr.webp", alternativeText: "The Liberia EMR service queues screen" }, caption: "Service queues show who is waiting, and for what, across the clinic." },
-        { image: { url: "/images/work/liberia-emr-remote-search.webp", alternativeText: "The Liberia EMR remote patient search screen" }, caption: "Find a patient registered at another facility." },
-        { image: { url: "/images/work/liberia-emr-partograph.webp", alternativeText: "The Liberia EMR digital partograph with a labour progress alert" }, caption: "Track labour on a digital partograph." },
-        { image: { url: "/images/work/liberia-emr-billing.webp", alternativeText: "The Liberia EMR billing screen" }, caption: "Bill, print receipts and handle refunds from the patient's record." },
+        { image: { url: "/images/work/liberia-emr.webp", alternativeText: "The Liberia EMR service queues screen", width: 1400, height: 970 }, title: "Service queues", caption: "Service queues show who is waiting, and for what, across the clinic." },
+        { image: { url: "/images/work/liberia-emr-remote-search.webp", alternativeText: "The Liberia EMR remote patient search screen", width: 1341, height: 849 }, title: "Remote patient search", caption: "Find a patient registered at another facility." },
+        { image: { url: "/images/work/liberia-emr-partograph.webp", alternativeText: "The Liberia EMR digital partograph with a labour progress alert", width: 1340, height: 849 }, title: "Digital partograph", caption: "Track labour on a digital partograph." },
+        { image: { url: "/images/work/liberia-emr-billing.webp", alternativeText: "The Liberia EMR billing screen", width: 1339, height: 851 }, title: "Billing", caption: "Bill, print receipts and handle refunds from the patient's record." },
       ],
     },
     logos: {
@@ -437,7 +439,7 @@ export const fallbackAudiencePages: AudiencePage[] = [
       heading: "Digital Health systems for Researchers and Institutions",
       intro: "",
       ctaLabel: "Discuss your research context",
-      image: photo("research-laptop", "Two colleagues at a table with a laptop and paperwork"),
+      image: photo("audience-researchers", "Gloved hands holding a blood sample tube in a medical laboratory"),
       imageCaption: CAPTION,
     },
     challenge: {

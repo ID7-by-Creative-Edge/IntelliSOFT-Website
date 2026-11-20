@@ -181,7 +181,7 @@ export function Team({ page }: { page: AboutPage }) {
 export function Awards({ page }: { page: AboutPage }) {
   if (!page.awards?.length) return null;
   return (
-    <section className="abt abt--awards" aria-labelledby="awards-h">
+    <section id="awards" className="abt abt--awards" aria-labelledby="awards-h">
       <div className="abt__inner reveal">
         {page.awardsEyebrow && <p className="abt__eyebrow">{page.awardsEyebrow}</p>}
         <h2 id="awards-h" className="abt__title abt__title--awards">

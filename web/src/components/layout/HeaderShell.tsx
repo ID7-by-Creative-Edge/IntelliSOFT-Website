@@ -4,14 +4,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { lockScroll } from "@/lib/scroll";
 import { createSpring } from "@/lib/spring";
 
-const DESKTOP = "(min-width: 901px)";
+const DESKTOP = "(min-width: 1201px)";
 /** How long the page crossfade can run (see PageTransition); the pill stays on the clicked link at least this long. */
 const TRANSITION_MS = 700;
 type PillKey = "x" | "y" | "w" | "s" | "o";
 type PillPose = Record<PillKey, number>;
 
 /** The top-level link a hovered or focused element belongs to: itself, or the link of the drop-down group it sits in. */
-const topLink = (el: Element) => el.closest(".navgroup")?.querySelector("a.navlink") ?? el.closest("a.navlink");
+const topLink = (el: Element) => el.closest(".navgroup")?.querySelector(".navlink") ?? el.closest(".navlink");
 
 /**
  * Client shell: scroll state, mobile drawer, and the desktop nav hover.
@@ -59,7 +59,7 @@ export function HeaderShell({ brand, nav, ctas }: { brand: ReactNode; nav: React
     const pillEl = pillRef.current;
     if (!navEl || !pillEl) return;
 
-    const firstLink = () => navEl.querySelector<HTMLElement>("a.navlink");
+    const firstLink = () => navEl.querySelector<HTMLElement>(".navlink");
     // a link's left edge inside the nav (links in a drop-down group are measured from the nav, not from their group)
     const left = (a: HTMLElement) => a.getBoundingClientRect().left - navEl.getBoundingClientRect().left;
     const parked = (): PillPose => {
@@ -97,6 +97,7 @@ export function HeaderShell({ brand, nav, ctas }: { brand: ReactNode; nav: React
   // until the crossfade is done, then follows the pointer again.
   const holdWhileNavigating = () => {
     navigating.current = true;
+    setVeil(false); // the page blur goes at once, not after the pointer moves away
     window.setTimeout(() => {
       navigating.current = false;
       const navEl = navRef.current;
@@ -109,14 +110,14 @@ export function HeaderShell({ brand, nav, ctas }: { brand: ReactNode; nav: React
     const navEl = navRef.current;
     const p = pill.current;
     if (!navEl || !p || (navigating.current && !a)) return;
-    navEl.querySelectorAll("a.is-hot").forEach((x) => x.classList.remove("is-hot"));
+    navEl.querySelectorAll(".navlink.is-hot").forEach((x) => x.classList.remove("is-hot"));
     const link = a && window.matchMedia(DESKTOP).matches ? (a as HTMLElement) : null;
     p.link = link;
     const target = link ? p.hovered(link) : p.parked();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) p.spring.jump(target);
     else p.spring.to(target);
     link?.classList.add("is-hot");
-    setVeil(!!link);
+    setVeil(!!link && !navigating.current);
   };
 
   return (

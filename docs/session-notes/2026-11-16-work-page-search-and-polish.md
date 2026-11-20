@@ -205,3 +205,73 @@ Not linked (not sure), for the team to decide
 Reseeded the local CMS; nothing committed or deployed.
 
 Follow-up (2026-11-18): project pages link back to their solutions. `web/src/lib/project-solutions.ts` (+ test, in `npm test`, 77 pass) works out, from the solution pages (CMS first), which pages list a project; `CaseAside.tsx` shows them as a "Solutions" link list under "Project at a glance" (`.toc--links` in 11-case-studies.css); `app/work/[slug]/page.tsx` passes them in. Nothing to reseed: it follows the solution pages' project lists. Checked on the Liberia EMR page (five solutions).
+
+## 2026-11-19: figures, globe, awards link, and the whole project list synced to the Project Profiles doc
+
+Asked
+- Home "Awards & Recognition" links to the About awards section; rename both headings; About award tabs transition smoothly.
+- Figures: "70+" projects, "25+" countries; every doc country on the globe (28).
+- Client keeps uploading to the Project Profiles doc (id 1Cayq1N0Km-StnBdb9z74lNOyIyO1jkIbobnJ1XR0oJU): rename the projects and update their descriptions to it (client-approved source). "List anything doubtful after the changes."
+
+Done
+- `RecognitionStrip.tsx` + `21-home-extras.css`: "See all awards and recognition" link to `/about#awards`. `about.ts`: heading "Awards & Recognition", no eyebrow, intro "70+ projects delivered in 25+ countries".
+- `RecognitionList.tsx` + `16-about.css`: the panel fades and slides between tabs (was `hidden`); phone widths use a keyframe; reduced motion respected.
+- `fallback.ts`: numbers 25+/70+, 28 globe countries; `globe-reserve.ts` removed; `globe-data.test.ts` checks the doc's country table.
+- `web/scripts/project-profiles-parser.mjs` (+ `.test.mjs`, 15 tests, in `npm test`): turns the doc's text export into entries. `web/scripts/sync-project-profiles.mjs` (`npm run sync:profiles`) regenerates `web/src/content/project-profiles.ts` (74 projects; 58 updated, 3 added, none dropped). The 13 hand-built case studies get the doc's wording through `curatedDocText` (laid over in `case-studies.ts`); written case studies (St. Joseph, South Sudan EMR, Cure) keep their own story, with the title and descriptions from the doc.
+- `cms/src/components/shared/detail.json`: fact `value` is now `text` (was `string`, 255 limit; the doc's partner lists are longer). Needed a CMS image rebuild: `docker compose up -d --build cms`.
+
+Decisions
+- Doc title "OpenCHANJO (formerly ChanjoKE enhancement, so refer to the project as OpenCHANJO)": the editor instruction is dropped.
+- Prose under "Countries:" (eHospital sites, PSS Insight video note) becomes a "More detail" story block; the card shows a short place label.
+- "N/A" countries are shown as no country; the group header "Data, AI and Advanced Analytics/AI in Health" maps to the site category without the tag.
+
+Verified: typecheck clean, `npm test` 97 pass; reseeded (136 images); /work, OpenCHANJO, South Sudan E-ART Register and LHSS pages read correctly in the browser.
+
+Resume
+- Re-sync after the client edits the doc (from the repo root, Git Bash): `cd web && node scripts/sync-project-profiles.mjs` (reads the live doc), then `cd .. && export MSYS_NO_PATHCONV=1 && node scripts/make-seed-json.mjs && docker compose cp seed/content.json cms:/tmp/seed/content.json && docker compose exec -T cms node scripts/seed-from-fallback.js /tmp/seed`, then POST `/api/revalidate` twice. If the CMS container was recreated, first `docker compose exec -T cms mkdir -p /tmp/seed` and `docker compose cp web/public/images cms:/tmp/seed/images`.
+- To rebuild the generated file from scratch (so an old edit cannot linger): `git checkout -- web/src/content/project-profiles.ts` then run the sync twice (the second run must report 0 added).
+- Nothing committed or deployed. No timesheet written for today yet (written when the user says they are done).
+
+## 2026-11-19 (later): titles, card clamps, header, eCHIS3 article, ministry logos
+
+- Hero titles: `LONG_TITLE = 70` in `web/src/components/work/CaseHero.tsx`; `.whero__title--long`, `.whero__head--solo` in `web/src/styles/11-case-studies.css`.
+- Card text clamps: new `web/src/styles/27-card-text.css` (`--card-text-lines: 3`; eyebrows 2 lines, titles 3). Cards use `cardText ?? summary`.
+- Header menu switches to the burger at 1200px (`03-header.css`, `25-header-dropdowns.css`, `HeaderShell.tsx`, `NavGroup.tsx`).
+- eCHIS3 article: `articles-site.ts` entry `afya-nyumbani-echis3-open-health-stack`, `featuredRank: 1` (others bumped), body now the Google Doc's wording with spelling/spacing fixes only. One sentence in paragraph 2 repaired because the doc's "oftimes" sentence is broken.
+- Checklist sheet (id `12HmcKNsRM9FcKotezVH6N2kGlo6SsGmT9asJ8TNcdWc`, export as CSV): "Who we work with" row lists ministries and funders to add. Ten logos added to `web/public/images/partners/` (moh-botswana, bitri, moh-liberia, moh-mozambique, moh-uganda, moh-nigeria, science-for-africa, gates-foundation, cmmb, psi) and registered in the home logo strip in `web/src/content/fallback.ts` (audience pages pick logos by name from that strip; before this the ten names rendered nothing).
+- Open: BITRI logo is a soft 400px JPEG from a directory site (bitri.co.bw has a bad TLS certificate); CMMB name in the sheet ("Center for Medical Mobilization Board") may be Catholic Medical Mission Board; row 3 (Hub screenshots, Drive folder) and row 4 (OpenCHANJO, blank) not done.
+- Resume: `node scripts/make-seed-json.mjs`, `docker compose cp web/public/images cms:/tmp/seed/`, `docker compose cp seed/content.json cms:/tmp/seed/content.json`, `docker compose exec -T cms node scripts/seed-from-fallback.js /tmp/seed`, then POST `/api/revalidate` twice. Last seed: 145 images. Tests: 97 pass.
+
+## 2026-11-20: product gallery on the "Who we work with" pages
+
+- Asked: better styling and structure for the images on the "Who we work with" pages; Hub screenshots for Development partners; the whole section fitting one viewport. A real mockup was approved first (rule: a mockup is the real page with real assets).
+- Built: `web/src/components/audience/ProductGallery.tsx` (client; stage plus caption and numbered thumbnails in a side column, arrow keys, swipeable row under 900px). `Showcase` in `AudienceSections.tsx` uses it, so Development partners and Hospitals both get it. Stage height is capped by `100svh - --reserve` in `web/src/styles/20-work.css`; old `.ashow` rules removed there and in `22-ai-in-health.css`.
+- Data: four Hub screenshots (toolbar cropped, WebP) in `web/public/images/work/hub-*.webp` with captions I drafted from the screens (not client text: please confirm). The three Liberia EMR screenshots had their white margin trimmed (originals backed up in the session scratchpad). Showcase items now have `title`, `caption`, `image`; the unused `placeholder` field was removed from the CMS schema (`cms/src/components/items/showcase-item.json`, generated types) and the web types. CMS image rebuilt (`docker compose build cms`).
+- Verified: tsc clean, 97 tests pass, both pages at 1440x900 (section 788 and 795px tall) and 375px wide.
+- Resume: reseed (see earlier sections) then revalidate twice. Nothing committed or deployed.
+
+## 2026-11-20: menu, hover captions, gallery fades, image audit
+
+Asked: (1) drop the link on the menu's "Who we work with"; (2) remove the lag before the menu closes after a link click; (3) small animations when switching tabs/images; (4) audit every button's hover; (5) enlarge the ministry logos and show name + country on hover; (6) "some images in our work are broken".
+
+Done:
+- 1: `HeaderNavLink` type (`web/src/types/content.ts`), `url` optional in `cms/src/components/shared/nav-link.json` (CMS image rebuilt), fallback and Strapi nav reseeded. `NavGroup.tsx` renders a label-only `<a role="button">` when there is no `url`; `SiteHeader.tsx` passes `top` only when `url` exists; `HeaderShell.tsx` selectors are `.navlink`.
+- 2: `HeaderShell.tsx` clears the veil/hover state the moment a link is clicked (measured 2 ms); `NavGroup.tsx` `closeOnLink`; `03-header.css` veil fades out in 0.18s.
+- 3: `ProductGallery.tsx` + `20-work.css`: crossfade (opacity/scale), stage resize, caption fade, all inside `prefers-reduced-motion: no-preference`.
+- 5: `AudienceSections.tsx` `splitCountry`, `.alogos__cap` teal overlay on hover, bigger logos (`20-work.css`).
+- 4: audit of every `.btn` variant and the other controls found no contrast or hover defect. The user's specific button was not named; ask them. Candidates: card links change border colour on hover (`.wcard__link`, `.pcard__link`), against the no-border-on-hover rule.
+- 6: no image fails to load (84 images over 22 case studies, none with naturalWidth 0). My "blurry upscale" finding was a measuring artefact: with `srcset` width descriptors, `naturalWidth` is divided by the density (3840/1720), so a 1600px image reports 716. The files really are 1600px. Real cause found: `CaseGallery.tsx` slides after the first were `loading=lazy` inside an off-screen track, so Next/click showed an empty frame until they loaded. Fixed with `loading="eager"` on the backdrop and the picture.
+- Genuinely small sources (shown upscaled): south-sudan-emr-reports 461x418, south-sudan-emr-appointments 480x398, st-joseph-phase-1-scope 630x148, cure-kenya-* 660px. Ask the client for larger originals.
+
+Verified: tsc clean, 97 tests pass, pane at 1440x900.
+Resume: `npx tsc --noEmit` and `npm test` in `web/`; reseed per earlier notes if content changes.
+
+Open: Hub captions are my drafts; hover captions use logo alt text (IGAD has no country); breadcrumb "Who We Work With" still links to `/#audiences`; a dev-only hydration warning on the header logo (`loading` eager vs undefined) predates this batch; nothing committed or deployed.
+
+## 2026-11-20: pre-push audit, pill form fields, Careers CMS fix
+
+- Audit (read-only): build, tsc, 97 tests pass; 121 internal pages crawled (0 bad links, 0 dead anchors); 131 images load; 154 sitemap pages have no sideways scroll at 390px; /api/lead and /api/revalidate behave; no secrets or debug code in the diff.
+- Fixed: missing React `key` on home (`web/src/components/sections/FeatureBanner.tsx`, `Fragment key`).
+- Form fields now pill (999px) for inputs and dropdowns, message box `var(--radius)` (20px): `08-contact-footer.css`, `09-motion.css` (floating label left 20px), `10-contact-page.css`, `12-audience-pages.css` (label left 24px), `14-scroll-and-large-screens.css`. Verified by computed style on /contact, /book-a-demo, audience page, /insights, /work; floating label checked on the audience form.
+- Careers: `web/src/lib/strapi/client.ts` asked Strapi to populate `workImage`, `lifeSlots`, `cta`, which the CMS schema never had, so Strapi returned 400 and the page always used bundled content. Removed the three stale populates; the query now returns 200 and the page is served from Strapi.
+- Not done / for the user: `portal.health.go.ke` did not respond; stray `**/transcript-backups/` copies (gitignored, hundreds of MB) in `web/docs`, `web/public/images/work/docs`, `web/src/content/docs`, `web/src/styles/docs`: safe to delete; `docs/stock-photos/` (14MB JPEGs) is untracked, leave out of the commit; production needs SMTP_HOST and LEAD_TO_EMAIL; dead `.contact ...` rules remain in `14-scroll-and-large-screens.css`.

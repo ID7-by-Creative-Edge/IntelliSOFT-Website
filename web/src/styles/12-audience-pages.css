@@ -754,12 +754,16 @@
 }
 .aconv__form .field input,
 .aconv__form .field textarea {
-  padding: 20px 18px;
+  padding: 20px 28px;
   border-color: rgba(0, 97, 125, 0.45);
-  border-radius: 4px;
+  border-radius: 999px;
   background: #fff;
 }
+.aconv__form .field textarea {
+  border-radius: var(--radius);
+}
 .aconv__form .field__label {
+  left: 24px;
   color: var(--ink);
 }
 .aconv__form .field textarea {

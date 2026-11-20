@@ -29,6 +29,13 @@ export interface NavLink {
   children?: NavLink[] | null;
 }
 
+/** A header item. A heading with a drop-down and no `url` is only a label: it opens its list and goes nowhere. */
+export interface HeaderNavLink {
+  label: string;
+  url?: string | null;
+  children?: NavLink[] | null;
+}
+
 export interface SiteSettings {
   siteName: string;
   tagline: string;
@@ -38,7 +45,7 @@ export interface SiteSettings {
   ownership: string;
   logo?: Media | null;
   headerCtas: Cta[];
-  navigation: NavLink[];
+  navigation: HeaderNavLink[];
   footerColumns: { title: string; links: NavLink[] }[];
   /** The social accounts shown as icons in the footer. */
   socialLinks?: SocialLink[] | null;
@@ -862,7 +869,7 @@ export interface AudienceShowcase {
   eyebrow?: string | null;
   heading: string;
   text?: string | null;
-  items?: { image?: Media | null; caption?: string | null; placeholder?: string | null }[] | null;
+  items?: { image?: Media | null; title?: string | null; caption?: string | null }[] | null;
 }
 export interface AudienceLogos {
   eyebrow?: string | null;

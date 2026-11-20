@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start -p 3200",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/lib/articles.test.ts src/content/articles.test.ts src/content/case-studies.test.ts src/content/recognitions.test.ts src/content/solution-pages.test.ts src/content/globe-data.test.ts src/lib/youtube-details.test.ts src/lib/project-search.test.ts src/lib/project-areas.test.ts src/lib/project-solutions.test.ts src/lib/paragraphs.test.ts"
+    "sync:profiles": "node scripts/sync-project-profiles.mjs",
+    "test": "node --test src/lib/articles.test.ts src/content/articles.test.ts src/content/case-studies.test.ts src/content/recognitions.test.ts src/content/solution-pages.test.ts src/content/globe-data.test.ts src/lib/youtube-details.test.ts src/lib/project-search.test.ts src/lib/project-areas.test.ts src/lib/project-solutions.test.ts src/lib/paragraphs.test.ts scripts/project-profiles-parser.test.mjs"
   },
   "dependencies": {
     "lenis": "^1.3.26",

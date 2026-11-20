@@ -1,0 +1,45 @@
+/*
+ * Card descriptions: a few lines, then an ellipsis. The limit lives here, once, so a long description from the CMS or
+ * the client's doc never stretches a card. Loaded last so it wins over each card's own rules.
+ */
+:root {
+  --card-text-lines: 3;
+}
+
+.pcard__text,
+.wcard__text,
+.inscard__text,
+.rcase__text,
+.aiwork__text,
+.work__card p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--card-text-lines);
+  line-clamp: var(--card-text-lines);
+  overflow: hidden;
+  /* the insights card used to fade its last line out instead */
+  max-height: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* The small place-and-topic line above a card title: two lines at most. */
+.pcard__eyebrow,
+.rcase__eyebrow {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Card titles: three lines at most, so one long project name does not stretch a whole row. */
+.pcard__title,
+.wcard__title,
+.rcase__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}

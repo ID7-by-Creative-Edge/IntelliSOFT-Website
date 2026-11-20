@@ -15,7 +15,7 @@ export function CaseStudyGrid({ heading, intro, caseStudies, cta }: Omit<CaseStu
         {caseStudies.map((c) => (
           <li key={c.slug} className="work__card reveal">
             <h3>{c.title}</h3>
-            <p>{c.summary}</p>
+            <p>{c.cardText ?? c.summary}</p>
             <Link
               href={`/work/${c.slug}`}
               className="btn btn--dark work__cta"

@@ -2,6 +2,9 @@ import { PointerGlow } from "@/components/ui/PointerGlow";
 import { WordReveal } from "@/components/ui/WordReveal";
 import type { CaseStudy } from "@/types/content";
 
+/** Titles longer than this (characters) are set smaller so they do not run to five or six lines. */
+const LONG_TITLE = 70;
+
 /** Teal intro of a case study: the project title, and a small "project spotlight" on the right. */
 export function CaseHero({ study }: { study: CaseStudy }) {
   return (
@@ -15,8 +18,8 @@ export function CaseHero({ study }: { study: CaseStudy }) {
       <PointerGlow />
 
       <div className="whero__inner">
-        <div className="whero__head whero__head--case">
-          <h1 id="case-h1" className="whero__title whero__title--case">
+        <div className={`whero__head whero__head--case${study.spotlightTitle ? "" : " whero__head--solo"}`}>
+          <h1 id="case-h1" className={`whero__title whero__title--case${study.title.length > LONG_TITLE ? " whero__title--long" : ""}`}>
             <WordReveal text={study.title} />
           </h1>
           {study.spotlightTitle && (

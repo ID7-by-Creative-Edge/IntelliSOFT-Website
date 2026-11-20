@@ -8,6 +8,7 @@ import { CaseIllustration } from "@/components/work/CaseIllustration";
 import type { AudienceBlock, AudienceLens, AudienceLogos, AudienceShowcase, Partner, RelatedCase } from "@/types/content";
 import { FlowBoxes } from "./AudienceHero";
 import { AudienceIcon } from "./AudienceIcon";
+import { ProductGallery } from "./ProductGallery";
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
@@ -171,7 +172,7 @@ export function RelatedCases({ block, cases }: { block: AudienceBlock; cases: Re
               </div>
               {s!.eyebrow && <p className="rcase__eyebrow">{s!.eyebrow}</p>}
               <h3 className="rcase__title">{s!.title}</h3>
-              <p className="rcase__text">{blurb ?? s!.summary}</p>
+              <p className="rcase__text">{blurb ?? s!.cardText ?? s!.summary}</p>
               {relevance && (
                 <div className="rcase__why">
                   <p className="rcase__whyl">Why this is relevant</p>
@@ -313,32 +314,40 @@ export function Conversation({
 }
 
 
-/** "Product in use": a heading and a pair of pictures with captions (a grey block marks a picture still to come). */
+/** "Product in use": a heading and a gallery of screenshots, one shown whole with a thumbnail for each. */
 export function Showcase({ block }: { block: AudienceShowcase }) {
+  const shots = (block.items ?? []).flatMap((it) =>
+    it.image
+      ? [
+          {
+            src: it.image.url,
+            alt: it.image.alternativeText ?? it.title ?? "",
+            width: it.image.width ?? 1600,
+            height: it.image.height ?? 1000,
+            title: it.title,
+            caption: it.caption,
+          },
+        ]
+      : [],
+  );
+  if (shots.length === 0) return null;
   return (
     <section className="asec" aria-labelledby="show-h">
       <div className="asec__inner">
         <Head id="show-h" block={{ eyebrow: block.eyebrow, heading: block.heading, text: block.text }} />
-        <ul className="ashow">
-          {(block.items ?? []).map((it, i) => (
-            <li key={i} className="ashow__item reveal">
-              <div className={`ashow__img${it.image ? "" : " is-empty"}`}>
-                {it.image ? (
-                  <SiteImage src={it.image.url} alt={it.image.alternativeText ?? it.caption ?? ""} fill sizes="(max-width: 900px) 100vw, 48vw" />
-                ) : (
-                  <p>{it.placeholder ?? "Screenshot to be supplied"}</p>
-                )}
-              </div>
-              {it.caption && <p className="ashow__cap">{it.caption}</p>}
-            </li>
-          ))}
-        </ul>
+        <ProductGallery shots={shots} />
       </div>
     </section>
   );
 }
 
-/** A grid of partner logos: the names come from the CMS, the logos from the site's partner list. */
+/** "Ministry of Health, Liberia" gives the name and the country after the last comma (none when the name has no comma). */
+function splitCountry(fullName: string): [name: string, country: string | null] {
+  const comma = fullName.lastIndexOf(", ");
+  return comma < 0 ? [fullName, null] : [fullName.slice(0, comma), fullName.slice(comma + 2)];
+}
+
+/** A grid of partner logos: the names come from the CMS, the logos from the site's partner list. Hovering one names it. */
 export function PartnerLogos({ block, partners }: { block: AudienceLogos; partners: Partner[] }) {
   const byName = new Map(partners.map((p) => [p.name, p]));
   const chosen = (block.names ?? []).map((n) => byName.get(n.text)).filter((p): p is Partner => !!p?.logo);
@@ -348,11 +357,20 @@ export function PartnerLogos({ block, partners }: { block: AudienceLogos; partne
       <div className="asec__inner">
         <Head id="logos-h" block={{ eyebrow: block.eyebrow, heading: block.heading, text: null }} />
         <ul className="alogos">
-          {chosen.map((p) => (
-            <li key={p.name}>
-              <SiteImage src={p.logo!.url} alt={p.logo!.alternativeText ?? p.name} width={p.logo!.width ?? 150} height={p.logo!.height ?? 48} />
-            </li>
-          ))}
+          {chosen.map((p) => {
+            // the logo's alt text is the full name with its country ("Ministry of Health, Republic of Kenya")
+            const fullName = p.logo!.alternativeText ?? p.name;
+            const [name, country] = splitCountry(fullName);
+            return (
+              <li key={p.name}>
+                <SiteImage src={p.logo!.url} alt={fullName} width={p.logo!.width ?? 150} height={p.logo!.height ?? 48} />
+                <span className="alogos__cap" aria-hidden="true">
+                  <strong>{name}</strong>
+                  {country && <span>{country}</span>}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>
