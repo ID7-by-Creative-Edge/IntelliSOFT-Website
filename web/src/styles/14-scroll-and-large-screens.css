@@ -177,12 +177,12 @@
     margin-top: calc(36px * var(--lg));
   }
   .problem {
-    min-height: calc(250px * var(--lg));
+    min-height: calc(300px * var(--lg));
     border-radius: calc(10px * var(--lg));
   }
   .problem p {
     padding: calc(18px * var(--lg)) calc(20px * var(--lg));
-    font-size: calc(22px * var(--ts) * var(--lg));
+    font-size: calc(clamp(13px, 1.1vw, 15px) * var(--ts) * var(--lg));
   }
 
   /* ----- solutions carousel ----- */

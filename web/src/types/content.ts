@@ -86,6 +86,8 @@ export interface LocationItem {
   name: string;
   code: string;
   headquarters?: boolean | null;
+  /** Groups the country list in the panel (e.g. "East Africa"). The headquarters country has none: it is shown on its own. */
+  region?: string | null;
   eyebrow?: string | null;
   text?: string | null;
   address?: string | null;

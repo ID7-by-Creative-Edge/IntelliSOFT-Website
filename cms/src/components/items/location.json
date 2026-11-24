@@ -22,6 +22,9 @@
       "type": "boolean",
       "default": false
     },
+    "region": {
+      "type": "string"
+    },
     "eyebrow": {
       "type": "string"
     },

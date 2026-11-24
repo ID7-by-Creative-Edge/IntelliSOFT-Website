@@ -381,6 +381,7 @@ export interface ItemsLocation extends Struct.ComponentSchema {
     linkLabel: Schema.Attribute.String;
     linkUrl: Schema.Attribute.String;
     name: Schema.Attribute.String & Schema.Attribute.Required;
+    region: Schema.Attribute.String;
     text: Schema.Attribute.Text;
   };
 }

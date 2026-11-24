@@ -603,9 +603,9 @@
   }
 }
 /* Type balance. Challenge captions were the largest body text on the page (up to 24px, light weight), so they are
-   brought down next to the section intros and made a regular weight. */
+   brought down next to the section intros, made a regular weight, and kept modest rather than filling the card. */
 .problem p {
-  font-size: calc(clamp(15px, 1.3vw, 17px) * var(--ts));
+  font-size: calc(clamp(13px, 1.1vw, 15px) * var(--ts));
   font-weight: 400;
 }
 

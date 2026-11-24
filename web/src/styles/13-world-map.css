@@ -102,6 +102,84 @@
   translate: 4px 0;
 }
 
+/* The country list, grouped by region: close to thirty countries read as a wall of text in one flat list. */
+.wmap__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 28px;
+}
+.wmap__hq {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0 0 4px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: calc(13px * var(--ts) / 1.1);
+  font-weight: 600;
+  color: var(--globe-hq);
+  cursor: pointer;
+}
+.wmap__hq:focus-visible {
+  outline: 2px solid var(--globe-hq);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.wmap__group {
+  break-inside: avoid;
+}
+/* a region's heading doubles as the control that opens and closes its country list, one region open at a time */
+.wmap__regionbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 2px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: calc(11px * var(--ts) / 1.1);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wm-fg-3);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.wmap__regionbtn:hover,
+.wmap__regionbtn.is-open {
+  color: var(--coral);
+}
+.wmap__regionbtn:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.wmap__chev {
+  flex: none;
+  transition: transform 0.25s ease;
+}
+.wmap__regionbtn.is-open .wmap__chev {
+  transform: rotate(180deg);
+}
+/* the grid-rows trick: a 0fr row clips the list to nothing, animating open/closed without measuring its height in JS */
+.wmap__collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s var(--spring);
+}
+.wmap__collapse.is-open {
+  grid-template-rows: 1fr;
+}
+.wmap__collapse > .wmap__list {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wmap__collapse {
+    transition: none;
+  }
+}
 .wmap__list {
   display: flex;
   flex-wrap: wrap;
@@ -217,6 +295,11 @@
   --dot: var(--mint);
   --dot-core: #fff;
 }
+/* a country in the region currently open in the list: a lighter tint of the one accent, so the selected country
+   itself (below) still reads as the stronger one of the two */
+.globe__dot.is-region {
+  --dot: var(--coral-tint);
+}
 .globe__dot.is-active,
 .globe__dot:hover {
   --dot: var(--coral);
@@ -282,5 +365,10 @@
   .globe {
     width: min(100%, 520px);
     height: auto;
+  }
+}
+@media (max-width: 560px) {
+  .wmap__groups {
+    grid-template-columns: 1fr;
   }
 }

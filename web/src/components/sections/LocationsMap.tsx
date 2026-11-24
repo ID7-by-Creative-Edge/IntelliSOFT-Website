@@ -19,6 +19,7 @@ export function LocationsMap({ heading, legend, statValue, statLabel, statCaptio
         hq: Boolean(l.headquarters),
         lat: at[0],
         lng: at[1],
+        region: l.region ?? null,
         eyebrow: l.eyebrow ?? null,
         text: l.text ?? null,
         address: l.address ?? null,

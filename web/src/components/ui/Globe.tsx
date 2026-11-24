@@ -34,20 +34,29 @@ function readPalette(el: HTMLElement): Palette {
     probe.style.color = `var(${name})`;
     return getComputedStyle(probe).color;
   };
-  const palette = { sea: read("--globe-sea"), land: read("--globe-land"), glow: read("--globe-glow"), arc: read("--globe-arc") };
+  const palette = {
+    sea: read("--globe-sea"),
+    land: read("--globe-land"),
+    glow: read("--globe-glow"),
+    arc: read("--globe-arc"),
+  };
   probe.remove();
   return palette;
 }
 
 const TILE_RADIUS = 0.36; // globe units (the globe's radius is 100): about 0.2 degrees, the size the hexagon fill used
 const TILE_LIFT = 0.002; // as a fraction of the radius: just above the sea, so the two never flicker against each other
+const TILES_PER_FRAME = 1500; // placing all of them in one go blocked the main thread for ~150-180ms, long enough to stutter a scroll in progress
+
+const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
 /**
  * The land: one small hexagon at each pre-computed spot (see scripts/make-globe-data.mjs), drawn as a single batch. Each
  * tile lies flat on the surface, lined up with east and north. Building the same land with the library's own hexagon layer
- * took about a second on the first frame, which froze scrolling.
+ * took about a second on the first frame, which froze scrolling; placing the tiles a batch at a time, a frame apart, keeps
+ * any one frame from being blocked for long, at the cost of the land appearing a few frames later.
  */
-function buildLand(THREE: typeof import("three"), globe: { getCoords: (lat: number, lng: number, alt: number) => { x: number; y: number; z: number } }, dots: number[], color: string) {
+async function buildLand(THREE: typeof import("three"), globe: { getCoords: (lat: number, lng: number, alt: number) => { x: number; y: number; z: number } }, dots: number[], color: string) {
   const count = dots.length / 2;
   const tile = new THREE.CircleGeometry(TILE_RADIUS, 6);
   const mesh = new THREE.InstancedMesh(tile, new THREE.MeshLambertMaterial({ color }), count);
@@ -63,6 +72,7 @@ function buildLand(THREE: typeof import("three"), globe: { getCoords: (lat: numb
     north.crossVectors(normal, east);
     placed.makeBasis(east, north, normal).setPosition(c.x, c.y, c.z);
     mesh.setMatrixAt(i, placed);
+    if (i % TILES_PER_FRAME === TILES_PER_FRAME - 1) await nextFrame();
   }
   return mesh;
 }
@@ -78,11 +88,14 @@ export function Globe({
   active,
   onSelect,
   label,
+  highlighted,
 }: {
   points: GlobePoint[];
   active: number;
   onSelect: (index: number) => void;
   label: string;
+  /** Names of the points to pick out in the accent colour (for example, the countries of the region open in the list beside the globe). */
+  highlighted?: Set<string>;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const canvasHost = useRef<HTMLDivElement>(null);
@@ -146,7 +159,15 @@ export function Globe({
       sea.emissiveIntensity = 0.55;
       sea.shininess = 0.6;
 
-      const land = buildLand(THREE, globe, landDots as number[], palette.land);
+      const land = await buildLand(THREE, globe, landDots as number[], palette.land);
+      if (cancelled) {
+        // the component went away mid-build (buildLand yields between batches): undo the two things set up before it
+        land.geometry.dispose();
+        (land.material as import("three").Material).dispose();
+        renderer.dispose();
+        renderer.domElement.remove();
+        return;
+      }
 
       const turn = new THREE.Group() as Group;
       turn.add(globe, land);
@@ -284,7 +305,7 @@ export function Globe({
               ref={(el) => {
                 dots.current[i] = el;
               }}
-              className={`globe__dot${p.hq ? " is-hq" : ""}${i === active ? " is-active" : ""}`}
+              className={`globe__dot${highlighted?.has(p.name) ? " is-region" : ""}${p.hq ? " is-hq" : ""}${i === active ? " is-active" : ""}`}
               style={{ "--d": `${(i % 6) * 0.35}s`, opacity: 0 } as React.CSSProperties}
               aria-label={p.hq ? `${p.name}, headquarters` : p.name}
               aria-pressed={i === active}

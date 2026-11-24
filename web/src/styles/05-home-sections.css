@@ -47,7 +47,7 @@
   min-width: 0;
   transition: flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
-  min-height: 250px;
+  min-height: 300px; /* taller, and the hover-grow below is gentler, so the image crops much less when a card expands */
   border-radius: 10px;
   overflow: hidden;
   display: flex;
@@ -65,7 +65,7 @@
 }
 @media (hover: hover) and (min-width: 1001px) {
   .problem:hover {
-    flex-grow: 1.75;
+    flex-grow: 1.3;
   }
 }
 .problem::after {
@@ -77,23 +77,10 @@
 }
 .problem p {
   padding: 18px 20px;
-  font-size: calc(clamp(17px, 1.9vw, 22px) * var(--ts));
+  /* overridden below (10-contact-page.css) to a smaller, regular-weight size: see the comment there */
+  font-size: calc(clamp(13px, 1.1vw, 15px) * var(--ts));
   font-weight: 300;
   line-height: 1.2;
-}
-@media (max-width: 1000px) and (min-width: 701px) {
-  .problems {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: var(--gutter);
-  }
-  .problem {
-    flex: 0 0 60%;
-    scroll-snap-align: start;
-  }
 }
 @media (max-width: 700px) {
   .problems {
