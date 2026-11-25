@@ -4800,7 +4800,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "As a member of the Safaricom Health-led consortium, responsible for developing the core artefacts to operationalize the Superhighway: the National FHIR Implementation Guide with context-specific profiles; the Shared Health Record (SHR); Interoperability Layer design aligned with OpenHIE architecture; the National Health Data Dictionary; and Data Exchange Standards for secure cross-platform communication."
+        "body": "As a member of the Safaricom Health-led consortium, responsible for developing the core artefacts to operationalize the Superhighway: the National FHIR Implementation Guide with context-specific profiles; the Shared Health Record (SHR); Interoperability Layer design aligned with OpenHIE architecture; the National Health Data Dictionary; Data Exchange Standards for secure cross-platform communication; and the Kenya Patient Summary — a standardised clinical summary enabling continuity of care across facilities."
       }
     ],
     "seo": null
@@ -5288,13 +5288,13 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
     "title": "Community Health Worker Registry Assessment Project",
     "summary": "As the importance of Community Health Worker (CHW) programs grows, so does the need for countries to optimize and integrate them into broader workforce strategies. Accurate, up-to-date data on CHWs — location, qualifications, activities — is critical for strategic decision-making and for maintaining a Community Health Worker Master List (CHWML).",
     "cardText": "As the importance of Community Health Worker (CHW) programs grows, so does the need for countries to optimize and integrate them into broader workforce strategies.",
-    "eyebrow": "Uganda, Rwanda, Liberia, Libya Zimbabwe, Côte d’Ivoire · Community Health and Frontline Workforce Solutions",
-    "region": "Uganda, Rwanda, Liberia, Libya Zimbabwe, Côte d’Ivoire",
+    "eyebrow": "Uganda, Rwanda, Liberia, Libya, Zimbabwe, Côte d’Ivoire · Community Health and Frontline Workforce Solutions",
+    "region": "Uganda, Rwanda, Liberia, Libya, Zimbabwe, Côte d’Ivoire",
     "photoNote": "Project screenshot to come: Community Health Worker Registry Assessment Project.",
     "facts": [
       {
         "label": "Country",
-        "value": "Uganda, Rwanda, Liberia, Libya Zimbabwe, Côte d’Ivoire"
+        "value": "Uganda, Rwanda, Liberia, Libya, Zimbabwe, Côte d’Ivoire"
       },
       {
         "label": "Focus",
@@ -5330,11 +5330,11 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
       },
       {
         "__component": "story.text-block",
-        "anchor": "expected-impact",
-        "navLabel": "Expected impact",
-        "eyebrow": "Expected impact",
-        "heading": "What it aims to achieve",
-        "body": "Strategic insights to enhance CHW program effectiveness and address identified gaps and weaknesses, prioritizing initiatives based on potential impact and feasibility."
+        "anchor": "impact",
+        "navLabel": "Impact",
+        "eyebrow": "Impact",
+        "heading": "The impact",
+        "body": "Strategic insights to enhance CHW program effectiveness and address identified gaps and weaknesses, prioritizing initiatives based on potential impact and feasibility. Each of the six countries received a dedicated country report."
       },
       {
         "__component": "story.text-block",
@@ -5342,7 +5342,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "Conducting a thorough assessment of the current state of community health workers’ registries across the named countries."
+        "body": "Conducted a thorough assessment of the current state of community health worker registries in Uganda, Rwanda, Liberia, Libya, Zimbabwe and Côte d’Ivoire — funded by UNICEF — producing a country report for each, with strategic recommendations to inform future planning and monitoring."
       }
     ],
     "seo": null
