@@ -1,4 +1,4 @@
-import type { CaseStudy } from "@/types/content";
+﻿import type { CaseStudy } from "@/types/content";
 
 /**
  * Projects from the client's "Project Profiles" document that are not hand-built in case-studies.ts.
@@ -4606,7 +4606,7 @@ export const profileCaseStudies: CaseStudy[] = [
 export const curatedDocText: Record<string, Partial<CaseStudy>> = {
   "who-cybersecurity-guidelines": {
     "title": "WHO Cybersecurity, Confidentiality and Privacy Guidelines",
-    "summary": "IntelliSOFT was contracted by the World Health Organization (WHO) to develop cybersecurity, confidentiality and privacy guidance and toolkits for low- and middle-income countries (LMICs).",
+    "summary": "IntelliSOFT was contracted by the World Health Organization (WHO) to develop cybersecurity, confidentiality and privacy guidance and toolkits for low- and middle-income countries (LMICs). WHO's Department of Digital Health and Innovation acknowledged IntelliSOFT for coordinating development of the guidance. The guidance is a framework for planning cybersecurity and privacy protection across the digital health lifecycle, written for planners and implementers, including policy developers, resource planners, digital health implementers and implementing partners, with low-resourced and low-connectivity settings in mind.",
     "cardText": "IntelliSOFT was contracted by the World Health Organization (WHO) to develop cybersecurity, confidentiality and privacy guidance and toolkits for low- and middle-income countries (LMICs).",
     "eyebrow": "Low- and middle-income countries generally · Guidelines, Policies and Toolkits",
     "region": "Low- and middle-income countries generally",
@@ -4640,7 +4640,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Project overview",
         "eyebrow": "Project overview",
         "heading": "About the project",
-        "body": "IntelliSOFT was contracted by the World Health Organization (WHO) to develop cybersecurity, confidentiality and privacy guidance and toolkits for low- and middle-income countries (LMICs).",
+        "body": "IntelliSOFT was contracted by the World Health Organization (WHO) to develop cybersecurity, confidentiality and privacy guidance and toolkits for low- and middle-income countries (LMICs). WHO's Department of Digital Health and Innovation acknowledged IntelliSOFT for coordinating development of the guidance. The guidance is a framework for planning cybersecurity and privacy protection across the digital health lifecycle, written for planners and implementers, including policy developers, resource planners, digital health implementers and implementing partners, with low-resourced and low-connectivity settings in mind.",
         "lead": true,
         "ruleBelow": true
       },
@@ -4650,7 +4650,15 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Approach",
         "eyebrow": "Approach",
         "heading": "How we developed it",
-        "body": "The guidance was developed through a systematic literature review, expert input from digital health practitioners and policymakers, in-country interviews and structured surveys — grounding the toolkits in the operational realities of LMICs rather than transplanting high-income-country frameworks."
+        "body": "Literature review combined with global expert input, key informant interviews, surveys and consultations."
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "scope",
+        "navLabel": "Scope",
+        "eyebrow": "Scope",
+        "heading": "Scope",
+        "body": "Cybersecurity and privacy fundamentals; policy, legal and regulatory principles; secure design and implementation (leadership, governance, risk management, controls, incident response and resilience); and customisable tools and templates."
       },
       {
         "__component": "story.text-block",
@@ -4666,15 +4674,15 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "Development of cybersecurity, confidentiality and privacy guidance and toolkits under contract to WHO, covering policy frameworks, risk assessment, incident response and data governance for LMICs."
+        "body": "Development of the guidance and toolkits for WHO, coordinating the entire development process."
       }
     ],
     "seo": null
   },
   "igad-cross-border-framework": {
     "title": "IGAD Regional Health Data Sharing and Protection Policy Framework Domestication",
-    "summary": "IntelliSOFT was part of a consortium that established a clear framework for data protection and sharing across Intergovernmental Authority on Development (IGAD) member states. This was a policy-domestication project and did not involve developing a digital system.",
-    "cardText": "IntelliSOFT was part of a consortium that established a clear framework for data protection and sharing across Intergovernmental Authority on Development (IGAD) member states.",
+    "summary": "IntelliSOFT was part of a consortium establishing a clear framework for data protection and sharing across Intergovernmental Authority on Development (IGAD) member states. The IGAD region has about 260 million people, roughly half of them cross-border mobile populations. The project supported seven member states to adopt and adapt the IGAD Regional Health Data Sharing and Protection Policy Framework into national laws and regulations.",
+    "cardText": "IntelliSOFT was part of a consortium establishing a clear framework for data protection and sharing across Intergovernmental Authority on Development (IGAD) member states.",
     "eyebrow": "Multi-country (7 IGAD member states) · Guidelines, Policies and Toolkits",
     "region": "Multi-country (7 IGAD member states)",
     "photoNote": "Project screenshot to come: IGAD Regional Health Data Sharing and Protection Policy Framework Domestication.",
@@ -4707,7 +4715,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Project overview",
         "eyebrow": "Project overview",
         "heading": "About the project",
-        "body": "IntelliSOFT was part of a consortium that established a clear framework for data protection and sharing across Intergovernmental Authority on Development (IGAD) member states. This was a policy-domestication project and did not involve developing a digital system.",
+        "body": "IntelliSOFT was part of a consortium establishing a clear framework for data protection and sharing across Intergovernmental Authority on Development (IGAD) member states. The IGAD region has about 260 million people, roughly half of them cross-border mobile populations. The project supported seven member states to adopt and adapt the IGAD Regional Health Data Sharing and Protection Policy Framework into national laws and regulations.",
         "lead": true,
         "ruleBelow": true
       },
@@ -4725,7 +4733,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Goals",
         "eyebrow": "Goals",
         "heading": "What it set out to do",
-        "body": "Provide expertise and support for adoption of the IGAD Regional Health Data Sharing and Protection Policy Framework; support member states in adapting it to local context; facilitate transformation of regional policy into local laws."
+        "body": "Provide expertise and support for adoption of the IGAD Regional Health Data Sharing and Protection Policy Framework; support member states in adapting it to local context; facilitate transformation of regional policy into local laws. The end product was an implementation roadmap for each member state."
       },
       {
         "__component": "story.text-block",
@@ -4741,7 +4749,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "Consortium member providing policy-domestication technical assistance."
+        "body": "Consortium member providing policy-domestication technical assistance. Scope included business process mapping, gap analysis and policy adaptation, country assessments, stakeholder engagement, communication concepts."
       }
     ],
     "seo": null
@@ -4807,7 +4815,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
   },
   "echis-v3": {
     "title": "eCHIS V3.0",
-    "summary": "Kenya's frontline health workforce, Community Health Promoters (CHPs), deliver care directly to households but have historically relied on fragmented, program-specific digital tools that don't communicate with one another, creating information silos and duplicated effort. IntelliSOFT is leading the design and development of eCHIS V3.0, Kenya's next-generation Community Health Information System, built as a unified, standards-native care engine. Health programmes run as configurable content within one platform, so a CHP uses one login and one view of the household rather than several apps. Kenya calls this model of care Afya Nyumbani (health at home).",
+    "summary": "Kenya's frontline health workforce, Community Health Promoters (CHPs), deliver care directly to households but have historically relied on fragmented, program-specific digital tools that don't communicate with one another, creating information silos and duplicated effort. A CHP often ends up with several logins, several data-entry flows and several disconnected pictures of the same household. IntelliSOFT is leading the design and development of eCHIS V3.0, Kenya's next-generation Community Health Information System, built as a unified, standards-native care engine. Rather than adding another standalone app, eCHIS V3.0 runs different health programmes as configurable content within one platform. It is built natively on HL7 FHIR and forms part of Kenya's Digital Health Superhighway.",
     "cardText": "Kenya's frontline health workforce, Community Health Promoters (CHPs), deliver care directly to households but have historically relied on fragmented, program-specific digital tools that don't communicate with one another, creating information silos and duplicated effort.",
     "eyebrow": "Kenya · Digital Public Infrastructure (DPI) for Health",
     "region": "Kenya",
@@ -4827,7 +4835,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
       },
       {
         "label": "Technologies",
-        "value": "Open Health Stack, Android FHIR SDK, WHO SMART Guidelines DAKs"
+        "value": "Open Health Stack, Android FHIR SDK, HL7 FHIR, WHO SMART Guidelines DAKs"
       },
       {
         "label": "Our role",
@@ -4841,9 +4849,17 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Project overview",
         "eyebrow": "Project overview",
         "heading": "About the project",
-        "body": "Kenya's frontline health workforce, Community Health Promoters (CHPs), deliver care directly to households but have historically relied on fragmented, program-specific digital tools that don't communicate with one another, creating information silos and duplicated effort. IntelliSOFT is leading the design and development of eCHIS V3.0, Kenya's next-generation Community Health Information System, built as a unified, standards-native care engine. Health programmes run as configurable content within one platform, so a CHP uses one login and one view of the household rather than several apps. Kenya calls this model of care Afya Nyumbani (health at home).",
+        "body": "Kenya’s frontline health workforce, Community Health Promoters (CHPs), deliver care directly to households but have historically relied on fragmented, program-specific digital tools that don’t communicate with one another, creating information silos and duplicated effort. A CHP often ends up with several logins, several data-entry flows and several disconnected pictures of the same household. IntelliSOFT is leading the design and development of eCHIS V3.0, Kenya’s next-generation Community Health Information System, built as a unified, standards-native care engine. Rather than adding another standalone app, eCHIS V3.0 runs different health programmes as configurable content within one platform. It is built natively on HL7 FHIR and forms part of Kenya’s Digital Health Superhighway.",
         "lead": true,
         "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "key-features",
+        "navLabel": "Key features",
+        "eyebrow": "Key features",
+        "heading": "Key features",
+        "body": "• One unified care engine: health programmes run as configurable content, not separate apps.\n• Built on Google’s Open Health Stack and the Android FHIR SDK.\n• Clinical decision support powered by WHO SMART Guidelines Digital Adaptation Kits (DAKs), so the guidance a CHP sees is built from the same clinical standards used to train health workers.\n• Offline-first: client registration, assessment and care protocols run fully offline, are saved securely on the CHP’s device first, and sync with the national FHIR server when a connection is available.\n• Connected to the national health infrastructure through the Kenya Health Interoperability Services Layer (KHISL), linking community-level care to facility records, national registries and shared health records.\n• Live operational data is kept separate from a read-only data warehouse that powers dashboards for counties and national decision-makers."
       },
       {
         "__component": "story.text-block",
@@ -4851,7 +4867,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Expected impact",
         "eyebrow": "Expected impact",
         "heading": "What it aims to achieve",
-        "body": "Consistent clinical protocol delivery for CHPs nationwide; a sustainable, government-owned digital foundation for Kenya’s community health system."
+        "body": "Consistent clinical protocol delivery for CHPs nationwide; a sustainable, government-owned digital foundation for Kenya’s community health system. Built on open standards so that community health data is not tied to a single vendor or grant cycle."
       },
       {
         "__component": "story.text-block",
@@ -4859,14 +4875,14 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "Design and development of the system, built on Google's Open Health Stack and the Android FHIR SDK; clinical decision support powered by WHO SMART Guidelines Digital Adaptation Kits (DAKs); offline-first architecture. Connection to the Kenya Digital Health Superhighway through the Kenya Health Interoperability Services Layer (KHISL), linking community-level care to the national Client Registry, CHW Registry and Shared Health Records. Live operational data is kept separate from a read-only data warehouse that powers dashboards for counties and national decision-makers."
+        "body": "Design and development of the system; clinical decision support using WHO SMART Guidelines DAKs; offline-first architecture; connection to the Kenya Digital Health Superhighway."
       }
     ],
     "seo": null
   },
   "nphiis": {
     "title": "National Public Health Intelligence Information System (NPHIIS)",
-    "summary": "In public health, timely response is the boundary between containment and crisis. Historically, Kenya’s reliance on paper-based surveillance reporting delayed the collection and analysis of critical case data. NPHIIS is a cutting-edge Android mobile application developed by IntelliSOFT to digitize Kenya’s disease surveillance workflows, enabling end-to-end, real-time case reporting and automated outbreak detection.",
+    "summary": "In public health, timely response is the boundary between containment and crisis. Historically, Kenya’s reliance on paper-based surveillance reporting delayed the collection and analysis of critical case data. NPHIIS is a cutting-edge Android mobile application developed by IntelliSOFT to digitize Kenya’s disease surveillance workflows, enabling end-to-end, real-time case reporting and automated outbreak detection. It was developed with financial and technical support from The Task Force for Global Health, led by the Kenya National Public Health Institute (KNPHI), guided by the Digital Health Agency, and under the overall leadership of the Ministry of Health. It was co-designed with national, county, facility and community teams through workshops and field testing, with technical input from the WHO Hub for Pandemic and Epidemic Intelligence on the local Surveillance Digital Adaptation Kit (DAK).",
     "cardText": "In public health, timely response is the boundary between containment and crisis.",
     "eyebrow": "Kenya · Disease Surveillance, Health Safety and Compliance",
     "region": "Kenya",
@@ -4886,7 +4902,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
       },
       {
         "label": "Technologies",
-        "value": "Google Open Health Stack, Android, Apache Superset"
+        "value": "Google Open Health Stack (Android FHIR SDK, FHIR Information Gateway, FHIR Analytics), Keycloak, HAPI FHIR, Apache Superset, Android"
       },
       {
         "label": "Our role",
@@ -4900,9 +4916,17 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Project overview",
         "eyebrow": "Project overview",
         "heading": "About the project",
-        "body": "In public health, timely response is the boundary between containment and crisis. Historically, Kenya’s reliance on paper-based surveillance reporting delayed the collection and analysis of critical case data. NPHIIS is a cutting-edge Android mobile application developed by IntelliSOFT to digitize Kenya’s disease surveillance workflows, enabling end-to-end, real-time case reporting and automated outbreak detection.",
+        "body": "In public health, timely response is the boundary between containment and crisis. Historically, Kenya’s reliance on paper-based surveillance reporting delayed the collection and analysis of critical case data. NPHIIS is a cutting-edge Android mobile application developed by IntelliSOFT to digitize Kenya’s disease surveillance workflows, enabling end-to-end, real-time case reporting and automated outbreak detection. It was developed with financial and technical support from The Task Force for Global Health, led by the Kenya National Public Health Institute (KNPHI), guided by the Digital Health Agency, and under the overall leadership of the Ministry of Health. It was co-designed with national, county, facility and community teams through workshops and field testing, with technical input from the WHO Hub for Pandemic and Epidemic Intelligence on the local Surveillance Digital Adaptation Kit (DAK).",
         "lead": true,
         "ruleBelow": true
+      },
+      {
+        "__component": "story.text-block",
+        "anchor": "key-features",
+        "navLabel": "Key features",
+        "eyebrow": "Key features",
+        "heading": "Key features",
+        "body": "• Digitization of 10+ surveillance tools, replacing paper forms MOH 502, 503 and 505 (Case Investigation Forms for Acute Flaccid Paralysis and Measles, weekly epidemic monitoring, Mpox tools, Visceral Leishmaniasis management and rumor-tracking logs)\n• Direct data linking between field surveillance teams and laboratories (e.g. the KEMRI Laboratory Information System)\n• Automatic generation of epidemiological (EPID) case numbers and digital line lists\n• Offline-first data capture with automatic sync\n• Real-time analytics dashboards via Apache Superset\n• Role-based access with identity and access management, and role-based dashboards for surveillance officers, rapid response teams, laboratory staff, administrators and national decision-makers\n• Built on the Open Health Stack, aligned with WHO SMART Guidelines and HL7 FHIR, and fitted within Kenya’s Integrated Disease Surveillance and Response (IDSR) framework"
       },
       {
         "__component": "story.text-block",
@@ -4910,7 +4934,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Impact",
         "eyebrow": "Impact",
         "heading": "The impact",
-        "body": "Piloted across Nakuru, Busia and Mombasa counties, supporting over 216 frontline surveillance officers and rapid response teams. Using Google’s Open Health Stack, the team built and finalized the NPHIIS Minimum Viable Product in just five business days, a process that normally takes up to three months under traditional methods."
+        "body": "Piloted across Nakuru, Busia and Mombasa counties during the September 2025 Mpox response, supporting over 216 frontline surveillance officers and rapid response teams. Using Google’s Open Health Stack, the team built and finalized the NPHIIS Minimum Viable Product in just five business days, a process that normally takes up to three months under traditional methods. Health workers reported simplified workflows, reduced paperwork and faster case investigations, with near real-time reporting replacing weekly and monthly paper-based cycles. The Ministry of Health is now scaling NPHIIS nationwide to cover all WHO-priority diseases."
       },
       {
         "__component": "story.text-block",
@@ -4918,15 +4942,15 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "Digitization of 10+ surveillance tools (replacing paper forms MOH 502, 503, 505, including Case Investigation Forms for Acute Flaccid Paralysis and Measles, weekly epidemic monitoring, Mpox tools, Visceral Leishmaniasis management and rumor-tracking logs); direct data linking between field surveillance teams and laboratories (e.g. the KEMRI Laboratory Information System); automatic generation of epidemiological (EPID) case numbers and digital line lists; offline-first data capture with automatic sync; real-time analytics dashboards via Apache Superset."
+        "body": "System design and development, covering the tools, laboratory linkage, offline sync, EPID and line-list automation and dashboards described above. IntelliSOFT contributed to the global WHO Digital Adaptation Kit for infectious disease surveillance as an acknowledged contributor."
       }
     ],
     "seo": null
   },
   "kisumu-hie-safe-mama-tech": {
     "title": "Kisumu Maternal and Child Health Information Platform — Safe Mama Tech",
-    "summary": "Maternal health data is currently siloed across different electronic systems (KenyaEMR, Wonder4Health, mobile apps), making it impossible for a clinician at one facility to see a mother’s history from another. Without a unified Client Registry, mothers are often double-counted or “lost” when they move between facilities. As Lead Technical and Interoperability Architect for the PharmAccess Foundation initiative, IntelliSOFT deployed a FHIR-based Health Information Exchange across 23 facilities in Kisumu County.",
-    "cardText": "Maternal health data is currently siloed across different electronic systems (KenyaEMR, Wonder4Health, mobile apps), making it impossible for a clinician at one facility to see a mother’s history from another.",
+    "summary": "Maternal health data is currently siloed across different electronic systems (KenyaEMR, Wonder4Health, mobile apps), making it impossible for a clinician at one facility to see a mother's history from another. Without a unified Client Registry, mothers are often double-counted or “lost” when they move between facilities. As Lead Technical and Interoperability Architect and Lead Technical Implementer for the PharmAccess Foundation initiative, IntelliSOFT developed a FHIR-based Health Information Exchange for Kisumu County. The Kisumu County HIE follows OpenHIE architecture, with a County Interoperability Services Layer and a County Data Repository, and is designed to be a reusable framework for other counties.",
+    "cardText": "Maternal health data is currently siloed across different electronic systems (KenyaEMR, Wonder4Health, mobile apps), making it impossible for a clinician at one facility to see a mother's history from another.",
     "eyebrow": "Kenya (Kisumu County) · Disease and Program-Specific Digital Solutions — RMNCH",
     "region": "Kenya (Kisumu County)",
     "photoNote": "Project screenshot to come: Kisumu Maternal and Child Health Information Platform — Safe Mama Tech.",
@@ -4945,7 +4969,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
       },
       {
         "label": "Technologies",
-        "value": "FHIR, OpenHIM, Apache Superset, Digital Adaptation Kit (DAK), WHO SMART Guidelines"
+        "value": "FHIR, OpenHIM, OpenHIE, Apache Superset, Digital Adaptation Kit (DAK), WHO SMART Guidelines"
       },
       {
         "label": "Our role",
@@ -4959,7 +4983,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Project overview",
         "eyebrow": "Project overview",
         "heading": "About the project",
-        "body": "Maternal health data is currently siloed across different electronic systems (KenyaEMR, Wonder4Health, mobile apps), making it impossible for a clinician at one facility to see a mother’s history from another. Without a unified Client Registry, mothers are often double-counted or “lost” when they move between facilities. As Lead Technical and Interoperability Architect for the PharmAccess Foundation initiative, IntelliSOFT deployed a FHIR-based Health Information Exchange across 23 facilities in Kisumu County.",
+        "body": "Maternal health data is currently siloed across different electronic systems (KenyaEMR, Wonder4Health, mobile apps), making it impossible for a clinician at one facility to see a mother's history from another. Without a unified Client Registry, mothers are often double-counted or “lost” when they move between facilities. As Lead Technical and Interoperability Architect and Lead Technical Implementer for the PharmAccess Foundation initiative, IntelliSOFT developed a FHIR-based Health Information Exchange for Kisumu County. The Kisumu County HIE follows OpenHIE architecture, with a County Interoperability Services Layer and a County Data Repository, and is designed to be a reusable framework for other counties.",
         "lead": true,
         "ruleBelow": true
       },
@@ -4969,7 +4993,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Goals",
         "eyebrow": "Goals",
         "heading": "What it set out to do",
-        "body": "Real-time push/pull of maternal clinical profiles (ANC, delivery, PNC) between facility-level EMRs and a central Kisumu HIE; integration with the National Digital Health Superhighway for identity federation; adoption of the Digital Adaptation Kit (DAK) and WHO SMART Guidelines for clinical data quality."
+        "body": "Real-time push/pull of maternal clinical profiles (ANC, delivery, PNC) between facility-level EMRs and a central Kisumu HIE; integration with the National Digital Health Superhighway for identity federation; adoption of the Digital Adaptation Kit (DAK) and WHO SMART Guidelines for clinical data quality. The HIE is led by Kisumu County Government and supported by PharmAccess."
       },
       {
         "__component": "story.text-block",
@@ -4977,7 +5001,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Impact",
         "eyebrow": "Impact",
         "heading": "The impact",
-        "body": "Continuity of care as clinicians gain immediate access to a mother’s longitudinal record regardless of where she was previously treated; reduction in duplicate registrations and redundant diagnostic tests; onboarding of 23 facilities toward a pilot target of 4,600 unique pregnant beneficiaries; real-time dashboards for Kisumu County health leadership to allocate resources based on delivery trends and facility workloads."
+        "body": "Continuity of care as clinicians gain immediate access to a mother’s longitudinal record regardless of where she was previously treated; reduction in duplicate registrations and redundant diagnostic tests; a target of onboarding 23 facilities and reaching 4,600 unique pregnant beneficiaries in the pilot; real-time dashboards for Kisumu County health leadership to allocate resources based on delivery trends and facility workloads."
       },
       {
         "__component": "story.text-block",
@@ -4985,15 +5009,15 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "Designing and deploying the OpenHIM-based Interoperability Layer; building and managing the Shared Health Record (SHR) and Client Registry (CR) using FHIR; developing mediators between disparate EMRs and the National HIE; creating data analytics dashboards (Apache Superset); technical onboarding and certification for third-party digital health partners."
+        "body": "Designing and deploying the OpenHIM-based Interoperability Layer; building and managing the Shared Health Record (SHR) and Client Registry (CR) using FHIR; developing mediators between disparate EMRs and the National HIE; creating analytics dashboards (Apache Superset); technical onboarding and certification for third-party digital health partners."
       }
     ],
     "seo": null
   },
   "mamas-hub": {
     "title": "Mama’s Hub",
-    "summary": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s traditional paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records.",
-    "cardText": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s traditional paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records.",
+    "summary": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records. It is designed mainly for underserved counties and vulnerable populations, to support antenatal care (ANC) and contribute to the Universal Health Coverage agenda. Access is limited to registered mothers and authenticated health workers.",
+    "cardText": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records.",
     "eyebrow": "Kenya (Nakuru County) · Disease and Program-Specific Digital Solutions — RMNCH",
     "region": "Kenya (Nakuru County)",
     "photoNote": "Project screenshot to come: Mama’s Hub.",
@@ -5012,11 +5036,11 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
       },
       {
         "label": "Technologies",
-        "value": "Google Open Health Stack (Android FHIR SDK), HL7 FHIR, WHO SMART Guidelines"
+        "value": "Google Open Health Stack (Android FHIR SDK), HL7 FHIR, WHO SMART Guidelines (WHO ANC DAK)"
       },
       {
         "label": "Our role",
-        "value": "Mobile and web application development"
+        "value": "Mobile and web application development, maintenance and support"
       }
     ],
     "story": [
@@ -5026,7 +5050,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Project overview",
         "eyebrow": "Project overview",
         "heading": "About the project",
-        "body": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s traditional paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records.",
+        "body": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records. It is designed mainly for underserved counties and vulnerable populations, to support antenatal care (ANC) and contribute to the Universal Health Coverage agenda. Access is limited to registered mothers and authenticated health workers.",
         "lead": true,
         "ruleBelow": true
       },
@@ -5052,7 +5076,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "Development partner, building the platform on Google’s Open Health Stack (Android FHIR SDK)."
+        "body": "Development partner, building the platform on Google’s Open Health Stack (Android FHIR SDK). IntelliSOFT also provides maintenance and support for the system."
       },
     ],
     "videoUrl": "https://youtu.be/zq72lpde22A?si=3ctwlJlGmQ0z54Ek",
@@ -5061,7 +5085,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
   },
   "nacare-ke": {
     "title": "National Cancer Registry of Kenya (NaCaRe-KE)",
-    "summary": "Cancer registry data is the foundation of effective cancer control, crucial for monitoring incidence and evaluating prevention efforts. Through a partnership with the National Cancer Institute of Kenya (NCI-K), IntelliSOFT designed, developed, implemented, and supports the maintenance of NaCaRe-KE — Kenya's first comprehensive national digital cancer registry, launched in 2021. It is a secure web-based, mobile-enabled system that lets health workers report cancer cases from health facilities, view national trends and indicators, and generate reports and dashboards. the registry lays the groundwork for AI-powered systems in future.",
+    "summary": "Cancer registry data is the foundation of effective cancer control, crucial for monitoring incidence and evaluating prevention efforts. Through a partnership with the National Cancer Institute of Kenya (NCI-K), IntelliSOFT designed, developed, implemented, and supports the maintenance of NaCaRe-KE, Kenya's first comprehensive national digital cancer registry, launched in 2021. The registry is web-based and mobile-enabled, and supports cancer case reporting from health facility to county to national level.",
     "cardText": "Cancer registry data is the foundation of effective cancer control, crucial for monitoring incidence and evaluating prevention efforts.",
     "eyebrow": "Kenya · Disease and Program-Specific Digital Solutions — Cancer",
     "region": "Kenya",
@@ -5085,7 +5109,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
       },
       {
         "label": "Our role",
-        "value": "Registry design, development, implementation, maintenance"
+        "value": "Registry design, development, implementation, maintenance, user training, helpdesk support"
       }
     ],
     "story": [
@@ -5095,7 +5119,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Project overview",
         "eyebrow": "Project overview",
         "heading": "About the project",
-        "body": "Cancer registry data is the foundation of effective cancer control, crucial for monitoring incidence and evaluating prevention efforts. Through a partnership with the National Cancer Institute of Kenya (NCI-K), IntelliSOFT designed, developed, implemented, and supports the maintenance of NaCaRe-KE — Kenya's first comprehensive national digital cancer registry, launched in 2021. It is a secure web-based, mobile-enabled system that lets health workers report cancer cases from health facilities, view national trends and indicators, and generate reports and dashboards. the registry lays the groundwork for AI-powered systems in future.",
+        "body": "Cancer registry data is the foundation of effective cancer control, crucial for monitoring incidence and evaluating prevention efforts. Through a partnership with the National Cancer Institute of Kenya (NCI-K), IntelliSOFT designed, developed, implemented, and supports the maintenance of NaCaRe-KE, Kenya's first comprehensive national digital cancer registry, launched in 2021. The registry is web-based and mobile-enabled, and supports cancer case reporting from health facility to county to national level.",
         "lead": true,
         "ruleBelow": true
       },
@@ -5105,7 +5129,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Key features",
         "eyebrow": "Key features",
         "heading": "Key features",
-        "body": "an online web application for direct data entry; an offline mobile app for remote areas that syncs when internet is available; a National Cancer Notification Form for standardized reporting; dashboards by county, facility and cancer type; role-based access for national, county and facility staff; de-duplication and patient tracking; ICD-compliant coding; and interoperability with Kenya's health information systems."
+        "body": "Online web application for direct data entry, and an offline mobile app for remote areas that syncs when connectivity returns; National Cancer Notification Form for standardised reporting; role-based access for national, county and facility staff; dashboards and analytics, including custom views by county, facility and cancer type; de-duplication and patient tracking; ICD-compliant coding; and interoperability with Kenya's health information systems."
       },
       {
         "__component": "story.text-block",
@@ -5113,7 +5137,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Impact",
         "eyebrow": "Impact",
         "heading": "The impact",
-        "body": "Prevention and control of cancer through effective data collection and analysis. Data from the registry facilitated the \"Status of Cancer in Kenya Report 2022/2023,\" launched at Kenya's first-ever National Cancer Summit in 2023. The registry is deployed in cancer treatment and reporting centres nationwide, and supports national and global reporting under WHO and IARC guidelines."
+        "body": "Prevention and control of cancer through effective data collection and analysis. Data from the registry facilitated the \"Status of Cancer in Kenya Report 2022/2023,\" launched at Kenya's first-ever National Cancer Summit in 2023. The registry replaces fragmented, facility-level reporting with a single national system, improving the completeness and timeliness of national cancer statistics."
       },
       {
         "__component": "story.text-block",
@@ -5121,7 +5145,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "v2 rebuild",
         "eyebrow": "v2 rebuild",
         "heading": "2023 rebuild",
-        "body": "In 2023 IntelliSOFT rebuilt NaCaRe-KE from the ground up — a full v2 of the platform — incorporating lessons from the initial deployment, expanded reporting capabilities, and improved interoperability with Kenya's national health information systems."
+        "body": "A 2023 rebuild to version 2 added global search across facilities, a longitudinal patient timeline, role-tailored interfaces and nationwide real-time dashboards, with data carried over from the earlier version. It supports the National Cancer Control Strategy 2023 to 2027."
       },
       {
         "__component": "story.text-block",
@@ -5129,7 +5153,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "Design, development, implementation, and ongoing maintenance support; digitization of the existing paper-based notification process to support reporting from facility to national level; and a complete v2 rebuild in 2023."
+        "body": "Design, development, implementation, and ongoing maintenance support; digitization of the existing paper-based notification process to support reporting from facility to national level. Implementation included phased facility onboarding, user training and helpdesk support."
       }
     ],
     "seo": null
@@ -5215,7 +5239,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
       },
       {
         "label": "Technologies",
-        "value": "FHIR"
+        "value": "FHIR, Android mobile app, web portal"
       },
       {
         "label": "Our role",
@@ -5255,7 +5279,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "End-to-end design and development of an Admin Web Portal and a Supervisor Mobile Application; a FHIR-based information gateway transforming raw field data into prioritized, actionable tasks; an SMS-based OTP verification system for visit accountability; a “7-Day Logic” for automated task reassignment; a “What-If” Simulator for managers to model the impact of rule changes on health-worker workloads."
+        "body": "End-to-end design and development of the Admin Web Portal and Supervisor Mobile Application, the FHIR-based information gateway, SMS OTP verification, 7-Day Logic and the What-If Simulator.",
       },
       {
         "__component": "story.text-block",
@@ -5286,7 +5310,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
   },
   "registry-assessment": {
     "title": "Community Health Worker Registry Assessment Project",
-    "summary": "As the importance of Community Health Worker (CHW) programs grows, so does the need for countries to optimize and integrate them into broader workforce strategies. Accurate, up-to-date data on CHWs — location, qualifications, activities — is critical for strategic decision-making and for maintaining a Community Health Worker Master List (CHWML).",
+    "summary": "As the importance of Community Health Worker (CHW) programs grows, so does the need for countries to optimize and integrate them into broader workforce strategies. Accurate, up-to-date data on CHWs (location, qualifications, activities) is critical for strategic decision-making and for maintaining a Community Health Worker Master List (CHWML). IntelliSOFT carried out this UNICEF-funded assessment of the current state of CHW registries in six countries, in line with UNICEF's Implementation Support Guide: Development of a National Georeferenced Community Health Worker Master List Hosted in a Registry.",
     "cardText": "As the importance of Community Health Worker (CHW) programs grows, so does the need for countries to optimize and integrate them into broader workforce strategies.",
     "eyebrow": "Uganda, Rwanda, Liberia, Libya, Zimbabwe, Côte d’Ivoire · Community Health and Frontline Workforce Solutions",
     "region": "Uganda, Rwanda, Liberia, Libya, Zimbabwe, Côte d’Ivoire",
@@ -5316,7 +5340,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Project overview",
         "eyebrow": "Project overview",
         "heading": "About the project",
-        "body": "As the importance of Community Health Worker (CHW) programs grows, so does the need for countries to optimize and integrate them into broader workforce strategies. Accurate, up-to-date data on CHWs — location, qualifications, activities — is critical for strategic decision-making and for maintaining a Community Health Worker Master List (CHWML).",
+        "body": "As the importance of Community Health Worker (CHW) programs grows, so does the need for countries to optimize and integrate them into broader workforce strategies. Accurate, up-to-date data on CHWs (location, qualifications, activities) is critical for strategic decision-making and for maintaining a Community Health Worker Master List (CHWML). IntelliSOFT carried out this UNICEF-funded assessment of the current state of CHW registries in six countries, in line with UNICEF's Implementation Support Guide: Development of a National Georeferenced Community Health Worker Master List Hosted in a Registry.",
         "lead": true,
         "ruleBelow": true
       },
@@ -5342,14 +5366,14 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "Conducted a thorough assessment of the current state of community health worker registries in Uganda, Rwanda, Liberia, Libya, Zimbabwe and Côte d’Ivoire — funded by UNICEF — producing a country report for each, with strategic recommendations to inform future planning and monitoring."
+        "body": "Assessing the current state of CHW registries in each country and producing a country report for each, to give governments and partners a clear picture of where their registry stands and what to strengthen next."
       }
     ],
     "seo": null
   },
   "botswana-emr": {
     "title": "Centralized Electronic Medical Records System Project (Botswana)",
-    "summary": "Centralized EMR systems can provide significant benefits to national healthcare systems; the COVID-19 pandemic highlighted that most EMRs, due to widespread decentralization, could not “talk” to one another. IntelliSOFT was contracted to lead the development and rollout of a centralized OpenMRS-based EMR system for the Ministry of Health and Wellness, Botswana, a government-funded project implemented through the Botswana Institute for Technology Research and Innovation (BITRI), anticipated for nationwide implementation across over 400 health facilities.",
+    "summary": "Centralized EMR systems can provide significant benefits to national healthcare systems; the COVID-19 pandemic highlighted that most EMRs, due to widespread decentralization, could not “talk” to one another. IntelliSOFT was contracted to lead the development and rollout of a centralized OpenMRS-based EMR system for the Ministry of Health and Wellness, Botswana, a government-funded project implemented through the Botswana Institute for Technology Research and Innovation (BITRI). The system is anticipated to reach over 400 health facilities nationwide.",
     "cardText": "Centralized EMR systems can provide significant benefits to national healthcare systems; the COVID-19 pandemic highlighted that most EMRs, due to widespread decentralization, could not “talk” to one another.",
     "eyebrow": "Botswana · Health System Strengthening",
     "region": "Botswana",
@@ -5383,7 +5407,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Project overview",
         "eyebrow": "Project overview",
         "heading": "About the project",
-        "body": "Centralized EMR systems can provide significant benefits to national healthcare systems; the COVID-19 pandemic highlighted that most EMRs, due to widespread decentralization, could not “talk” to one another. IntelliSOFT was contracted to lead the development and rollout of a centralized OpenMRS-based EMR system for the Ministry of Health and Wellness, Botswana, a government-funded project implemented through the Botswana Institute for Technology Research and Innovation (BITRI), anticipated for nationwide implementation across over 400 health facilities.",
+        "body": "Centralized EMR systems can provide significant benefits to national healthcare systems; the COVID-19 pandemic highlighted that most EMRs, due to widespread decentralization, could not “talk” to one another. IntelliSOFT was contracted to lead the development and rollout of a centralized OpenMRS-based EMR system for the Ministry of Health and Wellness, Botswana, a government-funded project implemented through the Botswana Institute for Technology Research and Innovation (BITRI). The system is anticipated to reach over 400 health facilities nationwide.",
         "lead": true,
         "ruleBelow": true
       },
