@@ -51,6 +51,7 @@ export default async function ContactPage() {
               footnote={page.footnote}
               buttonClass="btn--brand"
               messageLabel="What are you working on?"
+              fieldConfig={page.formFields}
             />
           </div>
         </div>

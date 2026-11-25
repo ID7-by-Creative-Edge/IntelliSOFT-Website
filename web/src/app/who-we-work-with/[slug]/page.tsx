@@ -60,6 +60,7 @@ export default async function AudiencePageRoute({ params }: Params) {
         location="Nairobi, Kenya"
         address="One Padmore Place, George Padmore Road"
         phone={phone}
+        recipientEmail={process.env.LEAD_AUDIENCE_EMAIL}
       />
     ),
   };

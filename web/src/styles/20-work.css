@@ -27,21 +27,46 @@
   max-width: var(--wxw);
   margin: 0 auto;
 }
-.wx__top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
+/* filter bar: matches the insbar style from the insights page */
+.wx__filterbar {
+  margin-bottom: clamp(14px, 1.4vw, 22px);
 }
-.wx__label {
+.wx__inner .wx__filterbar {
+  padding-left: 0;
+  padding-right: 0;
+}
+.wx__filterbar .insbar__inner {
+  max-width: none;
   margin: 0;
-  font-size: calc(11px * var(--ts) * var(--lg));
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--brand);
+  padding: clamp(18px, 1.8vw, 28px) 0;
+  justify-content: space-between;
+}
+.wx__filterbar .insbar__controls {
+  gap: 10px;
+}
+.wx__searchbox {
+  position: relative;
+}
+.wx__searchbox .insfield {
+  padding-left: 36px;
+}
+.wx__searchicon {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  translate: 0 -50%;
+  color: var(--muted);
+  pointer-events: none;
+}
+/* scope chips + reset on the same row, reset pushed right */
+.wx__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(14px, 1.4vw, 22px);
 }
 .wx__reset {
+  margin-left: auto;
   padding: 0;
   border: 0;
   background: none;
@@ -51,66 +76,10 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
+  white-space: nowrap;
 }
 .wx__reset:hover {
   color: var(--coral);
-}
-.wx__search {
-  position: relative;
-  margin-top: clamp(14px, 1.4vw, 24px);
-}
-.wx__searchicon {
-  position: absolute;
-  top: 50%;
-  left: 20px;
-  translate: 0 -50%;
-  color: var(--coral);
-  pointer-events: none;
-}
-.wx__searchinput {
-  width: 100%;
-  padding: 15px 22px 15px 52px;
-  border: 1px solid #d5e3e6;
-  border-radius: 99px;
-  background: #fff;
-  font: inherit;
-  font-size: calc(14.5px * var(--ts) * var(--lg));
-  color: var(--ink);
-  transition: border-color 0.3s ease;
-}
-.wx__searchinput::placeholder {
-  color: var(--muted);
-}
-.wx__searchinput:focus {
-  outline: none;
-  border-color: var(--coral);
-}
-.wx__filters {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 1vw, 20px);
-  margin-top: clamp(14px, 1.4vw, 24px);
-}
-.wx__field label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: calc(13px * var(--ts) * var(--lg));
-  font-weight: 500;
-  color: var(--ink);
-}
-.wx__bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 16px;
-  margin-top: clamp(16px, 1.6vw, 26px);
-  padding-bottom: clamp(18px, 1.8vw, 30px);
-  border-bottom: 1px solid #e6eff1;
-}
-.wx__status {
-  margin: 0;
-  font-size: calc(12.5px * var(--ts) * var(--lg));
-  color: var(--muted);
 }
 
 .wgrid {

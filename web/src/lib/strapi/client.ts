@@ -82,7 +82,7 @@ export async function getContactPage(): Promise<ContactPage> {
   const { isEnabled: draft } = await draftMode();
   try {
     const page = await strapiGet<ContactPage>(
-      "contact-page?populate[seo][populate]=shareImage&populate[details]=true&populate[rfpItems]=true&populate[faqs]=true",
+      "contact-page?populate[seo][populate]=shareImage&populate[details]=true&populate[rfpItems]=true&populate[faqs]=true&populate[formFields][populate][options]=true",
       draft,
     );
     if (!page?.heading) throw new Error("Contact page is empty");

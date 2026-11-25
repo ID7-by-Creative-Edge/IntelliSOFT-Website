@@ -379,8 +379,8 @@ export const fallbackContactPage: ContactPage = {
   ],
   rfpNote: "We acknowledge all RFPs within 24 hours.",
   rfpEmailHeading: "RFP email route",
-  rfpEmailText: "Send your formal request to either address",
-  rfpEmail: "drioba@intellisoftkenya.com, businessdevelopment@intellisoftkenya.com",
+  rfpEmailText: "Send your formal request to",
+  rfpEmail: "businessdevelopment@intellisoftkenya.com",
   rfpEmailFoot: "We'll confirm receipt and route it to the right team.",
   faqHeading: "Frequently asked questions",
   // The design shows five questions and only the first answer; the other answers are draft copy for the client to confirm.

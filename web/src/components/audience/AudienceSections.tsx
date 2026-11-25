@@ -273,6 +273,7 @@ export function Conversation({
   location,
   address,
   phone,
+  recipientEmail,
 }: {
   block: AudienceBlock;
   messageLabel?: string | null;
@@ -281,6 +282,7 @@ export function Conversation({
   location: string;
   address: string;
   phone?: string;
+  recipientEmail?: string;
 }) {
   return (
     <section id="conversation" className="apw apw--mist apw--last" aria-labelledby="conv-h">
@@ -306,6 +308,7 @@ export function Conversation({
             buttonClass="btn--brand"
             messageLabel={messageLabel ?? undefined}
             compact
+            recipientEmail={recipientEmail}
           />
         </div>
       </div>

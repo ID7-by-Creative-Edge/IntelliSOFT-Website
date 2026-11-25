@@ -11,6 +11,11 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "name": {
+      "type": "string",
+      "default": "Homepage",
+      "required": false
+    },
     "seo": {
       "type": "component",
       "repeatable": false,

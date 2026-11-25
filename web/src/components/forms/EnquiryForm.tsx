@@ -5,6 +5,7 @@ import { getAttribution } from "@/lib/analytics/attribution";
 import { CONTACT_COUNTRIES, CONTACT_ROLES, CONTACT_SOURCES } from "@/content/contact-options";
 import { Roll } from "@/components/ui/Roll";
 import { track } from "@/lib/analytics/track";
+import type { FormField } from "@/types/content";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -22,6 +23,8 @@ export function EnquiryForm({
   compact = false,
   full = false,
   short = false,
+  fieldConfig,
+  recipientEmail,
 }: {
   formId: string;
   submitLabel: string;
@@ -35,12 +38,27 @@ export function EnquiryForm({
   full?: boolean;
   /** Just name, email and the message (for the careers page). */
   short?: boolean;
+  /** CMS-managed field definitions. When provided, overrides labels, placeholders, options and visibility for the full form. */
+  fieldConfig?: FormField[] | null;
+  /** Route this form's submissions to a specific recipient. Must match an address configured in env vars on the server. */
+  recipientEmail?: string;
 }) {
   const uid = useId();
   const form = useRef<HTMLFormElement>(null);
   const started = useRef(false);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  // Look up a field's CMS config; falls back to defaults so hardcoded and CMS-driven forms share one code path.
+  const FALLBACK_OPTIONS: Record<string, string[]> = { role: CONTACT_ROLES, country: CONTACT_COUNTRIES, source: CONTACT_SOURCES };
+  const fieldDef = (key: string) => fieldConfig?.find((f) => f.key === key);
+  const fieldLabel = (key: string, def: string) => fieldDef(key)?.label ?? def;
+  const fieldPlaceholder = (key: string, def: string) => fieldDef(key)?.placeholder ?? def;
+  const fieldHidden = (key: string) => fieldDef(key)?.hidden === true;
+  const fieldOptions = (key: string) => {
+    const opts = fieldDef(key)?.options;
+    return opts?.length ? opts.map((o) => o.label) : (FALLBACK_OPTIONS[key] ?? []);
+  };
 
   useEffect(() => {
     const el = form.current;
@@ -83,7 +101,7 @@ export function EnquiryForm({
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, attribution: getAttribution(), page: location.pathname }),
+        body: JSON.stringify({ ...data, attribution: getAttribution(), page: location.pathname, ...(recipientEmail ? { recipientEmail } : {}) }),
       });
       if (!res.ok) throw new Error(String(res.status));
       const { eventId } = (await res.json()) as { eventId: string };
@@ -184,26 +202,16 @@ export function EnquiryForm({
       {full ? (
         <>
           <div className="form__row">
-            {labelled("name", "Name", true, input("name", "Enter your full name", { autoComplete: "name", required: true }))}
-            {labelled(
-              "email",
-              "Email",
-              true,
-              input("email", "name@organisation.com", { type: "email", autoComplete: "email", required: true }),
-            )}
+            {labelled("name", fieldLabel("name", "Name"), true, input("name", fieldPlaceholder("name", "Enter your full name"), { autoComplete: "name", required: true }))}
+            {labelled("email", fieldLabel("email", "Email"), true, input("email", fieldPlaceholder("email", "name@organisation.com"), { type: "email", autoComplete: "email", required: true }))}
           </div>
           <div className="form__row">
-            {labelled(
-              "organisation",
-              "Organisation",
-              true,
-              input("organisation", "Enter organisation name", { autoComplete: "organization", required: true }),
-            )}
-            {labelled("role", "Role", true, select("role", "Select your role", CONTACT_ROLES))}
+            {labelled("organisation", fieldLabel("organisation", "Organisation"), true, input("organisation", fieldPlaceholder("organisation", "Enter organisation name"), { autoComplete: "organization", required: true }))}
+            {labelled("role", fieldLabel("role", "Role"), true, select("role", fieldPlaceholder("role", "Select your role"), fieldOptions("role")))}
           </div>
           <div className="form__row">
-            {labelled("country", "Country", true, select("country", "Select country", CONTACT_COUNTRIES))}
-            {labelled("source", "How did you hear about us?", false, select("source", "Optional", CONTACT_SOURCES))}
+            {labelled("country", fieldLabel("country", "Country"), true, select("country", fieldPlaceholder("country", "Select country"), fieldOptions("country")))}
+            {!fieldHidden("source") && labelled("source", fieldLabel("source", "How did you hear about us?"), false, select("source", fieldPlaceholder("source", "Optional"), fieldOptions("source")))}
           </div>
         </>
       ) : short ? (
@@ -226,14 +234,14 @@ export function EnquiryForm({
       )}
       <div className={full ? "field field--static" : "field"}>
         <label htmlFor={`${uid}-message`} className="field__label">
-          {messageLabel}
+          {fieldLabel("message", messageLabel)}
           {full && " *"}
         </label>
         <textarea
           id={`${uid}-message`}
           name="message"
           rows={full ? 6 : 5}
-          placeholder={full ? "Describe the challenge, timeline, and any systems involved." : " "}
+          placeholder={full ? fieldPlaceholder("message", "Describe the challenge, timeline, and any systems involved.") : " "}
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? `${uid}-message-err` : undefined}
         />

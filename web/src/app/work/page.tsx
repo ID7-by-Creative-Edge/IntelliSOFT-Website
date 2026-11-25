@@ -17,8 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata(page.seo, "/work");
 }
 
-export default async function WorkPage() {
-  const [{ settings }, page, studies] = await Promise.all([getSiteContent(), getCaseStudiesPage(), getCaseStudies()]);
+export default async function WorkPage({ searchParams }: { searchParams: Promise<{ country?: string }> }) {
+  const [{ settings }, page, studies, params] = await Promise.all([getSiteContent(), getCaseStudiesPage(), getCaseStudies(), searchParams]);
+  const initialCountry = params.country ?? "";
 
   return (
     <>
@@ -27,7 +28,7 @@ export default async function WorkPage() {
       <main id="main" className="workpage">
         <WorkHero page={page} />
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Our Work" }]} />
-        <ProjectExplorer label={page.filterLabel} selectionNote={page.selectionNote} totalLabel={page.totalLabel} studies={studies} />
+        <ProjectExplorer label={page.filterLabel} selectionNote={page.selectionNote} totalLabel={page.totalLabel} studies={studies} initialCountry={initialCountry} />
 
         <CtaBand
           eyebrow={page.ctaEyebrow}

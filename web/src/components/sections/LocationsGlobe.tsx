@@ -79,9 +79,15 @@ export function LocationsGlobe({
             <h3 className="wmap__place">{current.name}</h3>
             {current.text && <p className="wmap__text">{current.text}</p>}
             {current.address && <p className="wmap__addr">{current.address}</p>}
-            {current.linkLabel && current.linkUrl && (
+            {current.hq && current.linkLabel && current.linkUrl && (
               <Link href={current.linkUrl} className="wmap__go" data-track="map" data-track-id={current.name} data-track-location="home_map">
                 {current.linkLabel}
+                <ArrowRight size={13} />
+              </Link>
+            )}
+            {!current.hq && (
+              <Link href={`/work?country=${encodeURIComponent(current.name)}`} className="wmap__go" data-track="map" data-track-id={current.name} data-track-location="home_map_work">
+                View our work in {current.name}
                 <ArrowRight size={13} />
               </Link>
             )}

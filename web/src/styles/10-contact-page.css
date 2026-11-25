@@ -185,12 +185,13 @@
 .field--static {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  padding-top: 14px;
 }
 .field--static .field__label {
   position: static;
   translate: none;
   transform: none;
+  margin-bottom: 3px;
   padding: 0;
   background: none;
   font-size: calc(12.5px * var(--ts));

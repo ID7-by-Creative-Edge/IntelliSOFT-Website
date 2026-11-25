@@ -88,6 +88,11 @@
       "type": "component",
       "repeatable": true,
       "component": "shared.detail"
+    },
+    "formFields": {
+      "type": "component",
+      "repeatable": true,
+      "component": "forms.form-field"
     }
   }
 }

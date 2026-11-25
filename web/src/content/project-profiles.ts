@@ -5135,7 +5135,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
     "seo": null
   },
   "chanjoke": {
-    "title": "OpenCHANJO (formerly ChanjoKE enhancement)",
+    "title": "OpenCHANJO",
     "summary": "The Ministry of Health in Kenya is committed to controlling, eliminating, and eradicating vaccine-preventable diseases; the National Vaccines and Immunization Program has led to the elimination of Maternal Neonatal Tetanus and near-eradication of Poliomyelitis. PATH – Digital Square, through USAID, contracted IntelliSOFT to enhance ChanjoKE (Kenya’s Covid-19 registry system) into OpenCHANJO, a scalable, FHIR-native national immunization registry covering all routine immunizations.",
     "cardText": "The Ministry of Health in Kenya is committed to controlling, eliminating, and eradicating vaccine-preventable diseases; the National Vaccines and Immunization Program has led to the elimination of Maternal Neonatal Tetanus and near-eradication of Poliomyelitis.",
     "eyebrow": "Kenya · Disease and Program-Specific Digital Solutions — Immunization",

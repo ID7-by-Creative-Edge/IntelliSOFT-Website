@@ -57,8 +57,19 @@ export async function POST(req: Request) {
     `attribution: ${JSON.stringify(body.attribution ?? {}).slice(0, 2000)}`,
   ].join("\n");
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, LEAD_TO_EMAIL, LEAD_FROM_EMAIL } = process.env;
-  if (!SMTP_HOST || !LEAD_TO_EMAIL) {
+  // `recipientEmail` lets specific forms route to a different address (e.g. audience pages → Dr. Rioba).
+  // Only allow addresses explicitly listed in env vars; ignore anything else to prevent open relay abuse.
+  const ALLOWED_RECIPIENTS = [
+    process.env.LEAD_TO_EMAIL,
+    process.env.LEAD_AUDIENCE_EMAIL,
+  ].filter(Boolean) as string[];
+  const requestedRecipient = typeof body.recipientEmail === "string" ? body.recipientEmail.trim() : "";
+  const toEmail = (requestedRecipient && ALLOWED_RECIPIENTS.includes(requestedRecipient))
+    ? requestedRecipient
+    : (process.env.LEAD_TO_EMAIL ?? "");
+
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, LEAD_FROM_EMAIL } = process.env;
+  if (!SMTP_HOST || !toEmail) {
     if (process.env.NODE_ENV !== "production") {
       console.warn("[lead] SMTP not configured, logging instead:\n" + text);
       return NextResponse.json({ ok: true, eventId });
@@ -74,8 +85,8 @@ export async function POST(req: Request) {
       auth: SMTP_USER ? { user: SMTP_USER, pass: SMTP_PASS } : undefined,
     });
     await transport.sendMail({
-      from: LEAD_FROM_EMAIL ?? LEAD_TO_EMAIL,
-      to: LEAD_TO_EMAIL,
+      from: LEAD_FROM_EMAIL ?? toEmail,
+      to: toEmail,
       replyTo: lead.email,
       subject: newsletter ? `Newsletter sign-up: ${lead.email}` : `Website enquiry from ${lead.name}`,
       text,

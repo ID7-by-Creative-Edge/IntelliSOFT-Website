@@ -32,7 +32,7 @@ const handBuiltCaseStudies: CaseStudy[] = [
     filterSolution: "National health systems",
     filterArea: "Disease and Program-Specific Digital Solutions — Immunization",
     filterPartner: "PATH Digital Square",
-    title: "Strengthening Immunisation Information in Kenya",
+    title: "OpenCHANJO",
     summary:
       "Working with PATH Digital Square and Kenya's Ministry of Health, we contributed to enhancing OpenCHANJO for routine immunisation, using FHIR and WHO SMART Guidelines to support interoperability.",
     ctaLabel: "View the OpenCHANJO Project",

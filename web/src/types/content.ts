@@ -449,6 +449,16 @@ export interface ContactDetail {
   label: string;
   value: string;
 }
+export type FormFieldKey = "name" | "phone" | "email" | "organisation" | "role" | "country" | "source" | "message";
+
+export interface FormField {
+  key: FormFieldKey;
+  label: string;
+  placeholder?: string | null;
+  hidden?: boolean | null;
+  options?: { label: string }[] | null;
+}
+
 export interface ContactPage {
   seo: Seo;
   heading: string;
@@ -474,6 +484,8 @@ export interface ContactPage {
   faqHeading?: string | null;
   /** label = question, value = answer */
   faqs?: ContactDetail[] | null;
+  /** CMS-managed form field definitions; falls back to hardcoded config when empty. */
+  formFields?: FormField[] | null;
 }
 
 export interface SiteContent {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight } from "@/components/ui/ArrowRight";
 import { Dropdown } from "@/components/ui/Dropdown";
 import { Roll } from "@/components/ui/Roll";
@@ -29,14 +29,15 @@ export function ProjectExplorer({
   selectionNote,
   totalLabel,
   studies,
+  initialCountry = "",
 }: {
   label?: string | null;
   selectionNote?: string | null;
   totalLabel?: string | null;
   studies: CaseStudy[];
+  initialCountry?: string;
 }) {
-  const uid = useId();
-  const [filters, setFilters] = useState<Filters>(NONE);
+  const [filters, setFilters] = useState<Filters>({ ...NONE, country: initialCountry });
   const [query, setQuery] = useState("");
   const [onlyCaseStudies, setOnlyCaseStudies] = useState(false);
   const [page, setPage] = useState(1);
@@ -113,16 +114,15 @@ export function ProjectExplorer({
     setPage(1);
   };
 
-  const select = (key: keyof Filters, text: string, all: string) => (
-    <div className="wx__field">
-      <label htmlFor={`${uid}-${key}`}>{text}</label>
-      <Dropdown
-        id={`${uid}-${key}`}
-        value={filters[key]}
-        onChange={set(key)}
-        options={[{ value: "", label: all }, ...options[key]]}
-      />
-    </div>
+  const select = (key: keyof Filters, prefix: string, all: string) => (
+    <Dropdown
+      pill
+      prefix={`${prefix}:`}
+      ariaLabel={prefix}
+      value={filters[key]}
+      onChange={set(key)}
+      options={[{ value: "", label: all }, ...options[key]]}
+    />
   );
 
   // page numbers: first, the ones around the current page, last, with "…" for the gaps
@@ -135,37 +135,33 @@ export function ProjectExplorer({
   return (
     <section className="wx" aria-label="Projects" ref={section}>
       <div className="wx__inner">
-        <div className="wx__top">
-          <p className="wx__label">{label ?? "Find a comparable project"}</p>
-          <button type="button" className="wx__reset" onClick={reset}>
-            Reset filters
-          </button>
-        </div>
-
-        <div className="wx__search">
-          <svg className="wx__searchicon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-            <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-            <path d="M13 13l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-          <input
-            type="search"
-            className="wx__searchinput"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setPage(1);
-            }}
-            placeholder="Search projects by name, country, partner or technology"
-            aria-label="Search projects"
-            autoComplete="off"
-          />
-        </div>
-
-        <div className="wx__filters">
-          {select("country", "Country", "All countries")}
-          {select("solution", "Solution Type", "All solution types")}
-          {select("area", "Category", "All categories")}
-          {select("partner", "Partner/Funder", "All partners & funders")}
+        <div className="insbar wx__filterbar">
+          <div className="insbar__inner">
+            <div className="wx__searchbox">
+              <svg className="wx__searchicon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                <path d="M13 13l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+              <input
+                type="search"
+                className="insfield insfield--search"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setPage(1);
+                }}
+                placeholder="Search projects"
+                aria-label="Search projects"
+                autoComplete="off"
+              />
+            </div>
+            <div className="insbar__controls">
+              {select("country", "Country", "All countries")}
+              {select("solution", "Solution", "All solutions")}
+              {select("area", "Category", "All categories")}
+              {select("partner", "Partner", "All partners")}
+            </div>
+          </div>
         </div>
 
         <div className="wx__bar">
@@ -177,9 +173,9 @@ export function ProjectExplorer({
               Case studies
             </button>
           </div>
-          <p className="wx__status" role="status" aria-live="polite">
-            {active ? `${shown.length} matching projects` : "No filters selected"} · {selectionNote ?? "Browse selected work below"}
-          </p>
+          <button type="button" className="wx__reset" onClick={reset}>
+            Reset filters
+          </button>
         </div>
 
         {visible.length > 0 ? (
