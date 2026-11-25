@@ -305,6 +305,24 @@
   gap: 10px;
   justify-content: flex-end;
 }
+.consent__privacy-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.footer__cookie-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: calc(10.5px * var(--ts));
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.2s ease;
+}
+.footer__cookie-btn:hover {
+  color: #fff;
+}
 .notfound {
   min-height: 70vh;
   display: grid;

@@ -4,7 +4,7 @@ import { AnalyticsRoot } from "@/components/layout/AnalyticsRoot";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { GoogleTagManager, GoogleTagManagerNoScript } from "@/lib/analytics/gtm";
+import { GoogleAnalytics, GoogleTagManager, GoogleTagManagerNoScript } from "@/lib/analytics/gtm";
 import { INDEXING_ALLOWED, SITE_URL } from "@/lib/seo/metadata";
 import "./globals.css";
 
@@ -32,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BackToTop />
         <AnalyticsRoot />
         <GoogleTagManager />
+        <GoogleAnalytics />
       </body>
     </html>
   );

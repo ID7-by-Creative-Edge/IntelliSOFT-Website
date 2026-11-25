@@ -11,7 +11,8 @@ import { track } from "@/lib/analytics/track";
 function PageViews() {
   const pathname = usePathname();
   useEffect(() => {
-    captureAttribution();
+    // is_attr_first must only be written after the user has accepted analytics consent.
+    if (getStoredConsent()?.analytics) captureAttribution();
     track("page_view", {
       page_path: pathname,
       page_title: document.title,
@@ -55,20 +56,26 @@ function ClickTracking() {
   return null;
 }
 
+const HAS_ANALYTICS = !!(process.env.NEXT_PUBLIC_GTM_ID || process.env.NEXT_PUBLIC_GA4_ID);
+
 function ConsentBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    // Reading localStorage is only possible after mount; avoids an SSR/client mismatch.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // Show banner on first visit (no stored choice). Re-open via open-consent-settings event.
     setVisible(getStoredConsent() === null);
+    const handler = () => setVisible(true);
+    window.addEventListener("open-consent-settings", handler);
+    return () => window.removeEventListener("open-consent-settings", handler);
   }, []);
 
-  if (!process.env.NEXT_PUBLIC_GTM_ID || !visible) return null;
+  if (!HAS_ANALYTICS || !visible) return null;
 
-  const choose = (all: boolean) => {
-    applyConsent({ analytics: all, marketing: all });
-    track("consent_update", { analytics: all, marketing: all });
+  const choose = (analytics: boolean) => {
+    // Per client spec: Accept grants analytics_storage only; marketing stays denied.
+    applyConsent({ analytics, marketing: false });
+    if (analytics) captureAttribution(); // write is_attr_first now that consent is granted
+    track("consent_update", { analytics, marketing: false });
     setVisible(false);
   };
 
@@ -76,7 +83,10 @@ function ConsentBanner() {
     <div className="consent" role="region" aria-label="Cookie consent">
       <p>
         We use cookies to understand how the site is used and to measure our outreach. You can accept or decline
-        non-essential cookies.
+        non-essential cookies.{" "}
+        <a href="/privacy" className="consent__privacy-link">
+          Privacy policy
+        </a>
       </p>
       <div className="consent__actions">
         <button type="button" className="btn btn--outline" onClick={() => choose(false)}>

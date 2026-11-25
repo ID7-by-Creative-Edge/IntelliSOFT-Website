@@ -348,7 +348,7 @@ export const fallbackContent: SiteContent = {
   },
 };
 
-/** Contact page copy, used until the "Contact Page" entry is published in Strapi. Opening hours are a placeholder to confirm. */
+/** Contact page copy, used until the "Contact Page" entry is published in Strapi. */
 export const fallbackContactPage: ContactPage = {
   seo: {
     metaTitle: "Contact IntelliSOFT Consulting | Digital Health Partner in Nairobi",
@@ -363,6 +363,7 @@ export const fallbackContactPage: ContactPage = {
     { label: "WhatsApp", value: "+254 711 466 263" },
     { label: "Phone", value: "+254 711 466 263 / +254 113 891 261" },
     { label: "Location", value: "One Padmore Place, George Padmore Road, Kilimani, Nairobi" },
+    { label: "Opening Hours", value: "Monday – Friday, 8 am – 5 pm (EAT)" },
   ],
   submitLabel: "Send a message",
   footnote: "Prefer to call? Reach us on WhatsApp or phone.",

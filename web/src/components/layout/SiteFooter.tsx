@@ -1,6 +1,7 @@
 import Image from "@/components/ui/SiteImage";
 import Link from "next/link";
 import { AfricaNetwork } from "@/components/ui/AfricaNetwork";
+import { CookieSettingsButton } from "@/components/layout/CookieSettingsButton";
 import { LetterReveal } from "@/components/ui/LetterReveal";
 import { Roll } from "@/components/ui/Roll";
 import type { SiteSettings } from "@/types/content";
@@ -59,6 +60,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <span>{settings.copyright}</span>
           <div className="footer__legal-end">
             <span>{settings.ownership}</span>
+            <CookieSettingsButton />
             <SocialIcons links={settings.socialLinks} />
           </div>
         </div>

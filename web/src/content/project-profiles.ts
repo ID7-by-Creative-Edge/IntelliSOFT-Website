@@ -4646,11 +4646,11 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
       },
       {
         "__component": "story.text-block",
-        "anchor": "key-focus",
-        "navLabel": "Key Focus",
-        "eyebrow": "Key Focus",
-        "heading": "Key Focus",
-        "body": "Cybersecurity, confidentiality, privacy."
+        "anchor": "approach",
+        "navLabel": "Approach",
+        "eyebrow": "Approach",
+        "heading": "How we developed it",
+        "body": "The guidance was developed through a systematic literature review, expert input from digital health practitioners and policymakers, in-country interviews and structured surveys — grounding the toolkits in the operational realities of LMICs rather than transplanting high-income-country frameworks."
       },
       {
         "__component": "story.text-block",
@@ -4666,7 +4666,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "Development of the guidance and toolkits for WHO."
+        "body": "Development of cybersecurity, confidentiality and privacy guidance and toolkits under contract to WHO, covering policy frameworks, risk assessment, incident response and data governance for LMICs."
       }
     ],
     "seo": null
@@ -4992,8 +4992,8 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
   },
   "mamas-hub": {
     "title": "Mama’s Hub",
-    "summary": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s traditional paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records. https://youtu.be/rHWFDxl27d0?si=DM3aBwF2CGN4YLbj",
-    "cardText": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s traditional paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records. https://youtu.be/rHWFDxl27d0?si=DM3aBwF2CGN4YLbj",
+    "summary": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s traditional paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records.",
+    "cardText": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s traditional paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records.",
     "eyebrow": "Kenya (Nakuru County) · Disease and Program-Specific Digital Solutions — RMNCH",
     "region": "Kenya (Nakuru County)",
     "photoNote": "Project screenshot to come: Mama’s Hub.",
@@ -5026,7 +5026,7 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "navLabel": "Project overview",
         "eyebrow": "Project overview",
         "heading": "About the project",
-        "body": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s traditional paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records. https://youtu.be/rHWFDxl27d0?si=DM3aBwF2CGN4YLbj",
+        "body": "Mama’s Hub is a comprehensive digital solution that was developed to transform maternal healthcare in Kenya by digitizing the Ministry of Health’s traditional paper-based Mother-Child Health Handbook (MOH 216) into a secure, real-time Maternal Health Information System (MHIS), supporting expectant mothers through every step of pregnancy without the risk of lost or fragmented records.",
         "lead": true,
         "ruleBelow": true
       },
@@ -5054,14 +5054,6 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
         "heading": "What we did",
         "body": "Development partner, building the platform on Google’s Open Health Stack (Android FHIR SDK)."
       },
-      {
-        "__component": "story.text-block",
-        "anchor": "app-on-play-store",
-        "navLabel": "App on Play Store",
-        "eyebrow": "App on Play Store",
-        "heading": "App on Play Store",
-        "body": "https://play.google.com/store/apps/details?id=com.intellisoft.kabarakmhis"
-      }
     ],
     "videoUrl": "https://youtu.be/zq72lpde22A?si=3ctwlJlGmQ0z54Ek",
     "videoTitle": "Mama’s Hub",
@@ -5125,11 +5117,19 @@ export const curatedDocText: Record<string, Partial<CaseStudy>> = {
       },
       {
         "__component": "story.text-block",
+        "anchor": "v2",
+        "navLabel": "v2 rebuild",
+        "eyebrow": "v2 rebuild",
+        "heading": "2023 rebuild",
+        "body": "In 2023 IntelliSOFT rebuilt NaCaRe-KE from the ground up — a full v2 of the platform — incorporating lessons from the initial deployment, expanded reporting capabilities, and improved interoperability with Kenya's national health information systems."
+      },
+      {
+        "__component": "story.text-block",
         "anchor": "role",
         "navLabel": "Our role",
         "eyebrow": "Our role",
         "heading": "What we did",
-        "body": "Design, development, implementation, and ongoing maintenance support; digitization of the existing paper-based notification process to support reporting from facility to national level."
+        "body": "Design, development, implementation, and ongoing maintenance support; digitization of the existing paper-based notification process to support reporting from facility to national level; and a complete v2 rebuild in 2023."
       }
     ],
     "seo": null
