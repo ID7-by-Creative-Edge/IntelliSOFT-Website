@@ -35,6 +35,7 @@ services:
         # baked into the site when the image is built (change them = rebuild with `docker compose build web`)
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3200}
         NEXT_PUBLIC_GTM_ID: ${NEXT_PUBLIC_GTM_ID:-}
+        NEXT_PUBLIC_CALCOM_LINK: ${NEXT_PUBLIC_CALCOM_LINK:-}
         STRAPI_URL: http://cms:1337
     image: intellisoft-web
     restart: unless-stopped

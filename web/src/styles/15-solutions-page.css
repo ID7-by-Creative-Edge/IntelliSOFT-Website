@@ -346,6 +346,16 @@
     background-image: none;
   }
 }
+@media (max-width: 1200px) {
+  /* collapsed menu: active page uses color only, not a border highlight */
+  .header__nav a[aria-current="page"] {
+    border-bottom-color: #e3edee; /* same as the other separators */
+    color: var(--teal);
+  }
+  .header__nav a[aria-current="page"]::before {
+    color: var(--coral);
+  }
+}
 
 @media (max-width: 1000px) {
   .solhero__head {

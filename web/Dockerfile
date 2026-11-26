@@ -12,9 +12,11 @@ WORKDIR /app
 # STRAPI_URL is needed at build time too: next.config.ts uses it to allow images from the CMS.
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3200
 ARG NEXT_PUBLIC_GTM_ID=
+ARG NEXT_PUBLIC_CALCOM_LINK=
 ARG STRAPI_URL=http://cms:1337
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_GTM_ID=$NEXT_PUBLIC_GTM_ID \
+    NEXT_PUBLIC_CALCOM_LINK=$NEXT_PUBLIC_CALCOM_LINK \
     STRAPI_URL=$STRAPI_URL \
     NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules

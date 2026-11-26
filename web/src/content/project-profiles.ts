@@ -1737,7 +1737,7 @@ export const profileCaseStudies: CaseStudy[] = [
       }
     ],
     "filterPartner": "GOAL",
-    "videoUrl": "https://drive.google.com/file/d/1H95kr0aRGOIULV9o68M_rhQcnWbezmYo/view?usp=drive_link",
+    "videoUrl": "https://youtu.be/pPBoEFZY8Tw",
     "videoTitle": "Commtact GOAL: Global Digital Contact Tracing",
     "photoNote": "Project screenshot to come: Commtact GOAL: Global Digital Contact Tracing."
   },

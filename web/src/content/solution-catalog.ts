@@ -355,7 +355,13 @@ export const catalogSolutionPages: SolutionPage[] = [
       ["Fast deployment", "Built on Open Health Stack so a first version can be in use within days."],
       ["Dashboards", "A live view of cases for response teams."],
     ],
-    projects: ["nphiis", "ai-for-cervical-cancer-surveillance-and-decision"],
+    projects: [
+      "nphiis",
+      "commtact-goal-global-digital-contact-tracing",
+      "antimicrobial-resistance-and-hospital-acquired",
+      "ai-for-cervical-cancer-surveillance-and-decision",
+      "ohs-player",
+    ],
   }),
   page({
     slug: "cancer-registries",

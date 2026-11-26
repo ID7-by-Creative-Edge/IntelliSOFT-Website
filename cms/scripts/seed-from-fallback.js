@@ -31,6 +31,38 @@ async function main() {
   async function upload(media) {
     const ext = path.extname(media.url).toLowerCase();
     if (!MIME[ext]) {
+      // SVGs cannot be uploaded through Strapi's upload plugin (security rule).
+      // Instead, create a stub media record pointing to the static file path so
+      // that partner logos (which reference /images/partners/*.svg) are not null.
+      if (ext === '.svg') {
+        if (uploaded.has(media.url)) return uploaded.get(media.url);
+        const fileName = path.basename(media.url);
+        const existing = await app.db.query('plugin::upload.file').findOne({ where: { name: fileName } });
+        if (existing) {
+          uploaded.set(media.url, existing.id);
+          return existing.id;
+        }
+        const stub = await app.db.query('plugin::upload.file').create({
+          data: {
+            name: fileName,
+            alternativeText: media.alternativeText || '',
+            caption: null,
+            width: media.width || null,
+            height: media.height || null,
+            formats: null,
+            hash: path.basename(fileName, '.svg'),
+            ext: '.svg',
+            mime: 'image/svg+xml',
+            size: 0,
+            url: media.url,
+            provider: 'local',
+            provider_metadata: null,
+            folder_path: '/',
+          },
+        });
+        uploaded.set(media.url, stub.id);
+        return stub.id;
+      }
       skipped += 1;
       return null;
     }

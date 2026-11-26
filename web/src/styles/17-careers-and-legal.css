@@ -409,6 +409,32 @@
 .legal__section p:last-child {
   margin-bottom: 0;
 }
+.legal__section h3 {
+  margin: clamp(14px, 1.4vw, 22px) 0 8px;
+  font-size: calc(clamp(13px, 1vw, 16px) * var(--ts));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+/* paragraphs and lists that follow a sub-heading (e.g. "5.1 Website visitors") are indented */
+.legal__section h3 ~ p,
+.legal__section h3 ~ ul {
+  margin-left: 1.2em;
+}
+.legal__section ul {
+  margin: 0 0 12px;
+  padding-left: 1.6em;
+  list-style: disc;
+}
+.legal__section li {
+  margin-bottom: 6px;
+  font-size: calc(13.5px * var(--ts) * var(--lg));
+  line-height: 1.65;
+  color: var(--ink);
+}
+.legal__section li:last-child {
+  margin-bottom: 0;
+}
 
 @media (max-width: 900px) {
   .legal__grid {

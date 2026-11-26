@@ -1,68 +1,100 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IntelliSOFT checklist: content not yet added</title>
+<title>IntelliSOFT content gaps — updated 2026-11-25</title>
 <style>
-body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 16px;color:#1a1a1a}
-h1{font-size:22px} h2{font-size:17px;margin-top:28px}
-table{border-collapse:collapse;width:100%} td,th{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}
-.missing{background:#fff176} .done{background:#e8f5e9}
-.legend span{padding:2px 8px;border-radius:4px;margin-right:8px}
+body{font:15px/1.5 system-ui,sans-serif;max-width:960px;margin:32px auto;padding:0 16px;color:#1a1a1a}
+h1{font-size:22px} h2{font-size:17px;margin-top:32px;border-bottom:2px solid #eee;padding-bottom:4px}
+h3{font-size:14px;margin:20px 0 6px;color:#555;text-transform:uppercase;letter-spacing:.04em}
+table{border-collapse:collapse;width:100%;margin-bottom:16px} td,th{border:1px solid #ddd;padding:7px 10px;text-align:left;vertical-align:top;font-size:14px}
+th{background:#f5f5f5;font-weight:600}
+.open{background:#fff9c4} .done{background:#e8f5e9} .waiting{background:#e3f2fd} .wontdo{background:#f5f5f5;color:#888}
+.legend{display:flex;gap:16px;margin:12px 0 24px;font-size:13px}
+.legend span{padding:2px 10px;border-radius:4px;border:1px solid #ddd}
+p.note{font-size:13px;color:#555;margin:4px 0 12px}
 </style></head><body>
-<h1>IntelliSOFT checklist: content not yet added</h1>
-<p>Source: the "IntelliSOFT Checklist" Google Sheet (view only, so it could not be highlighted in place). Compared against the site content in <code>web/src/content</code> on 2026-11-11.</p>
-<p class="legend"><span class="missing">Not added</span><span class="done">Already on the site</span></p>
+<h1>IntelliSOFT website — content gap tracker</h1>
+<p class="note">Updated 2026-11-25. Previous version dated 2026-11-11 had many items as "Not added" that have since been completed. This version reflects the current state of <code>web/src/content</code> and the session notes through 2026-11-20.</p>
+<p class="note">Source documents: "IntelliSOFT Checklist" Google Sheet (id <code>12HmcKNsRM9FcKotezVH6N2kGlo6SsGmT9asJ8TNcdWc</code>) · Project Profiles doc (id <code>1Cayq1N0Km-StnBdb9z74lNOyIyO1jkIbobnJ1XR0oJU</code>) · Drive folder "Content and case studies".</p>
+<div class="legend">
+  <span class="open">Still open</span>
+  <span class="done">Done</span>
+  <span class="waiting">Waiting on client</span>
+  <span class="wontdo">Won't do / design rule</span>
+</div>
 
 <h2>Home page</h2>
 <table>
-<tr><th>Item from the sheet</th><th>Status</th><th>Detail</th></tr>
-<tr class="missing"><td>Schedule a demo: booking workflow (Calendly or similar, goes to the business development email)</td><td>Not added</td><td>No booking link anywhere in the code.</td></tr>
-<tr class="missing"><td>Who we work with: Ministry of Health &amp; Wellness Botswana, Liberia MOH, Mozambique MOH, Uganda MOH, Nigeria MOH</td><td>Not added as partners</td><td>BITRI is mentioned; the ministries are not listed.</td></tr>
-<tr class="missing"><td>Research partners and funders: Science for Africa Foundation, Gates Foundation, PSI</td><td>Not added</td><td>CMMB appears once; the other three do not appear at all.</td></tr>
-<tr class="done"><td>Contraceptive Innovation Business Intelligence Hub, OpenCHANJO</td><td>Added</td><td>On the audience pages.</td></tr>
-<tr class="missing"><td>Section below "We are trusted by": Disease surveillance content (Google Doc not yet supplied in the sheet)</td><td>Waiting on the client</td><td>AI in health and Open Health Stack docs are linked in the sheet; confirm the site text matches them.</td></tr>
-<tr class="missing"><td>3D globe for "Where we work" (aceternity github-globe)</td><td>Not done</td><td>Client suggestion; the current map is the existing one.</td></tr>
-<tr class="missing"><td>Testimonials: at least 3 real client quotes</td><td>Placeholders</td><td><code>fallback.ts</code> still holds "Placeholder testimonial" entries.</td></tr>
-<tr class="missing"><td>Featured news article on eCHIS (Google Doc linked in the sheet)</td><td>Not added</td><td>No eCHIS article in <code>articles-site.ts</code>.</td></tr>
-<tr class="missing"><td>Footer social links: YouTube channel</td><td>Not added</td><td>LinkedIn, X and Facebook exist. YouTube <code>@intellisoftconsultinglimit5450</code> is missing, and the X handle is written in lower case (<code>intellisoftltd</code>) versus <code>IntelliSOFTLtd</code> in the sheet. Facebook is not in the sheet, so confirm it is active.</td></tr>
+<tr><th>Item</th><th>Status</th><th>Detail / file</th></tr>
+<tr class="open"><td>Schedule a demo — booking workflow</td><td>Partial</td><td><code>/book-a-demo</code> page exists but redirects to <code>/contact</code> until <code>NEXT_PUBLIC_CALCOM_LINK</code> (format <code>account/event</code>) is set in <code>web/.env.local</code> and on Vercel, then redeployed.</td></tr>
+<tr class="open"><td>Testimonials — 3+ real client quotes</td><td>Open</td><td><code>fallback.ts</code> lines 322-324: only 1 real quote (Dr. Edwin, St. Joseph); 2 entries are "Placeholder testimonial". Waiting on approved client quotes.</td></tr>
+<tr class="done"><td>Who we work with — Ministry of Health logos (Botswana, Liberia, Mozambique, Uganda, Nigeria)</td><td>Done</td><td>Logos in <code>web/public/images/partners/</code> and registered in fallback.ts home logo strip. 2026-11-19.</td></tr>
+<tr class="done"><td>Research partners and funders — Science for Africa, Gates Foundation, PSI, CMMB</td><td>Done</td><td>Same logo strip. 2026-11-19.</td></tr>
+<tr class="done"><td>Featured eCHIS article on the home page</td><td>Done</td><td><code>articles-site.ts</code> slug <code>afya-nyumbani-echis3-open-health-stack</code>, <code>featuredRank: 1</code>. 2026-11-19.</td></tr>
+<tr class="done"><td>3D globe for "Where we work"</td><td>Done</td><td>Instanced mesh globe with 28 countries, pre-computed land data. 2026-11-17.</td></tr>
+<tr class="done"><td>YouTube footer social link</td><td>Done</td><td><code>fallback.ts</code> line 96: <code>@intellisoftconsultinglimit5450</code>. Added this stretch.</td></tr>
+<tr class="done"><td>X handle capitalisation</td><td>Done</td><td>Social URL is <code>x.com/IntelliSOFTLtd</code> (not lowercase). Matches the sheet.</td></tr>
+<tr class="waiting"><td>Facebook — confirm it is active</td><td>Waiting</td><td>Not in the sheet; the page is at <code>facebook.com/intelliSOFTConsulting/</code>. User to confirm.</td></tr>
 </table>
 
-<h2>Our Work (case studies)</h2>
+<h2>Our Work (/work and project pages)</h2>
 <table>
-<tr class="missing"><td>Rename "Living Goods NGSA" to "Next Generation Supervisor App (NGSA)"</td><td>Not done</td><td><code>case-studies.ts</code> line 323.</td></tr>
-<tr class="missing"><td>eHospital project content (PDF in the sheet), eCHIS V3 screenshots</td><td>Not added</td><td>Files linked on Drive, not downloaded.</td></tr>
-<tr class="missing"><td>Sticky filter bar on scroll; multi-select country filters with every project country</td><td>Not done</td><td>No sticky rule in <code>20-work.css</code>. Note: our design rules say no sticky bars, so this needs your decision.</td></tr>
-<tr class="missing"><td>Mama's Hub and NPHIIS cover images stretched</td><td>Check</td><td>Not verified in this pass.</td></tr>
+<tr><th>Item</th><th>Status</th><th>Detail / file</th></tr>
+<tr class="done"><td>Rename "Living Goods NGSA" → "Next Generation Supervisor App (NGSA)"</td><td>Done</td><td><code>case-studies.ts</code> line 531. Test confirms no "Living Goods NGSA" title.</td></tr>
+<tr class="done"><td>Cure International Hospital case study (from PDF)</td><td>Done</td><td><code>case-studies.ts</code> slug <code>cure-international-hospital-ehospital</code>. Photos in <code>web/public/images/work/cure-kenya-*.webp</code>. 2026-11-17.</td></tr>
+<tr class="done"><td>St Joseph Health Facility case study (from PDF)</td><td>Done</td><td><code>project-profiles.ts</code> slug <code>st-joseph-ehospital-implementation-and-ict</code>, story from PDF. 2026-11-17.</td></tr>
+<tr class="done"><td>South Sudan EMR case study (compare with PDF)</td><td>Done</td><td>Story replaced with PDF text; cover and gallery images added. 2026-11-17.</td></tr>
+<tr class="open"><td>Mama's Hub Play Store link</td><td>Open — verify</td><td><code>project-profiles.ts</code> line 5063 has the URL <code>play.google.com/…?id=com.intellisoft.kabarakmhis</code>. The old URL was 404ing; this one needs browser-checking to confirm it's live.</td></tr>
+<tr class="open"><td>eCHIS V3 screenshots / gallery</td><td>Open</td><td>The eCHIS V3 case study exists but gallery images have not been verified as the right screenshots. Waiting on client to supply updated ones from Drive.</td></tr>
+<tr class="open"><td>Disease Surveillance doc — 5 missing projects</td><td>Open</td><td>The doc covers NPHIIS + 5 more (CommTact GOAL, AMR/Hospital Acquired Infections, PvERS, PPB Clinical Trials, MCAZ ADR). NPHIIS is on the site. The other 5 are in <code>project-profiles.ts</code> but their <strong>showcase section</strong> wording from the Disease Surveillance doc has not been reviewed and applied.</td></tr>
+<tr class="open"><td>Open Health Stack showcase — NNDAK</td><td>Open</td><td>NNDAK is in <code>project-profiles.ts</code> but has no entry in <code>solution-pages.ts</code> for the Open Health Stack page. Showcase wording from the Drive doc not applied.</td></tr>
+<tr class="open"><td>Open Health Stack showcase — OHS Player</td><td>Open</td><td>OHS Player is in <code>project-profiles.ts</code> but not in <code>solution-pages.ts</code>. Showcase wording from the Drive doc not applied.</td></tr>
+<tr class="open"><td>AI in Health Portfolio doc — compare wording</td><td>Open</td><td>AfyaAI, the two cervical cancer AI projects and the LLM patient summaries project are in <code>project-profiles.ts</code>. The AI in health page content has not been compared line-by-line against the client's AI in Health Portfolio doc.</td></tr>
+<tr class="open"><td>NPHIIS and Safe Mama page facts</td><td>Open</td><td>Previously noted as needing the doc's specific facts added. Not verified as resolved.</td></tr>
+<tr class="wontdo"><td>Sticky filter bar on /work scroll</td><td>Won't do</td><td>Design rules: no sticky or floating bars. Agreed not to implement.</td></tr>
 </table>
 
-<h2>About us: Our team</h2>
+<h2>Insights (/insights)</h2>
 <table>
-<tr class="missing"><td>Add Wilson Mutua, Quality Assurance Engineer (photo on Drive)</td><td>Not added</td><td>Not in <code>team.ts</code>.</td></tr>
-<tr class="missing"><td>Add Dr. Dorah Rioba, Senior Technical Lead (Business Development, Research &amp; Program Implementation)</td><td>Not added</td><td>Not in <code>team.ts</code>.</td></tr>
-<tr class="missing"><td>Fix spelling to "Mellissa"; add photos for Austin Munene and Mellissa</td><td>Not done</td><td>Site has "Melissa Akinyi" and Austin Munene with no photo (<code>noPhoto</code>).</td></tr>
-<tr class="missing"><td>Move Terry to the engineering and design team</td><td>Check</td><td>Terry Mochire is listed as Health AI Technical Delivery Lead; confirm which group that sits in.</td></tr>
+<tr><th>Item</th><th>Status</th><th>Detail / file</th></tr>
+<tr class="done"><td>eCHIS3 article — "Afya Nyumbani: Reimagining Frontline Healthcare with eCHIS3 and Open Health Stack"</td><td>Done</td><td><code>articles-site.ts</code> slug <code>afya-nyumbani-echis3-open-health-stack</code>, body from the Google Doc. 2026-11-19.</td></tr>
+<tr class="done"><td>Grand Challenges AI article</td><td>Done</td><td><code>articles-site.ts</code> slug <code>grand-challenges-ai-grant</code>. Full body text present.</td></tr>
+<tr class="open"><td>World AIDS Day 2022 (PDF from Drive)</td><td>Open — compare</td><td>An article tagged "World AIDS Day" exists in <code>articles-site.ts</code> (~line 972). Whether its body matches the PDF from the Drive folder has not been confirmed. The PDF may carry different or additional content.</td></tr>
+<tr class="open"><td>eHospital System Architecture Diagram (13-page PDF)</td><td>Open</td><td>Previously flagged: not on the site. Could go in Insights or the eHospital solution page.</td></tr>
+<tr class="open"><td>Kenya Editors' Guild interview video (YouTube ID <code>IgWvxfpznls</code>)</td><td>Open</td><td>Video exists on YouTube. Agreed it cannot go on the Team page; plan to put it on About was awaiting user go-ahead. Location and format not decided.</td></tr>
+<tr class="open"><td>OpenCHANJO and GOAL videos (.mov)</td><td>Open</td><td>Raw .mov files exist. Need YouTube upload or suitable hosting before they can be embedded.</td></tr>
 </table>
 
-<h2>Awards (5)</h2>
-<table><tr class="done"><td>Five recognitions</td><td>Added</td><td>Five entries in <code>about.ts</code>. Compare against the Google Doc linked in the sheet.</td></tr></table>
-
-
-<h2>Drive folder "Content and case studies"</h2>
-<p>Eleven files. <strong>Project Profiles</strong> lists about 70 projects; the site has 13 case studies, so roughly 49 are not on it. It also recommends a category and sub-category structure for the filters, and says to call ChanjoKE "OpenCHANJO".</p>
+<h2>About Us</h2>
 <table>
-<tr class="missing"><td>eCHIS 3 article, "Afya Nyumbani: Reimagining Frontline Healthcare with eCHIS3 and Open Health Stack" (the featured news article the sheet asks for)</td><td>Not on the site</td></tr>
-<tr class="missing"><td>Grand Challenges AI article, "IntelliSOFT Receives Grand Challenges Grant to Revolutionize…"</td><td>Not on the site (the Insights list has no Grand Challenges article)</td></tr>
-<tr class="missing"><td>World AIDS Day 2022 (PDF)</td><td>Not on the site (only World Polio Day and World Pneumonia Day 2022)</td></tr>
-<tr class="missing"><td>Cure International Hospital case study (PDF), St Joseph Health Facility case study (PDF)</td><td>No case study for either</td></tr>
-<tr class="done"><td>South Sudan EMR case study (PDF)</td><td>A South Sudan EMR case study exists; compare the text with the PDF</td></tr>
-<tr class="missing"><td>Disease Surveillance doc (6 projects: NPHIIS plus five more)</td><td>Only NPHIIS is on the site</td></tr>
-<tr class="missing"><td>Open Health Stack showcase doc (Mama's Hub, OpenCHANJO, NNDAK, NPHIIS, OHS Player)</td><td>NNDAK and OHS Player have no showcase entry; compare wording for the other three</td></tr>
-<tr class="missing"><td>AI in Health Portfolio doc (AfyaAI, cervical cancer AI, patient summaries)</td><td>Compare with the AI in health page text (not checked line by line)</td></tr>
+<tr><th>Item</th><th>Status</th><th>Detail / file</th></tr>
+<tr class="done"><td>Dr. Dorah Rioba — Senior Technical Lead</td><td>Done</td><td>Added to Leadership team in <code>about.ts</code> and <code>content/about.ts</code>. Photo present. 2026-11-16.</td></tr>
+<tr class="done"><td>Wilson Mutua — Quality Assurance Engineer</td><td>Done</td><td><code>team.ts</code> line 68 — <code>person()</code> entry (has photo).</td></tr>
+<tr class="done"><td>Mellissa Akinyi — fix spelling (Melissa → Mellissa)</td><td>Done</td><td><code>team.ts</code> line 80: "Mellissa Akinyi".</td></tr>
+<tr class="done"><td>Austin Munene — add photo</td><td>Done</td><td><code>team.ts</code> line 67: <code>person()</code> entry (no longer <code>noPhoto</code>).</td></tr>
+<tr class="waiting"><td>Terry Mochire — confirm team group</td><td>Waiting</td><td><code>team.ts</code> line 69: Terry is in the Engineering group as "Health AI Technical Delivery Lead". Checklist asked to move Terry to "Engineering and design". User to confirm which group applies.</td></tr>
+<tr class="waiting"><td>Eric Maira and Caleb Njaramba — photos</td><td>Waiting</td><td>Both added to <code>team.ts</code> but have <code>noPhoto</code>. Photos not supplied by the client.</td></tr>
+<tr class="done"><td>Awards and recognitions — 6 recognitions with descriptions</td><td>Done</td><td><code>web/src/content/recognitions.ts</code>: 6 recognitions from the client doc, accordion on About page, strips on 8 project pages. 2026-11-18.</td></tr>
 </table>
-<h3>Projects in the Project Profiles doc that are not case studies on the site</h3>
-<table>
-<tr><th colspan="2">Capacity Building and Training</th></tr><tr class="missing"><td>Africa on FHIR</td><td>Not on the site</td></tr><tr class="missing"><td>Digital Health Planning National Systems (DHPNS)</td><td>Not on the site</td></tr><tr class="missing"><td>Practical Application of WHO SMART Guidelines (US-CDC TAP)</td><td>Not on the site</td></tr><tr class="missing"><td>Uwezo wa Dijiti Kenya (UWADI-KE)</td><td>Not on the site</td></tr><tr class="missing"><td>Strengthening Research Regulation and Management in Kenya (KEMRI/NACOSTI/PPB)</td><td>Not on the site</td></tr><tr><th colspan="2">Advisory and policy</th></tr><tr class="missing"><td>OpenMRS Global Goods Rapid Project</td><td>Not on the site</td></tr><tr class="missing"><td>TAP SMART Guidelines</td><td>Not on the site</td></tr><tr class="missing"><td>Karen Hospital Data Protection and Compliance Roadmap</td><td>Not on the site</td></tr><tr class="missing"><td>AfCFTA-anchored Pharma Initiative</td><td>Not on the site</td></tr><tr class="missing"><td>TAP Uganda HIE, Data Protection, Privacy and Confidentiality Guidelines</td><td>Not on the site</td></tr><tr class="missing"><td>SMART Applications: DHA Certification and FHIR Alignment</td><td>Not on the site</td></tr><tr><th colspan="2">AI in health</th></tr><tr class="missing"><td>AI for Cervical Cancer: Surveillance and Decision Support</td><td>Not on the site</td></tr><tr class="missing"><td>AI-Powered CDSS and Cervical Cancer Population Registry</td><td>Not on the site</td></tr><tr class="missing"><td>LLM-Powered Patient Summaries: St. Joseph Health Centre</td><td>Not on the site</td></tr><tr class="missing"><td>Afya Guide</td><td>Not on the site</td></tr><tr class="missing"><td>Contraceptive Innovation Business Intelligence Hub</td><td>Not on the site</td></tr><tr class="missing"><td>AfyaAI</td><td>Not on the site</td></tr><tr><th colspan="2">Digital public infrastructure</th></tr><tr class="missing"><td>OpenHIE Specification Technical Contribution</td><td>Not on the site</td></tr><tr class="missing"><td>OHS Player</td><td>Not on the site</td></tr><tr><th colspan="2">Disease surveillance and regulation</th></tr><tr class="missing"><td>Commtact GOAL: Global Digital Contact Tracing</td><td>Not on the site</td></tr><tr class="missing"><td>AMR and Hospital Acquired Infections Surveillance Systems</td><td>Not on the site</td></tr><tr class="missing"><td>Pharmacovigilance Electronic Reporting System (PvERS)</td><td>Not on the site</td></tr><tr class="missing"><td>PPB Clinical Trials Registry upgrades</td><td>Not on the site</td></tr><tr class="missing"><td>MCAZ ADR E-Reporting and E-Clinical Trials Registry</td><td>Not on the site</td></tr><tr><th colspan="2">Maternal, child, cancer, malaria, NCDs</th></tr><tr class="missing"><td>MamaToto</td><td>Not on the site</td></tr><tr class="missing"><td>Newborn Nutrition Digital Adaptation Kit (NNDAK)</td><td>Not on the site</td></tr><tr class="missing"><td>Nairobi County NCD Quality Management System</td><td>Not on the site</td></tr><tr class="missing"><td>Digitization of National Guidelines for Establishment of Cancer Centers</td><td>Not on the site</td></tr><tr class="missing"><td>Total Cost of Ownership of Digital Health Interventions</td><td>Not on the site</td></tr><tr class="missing"><td>Oncology Module, Kenya EMR</td><td>Not on the site</td></tr><tr class="missing"><td>PMI Kinga Malaria</td><td>Not on the site</td></tr><tr><th colspan="2">Immunization</th></tr><tr class="missing"><td>Immunization Registry Digital Adaptation Kit (IR-DAK)</td><td>Not on the site</td></tr><tr class="missing"><td>WHO SMART Guidelines for Immunization, Nigeria</td><td>Not on the site</td></tr><tr><th colspan="2">Community and facility systems</th></tr><tr class="missing"><td>Digital Health Ecosystem Project</td><td>Not on the site</td></tr><tr class="missing"><td>St. Joseph eHospital Implementation and ICT Upgrade</td><td>Not on the site</td></tr><tr class="missing"><td>AfyaMoja</td><td>Not on the site</td></tr><tr class="missing"><td>PSI-FHIR Implementation for Remote Stewardship of Health Providers (Uganda)</td><td>Not on the site</td></tr><tr class="missing"><td>Liberia Electronic Medical Record System</td><td>Not on the site</td></tr><tr class="missing"><td>Mozambique Health Information Exchange</td><td>Not on the site</td></tr><tr class="missing"><td>Local Health System Sustainability (LHSS)</td><td>Not on the site</td></tr><tr class="missing"><td>PSS Insight V2</td><td>Not on the site</td></tr><tr class="missing"><td>Helium Health</td><td>Not on the site</td></tr><tr class="missing"><td>Bahir Dar Specialty Eye Center</td><td>Not on the site</td></tr><tr class="missing"><td>KenyaEMR+ Training and Deployment</td><td>Not on the site</td></tr><tr class="missing"><td>eHospital–M-TIBA Integration</td><td>Not on the site</td></tr><tr class="missing"><td>OpenMRS and Bahmni EPTS, Mozambique</td><td>Not on the site</td></tr><tr class="missing"><td>ODK-X Enhancement</td><td>Not on the site</td></tr><tr class="missing"><td>SDGs Monitoring and Reporting System for Africa</td><td>Not on the site</td></tr><tr class="missing"><td>eHospital: flagship product and implementation sites</td><td>Not on the site</td></tr></table>
-<p>Already on the site (13): OpenCHANJO immunisation, Botswana EMR, CHW Registry Assessment, South Sudan EMR, eCHIS V3.0, NGSA, Kisumu HIE, Digital Health Superhighway, NaCaRe-KE, NPHIIS, WHO Cybersecurity Guidelines, IGAD Cross-Border, Mama's Hub.</p>
 
-<h2>Waiting on the client (no content to compare yet)</h2>
-<p>Disease surveillance document link (blank in the sheet), full content for each solution and its single page, the four "Who we work with" single pages, careers portal designs, contact form fields, FAQ additions, news images and copy, privacy policy and terms approval.</p>
+<h2>Project Profiles doc sync</h2>
+<table>
+<tr><th>Item</th><th>Status</th><th>Detail</th></tr>
+<tr class="done"><td>All ~74 projects from the doc on the site</td><td>Done</td><td><code>web/scripts/sync-project-profiles.mjs</code> reads the live doc and regenerates <code>project-profiles.ts</code>. Last run 2026-11-19: 74 projects, 58 updated, 3 added. Re-run with <code>cd web && node scripts/sync-project-profiles.mjs</code> after the client edits the doc.</td></tr>
+<tr class="open"><td>Re-sync to pick up any doc edits since 2026-11-19</td><td>Open</td><td>The script reads the live Google Doc. Run it now to catch any changes the client has made in the last week.</td></tr>
+</table>
+
+<h2>Waiting on the client</h2>
+<p class="note">Items that cannot proceed until the client supplies something.</p>
+<table>
+<tr><th>Item</th><th>What is needed</th></tr>
+<tr class="waiting"><td>Disease surveillance document</td><td>The link in the sheet was blank when last checked. Client to share the doc for the 5 non-NPHIIS projects.</td></tr>
+<tr class="waiting"><td>Testimonials — approved quotes</td><td>At least 2 more real client quotes (Dr. Edwin's quote is already in place).</td></tr>
+<tr class="waiting"><td>Mama's Hub Play Store — confirm link is live</td><td>Client to verify the current Play Store URL for the app.</td></tr>
+<tr class="waiting"><td>eCHIS V3 screenshots</td><td>Updated screenshots from the Drive folder.</td></tr>
+<tr class="waiting"><td>Careers portal designs</td><td>Layouts and copy for the Careers portal not yet supplied.</td></tr>
+<tr class="waiting"><td>Privacy policy and terms</td><td>Legal text not yet approved; placeholder copy is in place.</td></tr>
+<tr class="waiting"><td>OpenCHANJO and GOAL .mov videos</td><td>Client to upload to YouTube so they can be embedded.</td></tr>
+<tr class="waiting"><td>Kenya Editors' Guild video — placement decision</td><td>Agreed the video (<code>IgWvxfpznls</code>) cannot go on the Team page. User to decide where it goes (About, Insights, project page).</td></tr>
+</table>
+
 </body></html>

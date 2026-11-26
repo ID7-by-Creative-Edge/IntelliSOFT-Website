@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import SiteImage from "@/components/ui/SiteImage";
 
 export interface GalleryShot {
@@ -17,8 +17,16 @@ const ratioOf = (shot: GalleryShot) => shot.width / shot.height;
 /** One large screenshot, shown whole, with a numbered thumbnail for each of the others. Arrow keys move between them. */
 export function ProductGallery({ shots }: { shots: GalleryShot[] }) {
   const [current, setCurrent] = useState(0);
+  const [expanded, setExpanded] = useState(false);
   const thumbs = useRef<(HTMLButtonElement | null)[]>([]);
   const shot = shots[current];
+
+  useEffect(() => {
+    if (!expanded) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setExpanded(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [expanded]);
 
   function select(index: number) {
     setCurrent(index);
@@ -57,7 +65,32 @@ export function ProductGallery({ shots }: { shots: GalleryShot[] }) {
             aria-hidden={i !== current}
           />
         ))}
+        <button type="button" className="pgal__expand" aria-label="Expand image" onClick={() => setExpanded(true)}>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M11 2h5v5M12 6l4-4M7 16H2v-5M6 12l-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
       </div>
+
+      {expanded && (
+        <div
+          className="pgal__light"
+          role="dialog"
+          aria-modal="true"
+          aria-label={shot.title ?? "Screenshot"}
+          onClick={(e) => { if (e.target === e.currentTarget) setExpanded(false); }}
+        >
+          <button type="button" className="pgal__light__close" onClick={() => setExpanded(false)} aria-label="Close">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+              <path d="M4 4l14 14M18 4L4 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+            </svg>
+          </button>
+          <div className="pgal__light__frame">
+            <SiteImage src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="100vw" />
+          </div>
+          {shot.title && <p className="pgal__light__cap">{shot.title}{shot.caption ? ` — ${shot.caption}` : ""}</p>}
+        </div>
+      )}
       <div className="pgal__side">
         <p className="pgal__cap" aria-live="polite">
           {/* a new key makes the text fade in again whenever the screenshot changes */}

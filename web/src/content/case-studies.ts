@@ -24,6 +24,8 @@ const handBuiltCaseStudies: CaseStudy[] = [
   {
     slug: "chanjoke",
     articleLinks: [{ title: "OpenCHANJO portal", url: "https://portal.health.go.ke/", source: "Ministry of Health" }],
+    videoUrl: "https://youtu.be/b47AY5UvQ70",
+    videoTitle: "OpenCHANJO",
     cardText: "Extended OpenCHANJO from a COVID-19 registry to all routine immunisations, with WHO SMART Guidelines, FHIR, offline use and vaccination certificates.",
     region: "Kenya",
     regionCode: "KE",
@@ -663,11 +665,13 @@ const handBuiltCaseStudies: CaseStudy[] = [
   {
     slug: "nphiis",
     articleLinks: [{ title: "NPHIIS on Google Play", url: "https://play.google.com/store/apps/details?id=com.icl.nphi", source: "Google Play" }],
+    videoUrl: "https://youtu.be/SxOVm-imuBk",
+    videoTitle: "NPHIIS in action",
     title: "NPHIIS",
     summary: "Built on Open Health Stack with an MVP in 5 business days. Deployed in the September 2025 Mpox response with 216+ surveillance officers.",
     ctaLabel: "Read more",
     eyebrow: "Kenya · Disease surveillance",
-    category: "National health systems",
+    category: "Disease surveillance",
     country: "Kenya",
     order: 10,
     cardText: "Built on Open Health Stack with an MVP in 5 business days. Deployed in the September 2025 Mpox response with 216+ surveillance officers.",

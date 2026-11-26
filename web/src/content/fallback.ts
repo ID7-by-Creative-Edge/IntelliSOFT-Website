@@ -248,8 +248,8 @@ export const fallbackContent: SiteContent = {
         heading: "We are Trusted By",
         partners: [
           { name: "Ministry of Health", logo: partnerLogo("ministry-of-health", "Ministry of Health, Republic of Kenya", 340, 64) },
-          { name: "World Health Organization", logo: partnerLogo("who", "World Health Organization", 332, 104) },
-          { name: "CDC", logo: partnerLogo("cdc", "Centers for Disease Control and Prevention", 139, 104) },
+          { name: "World Health Organization", logo: { url: "/images/partners/who.webp", alternativeText: "World Health Organization", width: 581, height: 178 } },
+          { name: "CDC", logo: { url: "/images/partners/cdc.svg", alternativeText: "Centers for Disease Control and Prevention", width: 827, height: 193 } },
           { name: "GIZ", logo: partnerLogo("giz", "Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ)", 340, 90) },
           { name: "PATH", logo: partnerLogo("path", "PATH", 272, 104) },
           { name: "IGAD", logo: partnerLogo("igad", "Intergovernmental Authority on Development (IGAD)", 104, 104) },
@@ -267,7 +267,7 @@ export const fallbackContent: SiteContent = {
           { name: "Carepay", logo: partnerLogo("carepay", "Carepay", 340, 75) },
           { name: "Children's National", logo: partnerLogo("childrens-national", "Children's National", 269, 104) },
           { name: "Kenya Health Informatics Association", logo: partnerLogo("khia", "Kenya Health Informatics Association", 323, 104) },
-          { name: "Pharmacy and Poisons Board", logo: partnerLogo("pharmacy-and-poisons-board", "Pharmacy and Poisons Board, Kenya", 340, 91) },
+          { name: "Pharmacy and Poisons Board", logo: partnerLogo("pharmacy-and-poisons-board", "Pharmacy and Poisons Board, Kenya", 498, 196) },
           { name: "Savannah Informatics", logo: partnerLogo("savannah-informatics", "Savannah Informatics", 272, 104) },
           // The names below are the ones the "Who we work with" pages list, so each page can pick its logos by name.
           { name: "Ministry of Health & Wellness, Botswana", logo: partnerLogo("moh-botswana", "Ministry of Health & Wellness, Botswana", 134, 104) },
@@ -299,7 +299,7 @@ export const fallbackContent: SiteContent = {
             heading: "Open Health Stack",
             body: "Open Health Stack is Google's open-source toolkit for FHIR-based health apps that work offline. We build on it for five projects: Mama's Hub, OpenCHANJO, the Newborn Nutrition Digital Adaptation Kit (NNDAK), NPHIIS and the OHS Player.",
             icon: "records",
-            cta: { label: "See Our Work", url: "/work", variant: "light", trackingId: "feature_ohs" },
+            cta: { label: "See Mama's Hub", url: "/work/mamas-hub", variant: "light", trackingId: "feature_ohs" },
             poster: photo("working-meeting", "Three colleagues around a table with a laptop and printed documents"),
             videoUrl: "https://youtu.be/rHWFDxl27d0", // Google for Health: Open Health Stack in Kenya
           },
@@ -307,8 +307,9 @@ export const fallbackContent: SiteContent = {
             heading: "Disease surveillance",
             body: "NPHIIS was built on Open Health Stack with an MVP in 5 business days. It was deployed in the September 2025 Mpox response with 216+ surveillance officers.",
             icon: "globe",
-            cta: { label: "See Our Work", url: "/work", variant: "light", trackingId: "feature_nphiis" },
+            cta: { label: "See NPHIIS", url: "/work/nphiis", variant: "light", trackingId: "feature_nphiis" },
             poster: photo("work-disease-surveillance-outreach", "A doctor in a face mask addressing a seated group of women at a community health outreach"),
+            videoUrl: "https://youtu.be/pPBoEFZY8Tw", // GOAL video for the disease surveillance slide
           },
         ],
       },

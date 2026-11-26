@@ -14,6 +14,129 @@ export const fallbackSolutionPages: SolutionPage[] = [
   ...catalogSolutionPages,
   ...categorySolutionPages,
   {
+    slug: "ohs-player",
+    title: "OHS Player",
+    seo: {
+      metaTitle: "OHS Player | IntelliSOFT Consulting",
+      metaDescription:
+        "A cross-platform reference toolkit for building FHIR-native health applications across Android, iOS and web. Part of the Open Health Stack Software Foundation.",
+    },
+    parentTitle: "Disease surveillance",
+    parentUrl: "/solutions/surveillance",
+    eyebrow: "Disease surveillance · OHS Player",
+    heading: "Build FHIR-native health apps across Android, iOS and web",
+    intro:
+      "A cross-stack reference toolkit on Kotlin Multiplatform that reduces the effort of building, deploying and maintaining FHIR-native health applications. IntelliSOFT contributes to its development as part of the Open Health Stack Software Foundation under the Linux Foundation.",
+    cta: { label: "Talk to Us", url: "/contact", variant: "primary", trackingId: "solution_ohs_player_talk" },
+    badges: [
+      { text: "Open Health Stack Software Foundation (Linux Foundation)" },
+      { text: "Kotlin Multiplatform (KMP)" },
+      { text: "HL7 FHIR native" },
+      { text: "Android · iOS · Web" },
+    ],
+    image: photo("dashboard-laptop", "A laptop showing a health information dashboard"),
+    deliverEyebrow: "What we deliver",
+    deliverHeading: "What OHS Player includes",
+    deliver: [
+      {
+        title: "Pre-built authentication",
+        text: "Keycloak-powered authentication and role-based access management, ready to drop into any FHIR app.",
+      },
+      {
+        title: "Workflow orchestration",
+        text: "Shared workflow components across Android, iOS and web, built on Kotlin Multiplatform so logic is written once.",
+      },
+      {
+        title: "Administrative dashboards",
+        text: "Built-in dashboards for programme managers, without custom development for every deployment.",
+      },
+      {
+        title: "FHIR-native core",
+        text: "A Kotlin Multiplatform core that shares FHIR logic across platforms, with no duplicated effort.",
+      },
+    ],
+    projectsEyebrow: "Our work",
+    projectsHeading: "Where we have contributed to OHS Player",
+    projectsCta: { label: "See all our work", url: "/work", variant: "outline", trackingId: "solution_ohs_player_work" },
+    projectLinkLabel: "Read the project",
+    projects: [project("ohs-player")],
+    closeHeading: "Building a FHIR-native health app? Tell us your platform and what you need.",
+    closeText: "Share your setting and what you need to record or report. We respond within 24 hours.",
+    closeCta: { label: "Talk to Us", url: "/contact", variant: "primary", trackingId: "solution_ohs_player_close_talk" },
+    closeCtaSecondary: { label: "Submit an RFP", url: "/contact", variant: "outline", trackingId: "solution_ohs_player_close_rfp" },
+  },
+  {
+    slug: "nndak",
+    title: "NNDAK Reference Application",
+    seo: {
+      metaTitle: "NNDAK Reference Application | IntelliSOFT Consulting",
+      metaDescription:
+        "A mobile and web application built on the Newborn Nutrition Digital Adaptation Kit, monitoring infant feeding for preterm, sick and low-birthweight newborns in Kenya.",
+    },
+    parentTitle: "National health systems",
+    parentUrl: "/solutions/national-systems",
+    eyebrow: "National health systems · NNDAK Reference Application",
+    heading: "Track and safeguard the feeding of vulnerable newborns",
+    intro:
+      "A mobile and web reference application built on the Newborn Nutrition Digital Adaptation Kit (DAK), developed with PATH to streamline data collection and monitor infant feeding for preterm, sick and low-birthweight newborns.",
+    cta: { label: "Talk to Us", url: "/contact", variant: "primary", trackingId: "solution_nndak_talk" },
+    badges: [
+      { text: "Digital Public Good (DPGA 2023)" },
+      { text: "WHO SMART Guidelines" },
+      { text: "Google FHIR Android SDK" },
+      { text: "Principles for Digital Development" },
+    ],
+    image: photo("working-records", "Two colleagues reviewing records together"),
+    deliverEyebrow: "What we deliver",
+    deliverHeading: "What NNDAK includes",
+    deliver: [
+      {
+        title: "Infant growth tracking",
+        text: "An interactive baby growth chart using InterGrowth Chart 21 fetal weight data, so clinicians see nutrition progress at a glance.",
+      },
+      {
+        title: "Feed management",
+        text: "Comprehensive feed management records for each infant, including volumes, frequency and type of milk.",
+      },
+      {
+        title: "Human milk bank integration",
+        text: "Direct integration with human milk banks for donor human milk orders, within the same workflow.",
+      },
+      {
+        title: "Lactation and discharge support",
+        text: "Tools that guide lactation consultants and prepare families for discharge and home feeding.",
+      },
+    ],
+    projectsEyebrow: "Our work",
+    projectsHeading: "Where we have delivered NNDAK",
+    projectsCta: { label: "See all our work", url: "/work", variant: "outline", trackingId: "solution_nndak_work" },
+    projectLinkLabel: "Read the project",
+    projects: [project("newborn-nutrition-digital-adaptation-kit")],
+    faqEyebrow: "FAQs",
+    faqHeading: "Before you implement NNDAK",
+    faqs: [
+      {
+        label: "Who developed NNDAK?",
+        value:
+          "The Newborn Nutrition Digital Adaptation Kit was developed and is owned by PATH and the Philips Foundation. IntelliSOFT built the reference application, which implements the DAK's clinical requirements in a mobile and web app.",
+      },
+      {
+        label: "Is NNDAK a Digital Public Good?",
+        value:
+          "Yes. The NNDAK reference application was recognised by the Digital Public Goods Alliance (DPGA) as an approved Digital Public Good in 2023, meaning it meets international open-source standards.",
+      },
+      {
+        label: "Which facilities can use NNDAK?",
+        value:
+          "NNDAK is designed for neonatal wards and maternity hospitals with preterm, sick or low-birthweight infants. It was tested at Pumwani Maternity Hospital, one of Africa's largest public maternity facilities.",
+      },
+    ],
+    closeHeading: "Setting up a neonatal nutrition programme? Tell us your facility context.",
+    closeText: "Share your setting and what you need to record or monitor. We respond within 24 hours.",
+    closeCta: { label: "Talk to Us", url: "/contact", variant: "primary", trackingId: "solution_nndak_close_talk" },
+    closeCtaSecondary: { label: "Submit an RFP", url: "/contact", variant: "outline", trackingId: "solution_nndak_close_rfp" },
+  },
+  {
     slug: "community-health",
     title: "Community health systems",
     seo: {

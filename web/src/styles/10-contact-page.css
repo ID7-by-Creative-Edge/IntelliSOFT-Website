@@ -92,12 +92,9 @@
 .cpage__grid {
   position: relative;
   z-index: 1;
-  max-width: 1320px;
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
-  gap: clamp(32px, 7vw, 120px);
-  align-items: start;
-  padding-bottom: clamp(24px, 4vw, 48px);
+  gap: 4vw;
 }
 .cpage__form .form {
   margin-top: 0;

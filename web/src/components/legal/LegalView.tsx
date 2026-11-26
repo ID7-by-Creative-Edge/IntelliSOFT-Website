@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -9,6 +10,34 @@ const slugify = (title: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
+
+function renderInline(text: string): ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**")
+      ? <strong key={i}>{part.slice(2, -2)}</strong>
+      : part
+  );
+}
+
+function renderBody(body: string): ReactNode[] {
+  return body.split(/\n\s*\n/).map((block, i) => {
+    const trimmed = block.trim();
+    if (trimmed.startsWith("### ")) {
+      return <h3 key={i}>{trimmed.slice(4)}</h3>;
+    }
+    const lines = trimmed.split("\n");
+    if (lines.length > 0 && lines.every((l) => /^\* /.test(l.trim()))) {
+      return (
+        <ul key={i}>
+          {lines.map((line, j) => (
+            <li key={j}>{renderInline(line.trim().slice(2))}</li>
+          ))}
+        </ul>
+      );
+    }
+    return <p key={i}>{renderInline(trimmed)}</p>;
+  });
+}
 
 /** A legal page: title and intro, a sticky "On this page" list on the left and the numbered sections on the right. */
 export function LegalView({ page, settings }: { page: LegalPage; settings: SiteSettings }) {
@@ -45,9 +74,7 @@ export function LegalView({ page, settings }: { page: LegalPage; settings: SiteS
                     <span>{String(i + 1).padStart(2, "0")}</span>
                     {s.title}
                   </h2>
-                  {s.body.split(/\n\s*\n/).map((p) => (
-                    <p key={p}>{p}</p>
-                  ))}
+                  {renderBody(s.body)}
                 </section>
               ))}
             </div>

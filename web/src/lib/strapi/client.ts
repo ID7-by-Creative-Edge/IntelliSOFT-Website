@@ -398,7 +398,30 @@ export async function getSiteContent(): Promise<SiteContent> {
       strapiGet<SiteContent["homepage"]>(`homepage?${HOMEPAGE_POPULATE}`, draft),
     ]);
     if (!homepage?.sections?.length) throw new Error("Homepage has no sections");
-    return absolutize({ settings, homepage });
+    const result = absolutize({ settings, homepage });
+    // Overlay fallback moreSlide fixes (videoUrl and CTA) when CMS values are absent or generic
+    const fbFeature = fallbackContent.homepage.sections.find(
+      (s) => (s as unknown as Record<string, unknown>).__component === "sections.feature-banner",
+    ) as unknown as Record<string, unknown> | undefined;
+    if (fbFeature?.moreSlides) {
+      const feature = result.homepage.sections.find(
+        (s) => (s as unknown as Record<string, unknown>).__component === "sections.feature-banner",
+      ) as unknown as Record<string, unknown> | undefined;
+      if (feature?.moreSlides) {
+        const fbSlides = fbFeature.moreSlides as Record<string, unknown>[];
+        feature.moreSlides = (feature.moreSlides as Record<string, unknown>[]).map((slide, i) => {
+          const fb = fbSlides[i];
+          if (!fb) return slide;
+          const cta = slide.cta as Record<string, unknown> | undefined;
+          return {
+            ...slide,
+            videoUrl: slide.videoUrl || fb.videoUrl,
+            cta: !cta?.url || cta.url === "/work" ? fb.cta : cta,
+          };
+        });
+      }
+    }
+    return result;
   } catch (err) {
     if (BASE) console.error("[strapi] falling back to bundled content:", (err as Error).message);
     return fallbackContent;
