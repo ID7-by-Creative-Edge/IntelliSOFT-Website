@@ -84,8 +84,8 @@ export const fallbackContent: SiteContent = {
     ],
     footerColumns: [
       { title: "IntelliSOFT", links: [{ label: "About us", url: "/about" }, { label: "Careers", url: "/careers" }, { label: "Contact us", url: "/contact" }] },
-      { title: "Solutions", links: [{ label: "eHospital", url: "/solutions/ehospital" }, { label: "National Systems", url: "/solutions#national-systems" }] },
-      { title: "Our Work", links: [{ label: "AI in Health", url: "/ai-in-health" }, { label: "Consulting", url: "/solutions#policy-advisory" }] },
+      { title: "Solutions", links: [{ label: "eHospital", url: "/solutions/ehospital" }, { label: "Community Health", url: "/solutions#community-health" }, { label: "National Systems", url: "/solutions#national-systems" }] },
+      { title: "Our Work", links: [{ label: "AI in Health", url: "/ai-in-health" }, { label: "Mama's Hub", url: "/work/mamas-hub" }, { label: "NPHIIS", url: "/work/nphiis" }] },
       { title: "Resources", links: [{ label: "Work", url: "/work" }, { label: "News & Articles", url: "/insights" }] },
       { title: "Legals", links: [{ label: "Privacy Policy", url: "/privacy-policy" }, { label: "Terms of Use", url: "/terms-of-use" }] },
     ],
