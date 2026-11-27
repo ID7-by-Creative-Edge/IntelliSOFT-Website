@@ -8,14 +8,11 @@ import { OrganizationSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = {
   title: "Schedule a Demo | IntelliSOFT Consulting",
-  description: "Pick a time for a demo of IntelliSOFT's health information systems. The invitation, with a Google Meet link, arrives by email.",
+  description: "Schedule a 30 or 60 minute demo of IntelliSOFT's health information systems. Pick a time and we'll send the calendar invite.",
 };
 
 // Built per request so it always reads the CMS (see the note in app/page.tsx).
 export const dynamic = "force-dynamic";
-
-/** The booking page on Cal.com, as "account/event" (for example "intellisoft/demo"). */
-const CALCOM_LINK = process.env.NEXT_PUBLIC_CALCOM_LINK!.replace(/^\/+|\/+$/g, "");
 
 const DETAILS = [
   {
@@ -36,6 +33,7 @@ const DETAILS = [
 ];
 
 export default async function BookDemoPage() {
+  const calLink = process.env.NEXT_PUBLIC_CALCOM_LINK!.replace(/^\/+|\/+$/g, "");
   const { settings } = await getSiteContent();
 
   return (
@@ -50,7 +48,6 @@ export default async function BookDemoPage() {
           <div className="legal__split2">
             <div>
               <h1 className="legal__title">Pick a time that works for you</h1>
-              <p className="legal__intro">We will send a calendar invitation with a Google Meet link once you confirm.</p>
               <ul className="cdetails" style={{ marginTop: 28 }}>
                 {DETAILS.map((d) => (
                   <li key={d.label} className="cdetails__card">
@@ -68,7 +65,7 @@ export default async function BookDemoPage() {
               </ul>
             </div>
             <div className="cpage__form">
-              <CalBooking calLink={CALCOM_LINK} />
+              <CalBooking calLink={calLink} />
             </div>
           </div>
         </div>
