@@ -1,5 +1,11 @@
 /* About page. Imported in order from globals.css: later files override earlier ones. */
 /* ---------- About page (/about) ---------- */
+/* the hero is shorter than the other .whero panels (case studies, audience pages): its content is short and
+   the photo fills most of the height, so the shared .whero top/bottom padding leaves too much empty teal. */
+.whero--aud-photo {
+  padding-top: clamp(56px, 4.6vw, 96px);
+  padding-bottom: clamp(24px, 2.2vw, 40px);
+}
 .aboutpage {
   --mist: #edf5f6;
   --muted: #5f7076;

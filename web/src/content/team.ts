@@ -3,8 +3,6 @@ import type { Media, TeamMember, TeamPage } from "@/types/content";
 const photo = (file: string, name: string): Media => ({ url: `/images/team/${file}.webp`, alternativeText: name });
 /** A member with a portrait in public/images/team (file name without .webp). */
 const person = (name: string, role: string, file: string): TeamMember => ({ name, role, photo: photo(file, name) });
-/** A member without a portrait yet: the page shows their initials. */
-const noPhoto = (name: string, role: string): TeamMember => ({ name, role });
 
 /**
  * The /team page, used until the "Team Page" entry is published in Strapi. Names and roles are read from the design;
@@ -44,7 +42,7 @@ export const fallbackTeamPage: TeamPage = {
         person("Lynette Awino", "Grants & Finance Accountant", "lynette-awino"),
         person("Virginia Gathigia", "Human Resource Officer", "virginia-gathigia"),
         person("Florah Alindi", "Operations & Logistics Coordinator", "flora-alindi"),
-        noPhoto("Mishael Mwangi", "Finance Associate"),
+        person("Mishael Mwangi", "Finance Associate", "mishael-mwangi"),
       ],
     },
     {
@@ -53,7 +51,7 @@ export const fallbackTeamPage: TeamPage = {
       intro: "Software, data, security, quality and design.",
       tone: "white",
       members: [
-        noPhoto("David Mukungi", "Deputy Technical Manager DISAH"),
+        person("David Mukungi", "Deputy Technical Manager DISAH", "david-mukungi"),
         person("Mark Wandera", "UI/UX Designer", "mark-wandera"),
         person("Steven Ochieng'", "Digital Health Software Engineer", "steve-ochieng"),
         person("Brian Amolo", "Software Engineer", "brian-amolo"),
@@ -63,7 +61,7 @@ export const fallbackTeamPage: TeamPage = {
         person("Faith Wachira", "Associate Software Engineer", "faith-wachira"),
         person("Mathew Wahome", "Associate ERP Software Developer", "mathew-wahome"),
         person("Willie Kimani", "Cyber Security Associate", "willie-kimani"),
-        noPhoto("Peter Oiko", "Data Engineer"),
+        person("Peter Oiko", "Data Engineer", "peter-oiko"),
         person("Austin Munene", "Quality Assurance Engineer", "austin-munene"),
         person("Wilson Mutua", "Quality Assurance Engineer", "wilson-mutua"),
         person("Terry Mochire", "Health AI Technical Delivery Lead", "terry-mochire"),
@@ -89,8 +87,8 @@ export const fallbackTeamPage: TeamPage = {
         person("Natalie Wanjiru", "Technical Project Manager", "natalie-wanjiru"),
         person("Chelsea Kariuki", "Associate Technical Project Manager", "chelsea-kariuki"),
         person("Bonface Nzomo", "Associate Technical Project Manager", "bonface-nzomo"),
-        noPhoto("Eric Maira", "Senior Technical Project Manager, eCHIS"),
-        noPhoto("Caleb Njaramba", "Senior Technical Project Manager"),
+        person("Eric Maira", "Senior Technical Project Manager, eCHIS", "eric-maira"),
+        person("Caleb Njaramba", "Senior Technical Project Manager", "caleb-njaramba"),
       ],
     },
   ],
