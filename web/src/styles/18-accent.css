@@ -102,9 +102,6 @@
 .legal__toc a[aria-current="true"] span {
   color: var(--coral);
 }
-.legal__toc a[aria-current="true"] {
-  box-shadow: -14px 0 0 -12px var(--coral);
-}
 
 /* "Who we work with": the cards keep their teal; on hover the card turns white and its arrow button turns coral */
 .audience__go::before {

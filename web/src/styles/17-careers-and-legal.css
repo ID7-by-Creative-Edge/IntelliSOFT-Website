@@ -342,7 +342,7 @@
 }
 .legal__toc a[aria-current="true"] {
   font-weight: 600;
-  color: var(--brand);
+  color: var(--coral);
 }
 @media (hover: hover) {
   .legal__toc a:hover {

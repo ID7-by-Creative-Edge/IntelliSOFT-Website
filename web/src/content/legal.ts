@@ -95,7 +95,13 @@ This policy explains who we are, what personal data we collect, why we collect i
 * visitors to our offices; and
 * people who raise a concern or complaint with us.
 
-What this policy does not cover. (a) Our own employees and former staff, who are covered by a separate Data Privacy Policy. (b) Personal data, including patient or health data, that we handle on behalf of our clients when we build, host or support their systems or run their projects. In that work the client usually decides why and how the data is used, we act as its processor under a written agreement, and the client's own privacy notice applies. If you think your data is in a client system, please contact that client first. (c) Third-party websites and services we link to (see section 14).`,
+What this policy does not cover:
+
+**(a)** Our own employees and former staff, who are covered by a separate Data Privacy Policy.
+
+**(b)** Personal data, including patient or health data, that we handle on behalf of our clients when we build, host or support their systems or run their projects. In that work the client usually decides why and how the data is used, we act as its processor under a written agreement, and the client's own privacy notice applies. If you think your data is in a client system, please contact that client first.
+
+**(c)** Third-party websites and services we link to (see section 14).`,
       },
       {
         title: "Who is responsible for your personal data",
