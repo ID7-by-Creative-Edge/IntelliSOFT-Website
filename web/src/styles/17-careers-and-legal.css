@@ -451,13 +451,36 @@
 }
 
 
-/* the Cal.com booking page, embedded on /book-a-demo */
+/* the Cal.com booking page, embedded on /book-a-demo: benefit cards beside the widget, same split rhythm as .cpage__grid */
+.legal--booking .legal {
+  max-width: calc(1360px * var(--lg));
+}
+.legal--booking .legal__title {
+  font-size: calc(clamp(28px, 2.6vw, 50px) * var(--ts));
+}
+.legal__split2 {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: start;
+  margin-top: clamp(22px, 2.4vw, 40px);
+}
+.legal__split2 .cdetails {
+  margin-top: 0;
+}
+.legal__split2 .cpage__form {
+  padding: clamp(14px, 1.4vw, 24px);
+  background: #f4f8f9;
+}
+@media (max-width: 900px) {
+  .legal__split2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .booking {
   display: block;
   width: 100%;
-  height: clamp(640px, 80vh, 820px);
-  margin-top: clamp(20px, 2vw, 36px);
-  border: 0;
-  border-radius: var(--radius);
-  background: #fff;
+  height: clamp(480px, 62vh, 720px);
+  border-radius: 14px;
+  overflow: hidden;
 }

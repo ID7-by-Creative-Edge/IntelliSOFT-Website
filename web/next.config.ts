@@ -13,12 +13,12 @@ function buildCsp(isDev: boolean) {
   const connectExtra = isDev ? " ws://localhost:* wss://localhost:*" : "";
   return [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://app.cal.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https://i.ytimg.com https://www.google-analytics.com https://www.googletagmanager.com",
     "media-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
-    "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://cal.com",
+    "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://cal.com https://app.cal.com",
     `connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com${connectExtra}`,
     "frame-ancestors 'self'",
     "base-uri 'self'",
