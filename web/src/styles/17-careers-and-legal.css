@@ -421,6 +421,11 @@
 .legal__section h3 ~ ul {
   margin-left: 1.2em;
 }
+/* paragraphs that open with a bold label, e.g. (a), (b), (c) */
+.legal__section p:has(> strong:first-child) {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
 .legal__section ul {
   margin: 0 0 12px;
   padding-left: 1.6em;
