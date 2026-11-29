@@ -9,7 +9,7 @@ import { getAboutPage, getSiteContent } from "@/lib/strapi/client";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { OrganizationSchema } from "@/lib/seo/schema";
 
-// Built per request so it always reads the CMS (see the note in app/page.tsx).
+// Always reads the CMS fresh; see app/page.tsx.
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {

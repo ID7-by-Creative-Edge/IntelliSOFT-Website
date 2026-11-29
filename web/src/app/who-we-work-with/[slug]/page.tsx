@@ -11,7 +11,7 @@ import { getAudiencePage, getContactPage, getSiteContent } from "@/lib/strapi/cl
 import { buildMetadata } from "@/lib/seo/metadata";
 import { OrganizationSchema } from "@/lib/seo/schema";
 
-// Built per request so it always reads the CMS (see the note in app/page.tsx).
+// Always reads the CMS fresh; see app/page.tsx.
 export const dynamic = "force-dynamic";
 
 const DEFAULT_ORDER: AudienceSectionKey[] = ["challenge", "lens", "help", "outcomes", "cases", "working", "faq", "conversation"];
@@ -60,7 +60,7 @@ export default async function AudiencePageRoute({ params }: Params) {
         location="Nairobi, Kenya"
         address="One Padmore Place, George Padmore Road"
         phone={phone}
-        recipientEmail={process.env.LEAD_AUDIENCE_EMAIL}
+        recipient={process.env.LEAD_AUDIENCE_EMAIL ? "audience" : undefined}
       />
     ),
   };

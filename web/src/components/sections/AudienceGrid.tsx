@@ -14,6 +14,10 @@ const DEFAULT_PAGES: Record<string, string> = {
   "Researchers and Global Health Institutions": "/who-we-work-with/researchers-and-global-health-institutions",
 };
 
+const AUDIENCE_PATH = "/who-we-work-with/";
+/** An audience page that is not live yet is not linked; any other link (e.g. /contact) is always shown. */
+const isLive = (url: string) => !url.startsWith(AUDIENCE_PATH) || audiencePageLive(url.slice(AUDIENCE_PATH.length));
+
 export function AudienceGrid({ heading, items, collage }: Omit<AudiencesSection, "__component">) {
   return (
     <div className="pattern-wrap">
@@ -26,9 +30,8 @@ export function AudienceGrid({ heading, items, collage }: Omit<AudiencesSection,
       <div className="audience">
         <ul className="audience__cards">
           {items.map((card) => {
-            // the pages are hidden until they are approved (see lib/features.ts): no link, so the card is plain text
             const target = card.url ?? DEFAULT_PAGES[card.title];
-            const it = { ...card, url: target && audiencePageLive(target.split("/").pop() ?? "") ? target : null };
+            const it = { ...card, url: target && isLive(target) ? target : null };
             return (
             <li key={it.title} className="audience__card reveal">
               <span className="audience__icon">

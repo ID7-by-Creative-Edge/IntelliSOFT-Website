@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Schedule a 30 or 60 minute demo of IntelliSOFT's health information systems. Pick a time and we'll send the calendar invite.",
 };
 
-// Built per request so it always reads the CMS (see the note in app/page.tsx).
+// Always reads the CMS fresh; see app/page.tsx.
 export const dynamic = "force-dynamic";
 
 const DETAILS = [

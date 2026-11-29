@@ -5,8 +5,8 @@ import { lockScroll } from "@/lib/scroll";
 import { createSpring } from "@/lib/spring";
 
 const DESKTOP = "(min-width: 1201px)";
-/** How long the page crossfade can run (see PageTransition); the pill stays on the clicked link at least this long. */
-const TRANSITION_MS = 700;
+/** How long the page crossfade can run (matches the 0.9s in styles/14-scroll-and-large-screens.css); the pill stays on the clicked link at least this long. */
+const TRANSITION_MS = 900;
 type PillKey = "x" | "y" | "w" | "s" | "o";
 type PillPose = Record<PillKey, number>;
 
@@ -53,7 +53,6 @@ export function HeaderShell({ brand, nav, ctas }: { brand: ReactNode; nav: React
     };
   }, [open]);
 
-  // Set up the pill and its spring.
   useEffect(() => {
     const navEl = navRef.current;
     const pillEl = pillRef.current;

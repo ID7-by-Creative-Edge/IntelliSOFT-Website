@@ -7,20 +7,32 @@ export const runtime = "nodejs";
 const FIELDS = ["name", "phone", "email", "organisation", "role", "country", "source", "message"] as const;
 const MAX = { name: 120, phone: 40, email: 160, organisation: 160, role: 120, country: 80, source: 120, message: 4000 } as const;
 
+const RATE_WINDOW_MS = 10 * 60_000;
+const RATE_MAX = 5;
+const MAX_TRACKED_IPS = 10_000;
+
 // Best-effort per-instance rate limit; swap for a shared store if deployed across instances.
 const hits = new Map<string, number[]>();
 function limited(ip: string) {
   const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 10 * 60_000);
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+  if (recent.length >= RATE_MAX) {
+    hits.set(ip, recent);
+    return true;
+  }
   recent.push(now);
   hits.set(ip, recent);
-  return recent.length > 5;
+  if (hits.size > MAX_TRACKED_IPS) {
+    for (const [key, times] of hits) if (now - (times.at(-1) ?? 0) > RATE_WINDOW_MS) hits.delete(key);
+  }
+  return false;
 }
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[\r\n]+/g, " ").trim().slice(0, max) : "");
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  // Caddy appends the real client IP, so the last entry is the one it saw, not whatever the client sent.
+  const ip = req.headers.get("x-forwarded-for")?.split(",").map((s) => s.trim()).filter(Boolean).at(-1) ?? "unknown";
   if (limited(ip)) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
 
   let body: Record<string, unknown>;
@@ -57,16 +69,11 @@ export async function POST(req: Request) {
     `attribution: ${JSON.stringify(body.attribution ?? {}).slice(0, 2000)}`,
   ].join("\n");
 
-  // `recipientEmail` lets specific forms route to a different address (e.g. audience pages → Dr. Rioba).
-  // Only allow addresses explicitly listed in env vars; ignore anything else to prevent open relay abuse.
-  const ALLOWED_RECIPIENTS = [
-    process.env.LEAD_TO_EMAIL,
-    process.env.LEAD_AUDIENCE_EMAIL,
-  ].filter(Boolean) as string[];
-  const requestedRecipient = typeof body.recipientEmail === "string" ? body.recipientEmail.trim() : "";
-  const toEmail = (requestedRecipient && ALLOWED_RECIPIENTS.includes(requestedRecipient))
-    ? requestedRecipient
-    : (process.env.LEAD_TO_EMAIL ?? "");
+  // Some forms ask for a different inbox (audience pages -> LEAD_AUDIENCE_EMAIL). The client sends a key,
+  // never the address itself, so the address is never exposed in the page.
+  const RECIPIENTS: Record<string, string | undefined> = { audience: process.env.LEAD_AUDIENCE_EMAIL };
+  const requestedRecipient = typeof body.recipient === "string" ? body.recipient : "";
+  const toEmail = RECIPIENTS[requestedRecipient] ?? process.env.LEAD_TO_EMAIL ?? "";
 
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, LEAD_FROM_EMAIL } = process.env;
   if (!SMTP_HOST || !toEmail) {

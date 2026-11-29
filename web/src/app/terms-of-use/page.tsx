@@ -6,7 +6,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 
 const SLUG = "terms-of-use";
 
-// Built per request so it always reads the CMS (see the note in app/page.tsx).
+// Always reads the CMS fresh; see app/page.tsx.
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {

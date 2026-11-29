@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { OrganizationSchema } from "@/lib/seo/schema";
 import { getSiteContent, getSolutionPage } from "@/lib/strapi/client";
 
-// Built per request so it always reads the CMS (see the note in app/page.tsx).
+// Always reads the CMS fresh; see app/page.tsx.
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ slug: string }> };

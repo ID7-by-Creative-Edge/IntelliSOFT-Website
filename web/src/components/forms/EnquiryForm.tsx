@@ -24,7 +24,7 @@ export function EnquiryForm({
   full = false,
   short = false,
   fieldConfig,
-  recipientEmail,
+  recipient,
 }: {
   formId: string;
   submitLabel: string;
@@ -40,8 +40,8 @@ export function EnquiryForm({
   short?: boolean;
   /** CMS-managed field definitions. When provided, overrides labels, placeholders, options and visibility for the full form. */
   fieldConfig?: FormField[] | null;
-  /** Route this form's submissions to a specific recipient. Must match an address configured in env vars on the server. */
-  recipientEmail?: string;
+  /** A key the server maps to a specific inbox (e.g. "audience"); never the address itself. */
+  recipient?: string;
 }) {
   const uid = useId();
   const form = useRef<HTMLFormElement>(null);
@@ -101,7 +101,7 @@ export function EnquiryForm({
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, attribution: getAttribution(), page: location.pathname, ...(recipientEmail ? { recipientEmail } : {}) }),
+        body: JSON.stringify({ ...data, attribution: getAttribution(), page: location.pathname, ...(recipient ? { recipient } : {}) }),
       });
       if (!res.ok) throw new Error(String(res.status));
       const { eventId } = (await res.json()) as { eventId: string };
