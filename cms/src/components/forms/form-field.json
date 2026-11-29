@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_forms_form_fields",
+  "info": {
+    "displayName": "Form Field",
+    "icon": "pencil"
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "enumeration",
+      "enum": ["name", "phone", "email", "organisation", "role", "country", "source", "message"],
+      "required": true
+    },
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "hidden": {
+      "type": "boolean",
+      "default": false
+    },
+    "options": {
+      "type": "component",
+      "repeatable": true,
+      "component": "forms.select-option"
+    }
+  }
+}
