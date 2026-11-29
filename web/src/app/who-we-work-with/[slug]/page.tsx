@@ -5,39 +5,36 @@ import { Challenge, Conversation, Faq, Help, Lens, Outcomes, PartnerLogos, Relat
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { kind } from "@/components/sections/ContactDetails";
 import type { AudienceSectionKey } from "@/types/content";
-import { audiencePageLive } from "@/lib/features";
-import { getAudiencePage, getContactPage, getSiteContent } from "@/lib/strapi/client";
-import { buildMetadata } from "@/lib/seo/metadata";
+import { getAudiencePage, getContactPage, getSiteContent, homepagePartners } from "@/lib/strapi/client";
+import { buildMetadata, fallbackSeo } from "@/lib/seo/metadata";
 import { OrganizationSchema } from "@/lib/seo/schema";
 
 // Always reads the CMS fresh; see app/page.tsx.
 export const dynamic = "force-dynamic";
 
-const DEFAULT_ORDER: AudienceSectionKey[] = ["challenge", "lens", "help", "outcomes", "cases", "working", "faq", "conversation"];
+const DEFAULT_ORDER: AudienceSectionKey[] = ["challenge", "help", "product", "logos", "cases", "faq", "conversation"];
 
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  if (!audiencePageLive(slug)) return { title: "Page not found" };
   const page = await getAudiencePage(slug);
   if (!page) return { title: "Page not found" };
   return buildMetadata(
-    page.seo ?? { metaTitle: `${page.title} | IntelliSOFT`, metaDescription: page.hero.intro.slice(0, 170) },
+    page.seo ?? fallbackSeo(page.title, page.hero.intro),
     `/who-we-work-with/${slug}`,
   );
 }
 
 export default async function AudiencePageRoute({ params }: Params) {
   const { slug } = await params;
-  if (!audiencePageLive(slug)) notFound(); // hidden until the designs are approved (see lib/features.ts)
   const [{ settings, homepage }, page, contact] = await Promise.all([getSiteContent(), getAudiencePage(slug), getContactPage()]);
-  const strip = homepage.sections.find((s) => s.__component === "sections.logo-strip");
-  const partners = strip && "partners" in strip ? strip.partners : [];
+  const partners = homepagePartners(homepage);
   if (!page) notFound();
 
-  const phone = contact.details.find((d) => /phone/i.test(d.label))?.value;
+  const phone = contact.details.find((d) => kind(d.label) === "phone")?.value;
 
   // The order is the usual one unless a page's design differs (page.sectionOrder).
   const sections: Record<AudienceSectionKey, React.ReactNode> = {
@@ -69,7 +66,7 @@ export default async function AudiencePageRoute({ params }: Params) {
   return (
     <>
       <OrganizationSchema settings={settings} />
-      <SiteHeader settings={settings} />
+      <SiteHeader settings={settings} current={`/who-we-work-with/${slug}`} />
       <main id="main" className="audpage">
         <AudienceHero hero={page.hero} />
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Who We Work With", href: "/#audiences" }, { label: page.title }]} />

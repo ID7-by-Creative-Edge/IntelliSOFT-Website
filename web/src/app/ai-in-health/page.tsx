@@ -22,7 +22,7 @@ export default async function AiHealthPage() {
   return (
     <>
       <OrganizationSchema settings={settings} />
-      <SiteHeader settings={settings} />
+      <SiteHeader settings={settings} current="/ai-in-health" />
       <main id="main" className="aipage">
         <AiHero page={page} />
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "AI in Health" }]} />

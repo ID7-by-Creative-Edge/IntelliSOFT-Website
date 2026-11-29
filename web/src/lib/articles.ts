@@ -148,9 +148,10 @@ export function related(articles: Article[], current: Article, count = 3) {
     .slice(0, count);
 }
 
-/** "Mercy Wanjama" becomes "MW", for the author's round badge. */
+/** "Mercy Wanjama" becomes "MW", for a round avatar badge. Apostrophes stripped first (e.g. "Ochieng'"). */
 export const initials = (name: string) =>
   name
+    .replace(/'/g, "")
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)

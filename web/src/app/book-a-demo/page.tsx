@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { CalBooking } from "@/components/book-a-demo/CalBooking";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { getSiteContent } from "@/lib/strapi/client";
+import { buildMetadata } from "@/lib/seo/metadata";
 import { OrganizationSchema } from "@/lib/seo/schema";
 
-export const metadata: Metadata = {
-  title: "Schedule a Demo | IntelliSOFT Consulting",
-  description: "Schedule a 30 or 60 minute demo of IntelliSOFT's health information systems. Pick a time and we'll send the calendar invite.",
-};
+export function generateMetadata(): Metadata {
+  return buildMetadata(
+    {
+      metaTitle: "Schedule a Demo | IntelliSOFT Consulting",
+      metaDescription: "Schedule a 30 or 60 minute demo of IntelliSOFT's health information systems. Pick a time and we'll send the calendar invite.",
+    },
+    "/book-a-demo",
+  );
+}
 
 // Always reads the CMS fresh; see app/page.tsx.
 export const dynamic = "force-dynamic";
@@ -33,7 +40,9 @@ const DETAILS = [
 ];
 
 export default async function BookDemoPage() {
-  const calLink = process.env.NEXT_PUBLIC_CALCOM_LINK!.replace(/^\/+|\/+$/g, "");
+  const rawLink = process.env.NEXT_PUBLIC_CALCOM_LINK;
+  if (!rawLink) notFound();
+  const calLink = rawLink.replace(/^\/+|\/+$/g, "");
   const { settings } = await getSiteContent();
 
   return (
@@ -48,7 +57,7 @@ export default async function BookDemoPage() {
           <div className="legal__split2">
             <div>
               <h1 className="legal__title">Pick a time that works for you</h1>
-              <ul className="cdetails" style={{ marginTop: 28 }}>
+              <ul className="cdetails">
                 {DETAILS.map((d) => (
                   <li key={d.label} className="cdetails__card">
                     <span className="cdetails__icon" aria-hidden="true">

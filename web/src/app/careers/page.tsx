@@ -21,7 +21,7 @@ export default async function CareersPage() {
   return (
     <>
       <OrganizationSchema settings={settings} />
-      <SiteHeader settings={settings} />
+      <SiteHeader settings={settings} current="/careers" />
       <main id="main" className="carpage">
         <CareersHero page={page} />
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Careers" }]} />

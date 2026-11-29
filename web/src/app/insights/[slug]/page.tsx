@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArticleToc } from "@/components/insights/ArticleToc";
 import { Newsletter } from "@/components/insights/Newsletter";
 import { hasPage, related, tocItems } from "@/lib/articles";
-import { buildMetadata } from "@/lib/seo/metadata";
+import { buildMetadata, fallbackSeo } from "@/lib/seo/metadata";
 import { OrganizationSchema } from "@/lib/seo/schema";
 import { getArticles, getInsightsPage, getSiteContent } from "@/lib/strapi/client";
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const article = (await getArticles()).find((a) => a.slug === slug);
   if (!article || !hasPage(article)) return { title: "Page not found" };
   return buildMetadata(
-    { metaTitle: `${article.title} | IntelliSOFT`, metaDescription: (article.excerpt ?? article.title).slice(0, 170) },
+    fallbackSeo(article.title, article.excerpt ?? article.title),
     `/insights/${slug}`,
   );
 }
@@ -36,8 +36,8 @@ export default async function ArticleRoute({ params }: Params) {
   return (
     <>
       <OrganizationSchema settings={settings} />
-      <SiteHeader settings={settings} />
-      <main id="main" className="solpage">
+      <SiteHeader settings={settings} current="/insights" />
+      <main id="main" className="inspage">
         <ArticleHeader article={article} />
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Insights", href: "/insights" }, { label: article.title }]} />
         <ArticleHero article={article} />

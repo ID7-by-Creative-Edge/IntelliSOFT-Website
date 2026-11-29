@@ -13,7 +13,8 @@ const ICONS: Record<string, React.ReactNode> = {
   ),
 };
 
-const kind = (label: string) => (/mail/i.test(label) ? "email" : /whatsapp/i.test(label) ? "whatsapp" : /phone/i.test(label) ? "phone" : "location");
+/** Classifies a detail by its label, so the icon and link behaviour follow the label rather than its position. */
+export const kind = (label: string) => (/mail/i.test(label) ? "email" : /whatsapp/i.test(label) ? "whatsapp" : /phone/i.test(label) ? "phone" : "location");
 const digits = (v: string) => v.replace(/[^\d+]/g, "");
 
 /** How a value links: email, WhatsApp chat, or one tel: link per number. */

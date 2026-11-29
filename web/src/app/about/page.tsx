@@ -4,8 +4,8 @@ import { Awards, MissionVision, Partners, Story, Team, Values } from "@/componen
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { ClosingCta } from "@/components/work/ClosingCta";
-import { getAboutPage, getSiteContent } from "@/lib/strapi/client";
+import { CtaBand } from "@/components/ui/CtaBand";
+import { getAboutPage, getSiteContent, homepagePartners } from "@/lib/strapi/client";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { OrganizationSchema } from "@/lib/seo/schema";
 
@@ -19,9 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
   const [{ settings, homepage }, page] = await Promise.all([getSiteContent(), getAboutPage()]);
-  // the partner logos are the ones on the home page's "We are Trusted By" strip
-  const strip = homepage.sections.find((s) => s.__component === "sections.logo-strip");
-  const partners = strip && "partners" in strip ? strip.partners : [];
+  const partners = homepagePartners(homepage);
 
   return (
     <>
@@ -36,7 +34,7 @@ export default async function AboutPage() {
         <Team page={page} />
         <Awards page={page} />
         <Partners page={page} partners={partners} />
-        <ClosingCta eyebrow={page.ctaEyebrow} heading={page.ctaHeading} text={page.ctaText} cta={page.cta} location="about_closing" />
+        <CtaBand eyebrow={page.ctaEyebrow} heading={page.ctaHeading} text={page.ctaText} cta={page.cta} location="about_closing" />
       </main>
       <SiteFooter settings={settings} />
     </>

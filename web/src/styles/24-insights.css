@@ -1,5 +1,9 @@
 /* Insights and articles, drop-down filters. Imported in order from globals.css: later files override earlier ones. */
 /* ---------- Insights (/insights) and articles (/insights/[slug]) ---------- */
+.inspage {
+  --mist: #edf5f6;
+  --muted: #5f7076;
+}
 .inshero .solhero__grid {
   grid-template-columns: minmax(0, 1fr);
 }

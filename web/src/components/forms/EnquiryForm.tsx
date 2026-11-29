@@ -9,6 +9,8 @@ import type { FormField } from "@/types/content";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+const FALLBACK_OPTIONS: Record<string, string[]> = { role: CONTACT_ROLES, country: CONTACT_COUNTRIES, source: CONTACT_SOURCES };
+
 /**
  * The enquiry form used on /contact and the audience pages. `formId` is what shows up in analytics
  * (form_view / form_start / form_submit / lead_created), so each placement can be measured on its own.
@@ -22,7 +24,6 @@ export function EnquiryForm({
   messageLabel = "What are you working on?",
   compact = false,
   full = false,
-  short = false,
   fieldConfig,
   recipient,
 }: {
@@ -36,8 +37,6 @@ export function EnquiryForm({
   compact?: boolean;
   /** The contact page's longer form: labels above the fields, role / country / source dropdowns. */
   full?: boolean;
-  /** Just name, email and the message. Currently unused; no page passes it. */
-  short?: boolean;
   /** CMS-managed field definitions. When provided, overrides labels, placeholders, options and visibility for the full form. */
   fieldConfig?: FormField[] | null;
   /** A key the server maps to a specific inbox (e.g. "audience"); never the address itself. */
@@ -50,7 +49,6 @@ export function EnquiryForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   // Look up a field's CMS config; falls back to defaults so hardcoded and CMS-driven forms share one code path.
-  const FALLBACK_OPTIONS: Record<string, string[]> = { role: CONTACT_ROLES, country: CONTACT_COUNTRIES, source: CONTACT_SOURCES };
   const fieldDef = (key: string) => fieldConfig?.find((f) => f.key === key);
   const fieldLabel = (key: string, def: string) => fieldDef(key)?.label ?? def;
   const fieldPlaceholder = (key: string, def: string) => fieldDef(key)?.placeholder ?? def;
@@ -214,11 +212,6 @@ export function EnquiryForm({
             {!fieldHidden("source") && labelled("source", fieldLabel("source", "How did you hear about us?"), false, select("source", fieldPlaceholder("source", "Optional"), fieldOptions("source")))}
           </div>
         </>
-      ) : short ? (
-        <div className="form__row">
-          {field("name", "Name", { autoComplete: "name", required: true })}
-          {field("email", "Email Address", { type: "email", autoComplete: "email", required: true })}
-        </div>
       ) : (
         <>
           <div className="form__row">

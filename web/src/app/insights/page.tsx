@@ -24,8 +24,8 @@ export default async function InsightsRoute() {
   return (
     <>
       <OrganizationSchema settings={settings} />
-      <SiteHeader settings={settings} />
-      <main id="main" className="solpage">
+      <SiteHeader settings={settings} current="/insights" />
+      <main id="main" className="inspage">
         <InsightsHero page={page} />
         {lead && <Featured lead={lead} latest={latest} latestLabel={page.latestLabel} />}
         <InsightsBrowser articles={articles} heading={page.allHeading ?? "All insights"} />

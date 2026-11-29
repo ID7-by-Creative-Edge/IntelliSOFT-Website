@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/ui/ArrowUpRight";
 import { Icon } from "@/components/ui/Icon";
-import { audiencePageLive } from "@/lib/features";
 import { WordReveal } from "@/components/ui/WordReveal";
 import { PillCollage } from "@/components/ui/PillCollage";
 import type { AudiencesSection } from "@/types/content";
@@ -13,10 +12,6 @@ const DEFAULT_PAGES: Record<string, string> = {
   "Hospitals and Healthcare Providers": "/who-we-work-with/hospitals-and-healthcare-providers",
   "Researchers and Global Health Institutions": "/who-we-work-with/researchers-and-global-health-institutions",
 };
-
-const AUDIENCE_PATH = "/who-we-work-with/";
-/** An audience page that is not live yet is not linked; any other link (e.g. /contact) is always shown. */
-const isLive = (url: string) => !url.startsWith(AUDIENCE_PATH) || audiencePageLive(url.slice(AUDIENCE_PATH.length));
 
 export function AudienceGrid({ heading, items, collage }: Omit<AudiencesSection, "__component">) {
   return (
@@ -30,8 +25,7 @@ export function AudienceGrid({ heading, items, collage }: Omit<AudiencesSection,
       <div className="audience">
         <ul className="audience__cards">
           {items.map((card) => {
-            const target = card.url ?? DEFAULT_PAGES[card.title];
-            const it = { ...card, url: target && isLive(target) ? target : null };
+            const it = { ...card, url: card.url ?? DEFAULT_PAGES[card.title] ?? null };
             return (
             <li key={it.title} className="audience__card reveal">
               <span className="audience__icon">

@@ -2,17 +2,8 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { PointerGlow } from "@/components/ui/PointerGlow";
 import SiteImage from "@/components/ui/SiteImage";
 import { WordReveal } from "@/components/ui/WordReveal";
+import { initials } from "@/lib/articles";
 import type { TeamGroup, TeamMember, TeamPage } from "@/types/content";
-
-const initials = (name: string) =>
-  name
-    .replace(/'/g, "")
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
 
 /** Teal intro: label and the headline. */
 export function TeamHero({ page }: { page: TeamPage }) {

@@ -24,7 +24,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
   return (
     <>
       <OrganizationSchema settings={settings} />
-      <SiteHeader settings={settings} />
+      <SiteHeader settings={settings} current="/work" />
       <main id="main" className="workpage">
         <WorkHero page={page} />
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Our Work" }]} />

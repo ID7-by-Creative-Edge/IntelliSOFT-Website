@@ -1,13 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "@/components/ui/ArrowRight";
 import { Button } from "@/components/ui/Button";
-import { audiencePageLive } from "@/lib/features";
 import type { SolutionsPage } from "@/types/content";
 import { SolutionIcon } from "./SolutionIcon";
-
-const AUDIENCE_PATH = "/who-we-work-with/";
-/** An audience page that is not live yet is not linked, so the card shows no dead link. */
-const isLive = (url: string) => !url.startsWith(AUDIENCE_PATH) || audiencePageLive(url.slice(AUDIENCE_PATH.length));
 
 /** "Find the right solution": one card per audience and a Talk to Us button. */
 export function FindSolution({ page }: { page: SolutionsPage }) {
@@ -33,7 +28,7 @@ export function FindSolution({ page }: { page: SolutionsPage }) {
               </span>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
-              {c.linkUrl && isLive(c.linkUrl) && (
+              {c.linkUrl && (
                 <Link
                   href={c.linkUrl}
                   className="solcard__link"

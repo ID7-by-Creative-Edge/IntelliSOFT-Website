@@ -4,6 +4,10 @@ export type ConsentChoice = { analytics: boolean; marketing: boolean };
 
 const KEY = "is_consent_v1";
 
+/** Fired to reopen the consent banner (e.g. the footer's "Cookie settings" button). */
+export const OPEN_CONSENT_EVENT = "open-consent-settings";
+export const openConsentSettings = () => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT));
+
 export function getStoredConsent(): ConsentChoice | null {
   try {
     const raw = localStorage.getItem(KEY);

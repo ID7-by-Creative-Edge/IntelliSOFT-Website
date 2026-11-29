@@ -1,4 +1,4 @@
-import type { Core } from '@strapi/strapi';
+import type { Core, UID } from '@strapi/strapi';
 
 /** Content types the public website may read. Published content only; drafts need the API token. */
 const PUBLIC_READ = [
@@ -19,15 +19,6 @@ const PUBLIC_READ = [
   'api::team-page.team-page',
 ];
 
-/** Of those, the ones that hold many entries (the rest are single pages with only `find`). */
-const COLLECTION_TYPES = [
-  'api::case-study.case-study',
-  'api::audience-page.audience-page',
-  'api::legal-page.legal-page',
-  'api::solution-page.solution-page',
-  'api::article.article',
-];
-
 export default {
   register() {},
 
@@ -36,9 +27,10 @@ export default {
     if (!role) return;
 
     for (const uid of PUBLIC_READ) {
+      const isCollection = strapi.contentType(uid as UID.ContentType).kind === 'collectionType';
       for (const action of ['find', 'findOne']) {
         // single types only expose `find`; skip actions the content type does not have
-        if (!COLLECTION_TYPES.includes(uid) && action === 'findOne') continue;
+        if (!isCollection && action === 'findOne') continue;
         const key = `${uid}.${action}`;
         const exists = await strapi.db.query('plugin::users-permissions.permission').findOne({ where: { action: key, role: role.id } });
         if (!exists) {

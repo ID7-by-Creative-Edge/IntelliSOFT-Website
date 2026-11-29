@@ -11,7 +11,7 @@ import { fallbackCareersPage } from "@/content/careers";
 import { fallbackTeamPage } from "@/content/team";
 import { fallbackLegalPages } from "@/content/legal";
 import { fallbackSolutionsPage } from "@/content/solutions";
-import type { AiHealthPage, Article, InsightsPage, TeamPage, AboutPage, AudiencePage, CareersPage, LegalPage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionPage, SolutionsPage } from "@/types/content";
+import type { AiHealthPage, Article, InsightsPage, TeamPage, AboutPage, AudiencePage, CareersPage, LegalPage, CaseStudiesPage, CaseStudy, ContactPage, FeatureBannerSection, Homepage, LogoStripSection, Partner, SiteContent, SolutionPage, SolutionsPage } from "@/types/content";
 
 // Every getter below falls back to the bundled copy in src/content/ when Strapi is down or returns nothing.
 const BASE = process.env.STRAPI_URL;
@@ -63,6 +63,13 @@ async function strapiGet<T>(path: string, draft: boolean): Promise<T> {
   if (!res.ok) throw new Error(`Strapi ${res.status} for ${path.split("?")[0]}`);
   const json = (await res.json()) as { data: T };
   return json.data;
+}
+
+const isLogoStrip = (s: { __component: string }): s is LogoStripSection => s.__component === "sections.logo-strip";
+
+/** The logos on the home page's "We are Trusted By" strip, reused on pages that also show partner logos. */
+export function homepagePartners(homepage: Homepage): Partner[] {
+  return homepage.sections.find(isLogoStrip)?.partners ?? [];
 }
 
 /** Make Strapi-relative media URLs absolute. */
@@ -124,24 +131,26 @@ async function isDraft() {
   }
 }
 
-/** Sorted by CMS `order`. */
-export async function getCaseStudies(): Promise<CaseStudy[]> {
-  const draft = await isDraft();
+/** Shared shape behind most getters below: fetch, fall back to bundled content if empty or unreachable. */
+async function fetchOr<T>(label: string, path: string, fallback: T, isEmpty: (data: T) => boolean): Promise<T> {
   try {
-    const list = await strapiGet<CaseStudy[]>(
-      `case-studies?${CASE_STUDY_POPULATE}&sort=order:asc&pagination[pageSize]=100`,
-      draft,
-    );
-    if (!list?.length) throw new Error("No case studies published");
-    return absolutize(list);
+    const data = await strapiGet<T>(path, await isDraft());
+    if (isEmpty(data)) throw new Error("empty");
+    return absolutize(data);
   } catch (err) {
-    if (BASE) console.error("[strapi] case studies: using bundled content:", (err as Error).message);
-    return fallbackCaseStudies;
+    if (BASE) console.error(`[strapi] ${label}: using bundled content:`, (err as Error).message);
+    return fallback;
   }
 }
 
-export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
-  return (await getCaseStudies()).find((c) => c.slug === slug) ?? null;
+/** Sorted by CMS `order`. */
+export async function getCaseStudies(): Promise<CaseStudy[]> {
+  return fetchOr(
+    "case studies",
+    `case-studies?${CASE_STUDY_POPULATE}&sort=order:asc&pagination[pageSize]=100`,
+    fallbackCaseStudies,
+    (list) => !list?.length,
+  );
 }
 
 const AUDIENCE_POPULATE = [
@@ -166,18 +175,12 @@ const AUDIENCE_POPULATE = [
 
 /** Sorted by CMS `order`. */
 export async function getAudiencePages(): Promise<AudiencePage[]> {
-  const draft = await isDraft();
-  try {
-    const list = await strapiGet<AudiencePage[]>(
-      `audience-pages?${AUDIENCE_POPULATE}&sort=order:asc&pagination[pageSize]=50`,
-      draft,
-    );
-    if (!list?.length) throw new Error("No audience pages published");
-    return absolutize(list);
-  } catch (err) {
-    if (BASE) console.error("[strapi] audience pages: using bundled content:", (err as Error).message);
-    return fallbackAudiencePages;
-  }
+  return fetchOr(
+    "audience pages",
+    `audience-pages?${AUDIENCE_POPULATE}&sort=order:asc&pagination[pageSize]=50`,
+    fallbackAudiencePages,
+    (list) => !list?.length,
+  );
 }
 
 export async function getAudiencePage(slug: string): Promise<AudiencePage | null> {
@@ -202,15 +205,7 @@ const SOLUTION_POPULATE = [
 ].join("&");
 
 export async function getSolutionPages(): Promise<SolutionPage[]> {
-  const draft = await isDraft();
-  try {
-    const list = await strapiGet<SolutionPage[]>(`solution-pages?${SOLUTION_POPULATE}&pagination[pageSize]=50`, draft);
-    if (!list?.length) throw new Error("No solution pages published");
-    return absolutize(list);
-  } catch (err) {
-    if (BASE) console.error("[strapi] solution pages: using bundled content:", (err as Error).message);
-    return fallbackSolutionPages;
-  }
+  return fetchOr("solution pages", `solution-pages?${SOLUTION_POPULATE}&pagination[pageSize]=50`, fallbackSolutionPages, (list) => !list?.length);
 }
 
 export async function getSolutionPage(slug: string): Promise<SolutionPage | null> {
@@ -219,51 +214,32 @@ export async function getSolutionPage(slug: string): Promise<SolutionPage | null
 
 /** Newest first. */
 export async function getArticles(): Promise<Article[]> {
-  const draft = await isDraft();
-  try {
-    const list = await strapiGet<Article[]>(
-      "articles?populate[image]=true&populate[tags]=true&populate[body][populate]=*&sort=date:desc&pagination[pageSize]=100",
-      draft,
-    );
-    if (!list?.length) throw new Error("No articles published");
-    return absolutize(list);
-  } catch (err) {
-    if (BASE) console.error("[strapi] articles: using bundled content:", (err as Error).message);
-    return [...fallbackArticles].sort((a, b) => b.date.localeCompare(a.date));
-  }
-}
-
-export async function getArticle(slug: string): Promise<Article | null> {
-  return (await getArticles()).find((a) => a.slug === slug) ?? null;
+  return fetchOr(
+    "articles",
+    "articles?populate[image]=true&populate[tags]=true&populate[body][populate]=*&sort=date:desc&pagination[pageSize]=100",
+    [...fallbackArticles].sort((a, b) => b.date.localeCompare(a.date)),
+    (list) => !list?.length,
+  );
 }
 
 /** The words around the /insights list. */
 export async function getInsightsPage(): Promise<InsightsPage> {
-  const draft = await isDraft();
-  try {
-    const page = await strapiGet<InsightsPage>("insights-page?populate[seo][populate]=shareImage&populate[publications]=true", draft);
-    if (!page?.heading) throw new Error("Insights page is empty");
-    return absolutize(page);
-  } catch (err) {
-    if (BASE) console.error("[strapi] insights page: using bundled content:", (err as Error).message);
-    return fallbackInsightsPage;
-  }
+  return fetchOr(
+    "insights page",
+    "insights-page?populate[seo][populate]=shareImage&populate[publications]=true",
+    fallbackInsightsPage,
+    (p) => !p?.heading,
+  );
 }
 
 /** Copy for the /work page. */
 export async function getCaseStudiesPage(): Promise<CaseStudiesPage> {
-  const draft = await isDraft();
-  try {
-    const page = await strapiGet<CaseStudiesPage>(
-      "case-studies-page?populate[seo][populate]=shareImage&populate[bandCta]=true&populate[bandItems]=true&populate[cta]=true&populate[ctaSecondary]=true",
-      draft,
-    );
-    if (!page?.heading) throw new Error("Case studies page is empty");
-    return absolutize(page);
-  } catch (err) {
-    if (BASE) console.error("[strapi] case studies page: using bundled content:", (err as Error).message);
-    return fallbackCaseStudiesPage;
-  }
+  return fetchOr(
+    "case studies page",
+    "case-studies-page?populate[seo][populate]=shareImage&populate[bandCta]=true&populate[bandItems]=true&populate[cta]=true&populate[ctaSecondary]=true",
+    fallbackCaseStudiesPage,
+    (p) => !p?.heading,
+  );
 }
 
 /** A legal page (Terms of Use, ...) by slug. */
@@ -285,101 +261,90 @@ export async function getLegalPage(slug: string): Promise<LegalPage | null> {
 }
 
 export async function getAiHealthPage(): Promise<AiHealthPage> {
-  const draft = await isDraft();
-  try {
-    const page = await strapiGet<AiHealthPage>(
-      [
-        "ai-health-page?populate[seo][populate]=shareImage",
-        "populate[cta]=true",
-        "populate[poster]=true",
-        "populate[approachCards]=true",
-        "populate[workCta]=true",
-        "populate[projects][populate]=image",
-        "populate[faqs]=true",
-        "populate[ctaPrimary]=true",
-        "populate[ctaSecondary]=true",
-      ].join("&"),
-      draft,
-    );
-    if (!page?.heading) throw new Error("AI Health page is empty");
-    return absolutize(page);
-  } catch (err) {
-    if (BASE) console.error("[strapi] ai health page: using bundled content:", (err as Error).message);
-    return fallbackAiHealthPage;
-  }
+  return fetchOr(
+    "ai health page",
+    [
+      "ai-health-page?populate[seo][populate]=shareImage",
+      "populate[cta]=true",
+      "populate[poster]=true",
+      "populate[approachCards]=true",
+      "populate[workCta]=true",
+      "populate[projects][populate]=image",
+      "populate[faqs]=true",
+      "populate[ctaPrimary]=true",
+      "populate[ctaSecondary]=true",
+    ].join("&"),
+    fallbackAiHealthPage,
+    (p) => !p?.heading,
+  );
 }
 
 export async function getCareersPage(): Promise<CareersPage> {
-  const draft = await isDraft();
-  try {
-    const page = await strapiGet<CareersPage>(
-      [
-        "careers-page?populate[seo][populate]=shareImage",
-        "populate[whyCards]=true",
-      ].join("&"),
-      draft,
-    );
-    if (!page?.heading) throw new Error("Careers page is empty");
-    return absolutize(page);
-  } catch (err) {
-    if (BASE) console.error("[strapi] careers page: using bundled content:", (err as Error).message);
-    return fallbackCareersPage;
-  }
+  return fetchOr(
+    "careers page",
+    ["careers-page?populate[seo][populate]=shareImage", "populate[whyCards]=true"].join("&"),
+    fallbackCareersPage,
+    (p) => !p?.heading,
+  );
 }
 
 export async function getTeamPage(): Promise<TeamPage> {
-  const draft = await isDraft();
-  try {
-    const page = await strapiGet<TeamPage>(
-      "team-page?populate[seo][populate]=shareImage&populate[cta]=true&populate[groups][populate][members][populate]=photo",
-      draft,
-    );
-    if (!page?.heading || !page.groups?.length) throw new Error("Team page is empty");
-    return absolutize(page);
-  } catch (err) {
-    if (BASE) console.error("[strapi] team page: using bundled content:", (err as Error).message);
-    return fallbackTeamPage;
-  }
+  return fetchOr(
+    "team page",
+    "team-page?populate[seo][populate]=shareImage&populate[cta]=true&populate[groups][populate][members][populate]=photo",
+    fallbackTeamPage,
+    (p) => !p?.heading || !p.groups?.length,
+  );
 }
 
 export async function getAboutPage(): Promise<AboutPage> {
-  const draft = await isDraft();
-  try {
-    const page = await strapiGet<AboutPage>(
-      [
-        "about-page?populate[seo][populate]=shareImage",
-        "populate[heroImage]=true",
-        "populate[founderPhoto]=true",
-        "populate[values]=true",
-        "populate[whyPoints]=true",
-        "populate[leaders][populate]=photo",
-        "populate[awards][populate]=image",
-        "populate[disciplinesCta]=true",
-        "populate[cta]=true",
-      ].join("&"),
-      draft,
-    );
-    if (!page?.heroHeading) throw new Error("About page is empty");
-    return absolutize(page);
-  } catch (err) {
-    if (BASE) console.error("[strapi] about page: using bundled content:", (err as Error).message);
-    return fallbackAboutPage;
-  }
+  return fetchOr(
+    "about page",
+    [
+      "about-page?populate[seo][populate]=shareImage",
+      "populate[heroImage]=true",
+      "populate[founderPhoto]=true",
+      "populate[values]=true",
+      "populate[whyPoints]=true",
+      "populate[leaders][populate]=photo",
+      "populate[awards][populate]=image",
+      "populate[disciplinesCta]=true",
+      "populate[cta]=true",
+    ].join("&"),
+    fallbackAboutPage,
+    (p) => !p?.heroHeading,
+  );
 }
 
 export async function getSolutionsPage(): Promise<SolutionsPage> {
-  const draft = await isDraft();
-  try {
-    const page = await strapiGet<SolutionsPage>(
-      "solutions-page?populate[seo][populate]=shareImage&populate[layers][populate]=*&populate[findCards][populate]=*&populate[findCta]=true",
-      draft,
-    );
-    if (!page?.heading || !page.layers?.length) throw new Error("Solutions page is empty");
-    return absolutize(page);
-  } catch (err) {
-    if (BASE) console.error("[strapi] solutions page: using bundled content:", (err as Error).message);
-    return fallbackSolutionsPage;
-  }
+  return fetchOr(
+    "solutions page",
+    "solutions-page?populate[seo][populate]=shareImage&populate[layers][populate]=*&populate[findCards][populate]=*&populate[findCta]=true",
+    fallbackSolutionsPage,
+    (p) => !p?.heading || !p.layers?.length,
+  );
+}
+
+const isFeatureBanner = (s: { __component: string }): s is FeatureBannerSection => s.__component === "sections.feature-banner";
+/** A generic CTA the CMS falls back to when no project-specific link is set yet. */
+const GENERIC_SLIDE_CTA = "/work";
+
+/** Fills in a CMS slide's missing video/CTA from the matching bundled slide (by position). */
+function patchFeatureSlides(cms: FeatureBannerSection, bundled: FeatureBannerSection): FeatureBannerSection {
+  if (!bundled.moreSlides || !cms.moreSlides) return cms;
+  const fbSlides = bundled.moreSlides;
+  return {
+    ...cms,
+    moreSlides: cms.moreSlides.map((slide, i) => {
+      const fb = fbSlides[i];
+      if (!fb) return slide;
+      return {
+        ...slide,
+        videoUrl: slide.videoUrl || fb.videoUrl,
+        cta: !slide.cta?.url || slide.cta.url === GENERIC_SLIDE_CTA ? fb.cta : slide.cta,
+      };
+    }),
+  };
 }
 
 /** Settings + homepage, fetched in parallel. */
@@ -392,27 +357,10 @@ export async function getSiteContent(): Promise<SiteContent> {
     ]);
     if (!homepage?.sections?.length) throw new Error("Homepage has no sections");
     const result = absolutize({ settings, homepage });
-    // Overlay fallback moreSlide fixes (videoUrl and CTA) when CMS values are absent or generic
-    const fbFeature = fallbackContent.homepage.sections.find(
-      (s) => (s as unknown as Record<string, unknown>).__component === "sections.feature-banner",
-    ) as unknown as Record<string, unknown> | undefined;
-    if (fbFeature?.moreSlides) {
-      const feature = result.homepage.sections.find(
-        (s) => (s as unknown as Record<string, unknown>).__component === "sections.feature-banner",
-      ) as unknown as Record<string, unknown> | undefined;
-      if (feature?.moreSlides) {
-        const fbSlides = fbFeature.moreSlides as Record<string, unknown>[];
-        feature.moreSlides = (feature.moreSlides as Record<string, unknown>[]).map((slide, i) => {
-          const fb = fbSlides[i];
-          if (!fb) return slide;
-          const cta = slide.cta as Record<string, unknown> | undefined;
-          return {
-            ...slide,
-            videoUrl: slide.videoUrl || fb.videoUrl,
-            cta: !cta?.url || cta.url === "/work" ? fb.cta : cta,
-          };
-        });
-      }
+    const fbFeature = fallbackContent.homepage.sections.find(isFeatureBanner);
+    const feature = result.homepage.sections.find(isFeatureBanner);
+    if (fbFeature && feature) {
+      result.homepage.sections[result.homepage.sections.indexOf(feature)] = patchFeatureSlides(feature, fbFeature);
     }
     return result;
   } catch (err) {

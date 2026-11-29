@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { CategorySolutions, Deliver, Problem, Projects, Quotes, SolutionHero, SolutionQuestions, Steps } from "@/components/solutions/SolutionSections";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { buildMetadata } from "@/lib/seo/metadata";
+import { buildMetadata, fallbackSeo } from "@/lib/seo/metadata";
 import { OrganizationSchema } from "@/lib/seo/schema";
 import { getSiteContent, getSolutionPage } from "@/lib/strapi/client";
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const page = await getSolutionPage(slug);
   if (!page) return { title: "Page not found" };
   return buildMetadata(
-    page.seo ?? { metaTitle: `${page.title} | IntelliSOFT`, metaDescription: (page.intro ?? page.heading).slice(0, 170) },
+    page.seo ?? fallbackSeo(page.title, page.intro ?? page.heading),
     `/solutions/${slug}`,
   );
 }
@@ -36,7 +36,7 @@ export default async function SolutionPageRoute({ params }: Params) {
   return (
     <>
       <OrganizationSchema settings={settings} />
-      <SiteHeader settings={settings} />
+      <SiteHeader settings={settings} current="/solutions" />
       <main id="main" className="solpage">
         <SolutionHero page={page} />
         <Breadcrumbs items={crumbs} />

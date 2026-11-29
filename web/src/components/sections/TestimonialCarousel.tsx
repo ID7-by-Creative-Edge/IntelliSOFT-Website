@@ -4,6 +4,7 @@ import Image from "@/components/ui/SiteImage";
 import { WordReveal } from "@/components/ui/WordReveal";
 import { useEffect, useRef, useState } from "react";
 import { SignalNetwork } from "@/components/ui/SignalNetwork";
+import { initials } from "@/lib/articles";
 import { track } from "@/lib/analytics/track";
 import type { Testimonial, TestimonialsSection } from "@/types/content";
 
@@ -36,15 +37,6 @@ function slotLayout(j: number) {
 const SLOT0 = slotLayout(0);
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
 
 function ReviewCard({ t }: { t: Testimonial }) {
   return (

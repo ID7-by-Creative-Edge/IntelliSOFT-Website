@@ -458,6 +458,9 @@
 .legal--booking .legal__title {
   font-size: calc(clamp(28px, 2.6vw, 50px) * var(--ts));
 }
+.legal--booking .cdetails {
+  margin-top: 28px;
+}
 .legal__split2 {
   display: grid;
   grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
