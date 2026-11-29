@@ -79,12 +79,7 @@ function ReviewCard({ t }: { t: Testimonial }) {
   );
 }
 
-/**
- * Endless carousel showing three cards (one on narrow screens). `pos` is the index of the leftmost
- * visible card and grows without bound; the item shown in slot j is `items[(pos + j) mod n]`.
- * Cards are keyed by absolute position, so they slide off one edge and in from the other and nothing
- * ever jumps across the track. Positions come from CSS (see globals.css); only transforms animate.
- */
+// Same model as SolutionsCarousel, but `pos` is the leftmost visible card, not the centre.
 export function TestimonialCarousel({ heading, items }: Omit<TestimonialsSection, "__component">) {
   const n = items.length;
   const root = useRef<HTMLElement>(null);

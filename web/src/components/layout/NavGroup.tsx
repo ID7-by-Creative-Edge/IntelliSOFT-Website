@@ -5,11 +5,9 @@ import { Roll } from "@/components/ui/Roll";
 
 const DESKTOP = "(min-width: 1201px)";
 
-/**
- * A header link with a drop-down. `top` is the link itself (it still goes to its own page; leave it out for a heading
- * that is only a label, which opens its list when pressed) and `children` the list of pages under it. On desktop the list opens on hover and closes when the pointer or focus leaves; the small arrow button
- * opens it from the keyboard or a touch screen. In the mobile menu the same button expands it like an accordion.
- */
+// Header link with a drop-down. `top` is the link itself; omit it for a label-only heading.
+// Desktop: opens on hover, closes on pointer/focus leave; the arrow button opens it for keyboard/touch.
+// Mobile drawer: arrow button toggles it as an accordion.
 export function NavGroup({ label, top, children }: { label: string; top?: ReactNode; children: ReactNode }) {
   const id = useId();
   const root = useRef<HTMLDivElement>(null);

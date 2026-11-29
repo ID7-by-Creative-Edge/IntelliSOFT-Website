@@ -41,12 +41,8 @@ function layoutFor(d: number) {
   };
 }
 
-/**
- * Endless carousel. `pos` is an ever-growing integer (it can go negative); the active item is
- * `pos mod n`. Cards are keyed by their absolute position `k = pos + d`, so as you move, cards
- * enter at one far edge and leave at the other. Nothing ever jumps across the track.
- * Every card has the same layout size; only transforms animate (see globals.css).
- */
+// Infinite carousel: `pos` is unbounded (can go negative), active = mod(pos, n). Cards keyed by absolute slot
+// k = pos + d so React moves, not remounts, them; they enter/leave at the edges. Only transforms animate.
 export function SolutionsCarousel({ heading, intro, items }: Omit<SolutionsSection, "__component">) {
   const n = items.length;
   const loop = n >= 3;

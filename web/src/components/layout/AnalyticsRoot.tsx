@@ -87,7 +87,7 @@ function ConsentBanner() {
 
   return (
     <>
-      {/* Floating icon — shown after dismissal */}
+      {/* Floating icon, shown after dismissal */}
       {floatVisible && (
         <button
           type="button"

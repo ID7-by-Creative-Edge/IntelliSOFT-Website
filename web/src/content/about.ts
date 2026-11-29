@@ -40,11 +40,8 @@ const LEADERS: Record<string, string> = {
 };
 const LEADER_ORDER = Object.keys(LEADERS);
 
-/**
- * The /about page, used until the "About Page" entry is published in Strapi.
- * Copy is from the design. Where the design itself marks something as "to be supplied" (portraits, names, titles,
- * biographies) it stays marked that way here, so nothing invented appears on the page: fill these in the CMS.
- */
+// Fallback for Strapi `about-page`. Copy from the design; portraits/names/titles/bios marked "to be supplied" are
+// intentionally left that way so nothing invented shows on the page — fill these in the CMS.
 export const fallbackAboutPage: AboutPage = {
   seo: {
     metaTitle: "About IntelliSOFT Consulting | Kenyan-owned Digital Health Company",

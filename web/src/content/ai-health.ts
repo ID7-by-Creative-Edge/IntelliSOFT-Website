@@ -2,11 +2,8 @@ import type { AiHealthPage, Media } from "@/types/content";
 
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
 
-/**
- * AI in Health page copy, used until the "AI Health Page" entry is published in Strapi. The words come from the page
- * master in the design. The project photos are stand-ins from the site's own pictures, and the project links are left
- * out until each project has a page.
- */
+// Fallback for Strapi `ai-health-page`. Copy from the design master. Project photos are stand-ins from the site's
+// own pictures; project links are left out until each project has a page.
 export const fallbackAiHealthPage: AiHealthPage = {
   seo: {
     metaTitle: "AI in Health | IntelliSOFT Consulting",

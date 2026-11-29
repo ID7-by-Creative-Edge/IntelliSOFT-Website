@@ -25,7 +25,7 @@ function HeroWords({ text }: { text: string }) {
 
 const ARROW_PATH = { left: "M15 9H3M8 4 3 9l5 5", right: "M3 9h12M10 4l5 5-5 5" } as const;
 
-/** One arrow that travels to the far end of its button on hover (see .hero__arrows in globals.css). */
+/** One arrow that travels to the far end of its button on hover. */
 export function ArrowIcon({ dir }: { dir: "left" | "right" }) {
   return (
     <svg className={`hero__arrow hero__arrow--${dir}`} width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">

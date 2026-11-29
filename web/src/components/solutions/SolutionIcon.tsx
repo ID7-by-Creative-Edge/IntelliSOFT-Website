@@ -1,6 +1,6 @@
 import type { SolutionIconName } from "@/types/content";
 
-/** Thin line icons for the Solutions page. Code, not images: sharp at any size and tiny. */
+/** Thin line icons for the Solutions page. Inline SVG, not image files. */
 const PATHS: Record<SolutionIconName, React.ReactNode> = {
   home: (
     <>

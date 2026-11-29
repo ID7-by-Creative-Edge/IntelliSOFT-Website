@@ -5,11 +5,8 @@ const CAPTION = "Illustrative image · Not project documentation.";
 const list = (...items: string[]) => items.map((text) => ({ text }));
 const solution = (text: string, slug: string) => ({ text, url: `/solutions/${slug}` });
 
-/**
- * The /solutions page, used until the "Solutions Page" entry is published in Strapi.
- * The layer copy, tools and featured work are from the design. The photos are stand-ins (labelled "Illustrative image")
- * until the client supplies theirs, and the closing call to action is draft copy.
- */
+// Fallback for Strapi `solutions-page`. Layer copy, tools and featured work from the design. Photos are stand-ins
+// ("Illustrative image") until the client supplies theirs; the closing CTA is draft copy.
 export const fallbackSolutionsPage: SolutionsPage = {
   seo: {
     metaTitle: "Our Solutions | IntelliSOFT Consulting",

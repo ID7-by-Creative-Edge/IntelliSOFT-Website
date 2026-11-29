@@ -1,6 +1,6 @@
 import type { AudienceIconName } from "@/types/content";
 
-/** The thin line drawings on the help cards, drawn to match the designs. Code, not images: sharp and tiny. */
+/** Thin line drawings on the help cards, matching the designs. Inline SVG, not image files. */
 const PATHS: Record<AudienceIconName, React.ReactNode> = {
   // two overlapping sheets
   documents: (

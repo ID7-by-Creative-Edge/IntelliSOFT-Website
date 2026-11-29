@@ -26,7 +26,7 @@ const MAX_SIGNALS = 16;
  * A slowly drifting network of nodes where small signals travel along the links and sometimes hop
  * onward, like information passing between connected health systems. Signals burst out of the
  * centre whenever `pulse` changes (the carousel moving), and nearby links reach toward the cursor.
- * Purely decorative.
+ * aria-hidden; decorative.
  */
 export function SignalNetwork({ pulse }: { pulse: number }) {
   const ref = useRef<HTMLCanvasElement>(null);

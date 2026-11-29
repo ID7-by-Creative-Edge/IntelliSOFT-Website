@@ -37,7 +37,7 @@ const inside = (x: number, y: number, poly: [number, number][]) => {
 /**
  * A dot-matrix map of Africa with signals travelling in arcs from Nairobi to other cities. Each
  * arrival sends a ring across the map that lights the dots as it passes, and dots near the cursor
- * lift. Purely decorative; the cities are placeholders (see lib/africa.ts).
+ * lift. aria-hidden; decorative. Cities are placeholders (see lib/africa.ts).
  */
 export function AfricaNetwork() {
   const ref = useRef<HTMLCanvasElement>(null);

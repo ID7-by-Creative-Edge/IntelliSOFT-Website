@@ -16,12 +16,12 @@ const study = (slug: string): CaseStudy => {
 const related = (slug: string, relevance: string, linkLabel?: string): RelatedCase => ({ caseStudy: study(slug), relevance, linkLabel });
 
 /**
- * Used until the pages are published in Strapi. Same shape as the CMS response.
+ * Fallback for Strapi `Audience Page` entries. Same shape as the CMS response.
  *
  * All four pages follow the revised design: hero, challenge, how we help, (product / partner logos), case studies,
  * FAQ and the closing conversation (see each page's `sectionOrder`). The lens, outcomes and working blocks are kept
- * as data from the earlier design but are no longer shown. The FAQ answers that are collapsed in the Researchers
- * design (questions 2 and 3) are drafts written in the same voice, for the client to review.
+ * as data from the earlier design but are no longer shown. The FAQ answers collapsed in the Researchers design
+ * (questions 2 and 3) are drafts in the same voice, for the client to review.
  */
 export const fallbackAudiencePages: AudiencePage[] = [
   /* ------------------------------------------------------------------ Ministries (from the design) */

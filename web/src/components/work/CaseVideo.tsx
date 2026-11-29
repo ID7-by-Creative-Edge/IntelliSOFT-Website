@@ -4,10 +4,7 @@ import { useState } from "react";
 import SiteImage from "@/components/ui/SiteImage";
 import { track } from "@/lib/analytics/track";
 
-/**
- * A YouTube video embedded in the page. The visitor's browser asks YouTube for nothing until they press play (the
- * thumbnail is fetched and resized by our own server, and the player uses the privacy-enhanced youtube-nocookie.com domain).
- */
+// Nothing requested from YouTube until play is pressed; thumbnail is served by us, player uses youtube-nocookie.com.
 export function CaseVideo({ id, title, slug, poster }: { id: string; title: string; slug: string; poster: string }) {
   const [playing, setPlaying] = useState(false);
   return (

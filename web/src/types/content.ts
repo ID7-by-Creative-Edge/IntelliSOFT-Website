@@ -177,8 +177,8 @@ export interface FeatureBannerSection extends FeatureSlide {
 /** Which small drawn graphic a case-study card shows (see components/work/CaseIllustration.tsx). */
 export type IllustrationKind = "connected-information" | "medical-records" | "registry" | "continuity";
 
-/** The little line drawings used on the "Who we work with" pages (see components/audience/AudienceIcon.tsx). */
 export type AudienceSectionKey = "challenge" | "lens" | "help" | "outcomes" | "cases" | "working" | "faq" | "conversation" | "product" | "logos";
+/** The little line drawings used on the "Who we work with" pages (see components/audience/AudienceIcon.tsx). */
 export type AudienceIconName = "documents" | "workflow" | "network" | "sliders" | "exchange" | "clipboard" | "chart" | "bank" | "target";
 
 export interface InfoCard {
@@ -330,13 +330,13 @@ export interface AudiencePage {
   working: AudienceBlock;
   faq: AudienceBlock;
   conversation: AudienceBlock;
-  /** Label of the big message box in the form. */
   /** Order of the sections under the hero, for pages whose design differs from the usual order. */
   sectionOrder?: AudienceSectionKey[] | null;
   /** "Product in use": a heading and a pair of pictures (used by the Development partners page). */
   showcase?: AudienceShowcase | null;
   /** A grid of partner logos, picked by name from the home page's logo strip. */
   logos?: AudienceLogos | null;
+  /** Label of the big message box in the form. */
   messageLabel?: string | null;
   formNote?: string | null;
 }

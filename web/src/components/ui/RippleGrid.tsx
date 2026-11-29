@@ -26,7 +26,7 @@ const PEAK_RADIUS = 1.9;
  * A fine grid of dots with ripples spreading outward from the centre: each ripple is a leading ring with
  * two softer rings behind it, a faint glow in its wake, and dots nudged outward as the rings pass. One is
  * launched whenever `pulse` changes (the carousel moving), plus a gentle one every few seconds. Dots near
- * the cursor swell slightly. Purely decorative.
+ * the cursor swell slightly. aria-hidden; decorative.
  */
 export function RippleGrid({ pulse }: { pulse: number }) {
   const ref = useRef<HTMLCanvasElement>(null);

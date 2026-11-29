@@ -10,7 +10,7 @@ import type { FormField } from "@/types/content";
 type Status = "idle" | "sending" | "sent" | "error";
 
 /**
- * The enquiry form shared by the homepage and the contact page. `formId` is what shows up in analytics
+ * The enquiry form used on /contact and the audience pages. `formId` is what shows up in analytics
  * (form_view / form_start / form_submit / lead_created), so each placement can be measured on its own.
  * `buttonClass` picks the submit button colour.
  */
@@ -36,7 +36,7 @@ export function EnquiryForm({
   compact?: boolean;
   /** The contact page's longer form: labels above the fields, role / country / source dropdowns. */
   full?: boolean;
-  /** Just name, email and the message (for the careers page). */
+  /** Just name, email and the message. Currently unused; no page passes it. */
   short?: boolean;
   /** CMS-managed field definitions. When provided, overrides labels, placeholders, options and visibility for the full form. */
   fieldConfig?: FormField[] | null;

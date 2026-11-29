@@ -8,13 +8,8 @@ import { youtubeId } from "@/lib/youtube";
 
 const YOUTUBE_ORIGIN = "https://www.youtube-nocookie.com";
 
-/**
- * Play button + native <dialog> (focus trap, Esc, and top-layer handled by the browser).
- * `src` can be a YouTube link or a direct video file. YouTube is only loaded once the visitor opens the video
- * (privacy-enhanced youtube-nocookie.com domain, nothing is requested before the click) and is unloaded on close,
- * which also stops playback.
- * With `label` the opener is a text button; without it, the round play icon that sits on top of a poster image.
- */
+// Native <dialog> handles focus trap/Esc. YouTube (nocookie) iframe mounts on open and unmounts on close, which
+// stops playback. `src`: YouTube URL or video file. `label` = text button, else round play icon.
 export function VideoModal({ videoId, src, title, label }: { videoId: string; src: string | null; title: string; label?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);

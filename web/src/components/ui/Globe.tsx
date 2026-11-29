@@ -50,12 +50,8 @@ const TILES_PER_FRAME = 1500; // placing all of them in one go blocked the main 
 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
-/**
- * The land: one small hexagon at each pre-computed spot (see scripts/make-globe-data.mjs), drawn as a single batch. Each
- * tile lies flat on the surface, lined up with east and north. Building the same land with the library's own hexagon layer
- * took about a second on the first frame, which froze scrolling; placing the tiles a batch at a time, a frame apart, keeps
- * any one frame from being blocked for long, at the cost of the land appearing a few frames later.
- */
+// three-globe's hex layer took ~1s on first frame and froze scrolling. Place our own tiles TILES_PER_FRAME
+// at a time instead; land appears a few frames late but nothing janks.
 async function buildLand(THREE: typeof import("three"), globe: { getCoords: (lat: number, lng: number, alt: number) => { x: number; y: number; z: number } }, dots: number[], color: string) {
   const count = dots.length / 2;
   const tile = new THREE.CircleGeometry(TILE_RADIUS, 6);
@@ -77,12 +73,9 @@ async function buildLand(THREE: typeof import("three"), globe: { getCoords: (lat
   return mesh;
 }
 
-/**
- * A 3D globe for the "Where We Work" section, in the style of Aceternity's GitHub Globe: dotted land, a soft glow and arcs
- * that run from headquarters to each project country. It turns to the selected country, can be dragged, and puts a real
- * button on every country (it selects on click or focus, not hover, because the globe turns under the pointer) (so the keyboard, screen readers and touch all work). three.js loads when the browser is idle after
- * the page loads (or when the section comes into view, if that is sooner), and drawing pauses whenever it is off screen.
- */
+// 3D globe for "Where We Work" (Aceternity GitHub Globe style): land, glow, arcs from HQ.
+// Each country is a real <button> (keyboard/SR/touch). Select on click/focus, not hover, because the globe rotates under the cursor.
+// three.js loads on idle or when the section scrolls into view; rendering pauses off-screen.
 export function Globe({
   points,
   active,

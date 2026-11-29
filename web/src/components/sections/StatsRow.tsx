@@ -8,7 +8,7 @@ import { CountUp } from "./CountUp";
 /**
  * Four headline numbers. Every time the row scrolls into view the numbers count up again, one after
  * another, and the labels and captions rise in; when it scrolls out they reset so the next visit replays.
- * Without JavaScript, or with reduced motion, the final numbers are simply shown.
+ * No JS, or reduced motion: final numbers shown directly.
  */
 export function StatsRow({ heading, stats }: Omit<StatsSection, "__component">) {
   const grid = useRef<HTMLUListElement>(null);

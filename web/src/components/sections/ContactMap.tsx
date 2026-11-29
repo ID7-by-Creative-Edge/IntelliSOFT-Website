@@ -3,11 +3,7 @@
 import { useState } from "react";
 import { Roll } from "@/components/ui/Roll";
 
-/**
- * Map of the office. Google Maps only loads after the visitor asks for it: the embed sets third-party cookies,
- * so it stays behind a click (the usual approach for EU visitors) and the page is fast until then.
- * The placeholder is a quiet street-grid drawing with a pulsing pin.
- */
+// Maps embed sets 3rd-party cookies, so it only loads on click. Placeholder: street-grid SVG + pulsing pin.
 export function ContactMap({ query, label }: { query: string; label: string }) {
   const [loaded, setLoaded] = useState(false);
   const search = encodeURIComponent(query);

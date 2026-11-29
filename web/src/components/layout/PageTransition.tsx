@@ -5,14 +5,8 @@ import { useEffect, useRef } from "react";
 
 type StartViewTransition = (update: () => Promise<void>) => unknown;
 
-/**
- * A soft crossfade when you move to another page. It uses the browser's View Transitions API: the old page is held
- * on screen while the new one loads, then the new page slides up over it as a rounded sheet while the old one recedes (the header stays where it is).
- * The look is in globals.css under "page transitions".
- *
- * Browsers without the API, visitors who ask for reduced motion, links that open a new tab, modified clicks, links to
- * other sites and links to a place on the same page are all left alone: the page just changes as normal.
- */
+// View Transitions crossfade on internal navigation. Skipped for: no API support, reduced motion, target=_blank,
+// modifier clicks, external links, same-page links, /api/*. Styles: styles/14-scroll-and-large-screens.css.
 export function PageTransition() {
   const router = useRouter();
   const pathname = usePathname();

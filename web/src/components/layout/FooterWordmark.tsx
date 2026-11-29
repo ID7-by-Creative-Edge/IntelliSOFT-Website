@@ -13,7 +13,7 @@ export function FooterWordmark({ text }: { text: string }) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // letters simply stay visible
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // reduced motion: no-op
     el.classList.add("is-armed"); // hide the letters only once we know we can animate them
 
     const io = new IntersectionObserver(
@@ -33,8 +33,8 @@ export function FooterWordmark({ text }: { text: string }) {
     let raf = 0;
     let px = -1;
     let py = -1;
-    // each letter's centre, measured once (and again on resize): the letters only move up and down, so it never changes.
-    // Reading positions while also writing styles made the browser re-lay-out the page for every letter on every mouse move.
+    // Cache letter centres (re-measured on resize); letters only move vertically so x is stable.
+    // Measuring in the mousemove handler caused layout thrashing.
     let centres: number[] = [];
     const measure = () => {
       centres = letters.map((l) => {

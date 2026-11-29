@@ -1,7 +1,7 @@
 import type { CaseStudiesPage, CaseStudy, Media } from "@/types/content";
 import { curatedDocText, profileCaseStudies } from "./project-profiles.ts";
 
-/** Real photography (small, high-quality WebP: see web/scripts/optimize-images.mjs). */
+/** Real photography. */
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
 
 // Stand-in photos until the client supplies project images. The pages label them "Illustrative image".
@@ -15,11 +15,9 @@ const desk = photo("clinic-desk", "A clinic consultation room with a laptop on t
 
 const PLACEHOLDER = "Placeholder: replace with the client-approved description of this project.";
 
-/**
- * Used until the case studies are published in Strapi. Same shape as the CMS response.
- * Their designed layout (images, diagrams, cards) lives here, but the client's wording from the Project Profiles doc
- * is laid over each one (see `curatedDocText` below), so any text here that the doc also covers is not shown.
- */
+// Fallback for Strapi `Case Study` entries. Same shape as the CMS response.
+// Designed layout (images, diagrams, cards) lives here, but the client's wording from the Project Profiles doc is
+// laid over each one (see `curatedDocText` below), so any text here the doc also covers isn't shown.
 const handBuiltCaseStudies: CaseStudy[] = [
   {
     slug: "chanjoke",

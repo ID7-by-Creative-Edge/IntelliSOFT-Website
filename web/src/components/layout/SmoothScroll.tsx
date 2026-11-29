@@ -6,16 +6,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { getLenis, jumpToTop, setLenis, syncToBrowserScroll } from "@/lib/scroll";
 
-/**
- * Smooth (eased) scrolling for the whole site, using Lenis. It replaces the CSS `scroll-behavior: smooth`, which made
- * the browser animate the scroll reset when you changed page: you were carried from wherever you were (often the footer)
- * up to the top. Now a page change always starts at the top instantly.
- *
- * - Links to a place on the same page (`#conversation`) glide there, leaving room for the floating header.
- * - Back and Forward keep the place the browser restores, and Lenis is told about it.
- * - Phones keep their native touch scrolling; Lenis only smooths the mouse wheel and keyboard.
- * - Visitors who ask for reduced motion get the browser's normal scrolling.
- */
+// Lenis instead of CSS scroll-behavior:smooth, which also animated the scroll reset on navigation (footer -> top glide).
+// Route change: instant jump to top. Hash links: glide with header offset. Back/Forward: keep browser position.
+// Touch: native. Reduced motion: Lenis off.
 export function SmoothScroll() {
   const pathname = usePathname();
   const first = useRef(true);

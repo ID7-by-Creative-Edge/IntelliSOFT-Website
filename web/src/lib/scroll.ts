@@ -20,11 +20,8 @@ export function jumpToTop() {
   else window.scrollTo(0, 0);
 }
 
-/**
- * After Back or Forward the browser puts the page where it was, without telling Lenis. Lenis would then glide from the
- * position it remembers (the top) on the next wheel turn, so copy the browser's position into it. The restore can land
- * a moment after the page renders, so this runs a few times.
- */
+// Back/Forward scroll restoration bypasses Lenis, which still thinks it's at 0 and jumps on the next wheel event.
+// Sync it to scrollY; retried because restoration can land after first render.
 export function syncToBrowserScroll() {
   const sync = () => lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
   requestAnimationFrame(() => requestAnimationFrame(sync));

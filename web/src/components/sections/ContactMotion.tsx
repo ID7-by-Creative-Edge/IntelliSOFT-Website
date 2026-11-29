@@ -7,7 +7,7 @@ import { useEffect } from "react";
  * so reading it on every scroll event gives smooth, scroll-linked movement):
  * - the hero backdrop, the heading and the decorative arc move at different speeds as you scroll (parallax);
  * - cards, form fields, checklist items and FAQ rows rise in one after another when they come into view.
- * Visitors who prefer reduced motion get none of it; the page is simply there.
+ * Reduced motion: none of it runs.
  */
 export function ContactMotion() {
   useEffect(() => {

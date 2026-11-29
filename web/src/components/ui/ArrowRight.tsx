@@ -1,4 +1,4 @@
-/** The right-pointing arrow used on buttons and links. It slides a little on hover (see `.arrow-r` in globals.css). */
+/** The right-pointing arrow used on buttons and links. It slides a little on hover. */
 export function ArrowRight({ size = 18 }: { size?: number }) {
   return (
     <svg className="arrow-r" width={size} height={size} viewBox="0 0 18 18" fill="none" aria-hidden="true">

@@ -14,7 +14,7 @@ const PILLS = [[257, 178, 476], [336, 357, 794], [589, 405, 428], [581, 647, 512
 const DOTS = [[733, 183], [87, 375], [325, 779]] as const;
 const DOT_R = 23.5;
 // The photo is as tall as the frame and shifted left so the two people at the laptop fall inside the pills.
-// width/W ≈ 1.70 (was 1.86) — zoomed out slightly; x keeps the same visual centre.
+// width/W ≈ 1.70, zoomed out slightly; x keeps the same visual centre.
 const PHOTO = { x: -549, y: 0, width: 1360, height: H };
 // How far (in drawing units) each shape drifts with the cursor: nearer shapes move more.
 const DEPTH = [28, 52, 40, 64, 20, 36, 24, 48];
@@ -34,7 +34,7 @@ export function PillCollage({ image }: { image: Media }) {
   useEffect(() => {
     const el = svg.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // shapes simply stay put
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; // reduced motion: no-op
     el.classList.add("is-armed");
     const io = new IntersectionObserver(
       ([e]) => {

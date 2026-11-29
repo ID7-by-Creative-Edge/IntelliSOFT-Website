@@ -4,11 +4,10 @@ import { catalogSolutionPages, categorySolutionPages, project, solutionLinks } f
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
 
 /**
- * The pages under /solutions/[slug], used until entries are published in Strapi ("Solution Page").
- * Words are from the page masters "03 Solution template (Community Health)" and "04 eHospital" in the design.
- * Left out on purpose until the client supplies them: the eHospital product sheet (the "Download the product sheet"
- * buttons), real project photos (the design marks these "real photo needed"), and a project link for cards that have
- * no case study yet.
+ * Fallback for Strapi `Solution Page` entries. Words are from the page masters "03 Solution template (Community
+ * Health)" and "04 eHospital". Left out on purpose until supplied: the eHospital product sheet (the "Download the
+ * product sheet" buttons), real project photos (design marks these "real photo needed"), and a project link for
+ * cards with no case study yet.
  */
 export const fallbackSolutionPages: SolutionPage[] = [
   ...catalogSolutionPages,

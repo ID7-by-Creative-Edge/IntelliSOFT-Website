@@ -13,6 +13,7 @@ import { fallbackLegalPages } from "@/content/legal";
 import { fallbackSolutionsPage } from "@/content/solutions";
 import type { AiHealthPage, Article, InsightsPage, TeamPage, AboutPage, AudiencePage, CareersPage, LegalPage, CaseStudiesPage, CaseStudy, ContactPage, SiteContent, SolutionPage, SolutionsPage } from "@/types/content";
 
+// Every getter below falls back to the bundled copy in src/content/ when Strapi is down or returns nothing.
 const BASE = process.env.STRAPI_URL;
 const TOKEN = process.env.STRAPI_API_TOKEN;
 
@@ -56,8 +57,8 @@ async function strapiGet<T>(path: string, draft: boolean): Promise<T> {
       ...(draft ? { cache: "no-store" } : { next: { tags: [CACHE_TAG], revalidate: 3600 } }),
     });
   let res = await request(true);
-  // A wrong or expired token is refused even for content that is public. Published content needs no token, so try
-  // again without it (drafts really do need one, so those still fail loudly).
+  // Strapi 401s a bad/expired token even on public content. Published reads don't need one, so retry anonymously.
+  // Drafts do need it, so let those fail.
   if (res.status === 401 && TOKEN && !draft) res = await request(false);
   if (!res.ok) throw new Error(`Strapi ${res.status} for ${path.split("?")[0]}`);
   const json = (await res.json()) as { data: T };
@@ -100,7 +101,7 @@ export async function getContactPage(): Promise<ContactPage> {
   }
 }
 
-/** Everything a case-study page needs (the list page uses the same fetch: there are only a handful of studies). */
+/** Full populate, story included. The /work list reuses this fetch; fine at ~75 studies, revisit before pageSize=100 is hit. */
 const CASE_STUDY_POPULATE = [
   "populate[cover]=true",
   "populate[gallery]=true",
@@ -114,7 +115,7 @@ const CASE_STUDY_POPULATE = [
   "populate[story][on][story.pull-quote]=true",
 ].join("&");
 
-/** Draft mode can only be read inside a request (not while, say, the sitemap is built), so fall back to "not a draft". */
+/** draftMode() throws outside a request (e.g. sitemap generation); treat that as published. */
 async function isDraft() {
   try {
     return (await draftMode()).isEnabled;
@@ -123,7 +124,7 @@ async function isDraft() {
   }
 }
 
-/** All case studies, in the order set in the CMS. Falls back to the bundled studies if the CMS is empty or unreachable. */
+/** Sorted by CMS `order`. */
 export async function getCaseStudies(): Promise<CaseStudy[]> {
   const draft = await isDraft();
   try {
@@ -143,7 +144,6 @@ export async function getCaseStudy(slug: string): Promise<CaseStudy | null> {
   return (await getCaseStudies()).find((c) => c.slug === slug) ?? null;
 }
 
-/** Everything a "Who we work with" page needs. */
 const AUDIENCE_POPULATE = [
   "populate[seo][populate]=shareImage",
   "populate[hero][populate][0]=image",
@@ -164,7 +164,7 @@ const AUDIENCE_POPULATE = [
   "populate[logos][populate]=names",
 ].join("&");
 
-/** All "Who we work with" pages, in CMS order. Falls back to the bundled pages if the CMS is empty or unreachable. */
+/** Sorted by CMS `order`. */
 export async function getAudiencePages(): Promise<AudiencePage[]> {
   const draft = await isDraft();
   try {
@@ -184,7 +184,6 @@ export async function getAudiencePage(slug: string): Promise<AudiencePage | null
   return (await getAudiencePages()).find((p) => p.slug === slug) ?? null;
 }
 
-/** Everything a /solutions/[slug] page needs. */
 const SOLUTION_POPULATE = [
   "populate[seo][populate]=shareImage",
   "populate[cta]=true",
@@ -202,7 +201,6 @@ const SOLUTION_POPULATE = [
   "populate[closeCtaSecondary]=true",
 ].join("&");
 
-/** All solution pages. Falls back to the bundled pages if the CMS is empty or unreachable. */
 export async function getSolutionPages(): Promise<SolutionPage[]> {
   const draft = await isDraft();
   try {
@@ -219,7 +217,7 @@ export async function getSolutionPage(slug: string): Promise<SolutionPage | null
   return (await getSolutionPages()).find((p) => p.slug === slug) ?? null;
 }
 
-/** All articles, newest first. Falls back to the bundled articles if the CMS is empty or unreachable. */
+/** Newest first. */
 export async function getArticles(): Promise<Article[]> {
   const draft = await isDraft();
   try {
@@ -286,7 +284,6 @@ export async function getLegalPage(slug: string): Promise<LegalPage | null> {
   }
 }
 
-/** The AI in Health page: the demo, how we build AI, the projects, questions and the call to action. */
 export async function getAiHealthPage(): Promise<AiHealthPage> {
   const draft = await isDraft();
   try {
@@ -312,7 +309,6 @@ export async function getAiHealthPage(): Promise<AiHealthPage> {
   }
 }
 
-/** The Careers page: why work here and the register-your-interest form. */
 export async function getCareersPage(): Promise<CareersPage> {
   const draft = await isDraft();
   try {
@@ -331,7 +327,6 @@ export async function getCareersPage(): Promise<CareersPage> {
   }
 }
 
-/** The Team page: everyone, in groups. */
 export async function getTeamPage(): Promise<TeamPage> {
   const draft = await isDraft();
   try {
@@ -347,7 +342,6 @@ export async function getTeamPage(): Promise<TeamPage> {
   }
 }
 
-/** The About page: story, mission, values, team and recognitions. */
 export async function getAboutPage(): Promise<AboutPage> {
   const draft = await isDraft();
   try {
@@ -373,7 +367,6 @@ export async function getAboutPage(): Promise<AboutPage> {
   }
 }
 
-/** The Solutions page: five layers and the "find the right solution" cards. */
 export async function getSolutionsPage(): Promise<SolutionsPage> {
   const draft = await isDraft();
   try {
@@ -389,7 +382,7 @@ export async function getSolutionsPage(): Promise<SolutionsPage> {
   }
 }
 
-/** Fetches site content from Strapi; falls back to bundled content on any failure. */
+/** Settings + homepage, fetched in parallel. */
 export async function getSiteContent(): Promise<SiteContent> {
   const { isEnabled: draft } = await draftMode();
   try {

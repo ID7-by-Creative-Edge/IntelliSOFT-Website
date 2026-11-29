@@ -36,11 +36,8 @@ function groupByRegion(places: Place[]): RegionGroup[] {
 }
 
 /**
- * The interactive part of "Where We Work": the globe, the card for the selected country, the country list and the
- * key. It starts on headquarters, with every region collapsed. The list is the same choice as the dots on the globe,
- * so it also serves keyboard, touch and screen-reader visitors. With close to thirty countries, a flat list reads as
- * a wall of text, so the list is grouped by region, one region open at a time; the globe's own dots for that
- * region's countries pick up the accent colour too, so the list and the globe read as the one selection.
+ * The interactive part of "Where We Work": the globe, the card for the selected country, the country list and the key.
+ * Starts on headquarters. Grouped by region, one open at a time; open region's dots use the accent colour.
  */
 export function LocationsGlobe({
   places,
@@ -57,8 +54,8 @@ export function LocationsGlobe({
   const hqIndex = places.findIndex((p) => p.hq);
   const groups = groupByRegion(places);
   const [openRegion, setOpenRegion] = useState<string | null>(null);
-  // kept to the region's own name, not `groups` (a fresh array every render): picking another country in the same
-  // region must not hand the globe a new Set for nothing.
+  // Memo on the region name, not `groups` (new array each render), so switching countries within a region doesn't
+  // hand Globe a new Set.
   const highlighted = useMemo(
     () => new Set(groupByRegion(places).find((g) => g.region === openRegion)?.places.map(({ place }) => place.name)),
     [places, openRegion],

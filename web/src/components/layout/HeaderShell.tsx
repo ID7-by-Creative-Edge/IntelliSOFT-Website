@@ -91,9 +91,8 @@ export function HeaderShell({ brand, nav, ctas }: { brand: ReactNode; nav: React
     };
   }, []);
 
-  // The page crossfade puts an overlay over the header, so the browser reports the pointer as having left the nav and the
-  // pill would park itself (bottom left) while the old page is still on screen. After a click it stays on the clicked link
-  // until the crossfade is done, then follows the pointer again.
+  // The view-transition overlay covers the header, so we get pointerleave mid-transition and the pill would park
+  // while the old page is still visible. Pin it to the clicked link for TRANSITION_MS.
   const holdWhileNavigating = () => {
     navigating.current = true;
     setVeil(false); // the page blur goes at once, not after the pointer moves away

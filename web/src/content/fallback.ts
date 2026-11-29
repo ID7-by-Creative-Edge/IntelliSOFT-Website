@@ -4,7 +4,7 @@ import { recognitions } from "./recognitions.ts";
 
 /** Temporary placeholder art (SVG) for images the client has not supplied yet. */
 const img = (name: string, alt = "") => ({ url: `/placeholders/${name}.svg`, alternativeText: alt });
-/** Real photography. Rule: every image is a small, high-quality WebP (see `web/scripts/optimize-images.mjs`). */
+/** Real photography. */
 const photo = (name: string, alternativeText: string) => ({ url: `/images/${name}.webp`, alternativeText });
 /** Partner logo (lossless WebP). Width/height are the file's real size so the layout does not jump. */
 const partnerLogo = (file: string, alternativeText: string, width: number, height: number) => ({
@@ -42,7 +42,8 @@ const homeNews: NewsItem[] = [
     image: a.image ?? standInPhotos[i % standInPhotos.length],
   }));
 
-/** Used when Strapi is unreachable or empty. Same shape as the CMS response. Copy is placeholder until the client supplies final content. */
+// Fallback for Strapi site content (settings + homepage). Same shape as the CMS response. Copy is placeholder
+// until the client supplies final content.
 export const fallbackContent: SiteContent = {
   settings: {
     siteName: "IntelliSOFT Consulting",
@@ -349,7 +350,7 @@ export const fallbackContent: SiteContent = {
   },
 };
 
-/** Contact page copy, used until the "Contact Page" entry is published in Strapi. */
+// Fallback for Strapi `contact-page`.
 export const fallbackContactPage: ContactPage = {
   seo: {
     metaTitle: "Contact IntelliSOFT Consulting | Digital Health Partner in Nairobi",

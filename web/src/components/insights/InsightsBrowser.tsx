@@ -17,9 +17,8 @@ const CHIPS: { value: CategoryFilter; label: string }[] = [
 
 /**
  * The filter bar and the "All insights" grid: chips, search, topic and country menus, sort order and "Load more".
- * Whatever is chosen is written into the address (without adding history entries), and read back from it when the page
- * is built, so Back from a story returns to the same list. The address is read here rather than on the server because
- * Next.js may show a saved copy of the page on Back, and the address is what is right.
+ * Filters live in the query string (replaceState, no new history entries) so Back from an article restores the list.
+ * Parsed client-side, not from server searchParams: on Back, Next can serve a cached RSC payload, but the URL is current.
  */
 export function InsightsBrowser({ articles, heading }: { articles: Article[]; heading: string }) {
   const params = useSearchParams();
@@ -31,13 +30,13 @@ export function InsightsBrowser({ articles, heading }: { articles: Article[]; he
   const [sort, setSort] = useState<SortOrder>(initial.sort);
   const [limit, setLimit] = useState(initial.limit);
 
-  // only the filters' own part of the address is ever compared or rewritten, so other parameters (a campaign tag) survive
+  // only touch our own params; anything else (utm_*) is left alone
   const written = useRef(insightsQuery(initial));
   useEffect(() => {
     const next = insightsQuery({ category, query, topic, country, sort, limit });
     if (next === written.current) return;
     written.current = next;
-    // null state: that is what lets Next.js see the new address and keep it in this history entry
+    // state must be null so Next's router picks up the new URL and keeps it in this entry
     window.history.replaceState(null, "", `${window.location.pathname}${next}`);
   }, [category, query, topic, country, sort, limit]);
 

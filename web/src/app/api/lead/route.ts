@@ -49,7 +49,7 @@ export async function POST(req: Request) {
   const lead = Object.fromEntries(FIELDS.map((f) => [f, clean(body[f], MAX[f])])) as Record<(typeof FIELDS)[number], string>;
   // `message` may legitimately contain newlines
   lead.message = typeof body.message === "string" ? body.message.trim().slice(0, MAX.message) : "";
-  // A newsletter sign-up is only an email address; the rest is filled in so it reads like any other lead.
+  // Newsletter form only sends an email. Fill name/message so it passes the check below and lands in the inbox like a normal lead.
   const newsletter = body.kind === "newsletter";
   if (newsletter) {
     lead.name = "Newsletter subscriber";
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "invalid" }, { status: 422 });
   }
 
-  // the contact page's form sends country and source; the homepage form does not, so skip the empty ones
+  // Skip empty fields (only the contact form sends country/source). Always print message, even if blank.
   const text = [
     `New website enquiry (${eventId})`,
     "",

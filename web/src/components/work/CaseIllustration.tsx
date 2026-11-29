@@ -87,8 +87,8 @@ function Art({ kind }: { kind: IllustrationKind }) {
 }
 
 /**
- * The small drawn graphics on case-study cards (a simple interface mock-up and a caption). They are code, not images:
- * sharp at any size, tiny, in the brand colours, and chosen per project in the CMS.
+ * The small drawn graphics on case-study cards (a simple interface mock-up and a caption). Inline SVG, not image
+ * files: in the brand colours, chosen per project in the CMS.
  */
 export function CaseIllustration({ kind = "connected-information", caption }: { kind?: IllustrationKind; caption?: string }) {
   const label = caption ?? CAPTION[kind];

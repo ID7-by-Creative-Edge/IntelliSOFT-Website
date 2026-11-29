@@ -128,7 +128,7 @@ export function Work({ page }: { page: AiHealthPage }) {
   );
 }
 
-/** "Before you fund or deploy health AI": the questions partners ask. Every answer starts closed; each is an independent toggle. */
+/** "Before you fund or deploy health AI": the questions partners ask. Each answer toggles independently, starting closed. */
 export function Questions({ page }: { page: AiHealthPage }) {
   return (
     <section className="aisec aisec--mist" aria-labelledby="ai-faq-h">

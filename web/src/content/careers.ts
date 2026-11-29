@@ -1,10 +1,7 @@
 import type { CareersPage } from "@/types/content";
 
-/**
- * The /careers page, used until the "Careers Page" entry is published in Strapi.
- * Copy is from the design, except the "Open roles" wording, which is a draft. Vacancies are not listed here: the buttons
- * link to the external careers portal.
- */
+// Fallback for Strapi `careers-page`. Copy from the design, except "Open roles" (draft). Vacancies aren't listed
+// here: the buttons link to the external careers portal.
 export const fallbackCareersPage: CareersPage = {
   seo: {
     metaTitle: "Careers at IntelliSOFT Consulting | Build Health Systems That Matter",

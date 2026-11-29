@@ -4,12 +4,11 @@ import { siteArticles } from "./articles-site.ts";
 const photo = (name: string, alternativeText: string): Media => ({ url: `/images/${name}.webp`, alternativeText });
 
 /**
- * News, articles and event recaps, used until entries are published in Strapi ("Article"). The titles, summaries and
- * the full "Offline first" article are from the page masters "12 Insights: News & Articles" and "13 Article (single)".
- * Only articles with a `body` get a page; the rest show in the list without a link until their text is supplied.
- * The design shows only a month or a year for most items, so their ISO `date` (used for sorting) is a best guess.
- * Pictures are left out where the design says "real photo needed"; the three that reuse a homepage photo match the
- * homepage news strip.
+ * Fallback for Strapi `Article` entries. Titles, summaries and the full "Offline first" article are from the page
+ * masters "12 Insights: News & Articles" and "13 Article (single)". Only articles with a `body` get a page; the
+ * rest show in the list without a link until their text is supplied. Most items show only a month or year in the
+ * design, so their ISO `date` (used for sorting) is a best guess. Pictures are left out where the design says "real
+ * photo needed"; the three reusing a homepage photo match the homepage news strip.
  */
 export const fallbackArticles: Article[] = [
   ...siteArticles, // from the previous website (see articles-site.ts)
@@ -136,10 +135,8 @@ export const fallbackArticles: Article[] = [
   },
 ];
 
-/**
- * The /insights page copy, used until the "Insights Page" entry is published in Strapi. The four publications are listed
- * without download links until the documents are supplied.
- */
+// Fallback for Strapi `insights-page`. The four publications are listed without download links until the
+// documents are supplied.
 export const fallbackInsightsPage: InsightsPage = {
   seo: {
     metaTitle: "Insights: News, Field Notes and Evidence | IntelliSOFT Consulting",

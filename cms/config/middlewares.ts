@@ -1,8 +1,7 @@
 import type { Core } from '@strapi/strapi';
 
-// Which websites' browsers may call the API. The public website reads content from its own server, so it does not
-// need this; it matters for the admin panel and draft previews. Unset = Strapi's default (any origin), fine locally.
-// In production set CORS_ORIGINS to the website address(es), comma separated, e.g. https://www.example.com
+// CORS only matters for the admin panel and draft previews; the site fetches server-side.
+// Unset = Strapi default (any origin), fine locally. Prod: CORS_ORIGINS=https://a.com,https://b.com
 const origins = (process.env.CORS_ORIGINS ?? '')
   .split(',')
   .map((origin) => origin.trim())

@@ -4,10 +4,7 @@ const photo = (file: string, name: string): Media => ({ url: `/images/team/${fil
 /** A member with a portrait in public/images/team (file name without .webp). */
 const person = (name: string, role: string, file: string): TeamMember => ({ name, role, photo: photo(file, name) });
 
-/**
- * The /team page, used until the "Team Page" entry is published in Strapi. Names and roles are read from the design;
- * check spellings and roles with the client.
- */
+// Fallback for Strapi `team-page`. Names and roles read from the design; check spellings and roles with the client.
 export const fallbackTeamPage: TeamPage = {
   seo: {
     metaTitle: "Our Team | IntelliSOFT Consulting",

@@ -58,7 +58,7 @@ export function FeatureBanner({ moreSlides, sectionHeading, sectionIntro, sectio
         </>
       )}
       <div className="feature">
-        {/* calm backdrop: slow soft glows, plus a dot grid revealed by a cursor spotlight (see .feature in globals.css) */}
+        {/* calm backdrop: slow soft glows, plus a dot grid revealed by a cursor spotlight */}
         <span className="feature__aurora" aria-hidden="true">
           <i />
           <i />
