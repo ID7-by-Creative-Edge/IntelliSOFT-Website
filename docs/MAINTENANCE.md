@@ -45,7 +45,7 @@ Content Manager → **Single types**:
 
 - **Homepage**: SEO fields and the list of sections (a *dynamic zone*). Reorder sections by dragging; each section is a block with its own fields (hero slides, stats, solutions, partners, testimonials, form copy…).
 - **Site setting**: logo, header buttons, menu links, footer columns, address and legal lines.
-- **Contact page**: title, intro line, SEO, the map search text (`mapQuery`, e.g. the office name and address), the office details shown under the map (Located in / Address / Phone / Hours) and the form button text. Until it is published the site uses the same text bundled in the code (`web/src/content/fallback.ts`).
+- **Contact page**: title, intro line, SEO, the map search text (`mapQuery`, e.g. the office name and address), the office details shown under the map (Located in / Address / Phone / Hours) and the form button text. Until it is published the site uses the same text bundled in the code (`web/src/content/fallback.ts`). **Form Fields**: each contact-form field (name, phone, email, organisation, role, country, source, message) can be given its own label, placeholder, dropdown options and hidden switch here; leave an entry out to keep the code default.
 
 - **Case Studies Page**: the copy on the `/work` page (headline, intro, the "Explore our projects" heading, the "Built for real health systems" band and the closing call to action).
 

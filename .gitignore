@@ -33,3 +33,6 @@ docs/*.zip
 
 # Office lock files
 ~$*
+
+# Local-only archive, not part of the repo
+/cms.zip

@@ -1,6 +1,6 @@
 # IntelliSOFT Website: Project Handbook
 
-*Draft for later conversion (Word / PDF). Last updated: 8 October 2026.*
+*Draft for later conversion (Word / PDF). Last updated: 30 November 2026.*
 
 This is the single reference for how the website is built, how it is run, how it will be hosted, and what is still open.
 It summarises and links to the two operational guides already in the repository:
@@ -99,7 +99,7 @@ intellisoft/
 | `/solutions` | Our Solutions: five layers (community health, facility systems, health information exchange, national systems, policy and advisory), each with what we do (every item a link to its solution page) and featured work, then "Find the right solution" | CMS "Solutions page" |
 | `/work` | Case studies list | CMS "Case studies page" and "Case study" |
 | `/work/[slug]` | A single case study | CMS "Case study" |
-| `/who-we-work-with/[slug]` | The four audience pages (Hospitals, Ministries, Researchers, Development Partners). All four are live: the list `APPROVED_AUDIENCE_PAGES` in `web/src/lib/features.ts` decides which show (a slug missing from it gives a 404 unless `SHOW_AUDIENCE_PAGES` is `true`, see section 8). Each page lists its sections in the **Section order** field | CMS "Audience page" |
+| `/who-we-work-with/[slug]` | The four audience pages (Hospitals, Ministries, Researchers, Development Partners). All four are live unconditionally. Each page lists its sections in the **Section order** field | CMS "Audience page" |
 | `/solutions/[slug]` | Category pages (one per layer, e.g. `community-health`, `facility-systems`; the page lists the layer's solutions) and solution pages (one per solution listed on `/solutions`, 33; `ehospital` is the template). 38 pages in all. Hero, then only the sections that have content: the problem, what we deliver, implementation steps, projects, staff quotes, questions, closing band. The solution links on `/solutions` point here, and the projects for each solution are shown here | CMS "Solution page" |
 | `/insights` | News, articles and event recaps: featured story and a Latest list, a filter bar (type, search, topic, country, sort), the list with Load more, publications, and a newsletter band | CMS "Article" and "Insights page" |
 | `/insights/[slug]` | A single article: header, picture, an On this page list, the text, tags, author, Keep reading and a newsletter band. Only articles with body text get a page (others show in the list without a link) | CMS "Article" |
@@ -206,7 +206,6 @@ Useful facts:
 | `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL` | For the form | Where enquiries go and who they appear from. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | For the form | Mail server. Without them the form returns an error in production. |
 | `ALLOW_INDEXING` | At launch | Set to `true` only on the live site. Anything else (including unset) keeps the whole site out of search engines: `noindex` on every page, a blocking `robots.txt` and an `X-Robots-Tag` header. Read at build time, so redeploy after changing it. |
-| `SHOW_AUDIENCE_PAGES` | When approved | Set to `true` to show the four "Who we work with" pages. Unset (the default) hides them: the four home-page cards do not link anywhere, the pages return "not found" (so the address does not work either) and they are left out of the sitemap. To keep working on them locally, add `SHOW_AUDIENCE_PAGES=true` to `web/.env.local`. On Vercel add it as an environment variable and redeploy. The code is in `web/src/lib/features.ts`. |
 
 ### CMS (`cms/.env` on the droplet)
 
@@ -530,6 +529,9 @@ questions**.
 - The long form is `EnquiryForm` with the `full` option: Name, Email, Organisation, Role, Country (all required),
   "How did you hear about us?" (optional) and the message. The dropdown choices are in
   `web/src/content/contact-options.ts`. `/api/lead` also emails country and source.
+- Each field's **label**, **placeholder**, visibility (**hidden**) and dropdown **options** can be overridden from the
+  CMS: Content Manager → Contact Page → **Form Fields**, one entry per field key (name, phone, email, organisation,
+  role, country, source, message). An empty entry keeps the code defaults above.
 - All the text (location heading, form heading and intro, RFP block, FAQ list) is in the Strapi **Contact Page** entry.
   Until a field is filled there, the bundled copy in `web/src/content/fallback.ts` is used. The FAQ answers other than the
   first are draft copy to confirm with the client. Detail labels decide the icon and link (Email, WhatsApp, Phone, else location).
