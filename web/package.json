@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev -p 3200",
     "build": "next build",
+    "postbuild": "cp -f .env .next/standalone/.env 2>/dev/null || true",
     "start": "next start -p 3200",
     "typecheck": "tsc --noEmit",
     "sync:profiles": "node scripts/sync-project-profiles.mjs",
