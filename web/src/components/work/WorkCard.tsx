@@ -46,7 +46,7 @@ function Flag({ code }: { code?: string | null }) {
 }
 
 /**
- * One project on /work: a picture (or a grey block that says a photo is needed), where it happened, the title,
+ * One project on /work: a picture (or the brand placeholder, if none is set yet), where it happened, the title,
  * a short text and a link. Projects with a full story open it; the others link to "ask for the project brief".
  */
 export function WorkCard({ study }: { study: CaseStudy }) {
@@ -67,13 +67,7 @@ export function WorkCard({ study }: { study: CaseStudy }) {
           {photo ? (
             <SiteImage src={photo.url} alt={photo.alternativeText ?? study.title} fill sizes="(max-width: 700px) 100vw, 30vw" />
           ) : (
-            <>
-              <p className="wcard__need">
-                <span aria-hidden="true" />
-                Real photo needed
-              </p>
-              <p className="wcard__note">{study.photoNote ?? `Real photo or product screenshot: ${study.title}.`}</p>
-            </>
+            <SiteImage src="/images/work-placeholder.webp" alt="" fill sizes="(max-width: 700px) 100vw, 30vw" className="wcard__placeholder" />
           )}
         </div>
         {study.region && (

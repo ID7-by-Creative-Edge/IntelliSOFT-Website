@@ -14,6 +14,7 @@ const TEAM_PHOTOS: AboutPerson[] = [
   { name: "Esther Njoroge", photo: photo("team/esther-njoroge", "Esther Njoroge") },
   { name: "Faith Wachira", photo: photo("team/faith-wachira", "Faith Wachira") },
   { name: "Flora Alindi", photo: photo("team/flora-alindi", "Flora Alindi") },
+  { name: "Dr. Fred Mutisya", photo: photo("team/fred-mutisya", "Dr. Fred Mutisya") },
   { name: "Japheth Kiprotich", photo: photo("team/japheth-kiprotich", "Japheth Kiprotich") },
   { name: "Jean Kasudi", photo: photo("team/jean-kasudi", "Jean Kasudi") },
   { name: "Kathrine Ganda", photo: photo("team/kathrine-ganda", "Kathrine Ganda") },
@@ -34,9 +35,10 @@ const TEAM_PHOTOS: AboutPerson[] = [
 /** The people shown under "Leadership team" (names as in TEAM_PHOTOS) and their titles, in the order shown (the same as on the Team page). */
 const LEADERS: Record<string, string> = {
   "Esther Njoroge": "Head of Corporate Services",
-  "Kenneth Ochieng": "Head of DISAH",
+  "Kenneth Ochieng": "Head of Digital Interventions, Services and Applications in Health (DISAH)",
   "Kiragu Ngunya": "Head of Project Management Office",
   "Dr. Dorah Rioba": "Business Development, Contracts and Grants Manager",
+  "Dr. Fred Mutisya": "Chief Health AI Officer",
 };
 const LEADER_ORDER = Object.keys(LEADERS);
 

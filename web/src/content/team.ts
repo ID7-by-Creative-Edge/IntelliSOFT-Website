@@ -23,9 +23,10 @@ export const fallbackTeamPage: TeamPage = {
       members: [
         person("Steven Wanyee Macharia", "CEO & Founder", "steven-macharia"),
         person("Esther Njoroge", "Head of Corporate Services", "esther-njoroge"),
-        person("Kenneth Ochieng'", "Head of DISAH", "kenneth-ochieng"),
+        person("Kenneth Ochieng'", "Head of Digital Interventions, Services and Applications in Health (DISAH)", "kenneth-ochieng"),
         person("Kiragu Ngunya", "Head of Project Management Office", "kiragu-ngunya"),
         person("Dr. Dorah Rioba", "Business Development, Contracts and Grants Manager", "dorah-rioba"),
+        person("Dr. Fred Mutisya", "Chief Health AI Officer", "fred-mutisya"),
       ],
     },
     {

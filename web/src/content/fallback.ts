@@ -321,9 +321,6 @@ export const fallbackContent: SiteContent = {
           { name: "Ted Okatch", role: "Radiologist", organisation: "AIC-Cure International Hospital, Kijabe", quote: "The system allows me to view the radiology patient queue and upload X-rays directly to the patient dashboard. I am happy we are now turning into a digital hospital." },
           { name: "Regina Muthoni", role: "Clinical Officer", organisation: "AIC-Cure International Hospital, Kijabe", quote: "The system has reduced the amount of paperwork and allows for easier patient record retrieval. The system is a positive addition to the hospital." },
           { name: "Dr. Edwin", role: "Clinician", organisation: "St. Joseph Health Centre, Nairobi", quote: "The system is a lovely one to view the patient queue and access past patient records, which helps with diagnosis for patients who lose their books." },
-          // Placeholders so the carousel has the five pages shown in the design; replace with approved quotes.
-          { name: "Name Surname", role: "Role, Organisation", organisation: "Organisation", quote: "Placeholder testimonial. Replace with a client-approved quote about working with IntelliSOFT." },
-          { name: "Name Surname", role: "Role, Organisation", organisation: "Organisation", quote: "Placeholder testimonial. Replace with a client-approved quote about working with IntelliSOFT." },
         ],
       },
       {

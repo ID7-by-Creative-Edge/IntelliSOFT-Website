@@ -77,9 +77,14 @@ export function ConsentBanner() {
                 <a href="/privacy-policy" className="consent-card__link">Privacy Policy</a>{" "}
                 for details.
               </p>
-              <button type="button" className="consent-card__accept" onClick={() => dismiss(true, false)}>
-                Accept all cookies
-              </button>
+              <div className="consent-card__pref-actions">
+                <button type="button" className="consent-card__accept" onClick={() => dismiss(true, false)}>
+                  Accept all cookies
+                </button>
+                <button type="button" className="consent-card__reject" onClick={() => dismiss(false, false)}>
+                  Reject all
+                </button>
+              </div>
               <button type="button" className="consent-card__manage" onClick={() => setPanel("prefs")}>
                 Manage preferences
               </button>
