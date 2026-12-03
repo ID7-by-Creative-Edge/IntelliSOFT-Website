@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { AnalyticsRoot } from "@/components/layout/AnalyticsRoot";
 import { BackToTop } from "@/components/layout/BackToTop";
+import { GoogleTranslate } from "@/components/layout/GoogleTranslate";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { GoogleAnalytics, GoogleTagManager, GoogleTagManagerNoScript } from "@/lib/analytics/gtm";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={font.variable}>
       <body>
         <GoogleTagManagerNoScript />
+        <GoogleTranslate />
         <a href="#main" className="skip">
           Skip to content
         </a>

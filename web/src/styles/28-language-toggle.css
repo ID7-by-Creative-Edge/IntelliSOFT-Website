@@ -1,0 +1,52 @@
+/* English/French toggle (Google Translate widget) in the header. Imported in order from globals.css: later files override earlier ones. */
+
+/* The widget itself is never shown; only our pill toggle is. */
+#google_translate_element {
+  display: none !important;
+}
+/* Google's own chrome once translation is active: the "Translated by Google" top bar, its tooltip
+   balloon, and the yellow highlight it puts on translated text. */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-balloon-frame,
+#goog-gt-tt {
+  display: none !important;
+}
+body {
+  top: 0 !important; /* Google's banner otherwise pushes the page down with an inline style */
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  padding: 4px;
+  border-radius: 999px;
+  background: #eef4f5;
+}
+.lang-toggle button {
+  border: 0;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #5b7378;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.lang-toggle button.is-active {
+  background: var(--teal);
+  color: #fff;
+}
+@media (max-width: 1200px) {
+  .header__ctas .lang-toggle {
+    align-self: center;
+    margin-top: 4px;
+  }
+}

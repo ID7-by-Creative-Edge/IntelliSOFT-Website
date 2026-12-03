@@ -163,6 +163,17 @@ The **Who we work with** collage cuts one photo into pill shapes, so upload a **
 
 Images uploaded in Strapi can be any format: the site resizes them and delivers WebP (quality 85) automatically. Still upload sensibly sized originals (hero images about 2000px wide, cards about 800px wide, logos about 600px wide). Files in `web/public` are served exactly as they are (see `web/src/components/ui/SiteImage.tsx`), which is why they must be converted before they are added.
 
+## 7a. Language toggle (English / French)
+
+The EN/FR pill in the header (`web/src/components/layout/LanguageToggle.tsx`) drives Google's free "Website Translator" widget, mounted once in the root layout (`web/src/components/layout/GoogleTranslate.tsx`). Switching sets the `googtrans` cookie and reloads the page; Google's script then machine-translates the rendered English page into French client-side. Google's own banner, tooltip and highlight styling are hidden via CSS (`web/src/styles/28-language-toggle.css`) so only our pill shows.
+
+This was the client's explicit choice (fast to add, no content to maintain). Trade-offs to flag before launch:
+- Translation quality is machine-generated and uneven on technical health/IT terms; it is not reviewed by a human translator.
+- **Google's widget does not reliably initialize on `localhost`** (the language list fails to populate even though the script loads) — this is a known limitation of the widget, not a bug in this code. It must be tested on the real domain (`beta.intellisoftkenya.com` or production), not in local dev.
+- The CSP in `web/next.config.ts` allows `translate.google.com` / `translate.googleapis.com` / `fonts.gstatic.com` — needed for the widget to load and run at all.
+
+**Recommendation for later:** if French becomes a priority rather than a nice-to-have, replace this with proper i18n (e.g. `next-intl`) and professionally translated copy. That gives accurate technical terminology, no Google branding/banner, and control over which fields are translated — at the cost of translating and maintaining every page's content in both languages going forward.
+
 ## 8. Common tasks
 
 | Task | Where |
@@ -188,6 +199,10 @@ Images uploaded in Strapi can be any format: the site resizes them and delivers 
 The project runs in Docker (website + CMS with one command). The step-by-step guide, including the server notes, is in `docs/DOCKER.md`. The notes below describe the alternative of running Node directly.
 
 Typical setup: Node 20+ LTS, `npm run build && npm run start` for each app behind Nginx with HTTPS, managed by pm2 or systemd. Strapi should move from SQLite to PostgreSQL and use persistent storage (or object storage) for uploads. Back up the database and the `public/uploads` folder regularly.
+
+If `web` is deployed as a Next.js **standalone** build (pm2/systemd running `.next/standalone/server.js` directly, instead of `npm run start`), the standalone server changes its working directory to `.next/standalone/` before reading env files, so it never sees `web/.env` on its own. `web/package.json`'s `postbuild` script copies `.env` into `.next/standalone/.env` automatically after every `npm run build`; if that copy is ever missing after a rebuild (e.g. `REVALIDATE_SECRET` suddenly returns 401), re-run it manually: `cp -f web/.env web/.next/standalone/.env && pm2 restart web`.
+
+Nginx must route `/api/lead`, `/api/preview` and `/api/revalidate` to the Next.js app (port 3200), not to Strapi — the CMS's blanket `location /api { proxy_pass http://127.0.0.1:1337; }` block otherwise swallows these too, since Strapi also serves everything else under `/api`. Add exact-match `location = /api/...` blocks for the three Next.js routes above the blanket `/api` block in the Nginx server config.
 
 ## 11. Troubleshooting
 
