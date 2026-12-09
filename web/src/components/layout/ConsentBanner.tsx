@@ -49,92 +49,73 @@ export function ConsentBanner() {
         </button>
       )}
 
-      {/* Backdrop + Card */}
+      {/* Bottom strip */}
       {visible && (
-        <div
-          className="consent-backdrop"
-          aria-hidden="true"
-          style={{ backdropFilter: "blur(5px)", WebkitBackdropFilter: "blur(5px)" }}
-        />
-      )}
-      {visible && (
-        <div className="consent-card" role="region" aria-label="Cookie consent">
-          {/* Teal header */}
-          <div className="consent-card__head">
-            <span className="consent-card__icon">🍪</span>
-            <div>
-              <strong className="consent-card__title">Your privacy, <em>your choice.</em></strong>
-              <span className="consent-card__sub">IntelliSOFT · Cookie Policy</span>
-            </div>
-          </div>
-
-          {/* Main panel */}
+        <div className="consent-strip" role="region" aria-label="Cookie consent">
           {panel === "main" && (
-            <div className="consent-card__body">
-              <p className="consent-card__copy">
-                We use cookies to understand how our site is used and improve your experience.
-                Read our{" "}
-                <a href="/privacy-policy" className="consent-card__link">Privacy Policy</a>{" "}
-                for details.
-              </p>
-              <div className="consent-card__pref-actions">
-                <button type="button" className="consent-card__accept" onClick={() => dismiss(true, false)}>
+            <div className="consent-strip__row">
+              <div className="consent-strip__copy">
+                <span className="consent-strip__icon">🍪</span>
+                <div>
+                  <strong className="consent-strip__title">Your privacy, <em>your choice.</em></strong>
+                  <p className="consent-strip__text">
+                    We use cookies to understand how our site is used and improve your experience.
+                    Read our{" "}
+                    <a href="/privacy-policy" className="consent-strip__link">Privacy Policy</a>{" "}
+                    for details.
+                  </p>
+                </div>
+              </div>
+              <div className="consent-strip__actions">
+                <button type="button" className="consent-strip__accept" onClick={() => dismiss(true, false)}>
                   Accept all cookies
                 </button>
-                <button type="button" className="consent-card__reject" onClick={() => dismiss(false, false)}>
+                <button type="button" className="consent-strip__reject" onClick={() => dismiss(false, false)}>
                   Reject all
                 </button>
+                <button type="button" className="consent-strip__manage" onClick={() => setPanel("prefs")}>
+                  Manage preferences
+                </button>
               </div>
-              <button type="button" className="consent-card__manage" onClick={() => setPanel("prefs")}>
-                Manage preferences
-              </button>
             </div>
           )}
 
-          {/* Prefs panel */}
           {panel === "prefs" && (
-            <div className="consent-card__body">
-              <p className="consent-card__pref-head">Preferences</p>
-              <p className="consent-card__pref-sub">Essential cookies keep the site working and cannot be disabled.</p>
-              <ul className="consent-card__pref-list">
-                <li className="consent-card__pref-row">
-                  <div>
-                    <strong className="consent-card__pref-label">Essential</strong>
-                    <span className="consent-card__pref-desc">Site functionality &amp; security</span>
-                  </div>
-                  <span className="consent-card__badge">Always on</span>
-                </li>
-                <li className="consent-card__pref-row">
-                  <div>
-                    <strong className="consent-card__pref-label">Analytics</strong>
-                    <span className="consent-card__pref-desc">Helps us understand site usage</span>
-                  </div>
-                  <label className="consent-card__tog">
-                    <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} />
-                    <span className="consent-card__tog-track" />
-                    <span className="consent-card__tog-thumb" />
-                  </label>
-                </li>
-                <li className="consent-card__pref-row">
-                  <div>
-                    <strong className="consent-card__pref-label">Marketing</strong>
-                    <span className="consent-card__pref-desc">Personalised outreach and ads</span>
-                  </div>
-                  <label className="consent-card__tog">
-                    <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
-                    <span className="consent-card__tog-track" />
-                    <span className="consent-card__tog-thumb" />
-                  </label>
-                </li>
-              </ul>
-              <div className="consent-card__pref-actions">
-                <button type="button" className="consent-card__accept" onClick={() => dismiss(analytics, marketing)}>
+            <div className="consent-strip__row">
+              <div className="consent-strip__toggles">
+                <span className="consent-strip__tog-item consent-strip__tog-item--locked">
+                  <span className="consent-strip__tog consent-strip__tog--on" aria-hidden="true">
+                    <span className="consent-strip__tog-track" />
+                    <span className="consent-strip__tog-thumb" />
+                  </span>
+                  Essential
+                  <span className="consent-strip__badge">Always on</span>
+                </span>
+                <label className="consent-strip__tog-item">
+                  <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} />
+                  <span className="consent-strip__tog">
+                    <span className="consent-strip__tog-track" />
+                    <span className="consent-strip__tog-thumb" />
+                  </span>
+                  Analytics
+                </label>
+                <label className="consent-strip__tog-item">
+                  <input type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
+                  <span className="consent-strip__tog">
+                    <span className="consent-strip__tog-track" />
+                    <span className="consent-strip__tog-thumb" />
+                  </span>
+                  Marketing
+                </label>
+              </div>
+              <div className="consent-strip__actions">
+                <button type="button" className="consent-strip__accept" onClick={() => dismiss(analytics, marketing)}>
                   Save choices
                 </button>
-                <button type="button" className="consent-card__reject" onClick={() => dismiss(false, false)}>
+                <button type="button" className="consent-strip__reject" onClick={() => dismiss(false, false)}>
                   Reject all
                 </button>
-                <button type="button" className="consent-card__back" onClick={() => setPanel("main")}>
+                <button type="button" className="consent-strip__back" onClick={() => setPanel("main")}>
                   Back
                 </button>
               </div>

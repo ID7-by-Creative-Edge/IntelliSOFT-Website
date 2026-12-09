@@ -8,11 +8,11 @@ import Script from "next/script";
 export function GoogleTranslate() {
   return (
     <>
-      <div id="google_translate_element" aria-hidden="true" />
-      <Script id="google-translate-init" strategy="beforeInteractive">
+      <div id="google_translate_element" aria-hidden="true" suppressHydrationWarning />
+      <Script id="google-translate-init" strategy="afterInteractive">
         {`function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,fr",autoDisplay:false},"google_translate_element");}`}
       </Script>
-      <Script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" strategy="beforeInteractive" />
+      <Script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" strategy="afterInteractive" />
     </>
   );
 }

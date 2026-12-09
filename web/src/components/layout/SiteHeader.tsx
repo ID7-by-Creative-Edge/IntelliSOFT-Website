@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/Button";
 import { Roll } from "@/components/ui/Roll";
 import type { SiteSettings } from "@/types/content";
 import { HeaderShell } from "./HeaderShell";
-import { LanguageToggle } from "./LanguageToggle";
 import { NavGroup } from "./NavGroup";
 
 /** `current` is the path of the page being shown (for example "/solutions"): its link in the menu is marked. */
@@ -50,10 +49,7 @@ export function SiteHeader({ settings, current }: { settings: SiteSettings; curr
           </NavGroup>
         );
       })}
-      ctas={[
-        <LanguageToggle key="lang" />,
-        ...settings.headerCtas.map((c) => <Button key={c.label} cta={c} location="header" />),
-      ]}
+      ctas={settings.headerCtas.map((c) => <Button key={c.label} cta={c} location="header" />)}
     />
   );
 }
