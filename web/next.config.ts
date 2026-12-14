@@ -13,13 +13,15 @@ function buildCsp(isDev: boolean) {
   const connectExtra = isDev ? " ws://localhost:* wss://localhost:*" : "";
   return [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://app.cal.com https://translate.google.com https://translate.googleapis.com",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com",
+    // translate.google.com / translate.googleapis.com / www.gstatic.com (style-src, img-src) were only for the
+    // Google Translate widget, disabled in layout.tsx — re-add if it's switched back on (see docs/ARCHITECTURE.md §i18n).
+    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://app.cal.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
-    "img-src 'self' data: blob: https://i.ytimg.com https://www.google-analytics.com https://www.googletagmanager.com https://www.gstatic.com https://fonts.gstatic.com",
+    "img-src 'self' data: blob: https://i.ytimg.com https://www.google-analytics.com https://www.googletagmanager.com https://fonts.gstatic.com",
     "media-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
-    "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://cal.com https://app.cal.com https://translate.google.com https://translate.googleapis.com",
-    `connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://translate.googleapis.com${connectExtra}`,
+    "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://cal.com https://app.cal.com",
+    `connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com${connectExtra}`,
     "frame-ancestors 'self'",
     "base-uri 'self'",
     "form-action 'self'",
