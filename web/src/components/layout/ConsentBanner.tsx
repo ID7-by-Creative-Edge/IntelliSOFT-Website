@@ -57,7 +57,7 @@ export function ConsentBanner() {
               <div className="consent-strip__copy">
                 <span className="consent-strip__icon">🍪</span>
                 <div>
-                  <strong className="consent-strip__title">Your privacy, <em>your choice.</em></strong>
+                  <strong className="consent-strip__title">We use <em>cookies</em></strong>
                   <p className="consent-strip__text">
                     We use cookies to understand how our site is used and improve your experience.
                     Read our{" "}
