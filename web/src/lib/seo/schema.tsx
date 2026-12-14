@@ -1,8 +1,9 @@
+import { headers } from "next/headers";
 import type { ContactPage, SiteSettings } from "@/types/content";
 import { SITE_URL } from "./metadata";
 
 /** Organization JSON-LD. `<` is escaped so CMS content can't close the script tag. */
-export function OrganizationSchema({ settings }: { settings: SiteSettings }) {
+export async function OrganizationSchema({ settings }: { settings: SiteSettings }) {
   const data = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -17,7 +18,7 @@ export function OrganizationSchema({ settings }: { settings: SiteSettings }) {
 }
 
 /** ContactPage JSON-LD: the page, plus the office's address and phone as listed on it. */
-export function ContactPageSchema({ settings, page }: { settings: SiteSettings; page: ContactPage }) {
+export async function ContactPageSchema({ settings, page }: { settings: SiteSettings; page: ContactPage }) {
   const detail = (re: RegExp) => page.details.find((d) => re.test(d.label))?.value;
   const data = {
     "@context": "https://schema.org",
@@ -40,10 +41,14 @@ export function ContactPageSchema({ settings, page }: { settings: SiteSettings; 
   return <JsonLd data={data} />;
 }
 
-function JsonLd({ data }: { data: Record<string, unknown> }) {
+// The CSP (src/middleware.ts) has no 'unsafe-inline', so this inline <script> needs the request's nonce
+// or the browser silently drops it (no error, script just never runs).
+async function JsonLd({ data }: { data: Record<string, unknown> }) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <script
       type="application/ld+json"
+      nonce={nonce}
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
