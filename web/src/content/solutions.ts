@@ -91,14 +91,8 @@ export const fallbackSolutionsPage: SolutionsPage = {
       intro: "Bring clinical and programme information into a coordinated national view for reporting, monitoring and public-health decision-making.",
       whatWeDo: [
         solution("National immunization registries", "immunization-registries"),
-        // Will move to the Disease Surveillance layer.
-        solution("Disease surveillance", "disease-surveillance"),
         solution("Cancer registries", "cancer-registries"),
-        // Will move to the Disease Surveillance layer.
-        solution("Pharmacovigilance systems", "pharmacovigilance-systems"),
         solution("DHIS2 & aggregate reporting", "dhis2-reporting"),
-        // Will move to the Disease Surveillance layer.
-        solution("National clinical trial registries", "clinical-trial-registries"),
         solution("SDG monitoring", "sdg-monitoring"),
       ],
       featuredTitle: "OpenCHANJO\nNaCaRe-KE",

@@ -343,11 +343,10 @@ export const catalogSolutionPages: SolutionPage[] = [
     ],
     projects: ["chanjoke", "who-smart-guidelines-for-immunization-nigeria", "immunization-registry-digital-adaptation-kit-and"],
   }),
-  // Will move to the Disease Surveillance layer (layer: "surveillance").
   page({
     slug: "disease-surveillance",
     title: "Disease surveillance",
-    layer: "national",
+    layer: "surveillance",
     heading: "Detect and respond to outbreaks with data from the field",
     intro: "Surveillance systems that let officers report cases from the field and give public-health teams a live view.",
     deliver: [
@@ -376,11 +375,10 @@ export const catalogSolutionPages: SolutionPage[] = [
     ],
     projects: ["nacare-ke", "ai-powered-cdss-and-cervical-cancer-population"],
   }),
-  // Will move to the Disease Surveillance layer (layer: "surveillance").
   page({
     slug: "pharmacovigilance-systems",
     title: "Pharmacovigilance systems",
-    layer: "national",
+    layer: "surveillance",
     heading: "Report and track adverse reactions to medicines and vaccines",
     intro: "Pharmacovigilance systems that make it easy to report a suspected reaction and help regulators act on the data.",
     deliver: [
@@ -403,11 +401,10 @@ export const catalogSolutionPages: SolutionPage[] = [
     ],
     projects: ["electronic-kenya-quality-model-for-health-ekqmh", "determining-the-total-cost-of-ownership-of", "liberia-electronic-medical-record-system"],
   }),
-  // Will move to the Disease Surveillance layer (layer: "surveillance").
   page({
     slug: "clinical-trial-registries",
     title: "National clinical trial registries",
-    layer: "national",
+    layer: "surveillance",
     heading: "A national record of the clinical trials taking place",
     intro: "Registries that list clinical trials in a country, so regulators, researchers and the public can see them.",
     deliver: [
