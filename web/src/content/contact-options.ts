@@ -7,12 +7,14 @@ export const CONTACT_ROLES = [
   "Clinician or health worker",
   "Researcher / academic",
   "Technology partner",
+  "Student",
+  "Job seeker",
   "Other",
 ];
 
 export const CONTACT_COUNTRIES = [
   "Kenya", "Uganda", "Tanzania", "Rwanda", "Burundi", "Ethiopia", "Somalia", "South Sudan", "Sudan",
-  "Nigeria", "Ghana", "Senegal", "Ivory Coast", "Sierra Leone", "Liberia",
+  "Nigeria", "Ghana", "Senegal", "Côte d'Ivoire", "Sierra Leone", "Liberia",
   "Zambia", "Zimbabwe", "Malawi", "Mozambique", "South Africa", "Botswana", "Namibia", "DR Congo",
   "United Kingdom", "United States", "Other",
 ];
