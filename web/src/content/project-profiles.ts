@@ -226,7 +226,7 @@ export const profileCaseStudies: CaseStudy[] = [
         "body": "Development and testing of L3 and L4 artefacts for the MER indicator Tx_Curr; dissemination of findings to the Ministry of Health and stakeholders; advocacy for adoption of SMART guidelines as a Kenyan standard; development of a FHIR-for-leaders course."
       }
     ],
-    "filterPartner": "US-CDC",
+    "filterPartner": "CDC",
     "regionCode": "KE",
     "photoNote": "Project screenshot to come: Practical Application of WHO SMART Guidelines (US-CDC Technical Assistance Platform)."
   },
@@ -2605,7 +2605,7 @@ export const profileCaseStudies: CaseStudy[] = [
         "body": "Development of the digital tool."
       }
     ],
-    "filterPartner": "National Cancer Institute of Kenya (NCI-K)",
+    "filterPartner": "National Cancer Institute of Kenya",
     "regionCode": "KE",
     "photoNote": "Project screenshot to come: Digital Facility Inspection Tool."
   },
@@ -3219,7 +3219,7 @@ export const profileCaseStudies: CaseStudy[] = [
         "body": "IntelliSOFT played a partnership and coordination role"
       }
     ],
-    "filterPartner": "PSI MOMENTUM Private Healthcare Delivery",
+    "filterPartner": "Population Services International",
     "regionCode": "UG",
     "photoNote": "Project screenshot to come: PSI-FHIR Implementation for Remote Stewardship of Health Providers (MPHD Uganda)."
   },
@@ -3404,7 +3404,7 @@ export const profileCaseStudies: CaseStudy[] = [
         "body": "Built on international open health standards — HL7 FHIR R4, OpenHIM, and OpenHIE."
       }
     ],
-    "filterPartner": "Ministry of Health",
+    "filterPartner": "Ministry of Health, Mozambique",
     "regionCode": "MZ",
     "photoNote": "Project screenshot to come: Mozambique Health Information Exchange (HIE)."
   },
@@ -3551,7 +3551,7 @@ export const profileCaseStudies: CaseStudy[] = [
         "body": "*This video outlines the process for an international administrator to create and publish a new template, view indicator definitions, and access reference sheets within the PSS Insight web application."
       }
     ],
-    "filterPartner": "PSI MOMENTUM Private Healthcare Delivery",
+    "filterPartner": "Population Services International",
     "photoNote": "Project screenshot to come: Pharmaceutical Strengthening Systems Insight (PSS Insight V2)."
   },
   {
@@ -3761,7 +3761,7 @@ export const profileCaseStudies: CaseStudy[] = [
         "body": "Modification of OpenMRS for the Ministry of Health; user interface design; DHIS2 interoperability."
       }
     ],
-    "filterPartner": "I-TECH Kenya (client). The programme was funded primarily by PEPFAR.",
+    "filterPartner": "I-TECH Kenya",
     "photoNote": "Project screenshot to come: KenyaEMR Development and Deployment."
   },
   {
@@ -4238,7 +4238,7 @@ export const profileCaseStudies: CaseStudy[] = [
         "body": "Development of the three-subsystem digital solution."
       }
     ],
-    "filterPartner": "N/A",
+    "filterPartner": null,
     "photoNote": "Project screenshot to come: Sustainable Development Goals (SDGs) Monitoring and Reporting System for Africa."
   },
   {
@@ -4388,7 +4388,7 @@ export const profileCaseStudies: CaseStudy[] = [
         "body": "Ongoing. August 2023 to date."
       }
     ],
-    "filterPartner": "ICAP South Sudan (client)",
+    "filterPartner": "ICAP South Sudan",
     "photoNote": "Project screenshot to come: South Sudan E-ART Register."
   },
   {
@@ -4527,7 +4527,7 @@ export const profileCaseStudies: CaseStudy[] = [
         "body": "github.com/IsantePlus"
       }
     ],
-    "filterPartner": "I-TECH Haiti (client); US CDC (funder)",
+    "filterPartner": "I-TECH Haiti",
     "photoNote": "Project screenshot to come: I-TECH Haiti iSantéPlus."
   },
   {

@@ -534,7 +534,7 @@ export const fallbackAudiencePages: AudiencePage[] = [
       heading: "Research partners and funders we have worked with",
       names: [
         { text: "Stanford Medicine" },
-        { text: "Children's National" },
+        { text: "Children's National Hospital (USA)" },
         { text: "National Cancer Institute of Kenya" },
         { text: "University of Nairobi" },
         { text: "Kabarak University" },

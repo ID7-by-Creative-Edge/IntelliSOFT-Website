@@ -198,7 +198,7 @@ const LOGO_ORDER = [
   "Ministry of Health", "Google Health", "CDC", "World Health Organization", "GIZ", "PATH",
   "Medic", "I-TECH", "Management Sciences for Health", "Savannah Informatics", "PharmAccess Foundation", "IGAD",
   "Pharmacy and Poisons Board", "National Cancer Institute of Kenya", "Stanford Medicine", "IntraHealth International",
-  "University of Nairobi", "Kabarak University", "Kenya Health Informatics Association", "Safaricom", "Carepay", "Children's National",
+  "University of Nairobi", "Kabarak University", "Kenya Health Informatics Association", "Safaricom", "Carepay", "Children's National Hospital (USA)",
 ];
 
 /** "Organisations we have worked with": every partner logo in a white tile. */

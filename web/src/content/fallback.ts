@@ -266,7 +266,7 @@ export const fallbackContent: SiteContent = {
           { name: "PharmAccess Foundation", logo: partnerLogo("pharmaccess", "PharmAccess Foundation", 340, 92) },
           { name: "Medic", logo: partnerLogo("medic", "Medic", 234, 104) },
           { name: "Carepay", logo: partnerLogo("carepay", "Carepay", 340, 75) },
-          { name: "Children's National", logo: partnerLogo("childrens-national", "Children's National", 269, 104) },
+          { name: "Children's National Hospital (USA)", logo: partnerLogo("childrens-national", "Children's National Hospital (USA)", 269, 104) },
           { name: "Kenya Health Informatics Association", logo: partnerLogo("khia", "Kenya Health Informatics Association", 323, 104) },
           { name: "Pharmacy and Poisons Board", logo: partnerLogo("pharmacy-and-poisons-board", "Pharmacy and Poisons Board, Kenya", 498, 196) },
           { name: "Savannah Informatics", logo: partnerLogo("savannah-informatics", "Savannah Informatics", 272, 104) },

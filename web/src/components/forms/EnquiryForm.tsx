@@ -81,7 +81,6 @@ export function EnquiryForm({
     if (!data.name?.trim()) next.name = "Please enter your name.";
     if (!/^\S+@\S+\.\S+$/.test(data.email ?? "")) next.email = "Please enter a valid email address.";
     if (full) {
-      if (!data.organisation?.trim()) next.organisation = "Please enter your organisation.";
       if (!data.role) next.role = "Please select your role.";
       if (!data.country) next.country = "Please select your country.";
     }
@@ -204,7 +203,7 @@ export function EnquiryForm({
             {labelled("email", fieldLabel("email", "Email"), true, input("email", fieldPlaceholder("email", "name@organisation.com"), { type: "email", autoComplete: "email", required: true }))}
           </div>
           <div className="form__row">
-            {labelled("organisation", fieldLabel("organisation", "Organisation"), true, input("organisation", fieldPlaceholder("organisation", "Enter organisation name"), { autoComplete: "organization", required: true }))}
+            {labelled("organisation", fieldLabel("organisation", "Organisation"), false, input("organisation", fieldPlaceholder("organisation", "Enter organisation name"), { autoComplete: "organization" }))}
             {labelled("role", fieldLabel("role", "Role"), true, select("role", fieldPlaceholder("role", "Select your role"), fieldOptions("role")))}
           </div>
           <div className="form__row">
@@ -234,7 +233,9 @@ export function EnquiryForm({
           id={`${uid}-message`}
           name="message"
           rows={full ? 6 : 5}
-          placeholder={full ? fieldPlaceholder("message", "Describe the challenge, timeline, and any systems involved.") : " "}
+          placeholder={
+            full ? fieldPlaceholder("message", "Tell us what's on your mind: a question, an idea, a career or internship enquiry, or anything else.") : " "
+          }
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? `${uid}-message-err` : undefined}
         />
