@@ -90,6 +90,9 @@ export async function POST(req: Request) {
       host: SMTP_HOST,
       port: Number(SMTP_PORT ?? 587),
       auth: SMTP_USER ? { user: SMTP_USER, pass: SMTP_PASS } : undefined,
+      // Name sent in the SMTP greeting (EHLO). Without it nodemailer uses the server's hostname, and if that has no dot
+      // it falls back to "[127.0.0.1]", which Google's SMTP relay rejects with "421 4.7.0 Try again later".
+      name: smtpGreetingName(),
     });
     await transport.sendMail({
       from: LEAD_FROM_EMAIL ?? toEmail,
@@ -102,5 +105,16 @@ export async function POST(req: Request) {
   } catch (err) {
     console.error("[lead] send failed:", (err as Error).message);
     return NextResponse.json({ error: "send_failed" }, { status: 502 });
+  }
+}
+
+// SMTP_HELO_NAME if set, else the site's own hostname (e.g. intellisoftkenya.com), else nodemailer's default.
+function smtpGreetingName(): string | undefined {
+  if (process.env.SMTP_HELO_NAME) return process.env.SMTP_HELO_NAME;
+  try {
+    const host = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "").hostname;
+    return host.includes(".") ? host : undefined;
+  } catch {
+    return undefined;
   }
 }
