@@ -204,6 +204,15 @@ If `web` is deployed as a Next.js **standalone** build (pm2/systemd running `.ne
 
 Nginx must route `/api/lead`, `/api/preview` and `/api/revalidate` to the Next.js app (port 3200), not to Strapi — the CMS's blanket `location /api { proxy_pass http://127.0.0.1:1337; }` block otherwise swallows these too, since Strapi also serves everything else under `/api`. Add exact-match `location = /api/...` blocks for the three Next.js routes above the blanket `/api` block in the Nginx server config.
 
+### Production as deployed (intellisoftkenya.com, live since 19 Dec 2026)
+
+- **One Linode server** (Ubuntu 24.04) serves `intellisoftkenya.com`, `www.intellisoftkenya.com` and `beta.intellisoftkenya.com`. Nginx terminates HTTPS with one Let's Encrypt certificate covering all three names (auto-renewed by certbot) and redirects `www` to the bare domain.
+- **Website**: pm2 app `web` (user `creatives`) runs `.next/standalone/server.js` on port 3200. After changing anything in `web/.env`, rebuild (`npm run build` in `web/`, whose `postbuild` copies `.env`, static files and `public/` into the standalone folder), then `pm2 restart web`. Variables read only at run time (the SMTP and `LEAD_*` settings) need just the `.env` copy and a restart.
+- **CMS**: Strapi runs as the systemd service `strapi.service` (`systemctl restart strapi`), **not** under pm2. The database is **MariaDB** (`DATABASE_CLIENT=mysql`), not SQLite. `cms/.env` sets `PUBLIC_URL=https://intellisoftkenya.com` and `CORS_ORIGINS` (the bare domain, `www` and `beta`).
+- **Search engines**: `ALLOW_INDEXING=true` is set in production `web/.env`; it is read at build time, so rebuild after changing it.
+- **Contact form email**: sent through the Google Workspace SMTP relay (`SMTP_HOST=smtp-relay.gmail.com`, port 587, TLS required, no username or password). The relay accepts mail only from the server's IP address, configured in Google Admin > Apps > Gmail > Routing > SMTP relay service. Sender: `website@intellisoftkenya.com` (a Google Group). Enquiries go to `LEAD_TO_EMAIL`; "Who we work with" forms go to `LEAD_AUDIENCE_EMAIL`. If the server moves to a new IP address, update the relay rule first.
+- **Old WordPress URLs**: 301 redirects to their new pages live in Nginx, in `/etc/nginx/conf.d/icl-legacy-redirects.conf` (a `map` of old path to new path) and `/etc/nginx/snippets/icl-legacy.conf` (included in the HTTPS server block). Add a line to the map when an old link turns up in Search Console as "Not found".
+
 ## 11. Troubleshooting
 
 | Symptom | Likely cause |
@@ -213,6 +222,7 @@ Nginx must route `/api/lead`, `/api/preview` and `/api/revalidate` to the Next.j
 | Images missing | `STRAPI_URL` wrong, or the CMS address is not reachable from the website server |
 | No events in GA4 | `NEXT_PUBLIC_GTM_ID` empty, consent declined, or GTM tags not published |
 | Form errors in production | SMTP variables missing or wrong; check server logs for `[lead]` |
+| `[lead] send failed: ... 421-4.7.0 Try again later (EHLO)` | The SMTP greeting name is not a full domain name. Set `SMTP_HELO_NAME` (or a correct `NEXT_PUBLIC_SITE_URL`) and rebuild; with Google's relay, also check the server IP is still allowed |
 | `npm install` fails in `cms/` with `EALLOWSCRIPTS` | Run `npm install` from inside `cms/` rather than through the Strapi installer |
 | Strapi: `unable to open database file` | `cms/.env` needs `DATABASE_FILENAME=.tmp/data.db` and the `cms/.tmp` folder must exist |
 | Strapi (Windows): `Failed to load native binding` | SWC cannot use its default cache folder. Set `SWC_NATIVE_BINDING_CACHE` to a **short** existing path (e.g. `C:\Users\<you>\swc-c`) before `npm run develop` |
