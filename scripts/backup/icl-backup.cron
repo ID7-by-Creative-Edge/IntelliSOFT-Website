@@ -1,0 +1,2 @@
+# Nightly website backup to Linode Object Storage, 02:30 UTC (05:30 Nairobi)
+30 2 * * * root /usr/local/bin/icl-backup.sh >> /var/log/icl-backup.log 2>&1
